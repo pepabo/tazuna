@@ -3,6 +3,7 @@ package runner
 import (
 	"testing"
 
+	"github.com/pepabo/tazuna/pkg/state"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
@@ -85,4 +86,39 @@ func TestSanitizeForDiff_NonNamespaceUntouched(t *testing.T) {
 	if labels["kubernetes.io/metadata.name"] != "keep-me" {
 		t.Errorf("non-Namespace resources must not be touched by the Namespace sanitizer, got: %v", labels)
 	}
+}
+
+func TestSanitizeForDiff_StripsAppliedContentHashAnnotation(t *testing.T) {
+	newJob := func(annotations map[string]any) *unstructured.Unstructured {
+		metadata := map[string]any{"name": "migrate", "namespace": "default"}
+		if annotations != nil {
+			metadata["annotations"] = annotations
+		}
+		return &unstructured.Unstructured{Object: map[string]any{
+			"apiVersion": "batch/v1",
+			"kind":       "Job",
+			"metadata":   metadata,
+		}}
+	}
+
+	t.Run("removes annotations when only the tazuna annotation was present", func(t *testing.T) {
+		got := sanitizeForDiff(newJob(map[string]any{state.AppliedContentHashAnnotation: "abc"}))
+		if _, found, _ := unstructured.NestedMap(got.Object, "metadata", "annotations"); found {
+			t.Errorf("metadata.annotations should be removed, got: %v", got.Object)
+		}
+	})
+
+	t.Run("keeps other annotations", func(t *testing.T) {
+		got := sanitizeForDiff(newJob(map[string]any{
+			state.AppliedContentHashAnnotation: "abc",
+			"example.com/keep":                 "yes",
+		}))
+		annotations, _, _ := unstructured.NestedStringMap(got.Object, "metadata", "annotations")
+		if _, ok := annotations[state.AppliedContentHashAnnotation]; ok {
+			t.Errorf("tazuna annotation should be removed, got: %v", annotations)
+		}
+		if annotations["example.com/keep"] != "yes" {
+			t.Errorf("other annotations should be kept, got: %v", annotations)
+		}
+	})
 }
