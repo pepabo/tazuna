@@ -115,6 +115,12 @@ func (t *TazunaRunner) ApplyToCluster(
 		span.End()
 	}()
 
+	// --tags で dependsOn の依存先が除外されると、依存先が未完了のまま依存元だけが
+	// 実行されてしまう。クラスタに触れる前 (manager の準備より前) に弾く。
+	if err := checkTagFilteredDependencies(tazuna.Spec.Manifests, t.tags); err != nil {
+		return err
+	}
+
 	// switchを書かずに処理を分けるためmapにmanagerを詰める。
 	// テストから WithManagersOverride で差し替えられた場合はそちらを優先する。
 	var managers map[string]manager.Manager
