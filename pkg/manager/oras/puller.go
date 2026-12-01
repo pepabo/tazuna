@@ -1,6 +1,6 @@
 // Package oras - puller.go
 //
-// registry から OCI artifact を pull し、tar.gz layer を
+// registry から OCI artifact を pull し、tar.gz layer を manifest の digest / size で検証してから
 // extractor で展開してローカルキャッシュに格納する。
 // digest ベースでキャッシュを共有するため、同一 digest の 2 回目以降の
 // pull はネットワークアクセスを伴わない。
@@ -12,6 +12,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"net/http"
 	"os"
@@ -178,24 +179,34 @@ func (p *cachingPuller) Pull(ctx context.Context, logger *slog.Logger, spec v1.M
 		return PullResult{}, fmt.Errorf("oras pull: expected exactly 1 layer, got %d", len(manifest.Layers))
 	}
 
-	layerRC, err := src.Fetch(ctx, manifest.Layers[0])
-	if err != nil {
-		return PullResult{}, fmt.Errorf("oras pull: fetch layer: %w", err)
+	layerDesc := manifest.Layers[0]
+	if err := p.checkLayerDescriptor(layerDesc); err != nil {
+		return PullResult{}, err
 	}
-	defer func() { _ = layerRC.Close() }()
 
 	if err := os.MkdirAll(blobsDir, 0o755); err != nil {
 		return PullResult{}, fmt.Errorf("oras pull: mkdir blobs: %w", err)
 	}
+
+	// layer は一時ファイルに落としながら digest / size を検証し、
+	// 検証を通ったものだけを展開する。未検証のバイト列を tar / gzip の
+	// パーサに通さないため、また tar reader が stream の末尾まで読まずに
+	// 終わっても検証漏れが起きないようにするため、展開と検証を分けている。
+	layerPath, err := fetchVerifiedLayer(ctx, src, layerDesc, blobsDir)
+	if err != nil {
+		return PullResult{}, err
+	}
+	defer func() { _ = os.Remove(layerPath) }()
+
 	tmpDir, err := os.MkdirTemp(blobsDir, "extract-*")
 	if err != nil {
 		return PullResult{}, fmt.Errorf("oras pull: mkdir tmp: %w", err)
 	}
 	cleanup := func() { _ = os.RemoveAll(tmpDir) }
 
-	if err := ExtractWithLimits(layerRC, tmpDir, p.limits); err != nil {
+	if err := extractLayerFile(layerPath, tmpDir, p.limits); err != nil {
 		cleanup()
-		return PullResult{}, fmt.Errorf("oras pull: extract layer: %w", err)
+		return PullResult{}, err
 	}
 
 	if err := os.Rename(tmpDir, blobDir); err != nil {
@@ -217,6 +228,72 @@ func (p *cachingPuller) Pull(ctx context.Context, logger *slog.Logger, spec v1.M
 	logger.Debug("oras pull complete",
 		"ref", spec.Reference, "digest", resolvedDigest, "path", blobDir)
 	return PullResult{LocalPath: blobDir, Digest: resolvedDigest}, nil
+}
+
+// checkLayerDescriptor は layer を取得する前に、manifest が宣言する size を検査します。
+// size は manifest の作成者が自由に書けるため、上限を設けないと
+// 巨大な size を宣言した layer でディスクを埋められます。
+// 圧縮後の layer が展開後の上限を超えることは通常ないため、
+// 展開後の合計サイズ上限をそのまま使います。
+func (p *cachingPuller) checkLayerDescriptor(desc ocispec.Descriptor) error {
+	if desc.Size < 0 {
+		return fmt.Errorf("oras pull: layer %s has invalid size %d", desc.Digest, desc.Size)
+	}
+	if desc.Size > p.limits.MaxTotalBytes {
+		return fmt.Errorf("oras pull: layer %s size %d exceeds limit %d bytes",
+			desc.Digest, desc.Size, p.limits.MaxTotalBytes)
+	}
+	return nil
+}
+
+// fetchVerifiedLayer は layer を dir 配下の一時ファイルへ書き出し、
+// manifest に記載された digest と size で検証してからそのパスを返します。
+//
+// oras-go の remote.Repository の Fetch は blob 本文の digest を検証しない
+// (Content-Length と Docker-Content-Digest ヘッダを見るだけ) ため、
+// ここで content.VerifyReader を通して検証します。
+// 検証に失敗した場合は一時ファイルを削除してエラーを返します。
+func fetchVerifiedLayer(ctx context.Context, src oras.ReadOnlyTarget, desc ocispec.Descriptor, dir string) (path string, err error) {
+	tmp, err := os.CreateTemp(dir, "layer-*")
+	if err != nil {
+		return "", fmt.Errorf("oras pull: create tmp layer file: %w", err)
+	}
+	defer func() {
+		if closeErr := tmp.Close(); closeErr != nil && err == nil {
+			err = fmt.Errorf("oras pull: close tmp layer file: %w", closeErr)
+		}
+		if err != nil {
+			_ = os.Remove(tmp.Name())
+		}
+	}()
+
+	rc, err := src.Fetch(ctx, desc)
+	if err != nil {
+		return "", fmt.Errorf("oras pull: fetch layer: %w", err)
+	}
+	defer func() { _ = rc.Close() }()
+
+	vr := content.NewVerifyReader(rc, desc)
+	if _, err := io.Copy(tmp, vr); err != nil {
+		return "", fmt.Errorf("oras pull: verify layer %s: %w", desc.Digest, err)
+	}
+	if err := vr.Verify(); err != nil {
+		return "", fmt.Errorf("oras pull: verify layer %s: %w", desc.Digest, err)
+	}
+	return tmp.Name(), nil
+}
+
+// extractLayerFile は検証済みの layer ファイルを destDir へ展開します。
+func extractLayerFile(layerPath, destDir string, limits Limits) error {
+	f, err := os.Open(layerPath)
+	if err != nil {
+		return fmt.Errorf("oras pull: open verified layer: %w", err)
+	}
+	defer func() { _ = f.Close() }()
+	if err := ExtractWithLimits(f, destDir, limits); err != nil {
+		return fmt.Errorf("oras pull: extract layer: %w", err)
+	}
+	return nil
 }
 
 // resolveCacheDir はキャッシュディレクトリの絶対パスを返します。

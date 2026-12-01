@@ -26,11 +26,18 @@ import (
 // (manifest digest, layer mediaType) を返す。
 func pushTarGzArtifact(t *testing.T, store *memory.Store, tag string, files map[string][]byte) string {
 	t.Helper()
-	ctx := context.Background()
+	return pushLayerArtifact(t, store, tag, buildLayerTarGz(t, files, gzip.DefaultCompression))
+}
 
-	// tar.gz blob を構築
+// buildLayerTarGz は files を tar.gz に固めたバイト列を返す。
+// gzip / tar ともに mtime を設定しないため、同じ入力・同じ level なら出力は決定的になる。
+func buildLayerTarGz(t *testing.T, files map[string][]byte, level int) []byte {
+	t.Helper()
 	var buf bytes.Buffer
-	gz := gzip.NewWriter(&buf)
+	gz, err := gzip.NewWriterLevel(&buf, level)
+	if err != nil {
+		t.Fatalf("new gzip writer: %v", err)
+	}
 	tw := tar.NewWriter(gz)
 	for name, body := range files {
 		hdr := &tar.Header{
@@ -52,7 +59,14 @@ func pushTarGzArtifact(t *testing.T, store *memory.Store, tag string, files map[
 	if err := gz.Close(); err != nil {
 		t.Fatalf("close gzip: %v", err)
 	}
-	tarBytes := buf.Bytes()
+	return buf.Bytes()
+}
+
+// pushLayerArtifact は layer を 1 つだけ持つ artifact を memory store に push し、
+// manifest digest を返す。
+func pushLayerArtifact(t *testing.T, store *memory.Store, tag string, tarBytes []byte) string {
+	t.Helper()
+	ctx := context.Background()
 
 	const layerMediaType = "application/vnd.tazuna.oras.layer.v1+tar+gzip"
 	layerDesc := ocispec.Descriptor{
