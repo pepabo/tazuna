@@ -13,6 +13,7 @@ import (
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/manager"
 	"github.com/pepabo/tazuna/pkg/manifest"
+	"github.com/pepabo/tazuna/pkg/state"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
@@ -268,6 +269,8 @@ func sanitizeForDiff(in *unstructured.Unstructured) *unstructured.Unstructured {
 	unstructured.RemoveNestedField(out.Object, "metadata", "managedFields")
 	unstructured.RemoveNestedField(out.Object, "metadata", "creationTimestamp")
 	unstructured.RemoveNestedField(out.Object, "metadata", "selfLink")
+	// Job / Pod に tazuna が付与する再作成判定用のアノテーションは desired 側に無いので落とす。
+	state.RemoveAppliedContentHashAnnotation(out.Object)
 	sanitizeNamespaceForDiff(out)
 	return out
 }

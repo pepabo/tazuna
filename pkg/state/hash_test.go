@@ -214,4 +214,61 @@ func TestComputeContentHash(t *testing.T) {
 			t.Error("original object's status should not be removed")
 		}
 	})
+
+	t.Run("ignores the applied content hash annotation", func(t *testing.T) {
+		newJob := func(annotations map[string]interface{}) *unstructured.Unstructured {
+			metadata := map[string]interface{}{"name": "migrate", "namespace": "default"}
+			if annotations != nil {
+				metadata["annotations"] = annotations
+			}
+			return &unstructured.Unstructured{Object: map[string]interface{}{
+				"apiVersion": "batch/v1",
+				"kind":       "Job",
+				"metadata":   metadata,
+			}}
+		}
+
+		base, err := state.ComputeContentHash(newJob(nil))
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		withAnnotation, err := state.ComputeContentHash(newJob(map[string]interface{}{
+			state.AppliedContentHashAnnotation: "abc",
+		}))
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if base != withAnnotation {
+			t.Errorf("applied content hash annotation should not affect hash, got %s and %s", base, withAnnotation)
+		}
+
+		withOther, err := state.ComputeContentHash(newJob(map[string]interface{}{
+			"example.com/other": "x",
+		}))
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		withBoth, err := state.ComputeContentHash(newJob(map[string]interface{}{
+			"example.com/other":                "x",
+			state.AppliedContentHashAnnotation: "abc",
+		}))
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if withOther == base {
+			t.Error("other annotations should still affect hash")
+		}
+		if withOther != withBoth {
+			t.Errorf("only the tazuna annotation should be ignored, got %s and %s", withOther, withBoth)
+		}
+
+		// 元のオブジェクトからアノテーションが消えていないこと
+		obj := newJob(map[string]interface{}{state.AppliedContentHashAnnotation: "abc"})
+		if _, err := state.ComputeContentHash(obj); err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if obj.GetAnnotations()[state.AppliedContentHashAnnotation] != "abc" {
+			t.Error("original object's annotation should not be removed")
+		}
+	})
 }

@@ -9,8 +9,36 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )
 
+// AppliedContentHashAnnotation は、tazuna が Delete→Create で適用した immutable な
+// リソース (Job / Pod) に、適用時の ContentHash を記録するアノテーション。
+// 次回の apply で desired のハッシュと比較し、内容に変更があるときだけ再作成する。
+// tazuna 自身が付与するものなので ContentHash の計算対象からは除外する。
+const AppliedContentHashAnnotation = "tazuna.pepabo.com/applied-content-hash"
+
+// RemoveAppliedContentHashAnnotation は metadata.annotations から
+// AppliedContentHashAnnotation を取り除く。取り除いた結果 annotations が空になった
+// 場合は annotations ごと削除する (元から空の annotations はそのまま残す)。
+func RemoveAppliedContentHashAnnotation(obj map[string]interface{}) {
+	metadata, ok := obj["metadata"].(map[string]interface{})
+	if !ok {
+		return
+	}
+	annotations, ok := metadata["annotations"].(map[string]interface{})
+	if !ok {
+		return
+	}
+	if _, found := annotations[AppliedContentHashAnnotation]; !found {
+		return
+	}
+	delete(annotations, AppliedContentHashAnnotation)
+	if len(annotations) == 0 {
+		delete(metadata, "annotations")
+	}
+}
+
 // ComputeContentHash はunstructured.UnstructuredオブジェクトからSHA-256コンテンツハッシュを算出する。
-// server-side付与のフィールド（resourceVersion, uid等）とstatusは除外してハッシュを計算する。
+// server-side付与のフィールド（resourceVersion, uid等）とstatus、
+// tazuna 自身が付与する AppliedContentHashAnnotation は除外してハッシュを計算する。
 func ComputeContentHash(obj *unstructured.Unstructured) (string, error) {
 	// ディープコピーしてオリジナルを変更しない
 	// NOTE: obj.DeepCopy()はint64値でpanicするため、JSON経由でコピーする
@@ -32,6 +60,7 @@ func ComputeContentHash(obj *unstructured.Unstructured) (string, error) {
 		delete(metadata, "managedFields")
 		delete(metadata, "selfLink")
 	}
+	RemoveAppliedContentHashAnnotation(copied)
 
 	// statusフィールドを除外
 	delete(copied, "status")

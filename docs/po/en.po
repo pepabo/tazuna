@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-01T12:41:29+09:00\n"
+"POT-Creation-Date: 2026-12-01T14:49:46+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -1965,7 +1965,7 @@ msgstr ""
 #: src/operations/observability.md:80 src/reference/tazuna-hint-yaml.md:144
 #: src/reference/genesis-secret.md:250 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
-#: src/reference/state.md:172 src/reference/manifest-types/kustomize.md:49
+#: src/reference/state.md:192 src/reference/manifest-types/kustomize.md:49
 #: src/reference/manifest-types/helmfile.md:202
 #: src/reference/manifest-types/oras.md:160
 #: src/reference/manifest-types/genesissecret.md:65
@@ -2120,7 +2120,7 @@ msgstr ""
 "this hash matches or not is the decision criterion for `state diff`."
 
 #: src/concepts/glossary.md:51 src/operations/drift-monitoring.md:28
-#: src/reference/state.md:151 src/reference/state.md:156
+#: src/reference/state.md:171 src/reference/state.md:176
 #: src/reference/cli/state-diff.md:17
 msgid "Diff type"
 msgstr "Diff type"
@@ -4494,12 +4494,12 @@ msgstr "Cases Detected"
 msgid "drift の典型例"
 msgstr "Typical example of drift"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:158
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:178
 #: src/reference/cli/state-diff.md:19
 msgid "`added`"
 msgstr "`added`"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:158
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:178
 msgid "Build 結果に存在し、State に無い"
 msgstr "Present in the Build result, absent from State"
 
@@ -4508,7 +4508,7 @@ msgid "`tazuna.yaml` を更新して Manifest を増やしたが、まだ反映�
 msgstr ""
 "Updated `tazuna.yaml` to add a Manifest, but it has not yet been applied"
 
-#: src/operations/drift-monitoring.md:31 src/reference/state.md:159
+#: src/operations/drift-monitoring.md:31 src/reference/state.md:179
 #: src/reference/cli/state-diff.md:20
 msgid "`modified`"
 msgstr "`modified`"
@@ -4523,7 +4523,7 @@ msgstr ""
 "Helm values change, kustomize overlay change, image tag update not yet "
 "reflected"
 
-#: src/operations/drift-monitoring.md:32 src/reference/state.md:160
+#: src/operations/drift-monitoring.md:32 src/reference/state.md:180
 #: src/reference/cli/state-diff.md:21
 msgid "`removed`"
 msgstr "`removed`"
@@ -4538,7 +4538,7 @@ msgstr ""
 "Removed a Manifest from `tazuna.yaml`, but the resource is still in the "
 "cluster"
 
-#: src/operations/drift-monitoring.md:33 src/reference/state.md:161
+#: src/operations/drift-monitoring.md:33 src/reference/state.md:181
 #: src/reference/cli/state-diff.md:22
 msgid "`always-sync`"
 msgstr "`always-sync`"
@@ -10975,27 +10975,39 @@ msgstr "`status`"
 msgid "コントローラが書く動的フィールド"
 msgstr "Dynamic field written by controllers"
 
-#: src/reference/state.md:141
+#: src/reference/state.md:140
+msgid "`metadata.annotations.\"tazuna.pepabo.com/applied-content-hash\"`"
+msgstr "`metadata.annotations.\"tazuna.pepabo.com/applied-content-hash\"`"
+
+#: src/reference/state.md:140
+msgid ""
+"Tazuna が Job / Pod に付与する再作成判定用の値（[Job / Pod の再作成判定]"
+"(#job--pod-の再作成判定) 参照）"
+msgstr ""
+"Value Tazuna attaches to Jobs / Pods to decide whether to recreate them "
+"(see [Job / Pod recreation check](#job--pod-recreation-check))"
+
+#: src/reference/state.md:142
 msgid "計算手順:"
 msgstr "Computation procedure:"
 
-#: src/reference/state.md:143
+#: src/reference/state.md:144
 msgid "オブジェクトを JSON マーシャル / アンマーシャルして deep copy する。"
 msgstr "Deep-copy the object via JSON marshal / unmarshal."
 
-#: src/reference/state.md:144
+#: src/reference/state.md:145
 msgid "上記の除外対象フィールドを削除する。"
 msgstr "Remove the excluded fields above."
 
-#: src/reference/state.md:145
+#: src/reference/state.md:146
 msgid "残りを JSON マーシャルする。"
 msgstr "JSON-marshal the rest."
 
-#: src/reference/state.md:146
+#: src/reference/state.md:147
 msgid "SHA-256 を取り hex 文字列化する。"
 msgstr "Take SHA-256 and convert to a hex string."
 
-#: src/reference/state.md:148
+#: src/reference/state.md:149
 msgid ""
 "`status` を含めると Pod の再起動などで毎回ハッシュが変わってしまうので、 **"
 "「`tazuna.yaml` から見て同じ状態か」** を判定できる粒度に絞っています。"
@@ -11004,7 +11016,65 @@ msgstr ""
 "it down to the granularity \"is this the same state as expressed by "
 "`tazuna.yaml`.\""
 
-#: src/reference/state.md:153
+#: src/reference/state.md:152
+msgid "Job / Pod の再作成判定"
+msgstr "Job / Pod recreation check"
+
+#: src/reference/state.md:154
+msgid ""
+"Job と Pod は spec の大半が immutable で Server-Side Apply では更新できないた"
+"め、 Tazuna は Delete → Create で適用します。ただし作り直すのは **内容に変更"
+"があるときだけ** です。"
+msgstr ""
+"Most of the spec of Jobs and Pods is immutable and cannot be updated with "
+"Server-Side Apply, so Tazuna applies them with Delete → Create. However, it "
+"recreates them **only when their content has changed**."
+
+#: src/reference/state.md:157
+msgid ""
+"desired の ContentHash を計算し、`tazuna.pepabo.com/applied-content-hash` ア"
+"ノテーションとして付与したうえで作成する。"
+msgstr ""
+"Compute the ContentHash of the desired object, attach it as the "
+"`tazuna.pepabo.com/applied-content-hash` annotation, and create the object."
+
+#: src/reference/state.md:159
+msgid ""
+"次回の apply では、ライブのアノテーションと desired の ContentHash を比較す"
+"る。 一致すれば何もしない（Job は再実行されない）。"
+msgstr ""
+"On the next apply, compare the live annotation with the ContentHash of the "
+"desired object. If they match, do nothing (the Job is not re-run)."
+
+#: src/reference/state.md:161
+msgid ""
+"一致しない、またはアノテーションが無い場合は `propagationPolicy: Background` "
+"で削除し、 削除完了を待ってから作成し直す。旧 Job の Pod もガベージコレクショ"
+"ンで消えます。"
+msgstr ""
+"If they do not match, or the annotation is missing, delete the object with "
+"`propagationPolicy: Background`, wait for the deletion to complete, and create "
+"it again. The Pods of the old Job are also removed by garbage collection."
+
+#: src/reference/state.md:164
+msgid ""
+"この判定は `--sync` の有無や Manifest の種類（helmfile / kustomize）を問わず"
+"行われます。 アノテーションは ContentHash の計算対象から外しているので、"
+"`state diff` / `state drift` / `plan` の差分には現れません。"
+msgstr ""
+"This check applies regardless of `--sync` and of the Manifest type (helmfile "
+"/ kustomize). The annotation is excluded from the ContentHash, so it does not "
+"show up in `state diff` / `state drift` / `plan` differences."
+
+#: src/reference/state.md:168
+msgid ""
+"アノテーションを付与しない旧バージョンの Tazuna で作成した Job / Pod は、 "
+"アップグレード後の初回 apply で 1 回だけ再作成されます。"
+msgstr ""
+"Jobs / Pods created by older versions of Tazuna, which do not attach the "
+"annotation, are recreated once on the first apply after upgrading."
+
+#: src/reference/state.md:173
 msgid ""
 "`tazuna state diff` と `tazuna apply --sync` は、`Build` 結果と既存 State の"
 "比較結果を **Diff type** で分類します。"
@@ -11012,37 +11082,37 @@ msgstr ""
 "`tazuna state diff` and `tazuna apply --sync` classify the comparison "
 "between the `Build` result and existing State by **Diff type**."
 
-#: src/reference/state.md:156 src/reference/cli/index.md:74
+#: src/reference/state.md:176 src/reference/cli/index.md:74
 #: src/reference/cli/state-diff.md:17
 msgid "意味"
 msgstr "Meaning"
 
-#: src/reference/state.md:156
+#: src/reference/state.md:176
 msgid "`apply --sync` の挙動"
 msgstr "`apply --sync` behavior"
 
-#: src/reference/state.md:158 src/reference/state.md:159
-#: src/reference/state.md:161
+#: src/reference/state.md:178 src/reference/state.md:179
+#: src/reference/state.md:181
 msgid "反映する"
 msgstr "Apply"
 
-#: src/reference/state.md:159
+#: src/reference/state.md:179
 msgid "両方に存在するが、ContentHash が異なる"
 msgstr "Present in both, but with different ContentHash"
 
-#: src/reference/state.md:160
+#: src/reference/state.md:180
 msgid "State に存在し、Build 結果に無い"
 msgstr "Present in State, absent from the Build result"
 
-#: src/reference/state.md:160
+#: src/reference/state.md:180
 msgid "デフォルトはスキップ。`--prune` のときだけ削除"
 msgstr "Skipped by default. Deleted only with `--prune`"
 
-#: src/reference/state.md:161
+#: src/reference/state.md:181
 msgid "差分計算をスキップし、常に同期扱いとする"
 msgstr "Skip diff computation; always treat as a sync target"
 
-#: src/reference/state.md:163
+#: src/reference/state.md:183
 msgid ""
 "`state diff` の出力は **`added` → `modified` → `removed` → `always-sync`** の"
 "順、 同 Diff type 内は State key 昇順で安定ソートされます。"
@@ -11050,11 +11120,11 @@ msgstr ""
 "`state diff` output is stably sorted in the order **`added` → `modified` → "
 "`removed` → `always-sync`**, with State keys ascending within each Diff type."
 
-#: src/reference/state.md:166
+#: src/reference/state.md:186
 msgid "`always-sync` の対象"
 msgstr "`always-sync` Targets"
 
-#: src/reference/state.md:168
+#: src/reference/state.md:188
 msgid ""
 "現バージョンでは、`type: genesissecret` 由来の Secret が `always-sync` 分類に"
 "なります。 これらは Provider 側を真実の源として毎回同期する性質を持ち、"
@@ -11068,7 +11138,7 @@ msgstr ""
 "based diffing. See [GenesisSecret schema - State and always-sync](./genesis-"
 "secret.md#state-と-always-sync) for details."
 
-#: src/reference/state.md:174
+#: src/reference/state.md:194
 msgid ""
 "操作する CLI: [`tazuna state list`](./cli/state-list.md) / [`tazuna state "
 "diff`](./cli/state-diff.md) / [`tazuna state drift`](./cli/state-drift.md) / "
@@ -11081,7 +11151,7 @@ msgstr ""
 "plan.md) / [`tazuna apply --sync`](./cli/apply.md#state-連携---sync----"
 "prune----atomic)"
 
-#: src/reference/state.md:180
+#: src/reference/state.md:200
 msgid ""
 "用語: [State](../concepts/glossary.md#state) / [State key](../concepts/"
 "glossary.md#state-key) / [ContentHash](../concepts/"
@@ -11325,11 +11395,14 @@ msgstr "`Apply`"
 #: src/reference/manifest-types/kustomize.md:26
 msgid ""
 "レンダリング結果を unstructured オブジェクト群に変換し、`defaultNamespace` を"
-"補完したうえで 1 つずつ Server-Side Apply (FieldOwner=`tazuna`) する。"
+"補完したうえで 1 つずつ Server-Side Apply (FieldOwner=`tazuna`) する。Job / "
+"Pod は内容に変更があるときだけ Delete → Create する（[Job / Pod の再作成判定]"
+"(../state.md#job--pod-の再作成判定)）。"
 msgstr ""
 "Convert the rendering result to a set of unstructured objects, supplement "
 "`defaultNamespace`, and Server-Side Apply (FieldOwner=`tazuna`) them one by "
-"one."
+"one. Jobs / Pods are recreated with Delete → Create only when their content "
+"has changed ([Job / Pod recreation check](../state.md#job--pod-recreation-check))."
 
 #: src/reference/manifest-types/kustomize.md:27
 #: src/reference/manifest-types/helmfile.md:163
@@ -11659,10 +11732,10 @@ msgstr ""
 "Value passed as `--kube-version` to helm template. When unset, the version "
 "discovered from the cluster is used. Even when set, "
 "`.Capabilities.APIVersions` uses the API versions discovered from the "
-"cluster. If the cluster is configured but discovery fails, `plan` / `apply` "
-"/ `destroy` / `state diff` stop with an error (only `build` logs a warning "
-"and renders with helm's default capabilities). If only some API groups "
-"cannot be discovered, rendering continues with the discovered subset."
+"cluster. If the cluster is configured but discovery fails, `plan` / "
+"`apply` / `destroy` / `state diff` stop with an error (only `build` logs a "
+"warning and renders with helm's default capabilities). If only some API "
+"groups cannot be discovered, rendering continues with the discovered subset."
 
 #: src/reference/manifest-types/helmfile.md:94
 msgid ""
@@ -11933,11 +12006,14 @@ msgstr "Returns the YAML result of helm's in-memory render."
 #: src/reference/manifest-types/helmfile.md:162
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-"
-"Side Apply。`wait` が `true` なら Ready 待ち。"
+"Side Apply。Job / Pod は内容に変更があるときだけ Delete → Create（[Job / Pod "
+"の再作成判定](../state.md#job--pod-の再作成判定)）。`wait` が `true` なら "
+"Ready 待ち。"
 msgstr ""
 "Convert the render result to unstructured form, supplement "
-"`defaultNamespace`, and Server-Side Apply in order. If `wait` is `true`, "
-"wait for Ready."
+"`defaultNamespace`, and Server-Side Apply in order. Jobs / Pods are recreated "
+"with Delete → Create only when their content has changed ([Job / Pod "
+"recreation check](../state.md#job--pod-recreation-check)). If `wait` is `true`, wait for Ready."
 
 #: src/reference/manifest-types/helmfile.md:163
 msgid ""
