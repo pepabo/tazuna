@@ -330,10 +330,12 @@ func TestExtract_RejectsHardlinkThroughEscapingSymlink(t *testing.T) {
 	if string(got) != "secret" {
 		t.Fatalf("file outside dest was modified: %q", got)
 	}
-	if st, statErr := os.Stat(secret); statErr == nil {
-		if n := linkCount(st); n > 1 {
-			t.Fatalf("file outside dest gained a hard link (nlink = %d)", n)
-		}
+	secretInfo, err := os.Stat(secret)
+	if err != nil {
+		t.Fatalf("stat secret: %v", err)
+	}
+	if hInfo, statErr := os.Lstat(filepath.Join(dest, "dir", "h")); statErr == nil && os.SameFile(secretInfo, hInfo) {
+		t.Fatal("file outside dest was linked into dest")
 	}
 }
 
