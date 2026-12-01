@@ -21,7 +21,6 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/meta"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/yaml"
 )
 
@@ -48,7 +47,7 @@ func loadTazunaForTest(t *testing.T, r *runner.TazunaRunner, path string) v1.Taz
 func TestApplyToCluster_StateSaved_HappyPath_Kustomize(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 	tazuna := loadTazunaForTest(t, r, "testdata/ok/tazuna.yaml")
 
@@ -67,9 +66,11 @@ func TestApplyToCluster_StateSaved_HappyPath_Kustomize(t *testing.T) {
 		parsed, perr := state.ParseStateKey(key)
 		require.NoError(t, perr, "state key must be parseable: %s", key)
 		assert.Equal(t, "kustomize", parsed.ManifestName, "manifest name in key must match")
-		// kustomize 配下は namespaced (default ns) のみなので6パート
+		// kustomize 配下は namespaced (default ns) のみなので5パート
+		// ({manifest}/{group}/{kind}/{namespace}/{name}、version は含まない)
 		parts := strings.Split(key, "/")
-		assert.Len(t, parts, 6, "namespaced state key must be 6 parts: %s", key)
+		assert.Len(t, parts, 5, "namespaced state key must be 5 parts: %s", key)
+		assert.Equal(t, "default", parsed.Namespace, "namespace in key must be set: %s", key)
 	}
 
 	// LastSyncedAt が RFC3339 でパース可能
@@ -83,7 +84,7 @@ func TestApplyToCluster_StateSaved_HappyPath_Kustomize(t *testing.T) {
 func TestApplyToCluster_StateSaved_EmptyManifestName(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	logBuf := &bytes.Buffer{}
 	logger := slog.New(slog.NewTextHandler(logBuf, &slog.HandlerOptions{Level: slog.LevelDebug}))
 	r := runner.NewTazunaRunner(logger, c, nil)
@@ -125,7 +126,7 @@ func TestApplyToCluster_StateSaved_EmptyManifestName(t *testing.T) {
 func TestApplyToCluster_StateSaved_MultipleManifestsIndependent(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 
 	// 既存 testdata の異なる kustomize ディレクトリを 2 つ流用する。
@@ -186,7 +187,7 @@ func TestApplyToCluster_StateSaved_MultipleManifestsIndependent(t *testing.T) {
 func TestApplyToCluster_StateSaved_IdempotentOnReapply(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 	tazuna := loadTazunaForTest(t, r, "testdata/ok/tazuna.yaml")
 
@@ -213,7 +214,7 @@ func TestApplyToCluster_StateSaved_IdempotentOnReapply(t *testing.T) {
 func TestApplyToCluster_StateSaved_ApplyFailureNoState(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 
 	// kustomize で存在しないパスを指定 → kustomizer.Run がエラーになり Apply が失敗する。
@@ -253,7 +254,7 @@ func TestApplyToCluster_StateSaved_ApplyFailureNoState(t *testing.T) {
 func TestApplyToCluster_StateSaved_GenesisSecret(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 
 	// 既存 fixture (testdata/include/secret.yaml) を直接参照する単純な v1.Tazuna を組む。

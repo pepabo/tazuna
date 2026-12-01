@@ -16,7 +16,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 // planBuildManager は plan のテスト専用の manager で、Build() が任意の YAML を返す。
@@ -71,7 +70,7 @@ spec:
 		string(v1.ManifestTypeKustomize): &planBuildManager{buildOut: yaml},
 	}
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 	tazuna := makePlanKustomizeTazuna("kustomize")
 
@@ -106,7 +105,7 @@ metadata:
 data:
   replicas: "1"
 `
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	seedUnstructured(t, c, liveYAML)
 
 	// desired: data.replicas="3" (差分は replicas のみ)
@@ -161,7 +160,7 @@ metadata:
 data:
   foo: bar
 `
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	// live にも同じオブジェクトを作成して desired と一致させる
 	seedUnstructured(t, c, yaml)
 
@@ -188,7 +187,7 @@ data:
 func TestPlan_SkipGenesisSecret(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	logBuf := &bytes.Buffer{}
 	logger := slog.New(slog.NewTextHandler(logBuf, &slog.HandlerOptions{Level: slog.LevelDebug}))
 	r := runner.NewTazunaRunner(logger, c, nil)
@@ -237,7 +236,7 @@ spec:
 		string(v1.ManifestTypeKustomize): &planBuildManager{buildOut: yaml},
 	}
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil,
 		runner.WithManagersOverride(managers),
 		runner.WithTags([]string{"only-me"}))

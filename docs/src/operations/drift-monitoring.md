@@ -43,11 +43,11 @@ Tazuna が見える drift には方向の違う 2 種類があります。
 ```text
 Manifest: ingress-nginx
   STATUS         RESOURCE                                                     HASH
-  modified       ingress-nginx/apps/v1/Deployment/ingress-nginx/controller    abc123... -> def456...
+  modified       ingress-nginx/apps/Deployment/ingress-nginx/controller       abc123... -> def456...
 
 Manifest: cloud-credentials
   STATUS         RESOURCE                                                     HASH
-  always-sync    cloud-credentials//v1/Secret/default/cloud-credentials       xyz789...
+  always-sync    cloud-credentials//Secret/default/cloud-credentials          xyz789...
 ```
 
 差分が無い場合は次の 1 行だけが出ます。

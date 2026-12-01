@@ -98,7 +98,7 @@ func (t *TazunaRunner) StateList(
 // formatResourceKey はStateKeyからmanifest名を除いたリソース識別子を返す
 func formatResourceKey(key state.StateKey) string {
 	if key.Namespace == "" {
-		return fmt.Sprintf("%s/%s/%s/%s", key.Group, key.Version, key.Kind, key.Name)
+		return fmt.Sprintf("%s/%s/%s", key.Group, key.Kind, key.Name)
 	}
-	return fmt.Sprintf("%s/%s/%s/%s/%s", key.Group, key.Version, key.Kind, key.Namespace, key.Name)
+	return fmt.Sprintf("%s/%s/%s/%s", key.Group, key.Kind, key.Namespace, key.Name)
 }

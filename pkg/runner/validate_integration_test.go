@@ -10,7 +10,6 @@ import (
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/runner"
 	"github.com/stretchr/testify/assert"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 // logRecord はログレコードをキャプチャするためのハンドラ
@@ -35,7 +34,7 @@ func TestApply_WarnManifestNameValidation(t *testing.T) {
 	t.Parallel()
 	var records []logRecord
 	logger := slog.New(&captureHandler{records: &records})
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	// name未設定のmanifestでApplyを実行
@@ -62,7 +61,7 @@ func TestBuild_WarnManifestNameValidation(t *testing.T) {
 	t.Parallel()
 	var records []logRecord
 	logger := slog.New(&captureHandler{records: &records})
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	// name未設定のmanifestでBuildを実行
@@ -88,7 +87,7 @@ func TestDestroy_WarnManifestNameValidation(t *testing.T) {
 	t.Parallel()
 	var records []logRecord
 	logger := slog.New(&captureHandler{records: &records})
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	// name未設定のmanifestでDestroyを実行
@@ -114,7 +113,7 @@ func TestApply_NoWarnWhenNamesValid(t *testing.T) {
 	t.Parallel()
 	var records []logRecord
 	logger := slog.New(&captureHandler{records: &records})
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	// name設定済みのmanifestでApplyを実行

@@ -74,9 +74,13 @@ func (t *TazunaRunner) StateDiff(
 		}
 
 		// 現在のエントリを構築
+		scoper := newKeyScoper(t.restMapper(), t.logger, objects)
 		currentEntries := make(map[string]state.StateEntry, len(objects))
 		for _, obj := range objects {
-			key := state.NewStateKey(m.Name, obj)
+			key, err := scoper.stateKeyFor(ctx, m.Name, obj)
+			if err != nil {
+				return errors.Wrapf(err, "failed to build state key for manifest %q", m.Name)
+			}
 			uns, ok := obj.(*unstructured.Unstructured)
 			if !ok {
 				continue
@@ -92,6 +96,9 @@ func (t *TazunaRunner) StateDiff(
 		stateData, err := store.Get(ctx, m.Name)
 		if err != nil {
 			return errors.Wrapf(err, "failed to get state for manifest %q", m.Name)
+		}
+		if err := scoper.normalizeStoredEntries(stateData); err != nil {
+			return errors.Wrapf(err, "failed to normalize state keys for manifest %q", m.Name)
 		}
 
 		// GenesisSecretの場合、全キーをalways-syncとして扱う

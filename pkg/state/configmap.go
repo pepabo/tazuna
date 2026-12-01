@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -199,31 +200,57 @@ func parseConfigMapData(data map[string]string) (*StateData, error) {
 		Entries: make(map[string]StateEntry),
 	}
 
-	for k, v := range data {
-		if k == metadataKey {
-			var meta StateMetadata
-			if err := json.Unmarshal([]byte(v), &meta); err != nil {
-				return nil, errors.Wrapf(err, "failed to parse state metadata")
-			}
-			sd.Metadata = meta
-			continue
+	if v, ok := data[metadataKey]; ok {
+		var meta StateMetadata
+		if err := json.Unmarshal([]byte(v), &meta); err != nil {
+			return nil, errors.Wrapf(err, "failed to parse state metadata")
 		}
+		sd.Metadata = meta
+	}
+	legacy := sd.Metadata.SchemaVersion < CurrentSchemaVersion
 
+	// 旧形式からの変換で複数のキーが同じキーになる場合 (例: 同一オブジェクトが
+	// v1beta1 と v1 の両方で記録されていた) に結果を決定的にするため、
+	// 元のキーをソートしてから処理し、後勝ちにする。
+	rawKeys := make([]string, 0, len(data))
+	for k := range data {
+		if k != metadataKey {
+			rawKeys = append(rawKeys, k)
+		}
+	}
+	sort.Strings(rawKeys)
+
+	for _, k := range rawKeys {
 		var entry StateEntry
-		if err := json.Unmarshal([]byte(v), &entry); err != nil {
+		if err := json.Unmarshal([]byte(data[k]), &entry); err != nil {
 			return nil, errors.Wrapf(err, "failed to parse state entry for key %q", k)
 		}
-		sd.Entries[decodeStateKey(k)] = entry
+		key := decodeStateKey(k)
+		if legacy {
+			key = migrateLegacyStateKey(key)
+		}
+		sd.Entries[key] = entry
 	}
-
 	return sd, nil
+}
+
+// migrateLegacyStateKey は schema version 1 のキー文字列を現行形式に変換する。
+// パースできないキーはそのまま返す (呼び出し側で警告してスキップされる)。
+func migrateLegacyStateKey(s string) string {
+	k, err := parseLegacyStateKey(s)
+	if err != nil {
+		return s
+	}
+	return k.String()
 }
 
 // buildConfigMapData はStateDataからConfigMap用のdataマップを構築する
 func buildConfigMapData(data *StateData) (map[string]string, error) {
 	cmData := make(map[string]string)
 
-	metaJSON, err := json.Marshal(data.Metadata)
+	meta := data.Metadata
+	meta.SchemaVersion = CurrentSchemaVersion
+	metaJSON, err := json.Marshal(meta)
 	if err != nil {
 		return nil, errors.Wrapf(err, "failed to marshal state metadata")
 	}

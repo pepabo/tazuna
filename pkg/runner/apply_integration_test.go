@@ -14,7 +14,6 @@ import (
 	"github.com/pepabo/tazuna/pkg/runner"
 	"github.com/stretchr/testify/assert"
 	"k8s.io/apimachinery/pkg/types"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/yaml"
 
 	appsv1 "k8s.io/api/apps/v1"
@@ -25,7 +24,7 @@ func TestApplyToCluster_OK(t *testing.T) {
 	t.Parallel()
 	path := "testdata/ok/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	data, err := os.ReadFile(path)
@@ -59,7 +58,7 @@ func TestApplyToCluster_WithTags(t *testing.T) {
 	t.Parallel()
 	path := "testdata/tags/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil, runner.WithTags([]string{"kustomize1"}))
 
 	data, err := os.ReadFile(path)
@@ -93,7 +92,7 @@ func TestApply_WithIncludes(t *testing.T) {
 	t.Parallel()
 	path := "testdata/include/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	data, err := os.ReadFile(path)
@@ -191,7 +190,7 @@ func TestExpandIncludes(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-			client := fake.NewClientBuilder().Build()
+			client := newFakeClientBuilder().Build()
 			r := runner.NewTazunaRunner(logger, client, nil)
 
 			// expandIncludesメソッドを直接テストしたいが、privateなので

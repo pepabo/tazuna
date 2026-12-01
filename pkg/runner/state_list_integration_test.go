@@ -16,7 +16,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 func TestStateList_WithEntries(t *testing.T) {
@@ -34,7 +33,7 @@ func TestStateList_WithEntries(t *testing.T) {
 		},
 	}
 
-	c := fake.NewClientBuilder().WithObjects(cm).Build()
+	c := newFakeClientBuilder().WithObjects(cm).Build()
 	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelError}))
 	r := runner.NewTazunaRunner(logger, c, nil)
 
@@ -54,16 +53,18 @@ func TestStateList_WithEntries(t *testing.T) {
 	assert.Contains(t, output, "Manifest: prometheus")
 	assert.Contains(t, output, "Last synced: 2026-04-02T10:00:00Z")
 	assert.Contains(t, output, "Git commit: abc123")
-	assert.Contains(t, output, "apps/v1/Deployment/monitoring/prometheus")
+	// 旧形式 (schemaVersion なし) の state は version を除いた形式で表示される
+	assert.Contains(t, output, "apps/Deployment/monitoring/prometheus")
+	assert.NotContains(t, output, "apps/v1/Deployment")
 	assert.Contains(t, output, "aabbcc")
-	assert.Contains(t, output, "/v1/ConfigMap/monitoring/prometheus-config")
+	assert.Contains(t, output, "/ConfigMap/monitoring/prometheus-config")
 	assert.Contains(t, output, "ddeeff")
 }
 
 func TestStateList_NoState(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelError}))
 	r := runner.NewTazunaRunner(logger, c, nil)
 
@@ -87,7 +88,7 @@ func TestStateList_NoState(t *testing.T) {
 func TestStateList_SkipsManifestWithoutName(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelError}))
 	r := runner.NewTazunaRunner(logger, c, nil)
 

@@ -16,8 +16,6 @@ import (
 	"go.opentelemetry.io/otel/trace"
 	"golang.org/x/sync/errgroup"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-	"k8s.io/apimachinery/pkg/runtime/schema"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -183,8 +181,7 @@ func (t *TazunaRunner) detectDriftForEntry(
 	keyStr string,
 	stored state.StateEntry,
 ) (*DriftEntry, error) {
-	parsed, err := state.ParseStateKey(keyStr)
-	if err != nil {
+	if _, err := state.ParseStateKey(keyStr); err != nil {
 		t.logger.WarnContext(ctx, "failed to parse state key, skipping",
 			slog.String("manifest", manifestName),
 			slog.String("key", keyStr),
@@ -192,18 +189,20 @@ func (t *TazunaRunner) detectDriftForEntry(
 		return nil, nil
 	}
 
-	obj := &unstructured.Unstructured{}
-	obj.SetGroupVersionKind(schema.GroupVersionKind{
-		Group:   parsed.Group,
-		Version: parsed.Version,
-		Kind:    parsed.Kind,
-	})
-	obj.SetName(parsed.Name)
-	if parsed.Namespace != "" {
-		obj.SetNamespace(parsed.Namespace)
+	obj, err := resolveObjectFromStateKey(t.restMapper(), keyStr)
+	if errors.Is(err, errResourceTypeGone) {
+		// 種類自体がクラスタに無い = オブジェクトも存在しない
+		return &DriftEntry{
+			Key:        keyStr,
+			DriftType:  DriftTypeMissing,
+			StoredHash: stored.ContentHash,
+		}, nil
+	}
+	if err != nil {
+		return nil, errors.Wrapf(err, "failed to resolve resource for %s", keyStr)
 	}
 
-	getErr := t.k8sClient.Get(ctx, client.ObjectKey{Namespace: parsed.Namespace, Name: parsed.Name}, obj)
+	getErr := t.k8sClient.Get(ctx, client.ObjectKeyFromObject(obj), obj)
 	if getErr != nil {
 		if apierrors.IsNotFound(getErr) {
 			return &DriftEntry{

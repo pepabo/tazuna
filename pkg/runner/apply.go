@@ -310,10 +310,14 @@ func (t *TazunaRunner) SyncManifest(
 	}
 
 	// 現在のエントリとオブジェクトのマッピングを構築
+	scoper := newKeyScoper(t.restMapper(), t.logger, objects)
 	currentEntries := make(map[string]state.StateEntry, len(objects))
 	objectsByKey := make(map[string]client.Object, len(objects))
 	for _, obj := range objects {
-		key := state.NewStateKey(m.Name, obj)
+		key, err := scoper.stateKeyFor(ctx, m.Name, obj)
+		if err != nil {
+			return errors.Wrapf(err, "failed to build state key for manifest %q", m.Name)
+		}
 		uns, ok := obj.(*unstructured.Unstructured)
 		if !ok {
 			continue
@@ -330,6 +334,11 @@ func (t *TazunaRunner) SyncManifest(
 	stateData, err := store.Get(ctx, m.Name)
 	if err != nil {
 		return errors.Wrapf(err, "failed to get state for manifest %q", m.Name)
+	}
+	// 旧形式 (schema version 1) の state では cluster-scoped リソースのキーに
+	// 注入 namespace が残っているため、現在のキーと突き合わせる前に正規化する。
+	if err := scoper.normalizeStoredEntries(stateData); err != nil {
+		return errors.Wrapf(err, "failed to normalize state keys for manifest %q", m.Name)
 	}
 
 	// GenesisSecretの場合、全キーをalways-syncとして扱う
@@ -371,7 +380,16 @@ func (t *TazunaRunner) SyncManifest(
 			case state.DiffTypeRemoved:
 				if t.applyOpts.Prune {
 					// StateKeyからunstructuredオブジェクトを構築して削除
-					obj, err := buildUnstructuredFromStateKey(entry.Key)
+					obj, err := resolveObjectFromStateKey(t.restMapper(), entry.Key)
+					if errors.Is(err, errResourceTypeGone) {
+						// CRD ごと削除された等で種類自体が無い = オブジェクトも存在しない
+						t.logger.WarnContext(ctx, "resource type no longer exists; dropping from state",
+							slog.String("manifest", m.Name),
+							slog.String("resource", resourceDisplay),
+							slog.String("error", err.Error()))
+						delete(newEntries, entry.Key)
+						continue
+					}
 					if err != nil {
 						return errors.Wrapf(err, "failed to build object from state key %s", entry.Key)
 					}
@@ -471,9 +489,13 @@ func (t *TazunaRunner) saveManifestState(
 		return nil
 	}
 
+	scoper := newKeyScoper(t.restMapper(), t.logger, objects)
 	currentEntries := make(map[string]state.StateEntry, len(objects))
 	for _, obj := range objects {
-		key := state.NewStateKey(m.Name, obj)
+		key, err := scoper.stateKeyFor(ctx, m.Name, obj)
+		if err != nil {
+			return errors.Wrapf(err, "failed to build state key for manifest %q", m.Name)
+		}
 		uns, ok := obj.(*unstructured.Unstructured)
 		if !ok {
 			continue

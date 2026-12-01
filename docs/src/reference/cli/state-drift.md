@@ -44,8 +44,8 @@ drift が見つかった場合、Manifest 単位で次のように出力しま�
 ```text
 Manifest: ingress-nginx
   STATUS         RESOURCE                                                     HASH
-  live-drifted   ingress-nginx/apps/v1/Deployment/ingress-nginx/controller    def456... (stored: abc123...)
-  live-missing   ingress-nginx//v1/ConfigMap/ingress-nginx/extra              (stored: zzz999...)
+  live-drifted   ingress-nginx/apps/Deployment/ingress-nginx/controller       def456... (stored: abc123...)
+  live-missing   ingress-nginx//ConfigMap/ingress-nginx/extra                 (stored: zzz999...)
 ```
 
 drift が無い場合は次の 1 行だけが出ます。
