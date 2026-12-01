@@ -12232,8 +12232,16 @@ msgid "`..` で展開先ディレクトリを脱出する entry（zip slip）"
 msgstr "Entries that escape the extraction directory via `..` (zip slip)"
 
 #: src/reference/manifest-types/oras.md:93
-msgid "展開先を脱出する symlink / hardlink"
-msgstr "Symlinks / hardlinks that escape the extraction directory"
+msgid "展開先を脱出する symlink / hardlink（他の symlink を経由した脱出も含む）"
+msgstr ""
+"Symlinks / hardlinks that escape the extraction directory (including escapes "
+"via other symlinks)"
+
+#: src/reference/manifest-types/oras.md:94
+msgid "展開先の中で解決できない（リンク先が存在しない）symlink"
+msgstr ""
+"Symlinks that cannot be resolved within the extraction directory (dangling "
+"links)"
 
 #: src/reference/manifest-types/oras.md:94
 msgid "サポート外の type（character device / block device / FIFO 等）"
