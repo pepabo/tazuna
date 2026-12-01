@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-11-17T15:00:20+09:00\n"
+"POT-Creation-Date: 2026-12-01T12:41:29+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -531,8 +531,8 @@ msgstr "Required?"
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
 #: src/reference/tfstate.md:121 src/reference/tfstate.md:224
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
-#: src/reference/test-plugin.md:112 src/reference/state.md:62
-#: src/reference/state.md:75 src/reference/manifest-types/kustomize.md:17
+#: src/reference/test-plugin.md:112 src/reference/state.md:101
+#: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:82
 #: src/reference/manifest-types/helmfile.md:107
 #: src/reference/manifest-types/helmfile.md:122
@@ -1537,8 +1537,8 @@ msgstr "spec"
 #: src/reference/tfstate.md:201 src/reference/tfstate.md:243
 #: src/reference/manifest-types/kustomize.md:35
 #: src/reference/manifest-types/helmfile.md:171
-#: src/reference/manifest-types/oras.md:126
-#: src/reference/manifest-types/oras.md:142
+#: src/reference/manifest-types/oras.md:129
+#: src/reference/manifest-types/oras.md:145
 #: src/reference/manifest-types/genesissecret.md:17
 #: src/reference/manifest-types/genesissecret.md:31
 msgid "manifests"
@@ -1581,8 +1581,8 @@ msgstr "manifests"
 #: src/reference/manifest-types/helmfile.md:37
 #: src/reference/manifest-types/helmfile.md:44
 #: src/reference/manifest-types/helmfile.md:172
-#: src/reference/manifest-types/oras.md:127
-#: src/reference/manifest-types/oras.md:143
+#: src/reference/manifest-types/oras.md:130
+#: src/reference/manifest-types/oras.md:146
 #: src/reference/manifest-types/genesissecret.md:18
 #: src/reference/manifest-types/genesissecret.md:32
 msgid "name"
@@ -1625,10 +1625,10 @@ msgstr "cni"
 #: src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/helmfile.md:173
-#: src/reference/manifest-types/oras.md:128
-#: src/reference/manifest-types/oras.md:133
-#: src/reference/manifest-types/oras.md:144
-#: src/reference/manifest-types/oras.md:152
+#: src/reference/manifest-types/oras.md:131
+#: src/reference/manifest-types/oras.md:136
+#: src/reference/manifest-types/oras.md:147
+#: src/reference/manifest-types/oras.md:155
 #: src/reference/manifest-types/genesissecret.md:19
 #: src/reference/manifest-types/genesissecret.md:33
 msgid "type"
@@ -1645,8 +1645,8 @@ msgstr "type"
 #: src/reference/tfstate.md:247 src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/kustomize.md:45
-#: src/reference/manifest-types/oras.md:152
-#: src/reference/manifest-types/oras.md:153
+#: src/reference/manifest-types/oras.md:155
+#: src/reference/manifest-types/oras.md:156
 msgid "kustomize"
 msgstr "kustomize"
 
@@ -1692,8 +1692,8 @@ msgstr "ingress"
 #: src/reference/tfstate.md:203 src/reference/tfstate.md:205
 #: src/reference/manifest-types/helmfile.md:173
 #: src/reference/manifest-types/helmfile.md:175
-#: src/reference/manifest-types/oras.md:133
-#: src/reference/manifest-types/oras.md:134
+#: src/reference/manifest-types/oras.md:136
+#: src/reference/manifest-types/oras.md:137
 msgid "helmfile"
 msgstr "helmfile"
 
@@ -1735,7 +1735,7 @@ msgstr ""
 #: src/concepts/depends-on.md:38 src/concepts/depends-on.md:49
 #: src/reference/tazuna-yaml.md:294 src/reference/tazuna-yaml.md:305
 #: src/reference/manifest-types/helmfile.md:172
-#: src/reference/manifest-types/oras.md:127
+#: src/reference/manifest-types/oras.md:130
 msgid "cert-manager"
 msgstr "cert-manager"
 
@@ -1965,9 +1965,9 @@ msgstr ""
 #: src/operations/observability.md:80 src/reference/tazuna-hint-yaml.md:144
 #: src/reference/genesis-secret.md:250 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
-#: src/reference/state.md:132 src/reference/manifest-types/kustomize.md:49
+#: src/reference/state.md:172 src/reference/manifest-types/kustomize.md:49
 #: src/reference/manifest-types/helmfile.md:202
-#: src/reference/manifest-types/oras.md:157
+#: src/reference/manifest-types/oras.md:160
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:99
 #: src/reference/cli/build.md:41 src/reference/cli/check.md:39
@@ -2096,14 +2096,14 @@ msgstr "State key"
 #: src/concepts/glossary.md:41
 msgid ""
 "State の 1 エントリを指すキー文字列。 namespaced なら `{manifest}/{group}/"
-"{version}/{kind}/{namespace}/{name}`、 cluster-scoped なら `{manifest}/"
-"{group}/{version}/{kind}/{name}`。"
+"{kind}/{namespace}/{name}`、 cluster-scoped なら `{manifest}/{group}/{kind}/"
+"{name}`。"
 msgstr ""
 "The key string that identifies a single State entry. For namespaced "
-"resources it is `{manifest}/{group}/{version}/{kind}/{namespace}/{name}`; "
-"for cluster-scoped resources, `{manifest}/{group}/{version}/{kind}/{name}`."
+"resources it is `{manifest}/{group}/{kind}/{namespace}/{name}`; for cluster-"
+"scoped resources, `{manifest}/{group}/{kind}/{name}`."
 
-#: src/concepts/glossary.md:45 src/reference/state.md:84
+#: src/concepts/glossary.md:45 src/reference/state.md:124
 msgid "ContentHash"
 msgstr "ContentHash"
 
@@ -2120,7 +2120,7 @@ msgstr ""
 "this hash matches or not is the decision criterion for `state diff`."
 
 #: src/concepts/glossary.md:51 src/operations/drift-monitoring.md:28
-#: src/reference/state.md:111 src/reference/state.md:116
+#: src/reference/state.md:151 src/reference/state.md:156
 #: src/reference/cli/state-diff.md:17
 msgid "Diff type"
 msgstr "Diff type"
@@ -3986,7 +3986,7 @@ msgstr "./kustomize/app"
 
 #: src/guides/terraform-values.md:190 src/reference/tfstate.md:248
 #: src/reference/manifest-types/kustomize.md:46
-#: src/reference/manifest-types/oras.md:154
+#: src/reference/manifest-types/oras.md:157
 msgid "defaultNamespace"
 msgstr "defaultNamespace"
 
@@ -4494,12 +4494,12 @@ msgstr "Cases Detected"
 msgid "drift の典型例"
 msgstr "Typical example of drift"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:118
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:158
 #: src/reference/cli/state-diff.md:19
 msgid "`added`"
 msgstr "`added`"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:118
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:158
 msgid "Build 結果に存在し、State に無い"
 msgstr "Present in the Build result, absent from State"
 
@@ -4508,7 +4508,7 @@ msgid "`tazuna.yaml` を更新して Manifest を増やしたが、まだ反映�
 msgstr ""
 "Updated `tazuna.yaml` to add a Manifest, but it has not yet been applied"
 
-#: src/operations/drift-monitoring.md:31 src/reference/state.md:119
+#: src/operations/drift-monitoring.md:31 src/reference/state.md:159
 #: src/reference/cli/state-diff.md:20
 msgid "`modified`"
 msgstr "`modified`"
@@ -4523,7 +4523,7 @@ msgstr ""
 "Helm values change, kustomize overlay change, image tag update not yet "
 "reflected"
 
-#: src/operations/drift-monitoring.md:32 src/reference/state.md:120
+#: src/operations/drift-monitoring.md:32 src/reference/state.md:160
 #: src/reference/cli/state-diff.md:21
 msgid "`removed`"
 msgstr "`removed`"
@@ -4538,7 +4538,7 @@ msgstr ""
 "Removed a Manifest from `tazuna.yaml`, but the resource is still in the "
 "cluster"
 
-#: src/operations/drift-monitoring.md:33 src/reference/state.md:121
+#: src/operations/drift-monitoring.md:33 src/reference/state.md:161
 #: src/reference/cli/state-diff.md:22
 msgid "`always-sync`"
 msgstr "`always-sync`"
@@ -4579,28 +4579,28 @@ msgid ""
 "Manifest: ingress-nginx\n"
 "  STATUS         "
 "RESOURCE                                                     HASH\n"
-"  modified       ingress-nginx/apps/v1/Deployment/ingress-nginx/"
-"controller    abc123... -> def456...\n"
+"  modified       ingress-nginx/apps/Deployment/ingress-nginx/"
+"controller       abc123... -> def456...\n"
 "\n"
 "Manifest: cloud-credentials\n"
 "  STATUS         "
 "RESOURCE                                                     HASH\n"
-"  always-sync    cloud-credentials//v1/Secret/default/cloud-"
-"credentials       xyz789...\n"
+"  always-sync    cloud-credentials//Secret/default/cloud-"
+"credentials          xyz789...\n"
 "```"
 msgstr ""
 "```text\n"
 "Manifest: ingress-nginx\n"
 "  STATUS         "
 "RESOURCE                                                     HASH\n"
-"  modified       ingress-nginx/apps/v1/Deployment/ingress-nginx/"
-"controller    abc123... -> def456...\n"
+"  modified       ingress-nginx/apps/Deployment/ingress-nginx/"
+"controller       abc123... -> def456...\n"
 "\n"
 "Manifest: cloud-credentials\n"
 "  STATUS         "
 "RESOURCE                                                     HASH\n"
-"  always-sync    cloud-credentials//v1/Secret/default/cloud-"
-"credentials       xyz789...\n"
+"  always-sync    cloud-credentials//Secret/default/cloud-"
+"credentials          xyz789...\n"
 "```"
 
 #: src/operations/drift-monitoring.md:53
@@ -5447,8 +5447,8 @@ msgstr "Flag"
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
 #: src/reference/tfstate.md:121 src/reference/tfstate.md:224
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
-#: src/reference/test-plugin.md:112 src/reference/state.md:62
-#: src/reference/state.md:75 src/reference/manifest-types/kustomize.md:17
+#: src/reference/test-plugin.md:112 src/reference/state.md:101
+#: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:82
 #: src/reference/manifest-types/helmfile.md:107
 #: src/reference/manifest-types/helmfile.md:122
@@ -5517,8 +5517,8 @@ msgstr "`--otlp-endpoint`"
 #: src/reference/test-plugin.md:70 src/reference/test-plugin.md:71
 #: src/reference/test-plugin.md:72 src/reference/test-plugin.md:114
 #: src/reference/test-plugin.md:115 src/reference/test-plugin.md:116
-#: src/reference/test-plugin.md:117 src/reference/state.md:64
-#: src/reference/state.md:77 src/reference/state.md:78
+#: src/reference/test-plugin.md:117 src/reference/state.md:103
+#: src/reference/state.md:116 src/reference/state.md:117
 #: src/reference/manifest-types/kustomize.md:19
 #: src/reference/manifest-types/helmfile.md:86
 #: src/reference/manifest-types/helmfile.md:90
@@ -6011,8 +6011,8 @@ msgstr ""
 #: src/reference/tfstate.md:79 src/reference/tfstate.md:121
 #: src/reference/tfstate.md:224 src/reference/test-plugin.md:25
 #: src/reference/test-plugin.md:66 src/reference/test-plugin.md:112
-#: src/reference/state.md:62 src/reference/state.md:75
-#: src/reference/state.md:91 src/reference/manifest-types/kustomize.md:17
+#: src/reference/state.md:101 src/reference/state.md:114
+#: src/reference/state.md:131 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:82
 #: src/reference/manifest-types/helmfile.md:107
 #: src/reference/manifest-types/helmfile.md:122
@@ -8629,7 +8629,7 @@ msgstr ""
 #: src/reference/genesis-secret.md:205 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
 #: src/reference/manifest-types/helmfile.md:168
-#: src/reference/manifest-types/oras.md:121 src/reference/cli/init.md:66
+#: src/reference/manifest-types/oras.md:124 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:60 src/reference/cli/build.md:33
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:49
 #: src/reference/cli/plan.md:80 src/reference/cli/status.md:73
@@ -8666,8 +8666,8 @@ msgstr "tls.key"
 
 #: src/reference/genesis-secret.md:243 src/reference/test-plugin.md:103
 #: src/reference/manifest-types/kustomize.md:36
-#: src/reference/manifest-types/oras.md:143
-#: src/reference/manifest-types/oras.md:154
+#: src/reference/manifest-types/oras.md:146
+#: src/reference/manifest-types/oras.md:157
 msgid "ingress-nginx"
 msgstr "ingress-nginx"
 
@@ -10189,7 +10189,7 @@ msgstr "`minConsecutiveSuccessCount`"
 
 #: src/reference/test-plugin.md:30 src/reference/test-plugin.md:31
 #: src/reference/test-plugin.md:32 src/reference/test-plugin.md:33
-#: src/reference/manifest-types/helmfile.md:89
+#: src/reference/state.md:118 src/reference/manifest-types/helmfile.md:89
 msgid "int"
 msgstr "int"
 
@@ -10613,12 +10613,12 @@ msgstr ""
 #: src/reference/state.md:27
 msgid ""
 "State key は、ConfigMap 内の 1 エントリを指す識別子です。 構造体としては "
-"`manifestName` / `group` / `version` / `kind` / `namespace` / `name` を持"
-"ち、 文字列化のフォーマットは次の 2 通りです。"
+"`manifestName` / `group` / `kind` / `namespace` / `name` を持ち、 文字列化の"
+"フォーマットは次の 2 通りです。"
 msgstr ""
 "A State key is the identifier of a single entry inside a ConfigMap. As a "
-"struct it carries `manifestName` / `group` / `version` / `kind` / "
-"`namespace` / `name`; its string format comes in two variants."
+"struct it carries `manifestName` / `group` / `kind` / `namespace` / `name`; "
+"its string format comes in two variants."
 
 #: src/reference/state.md:31
 msgid "リソースのスコープ"
@@ -10633,40 +10633,165 @@ msgid "namespaced"
 msgstr "namespaced"
 
 #: src/reference/state.md:33
-msgid "`{manifest}/{group}/{version}/{kind}/{namespace}/{name}`"
-msgstr "`{manifest}/{group}/{version}/{kind}/{namespace}/{name}`"
+msgid "`{manifest}/{group}/{kind}/{namespace}/{name}`"
+msgstr "`{manifest}/{group}/{kind}/{namespace}/{name}`"
 
 #: src/reference/state.md:33
-msgid "6"
-msgstr "6"
+msgid "5"
+msgstr "5"
 
 #: src/reference/state.md:34
 msgid "cluster-scoped"
 msgstr "cluster-scoped"
 
 #: src/reference/state.md:34
-msgid "`{manifest}/{group}/{version}/{kind}/{name}`"
-msgstr "`{manifest}/{group}/{version}/{kind}/{name}`"
+msgid "`{manifest}/{group}/{kind}/{name}`"
+msgstr "`{manifest}/{group}/{kind}/{name}`"
 
 #: src/reference/state.md:34
-msgid "5"
-msgstr "5"
+msgid "4"
+msgstr "4"
 
 #: src/reference/state.md:36
 msgid ""
 "`group` は core group（`\"\"`）の場合は空セグメントになります。 例: core/v1 "
-"の `ConfigMap`（namespaced）であれば、`my-manifest//v1/ConfigMap/default/my-"
-"cm` のように 2 つ目のスラッシュ間が空になります。"
+"の `ConfigMap`（namespaced）であれば、`my-manifest//ConfigMap/default/my-cm` "
+"のように 2 つ目のスラッシュ間が空になります。"
 msgstr ""
 "`group` is an empty segment for the core group (`\"\"`). For example, a core/"
-"v1 `ConfigMap` (namespaced) is written like `my-manifest//v1/ConfigMap/"
-"default/my-cm`, with the gap between the second and third slashes empty."
+"v1 `ConfigMap` (namespaced) is written like `my-manifest//ConfigMap/default/"
+"my-cm`, with the gap between the first and second slashes empty."
 
 #: src/reference/state.md:40
+msgid "API version とスコープの扱い"
+msgstr "How API versions and scopes are handled"
+
+#: src/reference/state.md:42
+msgid ""
+"State key には **API version を含めません**。 `v1beta1` から `v1` への昇格の"
+"ように apiVersion だけが変わっても、同じオブジェクトは同じ key になります。 "
+"削除（`apply --sync --prune`）やライブオブジェクトの取得（`state drift` / "
+"`status`）で使う version は、 クラスタの discovery 情報（RESTMapper）から "
+"preferred version を引きます。 種類そのものがクラスタから消えている場合（CRD "
+"ごと削除された等）は、オブジェクトも存在しないものとして扱います。"
+msgstr ""
+"A State key **does not include the API version**. Even if only the "
+"apiVersion changes, such as a promotion from `v1beta1` to `v1`, the same "
+"object keeps the same key. The version used for deletion (`apply --sync --"
+"prune`) and for fetching live objects (`state drift` / `status`) is the "
+"preferred version looked up from the cluster's discovery information "
+"(RESTMapper). If the resource type itself no longer exists in the cluster "
+"(for example, because its CRD was deleted), the object is treated as not "
+"existing either."
+
+#: src/reference/state.md:48
+msgid ""
+"`namespace` セグメントの有無は、manifest に書かれた `metadata.namespace` では"
+"なく **リソースの種類のスコープ** で決まります。 `defaultNamespace` は "
+"cluster-scoped リソースにも注入されますが、key にも ContentHash にも入りませ"
+"ん。 そのため `defaultNamespace` を変えても、cluster-scoped リソースが "
+"`removed` と判定されて `--prune` で削除されることはありません。 スコープは "
+"RESTMapper で判定し、まだクラスタに登録されていない CRD のカスタムリソースに"
+"ついては、 同じ Manifest 内の CRD 定義（`spec.scope`）を使います。 どちらでも"
+"判定できない場合は `metadata.namespace` の有無で判定し、警告を出します。"
+msgstr ""
+"Whether the `namespace` segment is present is decided by **the scope of the "
+"resource type**, not by the `metadata.namespace` written in the manifest. "
+"`defaultNamespace` is injected into cluster-scoped resources too, but it is "
+"included in neither the key nor the ContentHash. Changing `defaultNamespace` "
+"therefore never causes a cluster-scoped resource to be classified as "
+"`removed` and deleted by `--prune`. The scope is determined with the "
+"RESTMapper; for custom resources whose CRD is not yet registered in the "
+"cluster, the CRD definition (`spec.scope`) in the same Manifest is used. If "
+"neither can determine the scope, Tazuna falls back to whether "
+"`metadata.namespace` is set and emits a warning."
+
+#: src/reference/state.md:57
+msgid "schema version と旧形式からの移行"
+msgstr "Schema version and migrating from the legacy format"
+
+#: src/reference/state.md:59
+msgid "`_metadata` の `schemaVersion` は、key 形式のバージョンを表します。"
+msgstr ""
+"`schemaVersion` in `_metadata` indicates the version of the key format."
+
+#: src/reference/state.md:61 src/reference/state.md:118
+msgid "`schemaVersion`"
+msgstr "`schemaVersion`"
+
+#: src/reference/state.md:61
+msgid "key 形式"
+msgstr "Key format"
+
+#: src/reference/state.md:63
+msgid "なし（= 1）"
+msgstr "absent (= 1)"
+
+#: src/reference/state.md:63
+msgid "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}`（旧形式）"
+msgstr "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}` (legacy)"
+
+#: src/reference/state.md:64
+msgid "`2`"
+msgstr "`2`"
+
+#: src/reference/state.md:64
+msgid "`{manifest}/{group}/{kind}/[{namespace}/]{name}`（現行）"
+msgstr "`{manifest}/{group}/{kind}/[{namespace}/]{name}` (current)"
+
+#: src/reference/state.md:66
+msgid ""
+"旧形式の State は、読み込むときに自動で現行形式へ変換されます。手作業での移行"
+"は不要です。"
+msgstr ""
+"State in the legacy format is converted to the current format automatically "
+"when it is read. No manual migration is needed."
+
+#: src/reference/state.md:68
+msgid ""
+"key から version を取り除きます。同じオブジェクトが複数の version で記録され"
+"ていた場合は、1 つのエントリにまとめます。"
+msgstr ""
+"The version is removed from each key. If the same object was recorded under "
+"multiple versions, the entries are merged into one."
+
+#: src/reference/state.md:69
+msgid ""
+"cluster-scoped リソースの key に残っていた注入 namespace を、RESTMapper の判"
+"定に基づいて取り除きます。"
+msgstr ""
+"Injected namespaces left in the keys of cluster-scoped resources are "
+"removed, based on the RESTMapper."
+
+#: src/reference/state.md:71
+msgid ""
+"変換後の State は、次に保存されるとき（`apply`、または差分がある `apply --"
+"sync`）に現行形式で書き直されます。"
+msgstr ""
+"The converted State is rewritten in the current format the next time it is "
+"saved (`apply`, or `apply --sync` with changes)."
+
+#: src/reference/state.md:73
+msgid "**ダウングレードについて**"
+msgstr "**About downgrading**"
+
+#: src/reference/state.md:75
+msgid ""
+"現行形式で書き直された State は、旧バージョンの Tazuna では正しく読めません "
+"（key のパート数が変わるため、別のリソースとして解釈されます）。 旧バージョン"
+"に戻す場合は、`tazuna-state-*` ConfigMap を削除してから `apply` し直してくだ"
+"さい。"
+msgstr ""
+"Older versions of Tazuna cannot read State rewritten in the current format "
+"correctly (the number of key parts changes, so the keys are interpreted as "
+"different resources). If you go back to an older version, delete the `tazuna-"
+"state-*` ConfigMaps and run `apply` again."
+
+#: src/reference/state.md:79
 msgid "ConfigMap data key へのエンコード"
 msgstr "Encoding to ConfigMap data Key"
 
-#: src/reference/state.md:42
+#: src/reference/state.md:81
 msgid ""
 "Kubernetes の `ConfigMap.data` の key は `[-._a-zA-Z0-9]+` しか許さず、`/` を"
 "含められません。 そのため Tazuna は ConfigMap への書き込み時に State key 文字"
@@ -10677,7 +10802,7 @@ msgstr ""
 "string with `__` when writing to the ConfigMap, and reverses the "
 "substitution on read."
 
-#: src/reference/state.md:51
+#: src/reference/state.md:90
 msgid ""
 "Kubernetes の DNS-1123 名（manifest 名 / group / namespace / name）に `_` は"
 "含まれないため、 `__` は安全なセパレータとして使えます。"
@@ -10685,30 +10810,30 @@ msgstr ""
 "Since the Kubernetes DNS-1123 names (manifest name / group / namespace / "
 "name) do not contain `_`, `__` works safely as a separator."
 
-#: src/reference/state.md:54
+#: src/reference/state.md:93
 msgid "State エントリ (`StateEntry`)"
 msgstr "State Entry (`StateEntry`)"
 
-#: src/reference/state.md:56
+#: src/reference/state.md:95
 msgid ""
 "各エントリは ConfigMap 上 1 つの value として、次の JSON 形で書き込まれます。"
 msgstr ""
 "Each entry is written into one value in the ConfigMap as the following JSON "
 "form."
 
-#: src/reference/state.md:59
+#: src/reference/state.md:98
 msgid "\"contentHash\""
 msgstr "\"contentHash\""
 
-#: src/reference/state.md:59
+#: src/reference/state.md:98
 msgid "\"<hex sha256>\""
 msgstr "\"<hex sha256>\""
 
-#: src/reference/state.md:64
+#: src/reference/state.md:103
 msgid "`contentHash`"
 msgstr "`contentHash`"
 
-#: src/reference/state.md:64
+#: src/reference/state.md:103
 msgid ""
 "リソースの内容に対する SHA-256 ハッシュ。詳細は [ContentHash](#contenthash) "
 "参照。"
@@ -10716,11 +10841,11 @@ msgstr ""
 "The SHA-256 hash of the resource's contents. See [ContentHash](#contenthash) "
 "for details."
 
-#: src/reference/state.md:66
+#: src/reference/state.md:105
 msgid "`_metadata` キー"
 msgstr "`_metadata` Key"
 
-#: src/reference/state.md:68
+#: src/reference/state.md:107
 msgid ""
 "ConfigMap には予約キー `_metadata` がもう 1 つ入ります。 これは State エント"
 "リではなく、State 全体のメタ情報です。"
@@ -10728,39 +10853,52 @@ msgstr ""
 "ConfigMaps also contain one more reserved key, `_metadata`. This is not a "
 "State entry but metadata for the State as a whole."
 
-#: src/reference/state.md:72
+#: src/reference/state.md:111
 msgid "\"gitCommitHash\""
 msgstr "\"gitCommitHash\""
 
-#: src/reference/state.md:72
+#: src/reference/state.md:111
 msgid "\"<sha>\""
 msgstr "\"<sha>\""
 
-#: src/reference/state.md:72
+#: src/reference/state.md:111
 msgid "\"lastSyncedAt\""
 msgstr "\"lastSyncedAt\""
 
-#: src/reference/state.md:72
+#: src/reference/state.md:111
 msgid "\"<rfc3339>\""
 msgstr "\"<rfc3339>\""
 
-#: src/reference/state.md:77
+#: src/reference/state.md:111
+msgid "\"schemaVersion\""
+msgstr "\"schemaVersion\""
+
+#: src/reference/state.md:116
 msgid "`gitCommitHash`"
 msgstr "`gitCommitHash`"
 
-#: src/reference/state.md:77
+#: src/reference/state.md:116
 msgid "同期時に記録された git commit hash。"
 msgstr "The git commit hash recorded at sync time."
 
-#: src/reference/state.md:78
+#: src/reference/state.md:117
 msgid "`lastSyncedAt`"
 msgstr "`lastSyncedAt`"
 
-#: src/reference/state.md:78
+#: src/reference/state.md:117
 msgid "同期時刻。"
 msgstr "Sync timestamp."
 
-#: src/reference/state.md:80
+#: src/reference/state.md:118
+msgid ""
+"State key 形式のバージョン。詳細は [schema version と旧形式からの移行]"
+"(#schema-version-と旧形式からの移行) 参照。"
+msgstr ""
+"Version of the State key format. See [Schema version and migrating from the "
+"legacy format](#schema-version-and-migrating-from-the-legacy-format) for "
+"details."
+
+#: src/reference/state.md:120
 msgid ""
 "Manifest の `name` には `_metadata` は使えません （[`tazuna.yaml` の `name`]"
 "(./tazuna-yaml.md#name) で予約語として扱われています）。 この衝突を避けるため"
@@ -10770,7 +10908,7 @@ msgstr ""
 "reserved word in [`tazuna.yaml`'s `name`](./tazuna-yaml.md#name)). This is a "
 "guard against the collision."
 
-#: src/reference/state.md:86
+#: src/reference/state.md:126
 msgid ""
 "ContentHash は、各リソースの YAML 表現から計算される SHA-256 の hex 文字列で"
 "す。 Tazuna は **server-side で付与される field** と **`status`** を除いて計"
@@ -10780,84 +10918,84 @@ msgstr ""
 "representation. Tazuna computes it after stripping **server-side-assigned "
 "fields** and **`status`**."
 
-#: src/reference/state.md:89
+#: src/reference/state.md:129
 msgid "除外するフィールド:"
 msgstr "Excluded fields:"
 
-#: src/reference/state.md:91
+#: src/reference/state.md:131
 msgid "除外理由"
 msgstr "Reason for exclusion"
 
-#: src/reference/state.md:93
+#: src/reference/state.md:133
 msgid "`metadata.resourceVersion`"
 msgstr "`metadata.resourceVersion`"
 
-#: src/reference/state.md:93
+#: src/reference/state.md:133
 msgid "クラスタの世代管理用、適用ごとに変動するため"
 msgstr "Used for cluster generation tracking; changes on every apply"
 
-#: src/reference/state.md:94
+#: src/reference/state.md:134
 msgid "`metadata.uid`"
 msgstr "`metadata.uid`"
 
-#: src/reference/state.md:94 src/reference/state.md:95
-#: src/reference/state.md:96
+#: src/reference/state.md:134 src/reference/state.md:135
+#: src/reference/state.md:136
 msgid "クラスタ採番、適用ごとに変動するため"
 msgstr "Assigned by the cluster; changes on every apply"
 
-#: src/reference/state.md:95
+#: src/reference/state.md:135
 msgid "`metadata.creationTimestamp`"
 msgstr "`metadata.creationTimestamp`"
 
-#: src/reference/state.md:96
+#: src/reference/state.md:136
 msgid "`metadata.generation`"
 msgstr "`metadata.generation`"
 
-#: src/reference/state.md:97 src/reference/cli/plan.md:62
+#: src/reference/state.md:137 src/reference/cli/plan.md:62
 msgid "`metadata.managedFields`"
 msgstr "`metadata.managedFields`"
 
-#: src/reference/state.md:97
+#: src/reference/state.md:137
 msgid "server-side apply の追跡情報"
 msgstr "Server-side apply tracking information"
 
-#: src/reference/state.md:98
+#: src/reference/state.md:138
 msgid "`metadata.selfLink`"
 msgstr "`metadata.selfLink`"
 
-#: src/reference/state.md:98
+#: src/reference/state.md:138
 msgid "クラスタ採番"
 msgstr "Assigned by the cluster"
 
-#: src/reference/state.md:99 src/reference/cli/plan.md:64
+#: src/reference/state.md:139 src/reference/cli/plan.md:64
 msgid "`status`"
 msgstr "`status`"
 
-#: src/reference/state.md:99
+#: src/reference/state.md:139
 msgid "コントローラが書く動的フィールド"
 msgstr "Dynamic field written by controllers"
 
-#: src/reference/state.md:101
+#: src/reference/state.md:141
 msgid "計算手順:"
 msgstr "Computation procedure:"
 
-#: src/reference/state.md:103
+#: src/reference/state.md:143
 msgid "オブジェクトを JSON マーシャル / アンマーシャルして deep copy する。"
 msgstr "Deep-copy the object via JSON marshal / unmarshal."
 
-#: src/reference/state.md:104
+#: src/reference/state.md:144
 msgid "上記の除外対象フィールドを削除する。"
 msgstr "Remove the excluded fields above."
 
-#: src/reference/state.md:105
+#: src/reference/state.md:145
 msgid "残りを JSON マーシャルする。"
 msgstr "JSON-marshal the rest."
 
-#: src/reference/state.md:106
+#: src/reference/state.md:146
 msgid "SHA-256 を取り hex 文字列化する。"
 msgstr "Take SHA-256 and convert to a hex string."
 
-#: src/reference/state.md:108
+#: src/reference/state.md:148
 msgid ""
 "`status` を含めると Pod の再起動などで毎回ハッシュが変わってしまうので、 **"
 "「`tazuna.yaml` から見て同じ状態か」** を判定できる粒度に絞っています。"
@@ -10866,7 +11004,7 @@ msgstr ""
 "it down to the granularity \"is this the same state as expressed by "
 "`tazuna.yaml`.\""
 
-#: src/reference/state.md:113
+#: src/reference/state.md:153
 msgid ""
 "`tazuna state diff` と `tazuna apply --sync` は、`Build` 結果と既存 State の"
 "比較結果を **Diff type** で分類します。"
@@ -10874,37 +11012,37 @@ msgstr ""
 "`tazuna state diff` and `tazuna apply --sync` classify the comparison "
 "between the `Build` result and existing State by **Diff type**."
 
-#: src/reference/state.md:116 src/reference/cli/index.md:74
+#: src/reference/state.md:156 src/reference/cli/index.md:74
 #: src/reference/cli/state-diff.md:17
 msgid "意味"
 msgstr "Meaning"
 
-#: src/reference/state.md:116
+#: src/reference/state.md:156
 msgid "`apply --sync` の挙動"
 msgstr "`apply --sync` behavior"
 
-#: src/reference/state.md:118 src/reference/state.md:119
-#: src/reference/state.md:121
+#: src/reference/state.md:158 src/reference/state.md:159
+#: src/reference/state.md:161
 msgid "反映する"
 msgstr "Apply"
 
-#: src/reference/state.md:119
+#: src/reference/state.md:159
 msgid "両方に存在するが、ContentHash が異なる"
 msgstr "Present in both, but with different ContentHash"
 
-#: src/reference/state.md:120
+#: src/reference/state.md:160
 msgid "State に存在し、Build 結果に無い"
 msgstr "Present in State, absent from the Build result"
 
-#: src/reference/state.md:120
+#: src/reference/state.md:160
 msgid "デフォルトはスキップ。`--prune` のときだけ削除"
 msgstr "Skipped by default. Deleted only with `--prune`"
 
-#: src/reference/state.md:121
+#: src/reference/state.md:161
 msgid "差分計算をスキップし、常に同期扱いとする"
 msgstr "Skip diff computation; always treat as a sync target"
 
-#: src/reference/state.md:123
+#: src/reference/state.md:163
 msgid ""
 "`state diff` の出力は **`added` → `modified` → `removed` → `always-sync`** の"
 "順、 同 Diff type 内は State key 昇順で安定ソートされます。"
@@ -10912,11 +11050,11 @@ msgstr ""
 "`state diff` output is stably sorted in the order **`added` → `modified` → "
 "`removed` → `always-sync`**, with State keys ascending within each Diff type."
 
-#: src/reference/state.md:126
+#: src/reference/state.md:166
 msgid "`always-sync` の対象"
 msgstr "`always-sync` Targets"
 
-#: src/reference/state.md:128
+#: src/reference/state.md:168
 msgid ""
 "現バージョンでは、`type: genesissecret` 由来の Secret が `always-sync` 分類に"
 "なります。 これらは Provider 側を真実の源として毎回同期する性質を持ち、"
@@ -10930,7 +11068,7 @@ msgstr ""
 "based diffing. See [GenesisSecret schema - State and always-sync](./genesis-"
 "secret.md#state-と-always-sync) for details."
 
-#: src/reference/state.md:134
+#: src/reference/state.md:174
 msgid ""
 "操作する CLI: [`tazuna state list`](./cli/state-list.md) / [`tazuna state "
 "diff`](./cli/state-diff.md) / [`tazuna state drift`](./cli/state-drift.md) / "
@@ -10943,7 +11081,7 @@ msgstr ""
 "plan.md) / [`tazuna apply --sync`](./cli/apply.md#state-連携---sync----"
 "prune----atomic)"
 
-#: src/reference/state.md:140
+#: src/reference/state.md:180
 msgid ""
 "用語: [State](../concepts/glossary.md#state) / [State key](../concepts/"
 "glossary.md#state-key) / [ContentHash](../concepts/"
@@ -11818,12 +11956,12 @@ msgid "./helmfile/cert-manager"
 msgstr "./helmfile/cert-manager"
 
 #: src/reference/manifest-types/helmfile.md:176
-#: src/reference/manifest-types/oras.md:135
+#: src/reference/manifest-types/oras.md:138
 msgid "includeCRDs"
 msgstr "includeCRDs"
 
 #: src/reference/manifest-types/helmfile.md:177
-#: src/reference/manifest-types/oras.md:136
+#: src/reference/manifest-types/oras.md:139
 msgid "wait"
 msgstr "wait"
 
@@ -12232,7 +12370,8 @@ msgid "`..` で展開先ディレクトリを脱出する entry（zip slip）"
 msgstr "Entries that escape the extraction directory via `..` (zip slip)"
 
 #: src/reference/manifest-types/oras.md:93
-msgid "展開先を脱出する symlink / hardlink（他の symlink を経由した脱出も含む）"
+msgid ""
+"展開先を脱出する symlink / hardlink（他の symlink を経由した脱出も含む）"
 msgstr ""
 "Symlinks / hardlinks that escape the extraction directory (including escapes "
 "via other symlinks)"
@@ -12243,11 +12382,11 @@ msgstr ""
 "Symlinks that cannot be resolved within the extraction directory (dangling "
 "links)"
 
-#: src/reference/manifest-types/oras.md:94
+#: src/reference/manifest-types/oras.md:95
 msgid "サポート外の type（character device / block device / FIFO 等）"
 msgstr "Unsupported types (character device / block device / FIFO, etc.)"
 
-#: src/reference/manifest-types/oras.md:96
+#: src/reference/manifest-types/oras.md:97
 msgid ""
 "artifact の OCI manifest は **layer が 1 つだけ** であることが前提です。複数 "
 "layer の artifact は受け付けません。"
@@ -12255,42 +12394,43 @@ msgstr ""
 "The artifact's OCI manifest is required to have **only one layer**. Multi-"
 "layer artifacts are not accepted."
 
-#: src/reference/manifest-types/oras.md:98
+#: src/reference/manifest-types/oras.md:99
 msgid ""
 "layer は展開する前に、manifest に記載された digest と size で検証されます。一"
 "致しない layer は展開もキャッシュもせずにエラーになります。展開後合計サイズの"
-"上限を超える size が manifest に記載された layer は、取得する前に拒否されます。"
+"上限を超える size が manifest に記載された layer は、取得する前に拒否されま"
+"す。"
 msgstr ""
 "Before extraction, the layer is verified against the digest and size "
 "recorded in the manifest. A layer that does not match is neither extracted "
 "nor cached, and the pull fails. A layer whose size in the manifest exceeds "
 "the total extracted size limit is rejected before it is fetched."
 
-#: src/reference/manifest-types/oras.md:98
+#: src/reference/manifest-types/oras.md:101
 msgid "認証の解決"
 msgstr "Credential Resolution"
 
-#: src/reference/manifest-types/oras.md:100
+#: src/reference/manifest-types/oras.md:103
 msgid "registry に対する credential は次の優先順位で解決されます。"
 msgstr "Credentials for the registry are resolved in the following priority."
 
-#: src/reference/manifest-types/oras.md:102
+#: src/reference/manifest-types/oras.md:105
 msgid ""
 "`oras.auth` の override（`username` / `password` の少なくとも一方が非空）"
 msgstr ""
 "`oras.auth` override (at least one of `username` / `password` is non-empty)"
 
-#: src/reference/manifest-types/oras.md:103
+#: src/reference/manifest-types/oras.md:106
 msgid ""
 "docker の credential store（`$DOCKER_CONFIG` または `~/.docker/config.json`）"
 msgstr ""
 "docker's credential store (`$DOCKER_CONFIG` or `~/.docker/config.json`)"
 
-#: src/reference/manifest-types/oras.md:104
+#: src/reference/manifest-types/oras.md:107
 msgid "anonymous（認証なし）"
 msgstr "anonymous (no authentication)"
 
-#: src/reference/manifest-types/oras.md:106
+#: src/reference/manifest-types/oras.md:109
 msgid ""
 "`oras.auth` を書いていても両フィールドが空のときは override 扱いされず、 "
 "docker 側へフォールバックします（意図しない anonymous 化を避けるため）。"
@@ -12299,7 +12439,7 @@ msgstr ""
 "an override and falls back to the docker side (to avoid unintended "
 "anonymization)."
 
-#: src/reference/manifest-types/oras.md:109
+#: src/reference/manifest-types/oras.md:112
 msgid ""
 "同一プロセス内では token のキャッシュが共有されるため、同じ registry に対する"
 "複数の pull で token を取り直すコストはかかりません。"
@@ -12307,11 +12447,11 @@ msgstr ""
 "Within the same process, token caching is shared, so multiple pulls against "
 "the same registry do not pay the cost of re-acquiring tokens."
 
-#: src/reference/manifest-types/oras.md:112
+#: src/reference/manifest-types/oras.md:115
 msgid "セキュリティ上の注意"
 msgstr "Security notes"
 
-#: src/reference/manifest-types/oras.md:114
+#: src/reference/manifest-types/oras.md:117
 msgid ""
 "ORAS artifact 内の helmfile / kustomize は **ローカルに書いた manifest と同じ"
 "信頼 レベルで実行されます**。artifact のレンダリング結果はそのままクラスタへ"
@@ -12327,17 +12467,17 @@ msgstr ""
 "`expandenv` are disabled in helmfile templates, so templates inside the "
 "artifact cannot read the tazuna executor's environment variables."
 
-#: src/reference/manifest-types/oras.md:123
+#: src/reference/manifest-types/oras.md:126
 msgid "tag 指定 + helmfile 委譲:"
 msgstr "Tag-based + helmfile delegation:"
 
-#: src/reference/manifest-types/oras.md:128
-#: src/reference/manifest-types/oras.md:144
-#: src/reference/manifest-types/oras.md:145
+#: src/reference/manifest-types/oras.md:131
+#: src/reference/manifest-types/oras.md:147
+#: src/reference/manifest-types/oras.md:148
 msgid "oras"
 msgstr "oras"
 
-#: src/reference/manifest-types/oras.md:129
+#: src/reference/manifest-types/oras.md:132
 msgid ""
 "# path は不要（ORAS では省略可能）\n"
 "    oras"
@@ -12345,57 +12485,57 @@ msgstr ""
 "# path is not needed (optional for ORAS)\n"
 "    oras"
 
-#: src/reference/manifest-types/oras.md:131
-#: src/reference/manifest-types/oras.md:146
+#: src/reference/manifest-types/oras.md:134
+#: src/reference/manifest-types/oras.md:149
 msgid "reference"
 msgstr "reference"
 
-#: src/reference/manifest-types/oras.md:131
+#: src/reference/manifest-types/oras.md:134
 msgid "ghcr.io/example/cert-manager-helmfile:v1.14.0"
 msgstr "ghcr.io/example/cert-manager-helmfile:v1.14.0"
 
-#: src/reference/manifest-types/oras.md:132
-#: src/reference/manifest-types/oras.md:151
+#: src/reference/manifest-types/oras.md:135
+#: src/reference/manifest-types/oras.md:154
 msgid "delegate"
 msgstr "delegate"
 
-#: src/reference/manifest-types/oras.md:139
+#: src/reference/manifest-types/oras.md:142
 msgid "digest 指定 + kustomize 委譲 + サブパス:"
 msgstr "Digest-based + kustomize delegation + sub-path:"
 
-#: src/reference/manifest-types/oras.md:146
+#: src/reference/manifest-types/oras.md:149
 msgid "registry.example.com/platform/ingress-bundle@sha256:abc123..."
 msgstr "registry.example.com/platform/ingress-bundle@sha256:abc123..."
 
-#: src/reference/manifest-types/oras.md:147
+#: src/reference/manifest-types/oras.md:150
 msgid "target"
 msgstr "target"
 
-#: src/reference/manifest-types/oras.md:147
+#: src/reference/manifest-types/oras.md:150
 msgid "kustomize/ingress-nginx"
 msgstr "kustomize/ingress-nginx"
 
-#: src/reference/manifest-types/oras.md:148
+#: src/reference/manifest-types/oras.md:151
 msgid "auth"
 msgstr "auth"
 
-#: src/reference/manifest-types/oras.md:149
+#: src/reference/manifest-types/oras.md:152
 msgid "username"
 msgstr "username"
 
-#: src/reference/manifest-types/oras.md:149
+#: src/reference/manifest-types/oras.md:152
 msgid "ci-bot"
 msgstr "ci-bot"
 
-#: src/reference/manifest-types/oras.md:150
+#: src/reference/manifest-types/oras.md:153
 msgid "password"
 msgstr "password"
 
-#: src/reference/manifest-types/oras.md:150
+#: src/reference/manifest-types/oras.md:153
 msgid "${REGISTRY_TOKEN}"
 msgstr "${REGISTRY_TOKEN}"
 
-#: src/reference/manifest-types/oras.md:159
+#: src/reference/manifest-types/oras.md:162
 msgid ""
 "委譲先: [`type: helmfile`](./helmfile.md) / [`type: kustomize`](./"
 "kustomize.md)"
@@ -12403,7 +12543,7 @@ msgstr ""
 "Delegate targets: [`type: helmfile`](./helmfile.md) / [`type: kustomize`](./"
 "kustomize.md)"
 
-#: src/reference/manifest-types/oras.md:160
+#: src/reference/manifest-types/oras.md:163
 msgid ""
 "CLI: [`tazuna apply`](../cli/apply.md) / [`tazuna build`](../cli/build.md) / "
 "[`tazuna destroy`](../cli/destroy.md)"
@@ -12411,7 +12551,7 @@ msgstr ""
 "CLI: [`tazuna apply`](../cli/apply.md) / [`tazuna build`](../cli/build.md) / "
 "[`tazuna destroy`](../cli/destroy.md)"
 
-#: src/reference/manifest-types/oras.md:161
+#: src/reference/manifest-types/oras.md:164
 msgid ""
 "用語: [ORAS / OCI artifact](../../concepts/glossary.md#oras--oci-artifact)"
 msgstr ""
@@ -14253,20 +14393,20 @@ msgid ""
 "Manifest: ingress-nginx\n"
 "  STATUS         "
 "RESOURCE                                                     HASH\n"
-"  live-drifted   ingress-nginx/apps/v1/Deployment/ingress-nginx/"
-"controller    def456... (stored: abc123...)\n"
-"  live-missing   ingress-nginx//v1/ConfigMap/ingress-nginx/"
-"extra              (stored: zzz999...)\n"
+"  live-drifted   ingress-nginx/apps/Deployment/ingress-nginx/"
+"controller       def456... (stored: abc123...)\n"
+"  live-missing   ingress-nginx//ConfigMap/ingress-nginx/"
+"extra                 (stored: zzz999...)\n"
 "```"
 msgstr ""
 "```text\n"
 "Manifest: ingress-nginx\n"
 "  STATUS         "
 "RESOURCE                                                     HASH\n"
-"  live-drifted   ingress-nginx/apps/v1/Deployment/ingress-nginx/"
-"controller    def456... (stored: abc123...)\n"
-"  live-missing   ingress-nginx//v1/ConfigMap/ingress-nginx/"
-"extra              (stored: zzz999...)\n"
+"  live-drifted   ingress-nginx/apps/Deployment/ingress-nginx/"
+"controller       def456... (stored: abc123...)\n"
+"  live-missing   ingress-nginx//ConfigMap/ingress-nginx/"
+"extra                 (stored: zzz999...)\n"
 "```"
 
 #: src/reference/cli/state-drift.md:51

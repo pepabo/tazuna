@@ -39,8 +39,8 @@ Tazuna が「自分が入れたリソース」を追跡するための記録。
 
 ### State key
 State の 1 エントリを指すキー文字列。
-namespaced なら `{manifest}/{group}/{version}/{kind}/{namespace}/{name}`、
-cluster-scoped なら `{manifest}/{group}/{version}/{kind}/{name}`。
+namespaced なら `{manifest}/{group}/{kind}/{namespace}/{name}`、
+cluster-scoped なら `{manifest}/{group}/{kind}/{name}`。
 
 ### ContentHash
 State の各エントリが持つ SHA-256 ハッシュ値。

@@ -25,17 +25,56 @@ ConfigMap 名は衝突しません。
 ## State key
 
 State key は、ConfigMap 内の 1 エントリを指す識別子です。
-構造体としては `manifestName` / `group` / `version` / `kind` / `namespace` / `name` を持ち、
+構造体としては `manifestName` / `group` / `kind` / `namespace` / `name` を持ち、
 文字列化のフォーマットは次の 2 通りです。
 
-| リソースのスコープ | 形式                                                            | パート数 |
-|--------------------|-----------------------------------------------------------------|----------|
-| namespaced         | `{manifest}/{group}/{version}/{kind}/{namespace}/{name}`        | 6        |
-| cluster-scoped     | `{manifest}/{group}/{version}/{kind}/{name}`                    | 5        |
+| リソースのスコープ | 形式                                                  | パート数 |
+|--------------------|-------------------------------------------------------|----------|
+| namespaced         | `{manifest}/{group}/{kind}/{namespace}/{name}`        | 5        |
+| cluster-scoped     | `{manifest}/{group}/{kind}/{name}`                    | 4        |
 
 `group` は core group（`""`）の場合は空セグメントになります。
-例: core/v1 の `ConfigMap`（namespaced）であれば、`my-manifest//v1/ConfigMap/default/my-cm` のように
+例: core/v1 の `ConfigMap`（namespaced）であれば、`my-manifest//ConfigMap/default/my-cm` のように
 2 つ目のスラッシュ間が空になります。
+
+### API version とスコープの扱い
+
+State key には **API version を含めません**。
+`v1beta1` から `v1` への昇格のように apiVersion だけが変わっても、同じオブジェクトは同じ key になります。
+削除（`apply --sync --prune`）やライブオブジェクトの取得（`state drift` / `status`）で使う version は、
+クラスタの discovery 情報（RESTMapper）から preferred version を引きます。
+種類そのものがクラスタから消えている場合（CRD ごと削除された等）は、オブジェクトも存在しないものとして扱います。
+
+`namespace` セグメントの有無は、manifest に書かれた `metadata.namespace` ではなく
+**リソースの種類のスコープ** で決まります。
+`defaultNamespace` は cluster-scoped リソースにも注入されますが、key にも ContentHash にも入りません。
+そのため `defaultNamespace` を変えても、cluster-scoped リソースが `removed` と判定されて
+`--prune` で削除されることはありません。
+スコープは RESTMapper で判定し、まだクラスタに登録されていない CRD のカスタムリソースについては、
+同じ Manifest 内の CRD 定義（`spec.scope`）を使います。
+どちらでも判定できない場合は `metadata.namespace` の有無で判定し、警告を出します。
+
+### schema version と旧形式からの移行
+
+`_metadata` の `schemaVersion` は、key 形式のバージョンを表します。
+
+| `schemaVersion` | key 形式 |
+|-----------------|----------|
+| なし（= 1）     | `{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}`（旧形式） |
+| `2`             | `{manifest}/{group}/{kind}/[{namespace}/]{name}`（現行） |
+
+旧形式の State は、読み込むときに自動で現行形式へ変換されます。手作業での移行は不要です。
+
+- key から version を取り除きます。同じオブジェクトが複数の version で記録されていた場合は、1 つのエントリにまとめます。
+- cluster-scoped リソースの key に残っていた注入 namespace を、RESTMapper の判定に基づいて取り除きます。
+
+変換後の State は、次に保存されるとき（`apply`、または差分がある `apply --sync`）に現行形式で書き直されます。
+
+> **ダウングレードについて**
+>
+> 現行形式で書き直された State は、旧バージョンの Tazuna では正しく読めません
+> （key のパート数が変わるため、別のリソースとして解釈されます）。
+> 旧バージョンに戻す場合は、`tazuna-state-*` ConfigMap を削除してから `apply` し直してください。
 
 ### ConfigMap data key へのエンコード
 
@@ -44,8 +83,8 @@ Kubernetes の `ConfigMap.data` の key は `[-._a-zA-Z0-9]+` しか許さず、
 読み込み時には逆変換します。
 
 ```text
-state key:    nginx/apps/v1/Deployment/default/nginx
-data key:     nginx__apps__v1__Deployment__default__nginx
+state key:    nginx/apps/Deployment/default/nginx
+data key:     nginx__apps__Deployment__default__nginx
 ```
 
 Kubernetes の DNS-1123 名（manifest 名 / group / namespace / name）に `_` は含まれないため、
@@ -69,13 +108,14 @@ ConfigMap には予約キー `_metadata` がもう 1 つ入ります。
 これは State エントリではなく、State 全体のメタ情報です。
 
 ```json
-{"gitCommitHash":"<sha>","lastSyncedAt":"<rfc3339>"}
+{"gitCommitHash":"<sha>","lastSyncedAt":"<rfc3339>","schemaVersion":2}
 ```
 
 | フィールド       | 型     | 説明 |
 |------------------|--------|------|
 | `gitCommitHash`  | string | 同期時に記録された git commit hash。 |
 | `lastSyncedAt`   | string | 同期時刻。 |
+| `schemaVersion`  | int    | State key 形式のバージョン。詳細は [schema version と旧形式からの移行](#schema-version-と旧形式からの移行) 参照。 |
 
 Manifest の `name` には `_metadata` は使えません
 （[`tazuna.yaml` の `name`](./tazuna-yaml.md#name) で予約語として扱われています）。
