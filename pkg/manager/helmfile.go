@@ -82,6 +82,16 @@ type Helmfile struct {
 	cachedKubeVer *chartutil.KubeVersion
 	cachedAPIs    chartutil.VersionSet
 	discoveryErr  error
+	// partialDiscoveryErr は一部の GroupVersion だけ discovery に失敗した場合の
+	// エラー。取得できた分で render を続けるため fatal にはせず、警告にのみ使う。
+	partialDiscoveryErr error
+	// discoveryWarnOnce は discovery に関する警告を 1 回の実行で 1 回だけ出すために使う。
+	discoveryWarnOnce sync.Once
+	// allowCapabilitiesFallback が true の場合、restConfig が設定されていても
+	// discovery に失敗したら helm SDK の DefaultCapabilities で render を続ける。
+	// false (デフォルト) の場合は render をエラーにする。cluster を変更しない
+	// オフライン用途の build でのみ true にする。
+	allowCapabilitiesFallback bool
 }
 
 // Destroy implements Manager.
@@ -93,6 +103,7 @@ func (h *Helmfile) Destroy(ctx context.Context, logger *slog.Logger, m v1.Manife
 		span.End()
 	}()
 
+	h.warnDiscoveryProblems(logger)
 	objects, err := h.renderObjects(ctx, &m)
 	if err != nil {
 		return errors.WithStack(err)
@@ -125,6 +136,7 @@ func (h *Helmfile) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest
 	//
 	// m.Helmfile の nil デフォルト補完は renderObjects -> render に集約しているため
 	// ここでは行わない。renderObjects 呼び出し後は m.Helmfile が非 nil になる。
+	h.warnDiscoveryProblems(logger)
 	objects, err := h.renderObjects(ctx, &m)
 	if err != nil {
 		return nil, errors.WithStack(err)
@@ -302,9 +314,43 @@ func (h *Helmfile) WithRESTConfig(cfg *rest.Config) *Helmfile {
 	return h
 }
 
+// WithCapabilitiesFallback は discovery 失敗時に helm SDK の DefaultCapabilities で
+// render を続けるかどうかを設定します。デフォルト (false) では、restConfig が
+// 設定されているのに discovery に失敗すると render をエラーにします。一時的な API
+// 障害時に普段と異なるマニフェストが apply / plan されるのを防ぐためです。
+// cluster を変更しない build のようなオフライン用途でのみ true にします。
+func (h *Helmfile) WithCapabilitiesFallback(allow bool) *Helmfile {
+	h.allowCapabilitiesFallback = allow
+	return h
+}
+
+// warnDiscoveryProblems は discovery の結果を確定させ、render を続けるが通常と
+// 異なる Capabilities になる状況 (fallback 許可時の全体失敗、一部 GroupVersion の
+// 部分失敗) を 1 回だけ警告します。fallback を許可していない全体失敗は
+// renderRelease がエラーとして返すため、ここでは警告しません。
+func (h *Helmfile) warnDiscoveryProblems(logger *slog.Logger) {
+	if h.restConfig == nil || logger == nil {
+		return
+	}
+	_, _, err := h.clusterCapabilities()
+	h.discoveryWarnOnce.Do(func() {
+		if err != nil && h.allowCapabilitiesFallback {
+			logger.Warn("failed to discover cluster capabilities; rendering helmfile with helm default capabilities",
+				"error", err.Error())
+		}
+		if h.partialDiscoveryErr != nil {
+			logger.Warn("some API groups could not be discovered; rendering helmfile with the discovered subset",
+				"error", h.partialDiscoveryErr.Error())
+		}
+	})
+}
+
 // clusterCapabilities は cluster から KubeVersion と APIVersions を取得して返します。
-// restConfig が nil、あるいは discovery に失敗した場合は (nil, nil, err) を返し、
-// 呼び出し側は helm SDK の DefaultCapabilities にフォールバックします。
+// restConfig が nil の場合は (nil, nil, nil) を返します。discovery に失敗した場合は
+// (nil, nil, err) を返し、呼び出し側 (renderRelease) が allowCapabilitiesFallback に
+// 応じてエラーにするか DefaultCapabilities にフォールバックするかを決めます。
+// 一部の GroupVersion だけが取得できない部分失敗 (aggregated API の一時停止等) は
+// helm と同様に取得できた分を採用し、partialDiscoveryErr に記録するだけにします。
 // 結果は sync.Once でキャッシュされ、1 回の render 全体で 1 回の discovery で済みます。
 func (h *Helmfile) clusterCapabilities() (*chartutil.KubeVersion, chartutil.VersionSet, error) {
 	h.discoveryOnce.Do(func() {
@@ -332,12 +378,21 @@ func (h *Helmfile) clusterCapabilities() (*chartutil.KubeVersion, chartutil.Vers
 		// 実在する GroupVersion と GroupVersion/Kind を追加していく。
 		// karpenter chart のように templates 側が Capabilities.APIVersions.Has "policy/v1"
 		// を条件分岐する場合はこれで v1 分岐が選ばれる。
-		apis := chartutil.DefaultVersionSet
 		groups, resources, err := dc.ServerGroupsAndResources()
-		// ServerGroupsAndResources は一部 API が unavailable でも部分成功で
-		// groups/resources を返すことがある (helm 自身も同様に部分結果を採用する)。
-		// discovery エラーそのものは fatal にはせず、取れた分だけ APIVersions に反映する。
-		_ = err
+		if err != nil {
+			// ServerGroupsAndResources は一部 GroupVersion が unavailable でも部分成功で
+			// groups/resources を返す (ErrGroupDiscoveryFailed)。helm 自身も同様に
+			// 部分結果を採用するため、その場合は取れた分だけ APIVersions に反映する。
+			// それ以外 (API group 一覧自体が取れない等) は全体失敗として扱う。
+			if !discovery.IsGroupDiscoveryFailedError(err) {
+				h.cachedKubeVer = nil
+				h.discoveryErr = errors.Wrap(err, "failed to get server groups and resources")
+				return
+			}
+			h.partialDiscoveryErr = err
+		}
+		// DefaultVersionSet の backing array を共有しないようコピーしてから追加する。
+		apis := append(chartutil.VersionSet{}, chartutil.DefaultVersionSet...)
 		for _, g := range groups {
 			for _, v := range g.Versions {
 				apis = append(apis, v.GroupVersion)
@@ -362,6 +417,8 @@ func (h *Helmfile) Build(ctx context.Context, logger *slog.Logger, m v1.Manifest
 		recordSpanError(span, retErr)
 		span.End()
 	}()
+
+	h.warnDiscoveryProblems(logger)
 
 	// m.Helmfile の nil デフォルト補完は render に集約している。
 	return h.render(ctx, &m)
@@ -585,8 +642,14 @@ func (h *Helmfile) renderRelease(baseDir string, rel *helmfileRelease, cfg *v1.M
 	//     一致した GVK で render される。
 	//   - KubeVersion は cfg.KubeVersion が明示指定されていればそれを優先し
 	//     (offline lint 互換)、なければ cluster から discover した値を使う。
-	//   - どちらも得られなければ helm SDK の DefaultCapabilities に委ねる。
+	//   - restConfig が nil (cluster 未接続) なら helm SDK の DefaultCapabilities に委ねる。
+	//   - restConfig があるのに discovery に失敗した場合は、普段と異なる Capabilities で
+	//     render された manifest が apply / plan されないようエラーにする。
+	//     allowCapabilitiesFallback (build 用) のときだけ DefaultCapabilities で続行する。
 	discoveredKubeVer, discoveredAPIs, discoveryErr := h.clusterCapabilities()
+	if discoveryErr != nil && !h.allowCapabilitiesFallback {
+		return "", errors.Wrapf(discoveryErr, "failed to discover cluster capabilities for release %q", rel.Name)
+	}
 	if discoveryErr == nil && discoveredAPIs != nil {
 		inst.APIVersions = discoveredAPIs
 	}

@@ -47,7 +47,10 @@ Examples:
 
 		// build はクラスタを変更しないため、kubeconfig がなくても実行できる
 		// ように client の構築失敗は警告に留めて nil のまま進める
-		// (kubeconfig のない CI 環境でのオフライン build 用)。
+		// (kubeconfig のない CI 環境でのオフライン build 用)。同じ理由で、
+		// cluster からの Capabilities discovery に失敗しても WithCapabilitiesFallback
+		// により警告を出して helm の DefaultCapabilities で render を続ける
+		// (plan/apply/destroy/state diff ではエラーになる)。
 		k8sClient, restConfig, err := cliutil.NewK8sClientAndConfig()
 		if err != nil {
 			logger.Warn("kubeconfig is not available; continuing without a cluster client (build does not touch the cluster)",
@@ -64,7 +67,7 @@ Examples:
 		if err != nil {
 			return err
 		}
-		r := runner.NewTazunaRunner(logger, k8sClient, &op.CommandClient{}, runner.WithTags(tags), runner.WithORASPullOptions(orasOpts), runner.WithEnvironment(environment), runner.WithRESTConfig(restConfig), runner.WithTFStateResolver(tfstates))
+		r := runner.NewTazunaRunner(logger, k8sClient, &op.CommandClient{}, runner.WithTags(tags), runner.WithORASPullOptions(orasOpts), runner.WithEnvironment(environment), runner.WithRESTConfig(restConfig), runner.WithCapabilitiesFallback(), runner.WithTFStateResolver(tfstates))
 
 		// tazuna.yamlのvalidation（include展開前のバリデーション）
 		if err := validator.ValidateTazunaWithBasePath(tazuna, filepath.Dir(path)); err != nil {
