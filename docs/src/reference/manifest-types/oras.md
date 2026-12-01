@@ -90,7 +90,8 @@ artifact 内の tar 展開には **以下の上限** が適用されます。
 
 - 絶対パスを含む entry
 - `..` で展開先ディレクトリを脱出する entry（zip slip）
-- 展開先を脱出する symlink / hardlink
+- 展開先を脱出する symlink / hardlink（他の symlink を経由した脱出も含む）
+- 展開先の中で解決できない（リンク先が存在しない）symlink
 - サポート外の type（character device / block device / FIFO 等）
 
 artifact の OCI manifest は **layer が 1 つだけ** であることが前提です。複数 layer の artifact は受け付けません。
