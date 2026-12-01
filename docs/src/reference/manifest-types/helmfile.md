@@ -68,6 +68,10 @@ releases:
     相対パスとして解決します。
 - `values` は value ファイルのパスとインライン map を順にマージし、最後に
   [`extraValueFiles`](#固有フィールド) を上書きとしてマージします。
+- [`type: oras`](./oras.md) で取得した artifact 内の helmfile では、`values` の
+  ファイルパスとローカルチャートのパスは artifact root 配下の相対パスに限られます。
+  絶対パスや artifact root の外を指すパスはエラーになります
+  ([セキュリティ上の注意](./oras.md#セキュリティ上の注意) を参照)。
 
 helmfile 本体の以下の機能は **未対応** です: environments /
 `bases` / release 間の `needs` / `hooks` / `--selector` 等。これらが必要な場合は

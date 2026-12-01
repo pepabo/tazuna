@@ -487,7 +487,9 @@ func (h *Helmfile) render(ctx context.Context, m *v1.Manifest) (string, error) {
 	// 一度だけ読み込んで共有する。
 	extraValues := map[string]any{}
 	for _, vf := range m.Helmfile.ExtraValueFiles {
-		merged, err := loadValueFile(baseDir, vf, vars, h.environment)
+		// extraValueFiles は tazuna.yaml に operator が書く信頼済みの入力なので、
+		// ORAS 経由でも artifact root への制限は掛けない (root に "" を渡す)。
+		merged, err := loadValueFile("", baseDir, vf, vars, h.environment)
 		if err != nil {
 			return "", errors.Wrapf(err, "failed to load extra value file %s", vf)
 		}
@@ -516,7 +518,7 @@ func (h *Helmfile) render(ctx context.Context, m *v1.Manifest) (string, error) {
 	for i := range spec.Releases {
 		g.Go(func() error {
 			rel := &spec.Releases[i]
-			out, err := h.renderRelease(baseDir, rel, m.Helmfile, vars, extraValues, repos, registryClient)
+			out, err := h.renderRelease(m.ArtifactRoot, baseDir, rel, m.Helmfile, vars, extraValues, repos, registryClient)
 			if err != nil {
 				return errors.Wrapf(err, "failed to render release %q", rel.Name)
 			}
@@ -605,7 +607,9 @@ type helmfileRelease struct {
 // extraValues は release 間で共有される追加 values (読み込み済み)、repos は
 // repositories[] の alias→repository map、registryClient は OCI chart 用の共有 client
 // (OCI chart がない場合は nil)。
-func (h *Helmfile) renderRelease(baseDir string, rel *helmfileRelease, cfg *v1.ManifestHelmfile, vars map[string]any, extraValues map[string]any, repos map[string]helmfileRepository, registryClient *registry.Client) (string, error) {
+// artifactRoot が空でなければ、release の values ファイルとローカル chart の
+// パスをその配下に制限します (ORAS 経由の helmfile。resolveArtifactPath を参照)。
+func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRelease, cfg *v1.ManifestHelmfile, vars map[string]any, extraValues map[string]any, repos map[string]helmfileRepository, registryClient *registry.Client) (string, error) {
 	if rel.Chart == "" {
 		return "", errors.Errorf("release %q has no chart", rel.Name)
 	}
@@ -663,7 +667,7 @@ func (h *Helmfile) renderRelease(baseDir string, rel *helmfileRelease, cfg *v1.M
 		inst.KubeVersion = discoveredKubeVer
 	}
 
-	chartPath, err := h.resolveChartPath(inst, baseDir, rel.Chart, repos, registryClient)
+	chartPath, err := h.resolveChartPath(inst, artifactRoot, baseDir, rel.Chart, repos, registryClient)
 	if err != nil {
 		return "", errors.WithStack(err)
 	}
@@ -678,7 +682,7 @@ func (h *Helmfile) renderRelease(baseDir string, rel *helmfileRelease, cfg *v1.M
 	// マージする (helmfile の --values 相当)。
 	values := map[string]any{}
 	for _, v := range rel.Values {
-		merged, err := loadValueEntry(baseDir, v, vars, h.environment)
+		merged, err := loadValueEntry(artifactRoot, baseDir, v, vars, h.environment)
 		if err != nil {
 			return "", errors.Wrapf(err, "failed to load values for release %q", rel.Name)
 		}
@@ -699,7 +703,8 @@ func (h *Helmfile) renderRelease(baseDir string, rel *helmfileRelease, cfg *v1.M
 //   - `<alias>/<chart>` 形式で alias が repositories[] に宣言されている場合は、その
 //     repository (HTTP(S) or OCI) から chart を pull し、cache 上の .tgz パスを返す。
 //   - それ以外はローカル chart とみなし、相対パスは baseDir 起点で解決する (従来挙動)。
-func (h *Helmfile) resolveChartPath(inst *action.Install, baseDir, chartRef string, repos map[string]helmfileRepository, registryClient *registry.Client) (string, error) {
+//     artifactRoot が空でなければ、その配下に収まらないパスはエラーにする。
+func (h *Helmfile) resolveChartPath(inst *action.Install, artifactRoot, baseDir, chartRef string, repos map[string]helmfileRepository, registryClient *registry.Client) (string, error) {
 	if registry.IsOCI(chartRef) {
 		// LocateChart は OCI 参照を pull し、HELM_REPOSITORY_CACHE 配下の
 		// .tgz への絶対パスを返す。version は inst.ChartPathOptions.Version を参照する。
@@ -719,11 +724,53 @@ func (h *Helmfile) resolveChartPath(inst *action.Install, baseDir, chartRef stri
 		}
 	}
 
-	chartPath := chartRef
-	if !filepath.IsAbs(chartPath) {
-		chartPath = filepath.Join(baseDir, chartPath)
+	chartPath, err := resolveArtifactPath(artifactRoot, baseDir, chartRef)
+	if err != nil {
+		return "", errors.Wrapf(err, "invalid local chart path %q", chartRef)
 	}
 	return chartPath, nil
+}
+
+// resolveArtifactPath は p を baseDir 起点で解決したパスを返します。
+//
+// artifactRoot が空の場合 (ローカルの helmfile manifest) は従来どおり、絶対パスは
+// そのまま、相対パスは baseDir と結合して返します。
+//
+// artifactRoot が空でない場合 (ORAS で pull した artifact 内の helmfile) は、
+// artifact 側の helmfile.yaml が信頼できない入力になりうるため、実行者の
+// ~/.kube/config などを values として読み込まれないよう次を拒否します。
+//   - 絶対パス
+//   - symlink を解決した実体が artifactRoot の外を指すパス (`../` による脱出を含む)
+//
+// 展開時に root 外を指す symlink は extractor が拒否しているが、キャッシュの
+// 改竄に備えて判定は filepath.EvalSymlinks 後の実体で行う。そのため存在しない
+// パスもエラーになる (後段の読み込みも失敗するので挙動上の差はない)。
+func resolveArtifactPath(artifactRoot, baseDir, p string) (string, error) {
+	if artifactRoot == "" {
+		if filepath.IsAbs(p) {
+			return p, nil
+		}
+		return filepath.Join(baseDir, p), nil
+	}
+
+	if filepath.IsAbs(p) {
+		return "", errors.Errorf("path %q is absolute; paths in an ORAS artifact must be relative and stay within the artifact root", p)
+	}
+	joined := filepath.Join(baseDir, p)
+
+	realRoot, err := filepath.EvalSymlinks(artifactRoot)
+	if err != nil {
+		return "", errors.Wrapf(err, "failed to resolve artifact root %s", artifactRoot)
+	}
+	realPath, err := filepath.EvalSymlinks(joined)
+	if err != nil {
+		return "", errors.Wrapf(err, "failed to resolve path %q in artifact", p)
+	}
+	rel, err := filepath.Rel(realRoot, realPath)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		return "", errors.Errorf("path %q escapes artifact root", p)
+	}
+	return joined, nil
 }
 
 // resolveRepoChart は repositories[] で宣言された HTTP(S) / OCI repository から
@@ -931,10 +978,11 @@ func renderHelmfileTemplate(path string, raw []byte, vars map[string]any, enviro
 // 文字列ならファイルパスとして読み込み、map ならそのまま採用します。
 // vars / environment は string 経路で参照する values ファイルが .gotmpl だった場合の
 // Go テンプレート render (.StateValues / .Values / .Environment) に使われます。
-func loadValueEntry(baseDir string, entry any, vars map[string]any, environment string) (map[string]any, error) {
+// artifactRoot が空でなければファイルパスをその配下に制限します (resolveArtifactPath)。
+func loadValueEntry(artifactRoot, baseDir string, entry any, vars map[string]any, environment string) (map[string]any, error) {
 	switch v := entry.(type) {
 	case string:
-		return loadValueFile(baseDir, v, vars, environment)
+		return loadValueFile(artifactRoot, baseDir, v, vars, environment)
 	case map[string]any:
 		return v, nil
 	case nil:
@@ -948,10 +996,11 @@ func loadValueEntry(baseDir string, entry any, vars map[string]any, environment 
 // 拡張子が .gotmpl の場合は helmfile 互換のため renderHelmfileTemplate で
 // Go テンプレート (.StateValues / .Values / .Environment / sprig) を評価してから
 // YAML として unmarshal します。それ以外は従来通り生の YAML として parse します。
-func loadValueFile(baseDir, path string, vars map[string]any, environment string) (map[string]any, error) {
-	p := path
-	if !filepath.IsAbs(p) {
-		p = filepath.Join(baseDir, p)
+// artifactRoot が空でなければ path をその配下に制限します (resolveArtifactPath)。
+func loadValueFile(artifactRoot, baseDir, path string, vars map[string]any, environment string) (map[string]any, error) {
+	p, err := resolveArtifactPath(artifactRoot, baseDir, path)
+	if err != nil {
+		return nil, errors.Wrapf(err, "invalid value file path %q", path)
 	}
 	data, err := os.ReadFile(p)
 	if err != nil {
