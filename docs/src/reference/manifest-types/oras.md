@@ -121,6 +121,13 @@ ORAS artifact 内の helmfile / kustomize は **ローカルに書いた manifes
 `env` / `expandenv` が無効化されており、artifact 側のテンプレートが tazuna
 実行者の環境変数を読み取ることはできません。
 
+同じ理由で、artifact 内の `helmfile.yaml` に書かれた release の `values:` の
+ファイルパスとローカルチャートの `chart:` パスは **artifact root 配下の相対パスに
+限られます**。絶対パスや、`../` や symlink を介して artifact root の外を指すパスは
+エラーになり、artifact 側から tazuna 実行者の `~/.kube/config` などを values として
+読み込むことはできません。tazuna.yaml 側で指定する `delegate.helmfile.extraValueFiles`
+は実行者が書く設定のため、この制限の対象外です。
+
 ## 例
 
 tag 指定 + helmfile 委譲:

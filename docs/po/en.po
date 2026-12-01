@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-01T15:08:06+09:00\n"
+"POT-Creation-Date: 2026-12-01T15:29:14+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -533,10 +533,10 @@ msgstr "Required?"
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
 #: src/reference/test-plugin.md:112 src/reference/state.md:101
 #: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:82
-#: src/reference/manifest-types/helmfile.md:107
-#: src/reference/manifest-types/helmfile.md:122
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:86
+#: src/reference/manifest-types/helmfile.md:111
+#: src/reference/manifest-types/helmfile.md:126
+#: src/reference/manifest-types/helmfile.md:135
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
@@ -1536,9 +1536,9 @@ msgstr "spec"
 #: src/reference/secret-providers.md:58 src/reference/tfstate.md:32
 #: src/reference/tfstate.md:201 src/reference/tfstate.md:243
 #: src/reference/manifest-types/kustomize.md:35
-#: src/reference/manifest-types/helmfile.md:171
-#: src/reference/manifest-types/oras.md:129
-#: src/reference/manifest-types/oras.md:145
+#: src/reference/manifest-types/helmfile.md:175
+#: src/reference/manifest-types/oras.md:136
+#: src/reference/manifest-types/oras.md:152
 #: src/reference/manifest-types/genesissecret.md:17
 #: src/reference/manifest-types/genesissecret.md:31
 msgid "manifests"
@@ -1580,9 +1580,9 @@ msgstr "manifests"
 #: src/reference/manifest-types/kustomize.md:42
 #: src/reference/manifest-types/helmfile.md:37
 #: src/reference/manifest-types/helmfile.md:44
-#: src/reference/manifest-types/helmfile.md:172
-#: src/reference/manifest-types/oras.md:130
-#: src/reference/manifest-types/oras.md:146
+#: src/reference/manifest-types/helmfile.md:176
+#: src/reference/manifest-types/oras.md:137
+#: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/genesissecret.md:18
 #: src/reference/manifest-types/genesissecret.md:32
 msgid "name"
@@ -1624,11 +1624,11 @@ msgstr "cni"
 #: src/reference/test-plugin.md:129 src/reference/test-plugin.md:139
 #: src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
-#: src/reference/manifest-types/helmfile.md:173
-#: src/reference/manifest-types/oras.md:131
-#: src/reference/manifest-types/oras.md:136
-#: src/reference/manifest-types/oras.md:147
-#: src/reference/manifest-types/oras.md:155
+#: src/reference/manifest-types/helmfile.md:177
+#: src/reference/manifest-types/oras.md:138
+#: src/reference/manifest-types/oras.md:143
+#: src/reference/manifest-types/oras.md:154
+#: src/reference/manifest-types/oras.md:162
 #: src/reference/manifest-types/genesissecret.md:19
 #: src/reference/manifest-types/genesissecret.md:33
 msgid "type"
@@ -1645,8 +1645,8 @@ msgstr "type"
 #: src/reference/tfstate.md:247 src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/kustomize.md:45
-#: src/reference/manifest-types/oras.md:155
-#: src/reference/manifest-types/oras.md:156
+#: src/reference/manifest-types/oras.md:162
+#: src/reference/manifest-types/oras.md:163
 msgid "kustomize"
 msgstr "kustomize"
 
@@ -1667,7 +1667,7 @@ msgstr "kustomize"
 #: src/reference/tfstate.md:35 src/reference/tfstate.md:204
 #: src/reference/tfstate.md:246 src/reference/manifest-types/kustomize.md:38
 #: src/reference/manifest-types/kustomize.md:44
-#: src/reference/manifest-types/helmfile.md:174
+#: src/reference/manifest-types/helmfile.md:178
 #: src/reference/manifest-types/genesissecret.md:20
 #: src/reference/manifest-types/genesissecret.md:34
 msgid "path"
@@ -1690,10 +1690,10 @@ msgstr "ingress"
 #: src/reference/tazuna-yaml.md:296 src/reference/tazuna-yaml.md:300
 #: src/reference/tfstate.md:34 src/reference/tfstate.md:36
 #: src/reference/tfstate.md:203 src/reference/tfstate.md:205
-#: src/reference/manifest-types/helmfile.md:173
-#: src/reference/manifest-types/helmfile.md:175
-#: src/reference/manifest-types/oras.md:136
-#: src/reference/manifest-types/oras.md:137
+#: src/reference/manifest-types/helmfile.md:177
+#: src/reference/manifest-types/helmfile.md:179
+#: src/reference/manifest-types/oras.md:143
+#: src/reference/manifest-types/oras.md:144
 msgid "helmfile"
 msgstr "helmfile"
 
@@ -1734,8 +1734,8 @@ msgstr ""
 
 #: src/concepts/depends-on.md:38 src/concepts/depends-on.md:49
 #: src/reference/tazuna-yaml.md:295 src/reference/tazuna-yaml.md:306
-#: src/reference/manifest-types/helmfile.md:172
-#: src/reference/manifest-types/oras.md:130
+#: src/reference/manifest-types/helmfile.md:176
+#: src/reference/manifest-types/oras.md:137
 msgid "cert-manager"
 msgstr "cert-manager"
 
@@ -1978,8 +1978,8 @@ msgstr ""
 #: src/reference/genesis-secret.md:250 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:192 src/reference/manifest-types/kustomize.md:49
-#: src/reference/manifest-types/helmfile.md:202
-#: src/reference/manifest-types/oras.md:160
+#: src/reference/manifest-types/helmfile.md:206
+#: src/reference/manifest-types/oras.md:167
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:101
 #: src/reference/cli/build.md:41 src/reference/cli/check.md:39
@@ -3610,7 +3610,7 @@ msgstr "example-tfstate"
 #: src/guides/terraform-values.md:175 src/reference/tazuna-yaml.md:351
 #: src/reference/secret-providers.md:135 src/reference/tfstate.md:22
 #: src/reference/tfstate.md:111 src/reference/tfstate.md:140
-#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:186
+#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:190
 msgid "key"
 msgstr "key"
 
@@ -3679,7 +3679,7 @@ msgstr "./helmfile/aws-load-balancer-controller"
 
 #: src/guides/terraform-values.md:75 src/reference/tazuna-hint-yaml.md:36
 #: src/reference/tazuna-hint-yaml.md:110 src/reference/tfstate.md:37
-#: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:179
+#: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:183
 msgid "vars"
 msgstr "vars"
 
@@ -3691,10 +3691,10 @@ msgstr "vpcId"
 #: src/guides/terraform-values.md:77 src/guides/terraform-values.md:82
 #: src/reference/tfstate.md:40 src/reference/tfstate.md:208
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:218
-#: src/reference/manifest-types/helmfile.md:181
-#: src/reference/manifest-types/helmfile.md:184
-#: src/reference/manifest-types/helmfile.md:191
-#: src/reference/manifest-types/helmfile.md:196
+#: src/reference/manifest-types/helmfile.md:185
+#: src/reference/manifest-types/helmfile.md:188
+#: src/reference/manifest-types/helmfile.md:195
+#: src/reference/manifest-types/helmfile.md:200
 msgid "from"
 msgstr "from"
 
@@ -3708,8 +3708,8 @@ msgstr "from"
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:214
 #: src/reference/tfstate.md:218 src/reference/tfstate.md:219
 #: src/reference/tfstate.md:276 src/reference/tfstate.md:277
-#: src/reference/manifest-types/helmfile.md:196
-#: src/reference/manifest-types/helmfile.md:197
+#: src/reference/manifest-types/helmfile.md:200
+#: src/reference/manifest-types/helmfile.md:201
 msgid "tfstate"
 msgstr "tfstate"
 
@@ -3718,7 +3718,7 @@ msgstr "tfstate"
 #: src/reference/tfstate.md:30 src/reference/tfstate.md:42
 #: src/reference/tfstate.md:210 src/reference/tfstate.md:215
 #: src/reference/tfstate.md:220 src/reference/tfstate.md:278
-#: src/reference/manifest-types/helmfile.md:198
+#: src/reference/manifest-types/helmfile.md:202
 msgid "source"
 msgstr "source"
 
@@ -3998,7 +3998,7 @@ msgstr "./kustomize/app"
 
 #: src/guides/terraform-values.md:190 src/reference/tfstate.md:248
 #: src/reference/manifest-types/kustomize.md:46
-#: src/reference/manifest-types/oras.md:157
+#: src/reference/manifest-types/oras.md:164
 msgid "defaultNamespace"
 msgstr "defaultNamespace"
 
@@ -5461,10 +5461,10 @@ msgstr "Flag"
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
 #: src/reference/test-plugin.md:112 src/reference/state.md:101
 #: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:82
-#: src/reference/manifest-types/helmfile.md:107
-#: src/reference/manifest-types/helmfile.md:122
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:86
+#: src/reference/manifest-types/helmfile.md:111
+#: src/reference/manifest-types/helmfile.md:126
+#: src/reference/manifest-types/helmfile.md:135
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
@@ -5486,7 +5486,7 @@ msgstr "Type"
 #: src/reference/secret-providers.md:64 src/reference/secret-providers.md:108
 #: src/reference/secret-providers.md:144 src/reference/tfstate.md:79
 #: src/reference/test-plugin.md:25 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:82
+#: src/reference/manifest-types/helmfile.md:86
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
 #: src/reference/cli/init.md:60 src/reference/cli/apply.md:51
@@ -5532,17 +5532,17 @@ msgstr "`--otlp-endpoint`"
 #: src/reference/test-plugin.md:117 src/reference/state.md:103
 #: src/reference/state.md:116 src/reference/state.md:117
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:86
 #: src/reference/manifest-types/helmfile.md:90
-#: src/reference/manifest-types/helmfile.md:109
-#: src/reference/manifest-types/helmfile.md:110
-#: src/reference/manifest-types/helmfile.md:111
-#: src/reference/manifest-types/helmfile.md:124
-#: src/reference/manifest-types/helmfile.md:125
-#: src/reference/manifest-types/helmfile.md:126
-#: src/reference/manifest-types/helmfile.md:127
-#: src/reference/manifest-types/helmfile.md:133
-#: src/reference/manifest-types/helmfile.md:134
+#: src/reference/manifest-types/helmfile.md:94
+#: src/reference/manifest-types/helmfile.md:113
+#: src/reference/manifest-types/helmfile.md:114
+#: src/reference/manifest-types/helmfile.md:115
+#: src/reference/manifest-types/helmfile.md:128
+#: src/reference/manifest-types/helmfile.md:129
+#: src/reference/manifest-types/helmfile.md:130
+#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:137
+#: src/reference/manifest-types/helmfile.md:138
 #: src/reference/manifest-types/oras.md:23
 #: src/reference/manifest-types/oras.md:24
 #: src/reference/manifest-types/oras.md:34
@@ -5565,8 +5565,8 @@ msgstr "string"
 #: src/reference/genesis-secret.md:39 src/reference/genesis-secret.md:175
 #: src/reference/tfstate.md:85 src/reference/tfstate.md:87
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:86
 #: src/reference/manifest-types/helmfile.md:90
+#: src/reference/manifest-types/helmfile.md:94
 #: src/reference/manifest-types/oras.md:24 src/reference/cli/index.md:34
 #: src/reference/cli/secret-to-genesissecret.md:38
 #: src/reference/cli/secret-to-genesissecret.md:39
@@ -5589,8 +5589,8 @@ msgstr "`--otlp-insecure`"
 
 #: src/operations/observability.md:17 src/reference/tazuna-hint-yaml.md:53
 #: src/reference/genesis-secret.md:52 src/reference/tfstate.md:88
-#: src/reference/test-plugin.md:118 src/reference/manifest-types/helmfile.md:85
-#: src/reference/manifest-types/helmfile.md:88
+#: src/reference/test-plugin.md:118 src/reference/manifest-types/helmfile.md:89
+#: src/reference/manifest-types/helmfile.md:92
 #: src/reference/manifest-types/oras.md:25
 #: src/reference/manifest-types/oras.md:26 src/reference/cli/index.md:35
 #: src/reference/cli/init.md:62 src/reference/cli/apply.md:54
@@ -5792,8 +5792,8 @@ msgid "tazuna apply (with tracing)"
 msgstr "tazuna apply (with tracing)"
 
 #: src/operations/observability.md:72
-#: src/reference/manifest-types/helmfile.md:181
-#: src/reference/manifest-types/helmfile.md:182
+#: src/reference/manifest-types/helmfile.md:185
+#: src/reference/manifest-types/helmfile.md:186
 msgid "env"
 msgstr "env"
 
@@ -6025,10 +6025,10 @@ msgstr ""
 #: src/reference/test-plugin.md:66 src/reference/test-plugin.md:112
 #: src/reference/state.md:101 src/reference/state.md:114
 #: src/reference/state.md:131 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:82
-#: src/reference/manifest-types/helmfile.md:107
-#: src/reference/manifest-types/helmfile.md:122
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:86
+#: src/reference/manifest-types/helmfile.md:111
+#: src/reference/manifest-types/helmfile.md:126
+#: src/reference/manifest-types/helmfile.md:135
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41
@@ -6050,10 +6050,10 @@ msgstr "Field"
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
 #: src/reference/test-plugin.md:112
 #: src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:82
-#: src/reference/manifest-types/helmfile.md:107
-#: src/reference/manifest-types/helmfile.md:122
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:86
+#: src/reference/manifest-types/helmfile.md:111
+#: src/reference/manifest-types/helmfile.md:126
+#: src/reference/manifest-types/helmfile.md:135
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41
@@ -6105,13 +6105,13 @@ msgstr "`apiVersion`"
 #: src/reference/test-plugin.md:30 src/reference/test-plugin.md:31
 #: src/reference/test-plugin.md:32 src/reference/test-plugin.md:33
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:84
-#: src/reference/manifest-types/helmfile.md:85
-#: src/reference/manifest-types/helmfile.md:86
-#: src/reference/manifest-types/helmfile.md:87
 #: src/reference/manifest-types/helmfile.md:88
 #: src/reference/manifest-types/helmfile.md:89
 #: src/reference/manifest-types/helmfile.md:90
+#: src/reference/manifest-types/helmfile.md:91
+#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:93
+#: src/reference/manifest-types/helmfile.md:94
 #: src/reference/manifest-types/oras.md:23
 #: src/reference/manifest-types/oras.md:24
 #: src/reference/manifest-types/oras.md:25
@@ -6186,13 +6186,13 @@ msgstr "[TazunaSpec](#tazunaspec)"
 #: src/reference/test-plugin.md:114 src/reference/test-plugin.md:115
 #: src/reference/test-plugin.md:116 src/reference/test-plugin.md:117
 #: src/reference/test-plugin.md:118
-#: src/reference/manifest-types/helmfile.md:109
-#: src/reference/manifest-types/helmfile.md:124
-#: src/reference/manifest-types/helmfile.md:125
-#: src/reference/manifest-types/helmfile.md:126
-#: src/reference/manifest-types/helmfile.md:127
-#: src/reference/manifest-types/helmfile.md:133
-#: src/reference/manifest-types/helmfile.md:134
+#: src/reference/manifest-types/helmfile.md:113
+#: src/reference/manifest-types/helmfile.md:128
+#: src/reference/manifest-types/helmfile.md:129
+#: src/reference/manifest-types/helmfile.md:130
+#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:137
+#: src/reference/manifest-types/helmfile.md:138
 #: src/reference/manifest-types/oras.md:23
 #: src/reference/manifest-types/oras.md:28
 #: src/reference/manifest-types/oras.md:43
@@ -6248,8 +6248,8 @@ msgstr ""
 #: src/reference/tazuna-yaml.md:215 src/reference/tazuna-yaml.md:216
 #: src/reference/tazuna-hint-yaml.md:57 src/reference/tazuna-hint-yaml.md:58
 #: src/reference/tazuna-hint-yaml.md:100
-#: src/reference/manifest-types/helmfile.md:87
-#: src/reference/manifest-types/helmfile.md:112
+#: src/reference/manifest-types/helmfile.md:91
+#: src/reference/manifest-types/helmfile.md:116
 msgid "\\[string\\]"
 msgstr "\\[string\\]"
 
@@ -6259,7 +6259,7 @@ msgstr "\\[string\\]"
 #: src/reference/tazuna-yaml.md:216 src/reference/tazuna-yaml.md:217
 #: src/reference/tazuna-yaml.md:222 src/reference/tazuna-hint-yaml.md:26
 #: src/reference/tazuna-hint-yaml.md:57 src/reference/tazuna-hint-yaml.md:58
-#: src/reference/manifest-types/helmfile.md:87 src/reference/cli/apply.md:53
+#: src/reference/manifest-types/helmfile.md:91 src/reference/cli/apply.md:53
 #: src/reference/cli/build.md:27 src/reference/cli/destroy.md:37
 #: src/reference/cli/plan.md:78 src/reference/cli/tags.md:33
 msgid "`[]`"
@@ -6293,7 +6293,7 @@ msgstr "`environments`"
 msgid "map\\[string\\][EnvironmentSpec](#environments)"
 msgstr "map\\[string\\][EnvironmentSpec](#environments)"
 
-#: src/reference/tazuna-yaml.md:39 src/reference/manifest-types/helmfile.md:84
+#: src/reference/tazuna-yaml.md:39 src/reference/manifest-types/helmfile.md:88
 msgid "`{}`"
 msgstr "`{}`"
 
@@ -6763,12 +6763,12 @@ msgstr "`type`"
 #: src/reference/tazuna-yaml.md:213 src/reference/tazuna-yaml.md:214
 #: src/reference/genesis-secret.md:138 src/reference/genesis-secret.md:139
 #: src/reference/test-plugin.md:28 src/reference/test-plugin.md:29
-#: src/reference/manifest-types/helmfile.md:110
-#: src/reference/manifest-types/helmfile.md:111
-#: src/reference/manifest-types/helmfile.md:112
-#: src/reference/manifest-types/helmfile.md:113
 #: src/reference/manifest-types/helmfile.md:114
 #: src/reference/manifest-types/helmfile.md:115
+#: src/reference/manifest-types/helmfile.md:116
+#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:118
+#: src/reference/manifest-types/helmfile.md:119
 msgid "△ (※)"
 msgstr "Conditional (*)"
 
@@ -7179,7 +7179,7 @@ msgid "`type: envfile` のときに使う追加設定。`path` を持つ。"
 msgstr "Additional config used when `type: envfile`. Has `path`."
 
 #: src/reference/tazuna-yaml.md:333 src/reference/secret-providers.md:70
-#: src/reference/manifest-types/helmfile.md:115
+#: src/reference/manifest-types/helmfile.md:119
 msgid "`tfstate`"
 msgstr "`tfstate`"
 
@@ -7571,8 +7571,8 @@ msgid "リソース種別を示します。値は現状検証されません。"
 msgstr "Indicates the resource kind. The value is currently not validated."
 
 #: src/reference/tazuna-hint-yaml.md:25 src/reference/tazuna-hint-yaml.md:100
-#: src/reference/manifest-types/helmfile.md:84
-#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:88
+#: src/reference/manifest-types/helmfile.md:96
 msgid "`vars`"
 msgstr "`vars`"
 
@@ -7639,8 +7639,8 @@ msgid "`required`"
 msgstr "`required`"
 
 #: src/reference/tazuna-hint-yaml.md:53 src/reference/genesis-secret.md:52
-#: src/reference/tfstate.md:88 src/reference/manifest-types/helmfile.md:85
-#: src/reference/manifest-types/helmfile.md:88
+#: src/reference/tfstate.md:88 src/reference/manifest-types/helmfile.md:89
+#: src/reference/manifest-types/helmfile.md:92
 #: src/reference/manifest-types/oras.md:25
 #: src/reference/manifest-types/oras.md:26 src/reference/cli/init.md:62
 #: src/reference/cli/apply.md:54 src/reference/cli/apply.md:55
@@ -8152,13 +8152,13 @@ msgid "取得対象。複数書けます。"
 msgstr "Retrieval targets. Multiple may be written."
 
 #: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:96
-#: src/reference/manifest-types/helmfile.md:111
+#: src/reference/manifest-types/helmfile.md:115
 msgid "`static`"
 msgstr "`static`"
 
 #: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:172
 #: src/reference/genesis-secret.md:173
-#: src/reference/manifest-types/helmfile.md:113
+#: src/reference/manifest-types/helmfile.md:117
 msgid "map\\<string, string\\>"
 msgstr "map\\<string, string\\>"
 
@@ -8377,7 +8377,7 @@ msgid "sshPrivateKey"
 msgstr "sshPrivateKey"
 
 #: src/reference/genesis-secret.md:118
-#: src/reference/manifest-types/helmfile.md:191
+#: src/reference/manifest-types/helmfile.md:195
 msgid "static"
 msgstr "static"
 
@@ -8648,8 +8648,8 @@ msgstr ""
 
 #: src/reference/genesis-secret.md:205 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
-#: src/reference/manifest-types/helmfile.md:168
-#: src/reference/manifest-types/oras.md:124 src/reference/cli/init.md:66
+#: src/reference/manifest-types/helmfile.md:172
+#: src/reference/manifest-types/oras.md:131 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:62 src/reference/cli/build.md:33
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:49
 #: src/reference/cli/plan.md:80 src/reference/cli/status.md:73
@@ -8686,8 +8686,8 @@ msgstr "tls.key"
 
 #: src/reference/genesis-secret.md:243 src/reference/test-plugin.md:103
 #: src/reference/manifest-types/kustomize.md:36
-#: src/reference/manifest-types/oras.md:146
-#: src/reference/manifest-types/oras.md:157
+#: src/reference/manifest-types/oras.md:153
+#: src/reference/manifest-types/oras.md:164
 msgid "ingress-nginx"
 msgstr "ingress-nginx"
 
@@ -8700,12 +8700,12 @@ msgid "kubernetes.io/tls"
 msgstr "kubernetes.io/tls"
 
 #: src/reference/genesis-secret.md:247
-#: src/reference/manifest-types/helmfile.md:193
+#: src/reference/manifest-types/helmfile.md:197
 msgid "managed-by"
 msgstr "managed-by"
 
 #: src/reference/genesis-secret.md:247
-#: src/reference/manifest-types/helmfile.md:193
+#: src/reference/manifest-types/helmfile.md:197
 msgid "tazuna"
 msgstr "tazuna"
 
@@ -8958,12 +8958,12 @@ msgstr ""
 "`spec.tfstates[]` and refer to it by name with `tfstate.source`."
 
 #: src/reference/secret-providers.md:146
-#: src/reference/manifest-types/helmfile.md:133
+#: src/reference/manifest-types/helmfile.md:137
 msgid "`source`"
 msgstr "`source`"
 
 #: src/reference/secret-providers.md:146 src/reference/tfstate.md:226
-#: src/reference/manifest-types/helmfile.md:133
+#: src/reference/manifest-types/helmfile.md:137
 msgid "`spec.tfstates[].name` のいずれか。"
 msgstr "One of the `spec.tfstates[].name` values."
 
@@ -9336,7 +9336,7 @@ msgstr "`bucket`"
 msgid "tfstate が置かれているバケット。"
 msgstr "The bucket that holds the tfstate."
 
-#: src/reference/tfstate.md:82 src/reference/manifest-types/helmfile.md:124
+#: src/reference/tfstate.md:82 src/reference/manifest-types/helmfile.md:128
 msgid "`key`"
 msgstr "`key`"
 
@@ -10209,7 +10209,7 @@ msgstr "`minConsecutiveSuccessCount`"
 
 #: src/reference/test-plugin.md:30 src/reference/test-plugin.md:31
 #: src/reference/test-plugin.md:32 src/reference/test-plugin.md:33
-#: src/reference/state.md:118 src/reference/manifest-types/helmfile.md:89
+#: src/reference/state.md:118 src/reference/manifest-types/helmfile.md:93
 msgid "int"
 msgstr "int"
 
@@ -10230,7 +10230,7 @@ msgid "`minConsecutiveFailureCount`"
 msgstr "`minConsecutiveFailureCount`"
 
 #: src/reference/test-plugin.md:31 src/reference/test-plugin.md:33
-#: src/reference/manifest-types/helmfile.md:89 src/reference/cli/index.md:76
+#: src/reference/manifest-types/helmfile.md:93 src/reference/cli/index.md:76
 msgid "`0`"
 msgstr "`0`"
 
@@ -10244,7 +10244,7 @@ msgstr ""
 "plugin is **aborted as failure**. When `0`, this check is not performed, and "
 "only `timeoutSeconds` is the stop condition."
 
-#: src/reference/test-plugin.md:32 src/reference/manifest-types/helmfile.md:89
+#: src/reference/test-plugin.md:32 src/reference/manifest-types/helmfile.md:93
 msgid "`timeoutSeconds`"
 msgstr "`timeoutSeconds`"
 
@@ -10339,7 +10339,7 @@ msgstr "WaitUntil"
 
 #: src/reference/test-plugin.md:55 src/reference/test-plugin.md:97
 #: src/reference/test-plugin.md:140
-#: src/reference/manifest-types/helmfile.md:178
+#: src/reference/manifest-types/helmfile.md:182
 msgid "timeoutSeconds"
 msgstr "timeoutSeconds"
 
@@ -11337,7 +11337,7 @@ msgstr ""
 "not have a valid `kustomization.yaml`, `tazuna build` / `apply` fails."
 
 #: src/reference/manifest-types/kustomize.md:13
-#: src/reference/manifest-types/helmfile.md:78
+#: src/reference/manifest-types/helmfile.md:82
 #: src/reference/manifest-types/oras.md:17
 #: src/reference/manifest-types/genesissecret.md:23
 msgid "固有フィールド"
@@ -11348,7 +11348,7 @@ msgid "`manifests[].kustomize` のオブジェクトに書きます。"
 msgstr "Written inside the `manifests[].kustomize` object."
 
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:86
+#: src/reference/manifest-types/helmfile.md:90
 msgid "`defaultNamespace`"
 msgstr "`defaultNamespace`"
 
@@ -11363,7 +11363,7 @@ msgstr ""
 "default `default` if absent) is used."
 
 #: src/reference/manifest-types/kustomize.md:21
-#: src/reference/manifest-types/helmfile.md:157
+#: src/reference/manifest-types/helmfile.md:161
 #: src/reference/manifest-types/oras.md:47
 #: src/reference/manifest-types/genesissecret.md:38
 #: src/reference/cli/init.md:10 src/reference/cli/apply.md:11
@@ -11378,21 +11378,21 @@ msgid "振る舞い"
 msgstr "Behavior"
 
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:159
+#: src/reference/manifest-types/helmfile.md:163
 #: src/reference/manifest-types/oras.md:49
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "操作"
 msgstr "Operation"
 
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:159
+#: src/reference/manifest-types/helmfile.md:163
 #: src/reference/manifest-types/oras.md:49
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "内部処理"
 msgstr "Internal processing"
 
 #: src/reference/manifest-types/kustomize.md:25
-#: src/reference/manifest-types/helmfile.md:161
+#: src/reference/manifest-types/helmfile.md:165
 #: src/reference/manifest-types/oras.md:51
 #: src/reference/manifest-types/genesissecret.md:42
 msgid "`Build`"
@@ -11407,7 +11407,7 @@ msgstr ""
 "to stdout."
 
 #: src/reference/manifest-types/kustomize.md:26
-#: src/reference/manifest-types/helmfile.md:162
+#: src/reference/manifest-types/helmfile.md:166
 #: src/reference/manifest-types/oras.md:52
 #: src/reference/manifest-types/genesissecret.md:43
 msgid "`Apply`"
@@ -11427,7 +11427,7 @@ msgstr ""
 "check))."
 
 #: src/reference/manifest-types/kustomize.md:27
-#: src/reference/manifest-types/helmfile.md:163
+#: src/reference/manifest-types/helmfile.md:167
 #: src/reference/manifest-types/oras.md:53
 #: src/reference/manifest-types/genesissecret.md:44
 msgid "`Destroy`"
@@ -11667,7 +11667,19 @@ msgstr ""
 "`values` merges value file paths and inline maps in order, and finally "
 "merges [`extraValueFiles`](#specific-fields) as an override."
 
-#: src/reference/manifest-types/helmfile.md:72
+#: src/reference/manifest-types/helmfile.md:71
+msgid ""
+"[`type: oras`](./oras.md) で取得した artifact 内の helmfile では、`values` "
+"の ファイルパスとローカルチャートのパスは artifact root 配下の相対パスに限ら"
+"れます。 絶対パスや artifact root の外を指すパスはエラーになります ([セキュリ"
+"ティ上の注意](./oras.md#セキュリティ上の注意) を参照)。"
+msgstr ""
+"For a helmfile inside an artifact fetched with [`type: oras`](./oras.md), "
+"`values` file paths and local chart paths are limited to relative paths "
+"under the artifact root. Absolute paths and paths that point outside the "
+"artifact root are rejected (see [Security notes](./oras.md#security-notes))."
+
+#: src/reference/manifest-types/helmfile.md:76
 msgid ""
 "helmfile 本体の以下の機能は **未対応** です: environments / `bases` / "
 "release 間の `needs` / `hooks` / `--selector` 等。これらが必要な場合は "
@@ -11683,27 +11695,27 @@ msgstr ""
 "inside templates can be referenced, and the value of tazuna's `-e/--"
 "environment` flag is injected (`\"default\"` when unspecified)."
 
-#: src/reference/manifest-types/helmfile.md:80
+#: src/reference/manifest-types/helmfile.md:84
 msgid "`manifests[].helmfile` のオブジェクトに書きます。"
 msgstr "Written inside the `manifests[].helmfile` object."
 
-#: src/reference/manifest-types/helmfile.md:84
+#: src/reference/manifest-types/helmfile.md:88
 msgid "map\\<string, [HelmFileVar](#helmfilevar)\\>"
 msgstr "map\\<string, [HelmFileVar](#helmfilevar)\\>"
 
-#: src/reference/manifest-types/helmfile.md:84
+#: src/reference/manifest-types/helmfile.md:88
 msgid "helmfile に渡す変数。詳細は [vars](#vars) 参照。"
 msgstr "Variables passed to helmfile. See [vars](#vars) for details."
 
-#: src/reference/manifest-types/helmfile.md:85
+#: src/reference/manifest-types/helmfile.md:89
 msgid "`includeCRDs`"
 msgstr "`includeCRDs`"
 
-#: src/reference/manifest-types/helmfile.md:85
+#: src/reference/manifest-types/helmfile.md:89
 msgid "helmfile template に `--include-crds` 相当を渡します。"
 msgstr "Passes the equivalent of `--include-crds` to helmfile template."
 
-#: src/reference/manifest-types/helmfile.md:86
+#: src/reference/manifest-types/helmfile.md:90
 msgid ""
 "レンダリング結果のリソースで `metadata.namespace` が未指定のものに付与する "
 "namespace。"
@@ -11711,19 +11723,19 @@ msgstr ""
 "The namespace assigned to rendered resources whose `metadata.namespace` is "
 "unset."
 
-#: src/reference/manifest-types/helmfile.md:87
+#: src/reference/manifest-types/helmfile.md:91
 msgid "`extraValueFiles`"
 msgstr "`extraValueFiles`"
 
-#: src/reference/manifest-types/helmfile.md:87
+#: src/reference/manifest-types/helmfile.md:91
 msgid "helmfile template に追加で渡す `--values` ファイル群。"
 msgstr "Additional `--values` files passed to helmfile template."
 
-#: src/reference/manifest-types/helmfile.md:88
+#: src/reference/manifest-types/helmfile.md:92
 msgid "`wait`"
 msgstr "`wait`"
 
-#: src/reference/manifest-types/helmfile.md:88
+#: src/reference/manifest-types/helmfile.md:92
 msgid ""
 "`true` のとき、`Apply` 後に対象リソースが Ready になるまで待ちます。詳細は "
 "[wait の挙動](#wait-の挙動) 参照。"
@@ -11731,18 +11743,18 @@ msgstr ""
 "When `true`, wait after `Apply` until the target resources become Ready. See "
 "[wait behavior](#wait-の挙動) for details."
 
-#: src/reference/manifest-types/helmfile.md:89
+#: src/reference/manifest-types/helmfile.md:93
 msgid ""
 "`wait` の最大待機秒数。`0` のときは内部で `300` 秒（5 分）が使われます。"
 msgstr ""
 "Maximum wait seconds for `wait`. With `0`, `300` seconds (5 minutes) is used "
 "internally."
 
-#: src/reference/manifest-types/helmfile.md:90
+#: src/reference/manifest-types/helmfile.md:94
 msgid "`kubeVersion`"
 msgstr "`kubeVersion`"
 
-#: src/reference/manifest-types/helmfile.md:90
+#: src/reference/manifest-types/helmfile.md:94
 msgid ""
 "helmfile template に渡す `--kube-version` の値。未指定のときは cluster から "
 "discover した値を使います。指定しても `.Capabilities.APIVersions` は cluster "
@@ -11759,26 +11771,26 @@ msgstr ""
 "warning and renders with helm's default capabilities). If only some API "
 "groups cannot be discovered, rendering continues with the discovered subset."
 
-#: src/reference/manifest-types/helmfile.md:94
+#: src/reference/manifest-types/helmfile.md:98
 msgid ""
 "`vars` のキーは helmfile 側の変数名、値が [HelmFileVar](#helmfilevar) です。"
 msgstr ""
 "`vars` keys are helmfile-side variable names; values are [HelmFileVar]"
 "(#helmfilevar)."
 
-#: src/reference/manifest-types/helmfile.md:96
+#: src/reference/manifest-types/helmfile.md:100
 msgid "`tazuna.yaml` のロード時、`vars` は次の順序で解決されます。"
 msgstr ""
 "At `tazuna.yaml` load time, `vars` are resolved in the following order."
 
-#: src/reference/manifest-types/helmfile.md:98
+#: src/reference/manifest-types/helmfile.md:102
 msgid ""
 "各 var の `from` (`env` / `static` / `op` / `tfstate`) に応じて値を取得する。"
 msgstr ""
 "Fetch each var's value according to its `from` (`env` / `static` / `op` / "
 "`tfstate`)."
 
-#: src/reference/manifest-types/helmfile.md:99
+#: src/reference/manifest-types/helmfile.md:103
 msgid ""
 "同じディレクトリに [`tazuna.hint.yaml`](../tazuna-hint-yaml.md) があれば、"
 "`tazuna.hint.yaml` の 検証・デフォルト注入を行う。"
@@ -11786,7 +11798,7 @@ msgstr ""
 "If a [`tazuna.hint.yaml`](../tazuna-hint-yaml.md) is in the same directory, "
 "run its validation and default injection."
 
-#: src/reference/manifest-types/helmfile.md:102
+#: src/reference/manifest-types/helmfile.md:106
 msgid ""
 "`vars` に書かないでも `tazuna.hint.yaml` の `default` から値が入る、という"
 "ケースもあります。 逆に `tazuna.hint.yaml` の制約に違反するとここでエラーにな"
@@ -11796,68 +11808,68 @@ msgstr ""
 "`vars` does not specify it. Conversely, violating a `tazuna.hint.yaml` "
 "constraint causes an error here."
 
-#: src/reference/manifest-types/helmfile.md:105
+#: src/reference/manifest-types/helmfile.md:109
 msgid "HelmFileVar"
 msgstr "HelmFileVar"
 
-#: src/reference/manifest-types/helmfile.md:109
+#: src/reference/manifest-types/helmfile.md:113
 msgid "`from`"
 msgstr "`from`"
 
-#: src/reference/manifest-types/helmfile.md:109
+#: src/reference/manifest-types/helmfile.md:113
 msgid "値の取得元。`env` / `static` / `op` / `tfstate` のいずれか。"
 msgstr "Where to fetch the value from: `env`, `static`, `op`, or `tfstate`."
 
-#: src/reference/manifest-types/helmfile.md:110
+#: src/reference/manifest-types/helmfile.md:114
 msgid "`env`"
 msgstr "`env`"
 
-#: src/reference/manifest-types/helmfile.md:110
+#: src/reference/manifest-types/helmfile.md:114
 msgid "`from: env` のとき必須。参照する環境変数名。"
 msgstr ""
 "Required when `from: env`. The name of the environment variable to reference."
 
-#: src/reference/manifest-types/helmfile.md:111
+#: src/reference/manifest-types/helmfile.md:115
 msgid "`from: static` のときに使う。スカラー値。"
 msgstr "Used when `from: static`. A scalar value."
 
-#: src/reference/manifest-types/helmfile.md:112
+#: src/reference/manifest-types/helmfile.md:116
 msgid "`staticSlice`"
 msgstr "`staticSlice`"
 
-#: src/reference/manifest-types/helmfile.md:112
+#: src/reference/manifest-types/helmfile.md:116
 msgid "`from: static` のときに使う。スライス値。"
 msgstr "Used when `from: static`. A slice value."
 
-#: src/reference/manifest-types/helmfile.md:113
+#: src/reference/manifest-types/helmfile.md:117
 msgid "`staticMap`"
 msgstr "`staticMap`"
 
-#: src/reference/manifest-types/helmfile.md:113
+#: src/reference/manifest-types/helmfile.md:117
 msgid "`from: static` のときに使う。マップ値。"
 msgstr "Used when `from: static`. A map value."
 
-#: src/reference/manifest-types/helmfile.md:114
+#: src/reference/manifest-types/helmfile.md:118
 msgid "`op`"
 msgstr "`op`"
 
-#: src/reference/manifest-types/helmfile.md:114
+#: src/reference/manifest-types/helmfile.md:118
 msgid "[OnePasswordVaultSelector](#onepasswordvaultselector)"
 msgstr "[OnePasswordVaultSelector](#onepasswordvaultselector)"
 
-#: src/reference/manifest-types/helmfile.md:114
+#: src/reference/manifest-types/helmfile.md:118
 msgid "`from: op` のとき必須。"
 msgstr "Required when `from: op`."
 
-#: src/reference/manifest-types/helmfile.md:115
+#: src/reference/manifest-types/helmfile.md:119
 msgid "[TFStateRef](#tfstateref)"
 msgstr "[TFStateRef](#tfstateref)"
 
-#: src/reference/manifest-types/helmfile.md:115
+#: src/reference/manifest-types/helmfile.md:119
 msgid "`from: tfstate` のとき必須。"
 msgstr "Required when `from: tfstate`."
 
-#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:121
 msgid ""
 "(※) `from` の値に応じて、`env` / `static` 系のいずれか 1 つ / `op` / "
 "`tfstate` が必須です。 `from: static` の場合、`static` / `staticSlice` / "
@@ -11867,52 +11879,52 @@ msgstr ""
 "`tfstate` is required. With `from: static`, **exactly one** of `static` / "
 "`staticSlice` / `staticMap` must be set."
 
-#: src/reference/manifest-types/helmfile.md:120
+#: src/reference/manifest-types/helmfile.md:124
 msgid "OnePasswordVaultSelector"
 msgstr "OnePasswordVaultSelector"
 
-#: src/reference/manifest-types/helmfile.md:124
+#: src/reference/manifest-types/helmfile.md:128
 msgid ""
 "フィールドを `id` で参照するか `label` で参照するか。`id` または `label`。"
 msgstr ""
 "Whether to reference the field by `id` or `label`. Either `id` or `label`."
 
-#: src/reference/manifest-types/helmfile.md:125
+#: src/reference/manifest-types/helmfile.md:129
 msgid "`vault`"
 msgstr "`vault`"
 
-#: src/reference/manifest-types/helmfile.md:125
+#: src/reference/manifest-types/helmfile.md:129
 msgid "1Password の Vault 名。"
 msgstr "1Password vault name."
 
-#: src/reference/manifest-types/helmfile.md:126
+#: src/reference/manifest-types/helmfile.md:130
 msgid "`item`"
 msgstr "`item`"
 
-#: src/reference/manifest-types/helmfile.md:126
+#: src/reference/manifest-types/helmfile.md:130
 msgid "1Password の Item 名。"
 msgstr "1Password item name."
 
-#: src/reference/manifest-types/helmfile.md:127
+#: src/reference/manifest-types/helmfile.md:131
 msgid "`field`"
 msgstr "`field`"
 
-#: src/reference/manifest-types/helmfile.md:127
+#: src/reference/manifest-types/helmfile.md:131
 msgid ""
 "取得するフィールド。`key` が `id` ならフィールドの ID、`label` ならラベル。"
 msgstr ""
 "Field to retrieve. The field ID when `key` is `id`, or the label when `key` "
 "is `label`."
 
-#: src/reference/manifest-types/helmfile.md:129
+#: src/reference/manifest-types/helmfile.md:133
 msgid "TFStateRef"
 msgstr "TFStateRef"
 
-#: src/reference/manifest-types/helmfile.md:134
+#: src/reference/manifest-types/helmfile.md:138
 msgid "`address`"
 msgstr "`address`"
 
-#: src/reference/manifest-types/helmfile.md:134
+#: src/reference/manifest-types/helmfile.md:138
 msgid ""
 "tfstate 内の値のアドレス（例: `output.vpc_id`、`aws_subnet.private[0].id`）。"
 "書式は [tfstate 参照 - アドレスの書式](../tfstate.md#アドレスの書式) を参照。"
@@ -11921,7 +11933,7 @@ msgstr ""
 "`aws_subnet.private[0].id`). See [tfstate References - Address syntax](../"
 "tfstate.md#address-syntax) for the syntax."
 
-#: src/reference/manifest-types/helmfile.md:136
+#: src/reference/manifest-types/helmfile.md:140
 msgid ""
 "`from: tfstate` の値は tfstate の型のまま（string / number / bool / list / "
 "map）渡されます。 値が `null` の場合はエラーになります。"
@@ -11929,11 +11941,11 @@ msgstr ""
 "Values from `from: tfstate` are passed with their tfstate type (string / "
 "number / bool / list / map). A `null` value is an error."
 
-#: src/reference/manifest-types/helmfile.md:139
+#: src/reference/manifest-types/helmfile.md:143
 msgid "`wait` の挙動"
 msgstr "`wait` Behavior"
 
-#: src/reference/manifest-types/helmfile.md:141
+#: src/reference/manifest-types/helmfile.md:145
 msgid ""
 "`wait: true` のとき、`Apply` の終わりに対象リソース全部の Ready 待ちが走りま"
 "す。 2 秒間隔で polling し、`timeoutSeconds`（未指定なら 300 秒）を超えるとエ"
@@ -11943,23 +11955,23 @@ msgstr ""
 "to become Ready. Polling happens at 2-second intervals; exceeding "
 "`timeoutSeconds` (300 by default) is an error."
 
-#: src/reference/manifest-types/helmfile.md:144
+#: src/reference/manifest-types/helmfile.md:148
 msgid "各 Kind の Ready 判定:"
 msgstr "Ready judgment per Kind:"
 
-#: src/reference/manifest-types/helmfile.md:146 src/reference/cli/status.md:36
+#: src/reference/manifest-types/helmfile.md:150 src/reference/cli/status.md:36
 msgid "Kind"
 msgstr "Kind"
 
-#: src/reference/manifest-types/helmfile.md:146
+#: src/reference/manifest-types/helmfile.md:150
 msgid "Ready 条件"
 msgstr "Ready condition"
 
-#: src/reference/manifest-types/helmfile.md:148 src/reference/cli/status.md:38
+#: src/reference/manifest-types/helmfile.md:152 src/reference/cli/status.md:38
 msgid "`Deployment`"
 msgstr "`Deployment`"
 
-#: src/reference/manifest-types/helmfile.md:148
+#: src/reference/manifest-types/helmfile.md:152
 msgid ""
 "`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
 "status.replicas` かつ `status.availableReplicas == status.replicas` かつ "
@@ -11969,11 +11981,11 @@ msgstr ""
 "== status.replicas` AND `status.availableReplicas == status.replicas` AND "
 "`status.replicas > 0`"
 
-#: src/reference/manifest-types/helmfile.md:149 src/reference/cli/status.md:39
+#: src/reference/manifest-types/helmfile.md:153 src/reference/cli/status.md:39
 msgid "`StatefulSet`"
 msgstr "`StatefulSet`"
 
-#: src/reference/manifest-types/helmfile.md:149
+#: src/reference/manifest-types/helmfile.md:153
 msgid ""
 "`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
 "status.replicas` かつ `status.replicas > 0`"
@@ -11981,11 +11993,11 @@ msgstr ""
 "Immediately Ready if `spec.replicas == 0`. Otherwise: `status.readyReplicas "
 "== status.replicas` AND `status.replicas > 0`"
 
-#: src/reference/manifest-types/helmfile.md:150 src/reference/cli/status.md:40
+#: src/reference/manifest-types/helmfile.md:154 src/reference/cli/status.md:40
 msgid "`DaemonSet`"
 msgstr "`DaemonSet`"
 
-#: src/reference/manifest-types/helmfile.md:150
+#: src/reference/manifest-types/helmfile.md:154
 msgid ""
 "`status.numberReady == status.desiredNumberScheduled` かつ "
 "`status.desiredNumberScheduled > 0`"
@@ -11993,25 +12005,25 @@ msgstr ""
 "`status.numberReady == status.desiredNumberScheduled` AND "
 "`status.desiredNumberScheduled > 0`"
 
-#: src/reference/manifest-types/helmfile.md:151 src/reference/cli/status.md:41
+#: src/reference/manifest-types/helmfile.md:155 src/reference/cli/status.md:41
 msgid "`Pod`"
 msgstr "`Pod`"
 
-#: src/reference/manifest-types/helmfile.md:151 src/reference/cli/status.md:41
+#: src/reference/manifest-types/helmfile.md:155 src/reference/cli/status.md:41
 msgid "`status.phase == \"Running\"` かつ `Ready` condition が `True`"
 msgstr "`status.phase == \"Running\"` AND `Ready` condition is `True`"
 
-#: src/reference/manifest-types/helmfile.md:152 src/reference/cli/status.md:42
+#: src/reference/manifest-types/helmfile.md:156 src/reference/cli/status.md:42
 msgid "その他"
 msgstr "Others"
 
-#: src/reference/manifest-types/helmfile.md:152
+#: src/reference/manifest-types/helmfile.md:156
 msgid "取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` など）"
 msgstr ""
 "Treated as Ready as soon as retrievable (`ConfigMap` / `Secret` / `Service`, "
 "etc.)"
 
-#: src/reference/manifest-types/helmfile.md:154
+#: src/reference/manifest-types/helmfile.md:158
 msgid ""
 "`wait` で待ちきれないリソース固有の条件（CRD の status など）を表現したい場合"
 "は、 [Test plugin](../test-plugin.md) の `WaitUntil`（CEL 式）を使うほうが柔"
@@ -12021,11 +12033,11 @@ msgstr ""
 "handle (such as a CRD's status), using [Test plugin](../test-plugin.md)'s "
 "`WaitUntil` (CEL expression) is more flexible."
 
-#: src/reference/manifest-types/helmfile.md:161
+#: src/reference/manifest-types/helmfile.md:165
 msgid "helm の in-memory render の結果 YAML を返す。"
 msgstr "Returns the YAML result of helm's in-memory render."
 
-#: src/reference/manifest-types/helmfile.md:162
+#: src/reference/manifest-types/helmfile.md:166
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-"
 "Side Apply。Job / Pod は内容に変更があるときだけ Delete → Create（[Job / Pod "
@@ -12038,7 +12050,7 @@ msgstr ""
 "Pod recreation check](../state.md#job--pod-recreation-check)). If `wait` is "
 "`true`, wait for Ready."
 
-#: src/reference/manifest-types/helmfile.md:163
+#: src/reference/manifest-types/helmfile.md:167
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に削除。"
 "`wait` は適用されません。"
@@ -12046,7 +12058,7 @@ msgstr ""
 "Convert the render result to unstructured form, supplement "
 "`defaultNamespace`, and delete in order. `wait` is not applied."
 
-#: src/reference/manifest-types/helmfile.md:165
+#: src/reference/manifest-types/helmfile.md:169
 msgid ""
 "`Apply` / `Destroy` / `Build` のいずれも render の段階で `vars` を解決しま"
 "す。 解決に失敗した場合（環境変数未設定、1Password の Item にフィールドが無い"
@@ -12056,86 +12068,86 @@ msgstr ""
 "resolution fails (environment variable unset, field missing in the 1Password "
 "item, etc.), it fails without touching the cluster."
 
-#: src/reference/manifest-types/helmfile.md:174
+#: src/reference/manifest-types/helmfile.md:178
 msgid "./helmfile/cert-manager"
 msgstr "./helmfile/cert-manager"
 
-#: src/reference/manifest-types/helmfile.md:176
-#: src/reference/manifest-types/oras.md:138
+#: src/reference/manifest-types/helmfile.md:180
+#: src/reference/manifest-types/oras.md:145
 msgid "includeCRDs"
 msgstr "includeCRDs"
 
-#: src/reference/manifest-types/helmfile.md:177
-#: src/reference/manifest-types/oras.md:139
+#: src/reference/manifest-types/helmfile.md:181
+#: src/reference/manifest-types/oras.md:146
 msgid "wait"
 msgstr "wait"
 
-#: src/reference/manifest-types/helmfile.md:180
+#: src/reference/manifest-types/helmfile.md:184
 msgid "clusterIssuerEmail"
 msgstr "clusterIssuerEmail"
 
-#: src/reference/manifest-types/helmfile.md:182
+#: src/reference/manifest-types/helmfile.md:186
 msgid "CLUSTER_ISSUER_EMAIL"
 msgstr "CLUSTER_ISSUER_EMAIL"
 
-#: src/reference/manifest-types/helmfile.md:183
+#: src/reference/manifest-types/helmfile.md:187
 msgid "dnsProviderApiToken"
 msgstr "dnsProviderApiToken"
 
-#: src/reference/manifest-types/helmfile.md:184
-#: src/reference/manifest-types/helmfile.md:185
+#: src/reference/manifest-types/helmfile.md:188
+#: src/reference/manifest-types/helmfile.md:189
 msgid "op"
 msgstr "op"
 
-#: src/reference/manifest-types/helmfile.md:186
+#: src/reference/manifest-types/helmfile.md:190
 msgid "label"
 msgstr "label"
 
-#: src/reference/manifest-types/helmfile.md:187
+#: src/reference/manifest-types/helmfile.md:191
 msgid "vault"
 msgstr "vault"
 
-#: src/reference/manifest-types/helmfile.md:187
+#: src/reference/manifest-types/helmfile.md:191
 msgid "example-vault"
 msgstr "example-vault"
 
-#: src/reference/manifest-types/helmfile.md:188
+#: src/reference/manifest-types/helmfile.md:192
 msgid "item"
 msgstr "item"
 
-#: src/reference/manifest-types/helmfile.md:188
+#: src/reference/manifest-types/helmfile.md:192
 msgid "dns-provider"
 msgstr "dns-provider"
 
-#: src/reference/manifest-types/helmfile.md:189
+#: src/reference/manifest-types/helmfile.md:193
 msgid "field"
 msgstr "field"
 
-#: src/reference/manifest-types/helmfile.md:189
+#: src/reference/manifest-types/helmfile.md:193
 msgid "dns-provider-api-token"
 msgstr "dns-provider-api-token"
 
-#: src/reference/manifest-types/helmfile.md:190
+#: src/reference/manifest-types/helmfile.md:194
 msgid "extraLabels"
 msgstr "extraLabels"
 
-#: src/reference/manifest-types/helmfile.md:192
+#: src/reference/manifest-types/helmfile.md:196
 msgid "staticMap"
 msgstr "staticMap"
 
-#: src/reference/manifest-types/helmfile.md:194
+#: src/reference/manifest-types/helmfile.md:198
 msgid "tier"
 msgstr "tier"
 
-#: src/reference/manifest-types/helmfile.md:194
+#: src/reference/manifest-types/helmfile.md:198
 msgid "platform"
 msgstr "platform"
 
-#: src/reference/manifest-types/helmfile.md:195
+#: src/reference/manifest-types/helmfile.md:199
 msgid "hostedZoneId"
 msgstr "hostedZoneId"
 
-#: src/reference/manifest-types/helmfile.md:198
+#: src/reference/manifest-types/helmfile.md:202
 msgid ""
 "dns            # spec.tfstates[].name\n"
 "            address"
@@ -12143,22 +12155,22 @@ msgstr ""
 "dns            # spec.tfstates[].name\n"
 "            address"
 
-#: src/reference/manifest-types/helmfile.md:199
+#: src/reference/manifest-types/helmfile.md:203
 msgid "output.hosted_zone_id"
 msgstr "output.hosted_zone_id"
 
-#: src/reference/manifest-types/helmfile.md:204
+#: src/reference/manifest-types/helmfile.md:208
 msgid ""
 "helmfile.vars の制約: [`tazuna.hint.yaml` スキーマ](../tazuna-hint-yaml.md)"
 msgstr ""
 "helmfile.vars constraints: [`tazuna.hint.yaml` schema](../tazuna-hint-"
 "yaml.md)"
 
-#: src/reference/manifest-types/helmfile.md:205
+#: src/reference/manifest-types/helmfile.md:209
 msgid "`from: tfstate`: [tfstate 参照](../tfstate.md)"
 msgstr "`from: tfstate`: [tfstate References](../tfstate.md)"
 
-#: src/reference/manifest-types/helmfile.md:206
+#: src/reference/manifest-types/helmfile.md:210
 msgid ""
 "用語: [helmfile](../../concepts/glossary.md#helmfile) / [Helm](../../"
 "concepts/glossary.md#helm) / [1Password](../../concepts/"
@@ -12572,17 +12584,35 @@ msgstr ""
 "`expandenv` are disabled in helmfile templates, so templates inside the "
 "artifact cannot read the tazuna executor's environment variables."
 
-#: src/reference/manifest-types/oras.md:126
+#: src/reference/manifest-types/oras.md:124
+msgid ""
+"同じ理由で、artifact 内の `helmfile.yaml` に書かれた release の `values:` の "
+"ファイルパスとローカルチャートの `chart:` パスは **artifact root 配下の相対パ"
+"スに 限られます**。絶対パスや、`../` や symlink を介して artifact root の外を"
+"指すパスは エラーになり、artifact 側から tazuna 実行者の `~/.kube/config` な"
+"どを values として 読み込むことはできません。tazuna.yaml 側で指定する "
+"`delegate.helmfile.extraValueFiles` は実行者が書く設定のため、この制限の対象"
+"外です。"
+msgstr ""
+"For the same reason, the `values:` file paths of releases and the local "
+"`chart:` paths written in the artifact's `helmfile.yaml` are **limited to "
+"relative paths under the artifact root**. Absolute paths, and paths that "
+"point outside the artifact root via `../` or symlinks, are rejected, so the "
+"artifact cannot load the tazuna user's `~/.kube/config` or similar files as "
+"values. `delegate.helmfile.extraValueFiles` in tazuna.yaml is written by the "
+"user running tazuna and is therefore not subject to this restriction."
+
+#: src/reference/manifest-types/oras.md:133
 msgid "tag 指定 + helmfile 委譲:"
 msgstr "Tag-based + helmfile delegation:"
 
-#: src/reference/manifest-types/oras.md:131
-#: src/reference/manifest-types/oras.md:147
-#: src/reference/manifest-types/oras.md:148
+#: src/reference/manifest-types/oras.md:138
+#: src/reference/manifest-types/oras.md:154
+#: src/reference/manifest-types/oras.md:155
 msgid "oras"
 msgstr "oras"
 
-#: src/reference/manifest-types/oras.md:132
+#: src/reference/manifest-types/oras.md:139
 msgid ""
 "# path は不要（ORAS では省略可能）\n"
 "    oras"
@@ -12590,57 +12620,57 @@ msgstr ""
 "# path is not needed (optional for ORAS)\n"
 "    oras"
 
-#: src/reference/manifest-types/oras.md:134
-#: src/reference/manifest-types/oras.md:149
+#: src/reference/manifest-types/oras.md:141
+#: src/reference/manifest-types/oras.md:156
 msgid "reference"
 msgstr "reference"
 
-#: src/reference/manifest-types/oras.md:134
+#: src/reference/manifest-types/oras.md:141
 msgid "ghcr.io/example/cert-manager-helmfile:v1.14.0"
 msgstr "ghcr.io/example/cert-manager-helmfile:v1.14.0"
 
-#: src/reference/manifest-types/oras.md:135
-#: src/reference/manifest-types/oras.md:154
+#: src/reference/manifest-types/oras.md:142
+#: src/reference/manifest-types/oras.md:161
 msgid "delegate"
 msgstr "delegate"
 
-#: src/reference/manifest-types/oras.md:142
+#: src/reference/manifest-types/oras.md:149
 msgid "digest 指定 + kustomize 委譲 + サブパス:"
 msgstr "Digest-based + kustomize delegation + sub-path:"
 
-#: src/reference/manifest-types/oras.md:149
+#: src/reference/manifest-types/oras.md:156
 msgid "registry.example.com/platform/ingress-bundle@sha256:abc123..."
 msgstr "registry.example.com/platform/ingress-bundle@sha256:abc123..."
 
-#: src/reference/manifest-types/oras.md:150
+#: src/reference/manifest-types/oras.md:157
 msgid "target"
 msgstr "target"
 
-#: src/reference/manifest-types/oras.md:150
+#: src/reference/manifest-types/oras.md:157
 msgid "kustomize/ingress-nginx"
 msgstr "kustomize/ingress-nginx"
 
-#: src/reference/manifest-types/oras.md:151
+#: src/reference/manifest-types/oras.md:158
 msgid "auth"
 msgstr "auth"
 
-#: src/reference/manifest-types/oras.md:152
+#: src/reference/manifest-types/oras.md:159
 msgid "username"
 msgstr "username"
 
-#: src/reference/manifest-types/oras.md:152
+#: src/reference/manifest-types/oras.md:159
 msgid "ci-bot"
 msgstr "ci-bot"
 
-#: src/reference/manifest-types/oras.md:153
+#: src/reference/manifest-types/oras.md:160
 msgid "password"
 msgstr "password"
 
-#: src/reference/manifest-types/oras.md:153
+#: src/reference/manifest-types/oras.md:160
 msgid "${REGISTRY_TOKEN}"
 msgstr "${REGISTRY_TOKEN}"
 
-#: src/reference/manifest-types/oras.md:162
+#: src/reference/manifest-types/oras.md:169
 msgid ""
 "委譲先: [`type: helmfile`](./helmfile.md) / [`type: kustomize`](./"
 "kustomize.md)"
@@ -12648,7 +12678,7 @@ msgstr ""
 "Delegate targets: [`type: helmfile`](./helmfile.md) / [`type: kustomize`](./"
 "kustomize.md)"
 
-#: src/reference/manifest-types/oras.md:163
+#: src/reference/manifest-types/oras.md:170
 msgid ""
 "CLI: [`tazuna apply`](../cli/apply.md) / [`tazuna build`](../cli/build.md) / "
 "[`tazuna destroy`](../cli/destroy.md)"
@@ -12656,7 +12686,7 @@ msgstr ""
 "CLI: [`tazuna apply`](../cli/apply.md) / [`tazuna build`](../cli/build.md) / "
 "[`tazuna destroy`](../cli/destroy.md)"
 
-#: src/reference/manifest-types/oras.md:164
+#: src/reference/manifest-types/oras.md:171
 msgid ""
 "用語: [ORAS / OCI artifact](../../concepts/glossary.md#oras--oci-artifact)"
 msgstr ""
