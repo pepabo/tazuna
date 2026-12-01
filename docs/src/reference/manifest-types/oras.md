@@ -96,6 +96,8 @@ artifact 内の tar 展開には **以下の上限** が適用されます。
 
 artifact の OCI manifest は **layer が 1 つだけ** であることが前提です。複数 layer の artifact は受け付けません。
 
+layer は展開する前に、manifest に記載された digest と size で検証されます。一致しない layer は展開もキャッシュもせずにエラーになります。展開後合計サイズの上限を超える size が manifest に記載された layer は、取得する前に拒否されます。
+
 ### 認証の解決
 
 registry に対する credential は次の優先順位で解決されます。

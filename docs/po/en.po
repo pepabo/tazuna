@@ -12256,6 +12256,17 @@ msgstr ""
 "layer artifacts are not accepted."
 
 #: src/reference/manifest-types/oras.md:98
+msgid ""
+"layer は展開する前に、manifest に記載された digest と size で検証されます。一"
+"致しない layer は展開もキャッシュもせずにエラーになります。展開後合計サイズの"
+"上限を超える size が manifest に記載された layer は、取得する前に拒否されます。"
+msgstr ""
+"Before extraction, the layer is verified against the digest and size "
+"recorded in the manifest. A layer that does not match is neither extracted "
+"nor cached, and the pull fails. A layer whose size in the manifest exceeds "
+"the total extracted size limit is rejected before it is fetched."
+
+#: src/reference/manifest-types/oras.md:98
 msgid "認証の解決"
 msgstr "Credential Resolution"
 
