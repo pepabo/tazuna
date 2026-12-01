@@ -138,7 +138,10 @@ func (t *TazunaRunner) StateDiff(
 	return nil
 }
 
-// getDefaultNamespace はmanifestタイプに応じたdefaultNamespaceを返す
+// getDefaultNamespace はmanifestタイプに応じたdefaultNamespaceを返す。
+// ORAS の場合は委譲先 (helmfile / kustomize) の設定を返す。通常 apply では委譲先
+// manager がこの値で namespace を補完するため、sync / plan / state diff でも同じ値を
+// 使わないと state key と適用先 namespace が通常 apply と食い違う。
 func getDefaultNamespace(m v1.Manifest) string {
 	switch m.Type {
 	case v1.ManifestTypeKustomize:
@@ -148,6 +151,20 @@ func getDefaultNamespace(m v1.Manifest) string {
 	case v1.ManifestTypeHelmfile:
 		if m.Helmfile != nil {
 			return m.Helmfile.DefaultNamespace
+		}
+	case v1.ManifestTypeORAS:
+		if m.ORAS == nil {
+			return ""
+		}
+		switch m.ORAS.Delegate.Type {
+		case v1.ORASDelegateTypeHelmfile:
+			if m.ORAS.Delegate.Helmfile != nil {
+				return m.ORAS.Delegate.Helmfile.DefaultNamespace
+			}
+		case v1.ORASDelegateTypeKustomize:
+			if m.ORAS.Delegate.Kustomize != nil {
+				return m.ORAS.Delegate.Kustomize.DefaultNamespace
+			}
 		}
 	}
 	return ""
