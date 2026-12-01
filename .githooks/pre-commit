@@ -1,0 +1,23 @@
+#!/bin/sh
+# CI (.github/workflows/ci.yaml) と同じ検査をコミット前に実行する。
+# 有効化: make hooks
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+# ci.yaml の paths-ignore と同じく、ドキュメント類のみの変更なら検査をスキップする
+if ! git diff --cached --name-only --diff-filter=ACMRD | grep -Ev \
+  '(\.md$|^LICENSE$|^\.gitignore$|^\.tagpr$|^docs/)' >/dev/null; then
+  echo "pre-commit: only CI-ignored files changed, skipping checks"
+  exit 0
+fi
+
+echo "pre-commit: running CI checks (make ci)..."
+
+# Git GUI クライアントなど mise が activate されていない環境でも
+# mise.toml のツールバージョンで実行する
+if command -v mise >/dev/null 2>&1; then
+  mise exec -- make ci
+else
+  make ci
+fi

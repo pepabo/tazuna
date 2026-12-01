@@ -13,6 +13,16 @@ make test-e2e           # end-to-end tests (requires a KinD cluster)
 make lint               # golangci-lint
 ```
 
+Enable the pre-commit hook once after cloning. It runs the same checks as CI
+(unit tests with `-race`, build, lint, integration tests; e2e is excluded):
+clone 後に一度 pre-commit hook を有効化してください。CI と同じ検査
+(`-race` 付き unit test / build / lint / integration test。e2e は除く) がコミット前に実行されます:
+
+```bash
+make hooks   # git config core.hooksPath .githooks
+make ci      # run the same checks manually / 手動で同じ検査を実行
+```
+
 E2E tests need a KinD cluster. Spin one up with:
 E2E テストには KinD クラスタが必要です:
 
