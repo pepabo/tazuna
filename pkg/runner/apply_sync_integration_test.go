@@ -17,7 +17,6 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/types"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 // copyDir はテストフィクスチャを書き換え可能な一時ディレクトリにコピーする。
@@ -63,7 +62,7 @@ func makeSyncTazuna(name, kustomizePath string) v1.Tazuna {
 func TestApply_SyncMode_DiffOnly(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	tazuna := makeSyncTazuna("sync-manifest", "testdata/ok/kustomize")
 
 	// 1 回目: 通常 apply
@@ -100,7 +99,7 @@ func TestApply_SyncMode_ModifiedResource(t *testing.T) {
 	kustomizeDir := filepath.Join(tmp, "kustomize")
 	copyDir(t, "testdata/ok/kustomize", kustomizeDir)
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	tazuna := makeSyncTazuna("sync-modify", kustomizeDir)
 
 	// 1 回目: 通常 apply
@@ -177,7 +176,7 @@ func TestApply_SyncMode_PruneRemovedResource(t *testing.T) {
 	kustomizeDir := filepath.Join(tmp, "kustomize")
 	copyDir(t, "testdata/ok/kustomize", kustomizeDir)
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	tazuna := makeSyncTazuna("sync-prune", kustomizeDir)
 
 	// 1 回目: 通常 apply で Deployment + Service が作成される
@@ -222,7 +221,7 @@ func TestApply_SyncMode_PruneRemovedResource(t *testing.T) {
 func TestApply_SyncMode_PruneWithoutSyncErrors(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil,
 		runner.WithApplyOptions(runner.ApplyOptions{Sync: false, Prune: true}))
 
@@ -240,7 +239,7 @@ func TestApply_SyncMode_AtomicMode(t *testing.T) {
 	t.Parallel()
 
 	// 2 manifest 構成
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	tazuna := v1.Tazuna{
 		Spec: v1.TazunaSpec{
 			Manifests: []v1.Manifest{

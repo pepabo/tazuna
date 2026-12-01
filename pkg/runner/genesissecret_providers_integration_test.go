@@ -15,7 +15,6 @@ import (
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 // TestApplyToCluster_MultipleProviders は tazuna.yaml の spec.providers[] で envfile
@@ -112,7 +111,7 @@ spec:
 		},
 	}
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, opc)
 
 	// Apply() を tazuna.yaml ベースで呼ぶことで baseDir 解決パス (envfile.path) を通る
@@ -183,7 +182,7 @@ spec:
 		},
 	}
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, opc)
 	require.NoError(t, r.Apply(context.Background(), tazuna, filepath.Join(tempDir, "tazuna.yaml")))
 

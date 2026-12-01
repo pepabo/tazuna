@@ -19,7 +19,6 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 // makeStatusTazuna は status テスト用に単一 manifest の v1.Tazuna を組み立てる。
@@ -62,7 +61,6 @@ func seedConfigMapState(t *testing.T, c client.Client, manifestName string) {
 		key := state.StateKey{
 			ManifestName: manifestName,
 			Group:        "",
-			Version:      "v1",
 			Kind:         "ConfigMap",
 			Namespace:    "default",
 			Name:         name,
@@ -80,7 +78,7 @@ func seedConfigMapState(t *testing.T, c client.Client, manifestName string) {
 func TestStatus_AllReady(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	seedConfigMapState(t, c, "cm-manifest")
 
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
@@ -105,7 +103,7 @@ func TestStatus_AllReady(t *testing.T) {
 func TestStatus_Missing(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	seedConfigMapState(t, c, "cm-manifest")
 
 	// ライブの ConfigMap を直接削除する
@@ -134,7 +132,7 @@ func TestStatus_Missing(t *testing.T) {
 func TestStatus_NotReady(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	ctx := context.Background()
 	require.NoError(t, state.EnsureNamespace(ctx, c))
 
@@ -152,7 +150,6 @@ func TestStatus_NotReady(t *testing.T) {
 	key := state.StateKey{
 		ManifestName: "dep-manifest",
 		Group:        "apps",
-		Version:      "v1",
 		Kind:         "Deployment",
 		Namespace:    "default",
 		Name:         "not-ready-dep",
@@ -184,7 +181,7 @@ func TestStatus_NotReady(t *testing.T) {
 func TestStatus_NoState(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 	tazuna := makeStatusTazuna("no-state-manifest")
 

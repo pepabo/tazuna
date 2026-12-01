@@ -75,7 +75,7 @@ var _ = Describe("tazuna state (minimal)", func() {
 		Expect(stdout).To(ContainSubstring("state-minimal-nginx"))
 
 		By("verifying that stdout contains the Deployment resource information")
-		Expect(stdout).To(ContainSubstring("apps/v1/Deployment"))
+		Expect(stdout).To(ContainSubstring("apps/Deployment"))
 		Expect(stdout).To(ContainSubstring(stateNamespace))
 		Expect(stdout).To(ContainSubstring(stateDeployment))
 	})

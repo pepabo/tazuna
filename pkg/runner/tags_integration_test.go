@@ -12,7 +12,6 @@ import (
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/runner"
 	"github.com/stretchr/testify/assert"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/yaml"
 )
 
@@ -20,7 +19,7 @@ func TestListTags_OK(t *testing.T) {
 	t.Parallel()
 	path := "testdata/tags/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	data, err := os.ReadFile(path)
@@ -44,7 +43,7 @@ func TestListTags_NoTags(t *testing.T) {
 	t.Parallel()
 	path := "testdata/ok/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	data, err := os.ReadFile(path)
@@ -66,7 +65,7 @@ func TestListTags_NoTags(t *testing.T) {
 func TestListTags_MultipleTags(t *testing.T) {
 	t.Parallel()
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	tazuna := &v1.Tazuna{
@@ -103,7 +102,7 @@ func TestListTags_WithIncludes(t *testing.T) {
 	t.Parallel()
 	path := "testdata/include/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(logger, client, nil)
 
 	data, err := os.ReadFile(path)

@@ -20,6 +20,7 @@ func TestNewStateKey(t *testing.T) {
 		kind         string
 		namespace    string
 		objName      string
+		namespaced   bool
 		wantStr      string
 	}{
 		{
@@ -30,7 +31,8 @@ func TestNewStateKey(t *testing.T) {
 			kind:         "Deployment",
 			namespace:    "monitoring",
 			objName:      "prometheus",
-			wantStr:      "prometheus/apps/v1/Deployment/monitoring/prometheus",
+			namespaced:   true,
+			wantStr:      "prometheus/apps/Deployment/monitoring/prometheus",
 		},
 		{
 			name:         "core API resource (ConfigMap)",
@@ -40,7 +42,8 @@ func TestNewStateKey(t *testing.T) {
 			kind:         "ConfigMap",
 			namespace:    "monitoring",
 			objName:      "prometheus-config",
-			wantStr:      "prometheus//v1/ConfigMap/monitoring/prometheus-config",
+			namespaced:   true,
+			wantStr:      "prometheus//ConfigMap/monitoring/prometheus-config",
 		},
 		{
 			name:         "cluster-scoped resource (ClusterRole)",
@@ -50,7 +53,21 @@ func TestNewStateKey(t *testing.T) {
 			kind:         "ClusterRole",
 			namespace:    "",
 			objName:      "tazuna-admin",
-			wantStr:      "prometheus/rbac.authorization.k8s.io/v1/ClusterRole/tazuna-admin",
+			namespaced:   false,
+			wantStr:      "prometheus/rbac.authorization.k8s.io/ClusterRole/tazuna-admin",
+		},
+		{
+			// manifest 変換時に defaultNamespace が注入された cluster-scoped リソース。
+			// 注入 namespace はキーに含めない (T-1)。
+			name:         "cluster-scoped resource with injected namespace",
+			manifestName: "prometheus",
+			group:        "rbac.authorization.k8s.io",
+			version:      "v1",
+			kind:         "ClusterRole",
+			namespace:    "monitoring",
+			objName:      "tazuna-admin",
+			namespaced:   false,
+			wantStr:      "prometheus/rbac.authorization.k8s.io/ClusterRole/tazuna-admin",
 		},
 	}
 
@@ -66,33 +83,50 @@ func TestNewStateKey(t *testing.T) {
 			obj.SetNamespace(tt.namespace)
 			obj.SetName(tt.objName)
 
-			key := state.NewStateKey(tt.manifestName, obj)
+			key := state.NewStateKey(tt.manifestName, obj, tt.namespaced)
 			assert.Equal(t, tt.wantStr, key.String())
 		})
 	}
 }
 
+// API version が違っても同じオブジェクトなら同じキーになる (T-1)。
+func TestNewStateKey_IgnoresVersion(t *testing.T) {
+	t.Parallel()
+
+	build := func(version string) *unstructured.Unstructured {
+		obj := &unstructured.Unstructured{}
+		obj.SetGroupVersionKind(schema.GroupVersionKind{Group: "networking.k8s.io", Version: version, Kind: "Ingress"})
+		obj.SetNamespace("web")
+		obj.SetName("frontend")
+		return obj
+	}
+
+	assert.Equal(t,
+		state.NewStateKey("m", build("v1beta1"), true).String(),
+		state.NewStateKey("m", build("v1"), true).String(),
+	)
+}
+
 func TestParseStateKey_Namespaced(t *testing.T) {
 	t.Parallel()
 
-	key, err := state.ParseStateKey("prometheus/apps/v1/Deployment/monitoring/prometheus")
+	key, err := state.ParseStateKey("prometheus/apps/Deployment/monitoring/prometheus")
 	assert.NoError(t, err)
 	assert.Equal(t, "prometheus", key.ManifestName)
 	assert.Equal(t, "apps", key.Group)
-	assert.Equal(t, "v1", key.Version)
 	assert.Equal(t, "Deployment", key.Kind)
 	assert.Equal(t, "monitoring", key.Namespace)
 	assert.Equal(t, "prometheus", key.Name)
+	assert.Equal(t, schema.GroupKind{Group: "apps", Kind: "Deployment"}, key.GroupKind())
 }
 
 func TestParseStateKey_CoreAPI(t *testing.T) {
 	t.Parallel()
 
-	key, err := state.ParseStateKey("prometheus//v1/ConfigMap/monitoring/prometheus-config")
+	key, err := state.ParseStateKey("prometheus//ConfigMap/monitoring/prometheus-config")
 	assert.NoError(t, err)
 	assert.Equal(t, "prometheus", key.ManifestName)
 	assert.Equal(t, "", key.Group)
-	assert.Equal(t, "v1", key.Version)
 	assert.Equal(t, "ConfigMap", key.Kind)
 	assert.Equal(t, "monitoring", key.Namespace)
 	assert.Equal(t, "prometheus-config", key.Name)
@@ -101,11 +135,10 @@ func TestParseStateKey_CoreAPI(t *testing.T) {
 func TestParseStateKey_ClusterScoped(t *testing.T) {
 	t.Parallel()
 
-	key, err := state.ParseStateKey("prometheus/rbac.authorization.k8s.io/v1/ClusterRole/tazuna-admin")
+	key, err := state.ParseStateKey("prometheus/rbac.authorization.k8s.io/ClusterRole/tazuna-admin")
 	assert.NoError(t, err)
 	assert.Equal(t, "prometheus", key.ManifestName)
 	assert.Equal(t, "rbac.authorization.k8s.io", key.Group)
-	assert.Equal(t, "v1", key.Version)
 	assert.Equal(t, "ClusterRole", key.Kind)
 	assert.Equal(t, "", key.Namespace)
 	assert.Equal(t, "tazuna-admin", key.Name)
@@ -121,6 +154,8 @@ func TestParseStateKey_Invalid(t *testing.T) {
 		{name: "too few parts", input: "foo/bar/baz"},
 		{name: "single part", input: "foo"},
 		{name: "empty string", input: ""},
+		// schema version 1 の namespaced キー (6 パート) は受け付けない
+		{name: "legacy namespaced key", input: "prometheus/apps/v1/Deployment/monitoring/prometheus"},
 	}
 
 	for _, tt := range tests {
@@ -136,9 +171,9 @@ func TestStateKey_RoundTrip(t *testing.T) {
 	t.Parallel()
 
 	tests := []string{
-		"prometheus/apps/v1/Deployment/monitoring/prometheus",
-		"prometheus//v1/ConfigMap/monitoring/prometheus-config",
-		"prometheus/rbac.authorization.k8s.io/v1/ClusterRole/tazuna-admin",
+		"prometheus/apps/Deployment/monitoring/prometheus",
+		"prometheus//ConfigMap/monitoring/prometheus-config",
+		"prometheus/rbac.authorization.k8s.io/ClusterRole/tazuna-admin",
 	}
 
 	for _, s := range tests {

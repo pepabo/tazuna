@@ -13,7 +13,6 @@ import (
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/runner"
 	"github.com/stretchr/testify/assert"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/yaml"
 
 	appsv1 "k8s.io/api/apps/v1"
@@ -27,7 +26,7 @@ func TestDestroyResourcesOnCluster_OK(t *testing.T) {
 	t.Parallel()
 	path := "testdata/ok/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 	dep := appsv1.Deployment{
 		ObjectMeta: metav1.ObjectMeta{
 			Namespace: "default",
@@ -79,7 +78,7 @@ func TestDestroyResourcesOnCluster_WithTags(t *testing.T) {
 	t.Parallel()
 	path := "testdata/tags/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 
 	// Create test resources that should be destroyed (nginx1)
 	dep1 := appsv1.Deployment{
@@ -136,7 +135,7 @@ func TestDestroyResourcesOnCluster_WithNonMatchingTags(t *testing.T) {
 	t.Parallel()
 	path := "testdata/tags/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 
 	// Create test resource
 	dep := appsv1.Deployment{
@@ -176,7 +175,7 @@ func TestDestroyResourcesOnCluster_WithNoTagsSpecified(t *testing.T) {
 	t.Parallel()
 	path := "testdata/tags/tazuna.yaml"
 	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
-	client := fake.NewClientBuilder().Build()
+	client := newFakeClientBuilder().Build()
 
 	// Create test resource
 	dep := appsv1.Deployment{

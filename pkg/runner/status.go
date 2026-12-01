@@ -155,21 +155,27 @@ func (t *TazunaRunner) collectStatusRow(ctx context.Context, keyStr string) *sta
 		return nil
 	}
 
-	obj, err := buildUnstructuredFromStateKey(keyStr)
-	if err != nil {
-		t.logger.WarnContext(ctx, "failed to build unstructured from state key, skipping",
-			slog.String("key", keyStr),
-			slog.String("error", err.Error()))
-		return nil
-	}
-
 	row := &statusRow{
 		Kind:      parsed.Kind,
 		Namespace: parsed.Namespace,
 		Name:      parsed.Name,
 	}
 
-	getErr := t.k8sClient.Get(ctx, client.ObjectKey{Namespace: parsed.Namespace, Name: parsed.Name}, obj)
+	obj, err := resolveObjectFromStateKey(t.restMapper(), keyStr)
+	if errors.Is(err, errResourceTypeGone) {
+		// 種類自体がクラスタに無い = オブジェクトも存在しない
+		row.Status = ResourceStatusMissing
+		return row
+	}
+	if err != nil {
+		t.logger.WarnContext(ctx, "failed to resolve resource from state key, marking as Error",
+			slog.String("key", keyStr),
+			slog.String("error", err.Error()))
+		row.Status = ResourceStatusError
+		return row
+	}
+
+	getErr := t.k8sClient.Get(ctx, client.ObjectKeyFromObject(obj), obj)
 	switch {
 	case getErr == nil:
 		ready, rerr := resource.IsReady(obj)

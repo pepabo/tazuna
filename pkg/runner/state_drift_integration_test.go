@@ -19,7 +19,6 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 // makeDriftTazuna は drift テスト用に kustomize ディレクトリパスを参照する単一 manifest の
@@ -76,7 +75,7 @@ func seedLiveStateForDrift(t *testing.T, c client.Client, manifestName string) {
 		require.NoError(t, c.Get(ctx, types.NamespacedName{Namespace: ref.ns, Name: ref.name}, obj))
 		hash, err := state.ComputeContentHash(obj)
 		require.NoError(t, err)
-		key := state.NewStateKey(manifestName, obj)
+		key := state.NewStateKey(manifestName, obj, true)
 		entries[key.String()] = state.StateEntry{ContentHash: hash}
 	}
 
@@ -93,7 +92,7 @@ func seedLiveStateForDrift(t *testing.T, c client.Client, manifestName string) {
 func TestStateDrift_NoDrift(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	seedLiveStateForDrift(t, c, "kustomize")
 
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
@@ -115,7 +114,7 @@ func TestStateDrift_NoDrift(t *testing.T) {
 func TestStateDrift_LiveDrifted(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	seedLiveStateForDrift(t, c, "kustomize")
 
 	// ライブの Deployment を直接書き換える (手動 kubectl apply 相当)
@@ -146,7 +145,7 @@ func TestStateDrift_LiveDrifted(t *testing.T) {
 func TestStateDrift_LiveMissing(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	seedLiveStateForDrift(t, c, "kustomize")
 
 	// ライブの Service を直接削除する (手動 kubectl delete 相当)
@@ -175,7 +174,7 @@ func TestStateDrift_LiveMissing(t *testing.T) {
 func TestStateDrift_NoStateNoOp(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 
 	// apply を一切実行しないので state ConfigMap は空のまま
@@ -196,7 +195,7 @@ func TestStateDrift_NoStateNoOp(t *testing.T) {
 func TestStateDrift_SkipGenesisSecret(t *testing.T) {
 	t.Parallel()
 
-	c := fake.NewClientBuilder().Build()
+	c := newFakeClientBuilder().Build()
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 
 	// 先に GenesisSecret を apply して state を保存しておく。

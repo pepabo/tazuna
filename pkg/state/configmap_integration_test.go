@@ -49,8 +49,9 @@ func TestConfigMapStateStore_Get_Existing(t *testing.T) {
 	assert.Equal(t, "abc123", data.Metadata.GitCommitHash)
 	assert.Equal(t, "2026-04-02T10:00:00Z", data.Metadata.LastSyncedAt)
 	assert.Len(t, data.Entries, 2)
-	assert.Equal(t, "hash1", data.Entries["prometheus/apps/v1/Deployment/monitoring/prometheus"].ContentHash)
-	assert.Equal(t, "hash2", data.Entries["prometheus//v1/ConfigMap/monitoring/prometheus-config"].ContentHash)
+	// schemaVersion を持たない旧 state は version を除いた現行形式のキーで読み出される
+	assert.Equal(t, "hash1", data.Entries["prometheus/apps/Deployment/monitoring/prometheus"].ContentHash)
+	assert.Equal(t, "hash2", data.Entries["prometheus//ConfigMap/monitoring/prometheus-config"].ContentHash)
 }
 
 func TestConfigMapStateStore_Save_Create(t *testing.T) {
@@ -71,7 +72,7 @@ func TestConfigMapStateStore_Save_Create(t *testing.T) {
 			LastSyncedAt:  "2026-04-03T12:00:00Z",
 		},
 		Entries: map[string]state.StateEntry{
-			"example/apps/v1/Deployment/example/example-app": {ContentHash: "hashA"},
+			"example/apps/Deployment/example/example-app": {ContentHash: "hashA"},
 		},
 	}
 
@@ -86,7 +87,7 @@ func TestConfigMapStateStore_Save_Create(t *testing.T) {
 	}, cm)
 	assert.NoError(t, err)
 	assert.Contains(t, cm.Data, "_metadata")
-	assert.Contains(t, cm.Data, "example__apps__v1__Deployment__example__example-app")
+	assert.Contains(t, cm.Data, "example__apps__Deployment__example__example-app")
 }
 
 func TestConfigMapStateStore_Save_Update(t *testing.T) {
@@ -112,8 +113,8 @@ func TestConfigMapStateStore_Save_Update(t *testing.T) {
 			LastSyncedAt:  "2026-04-03T15:00:00Z",
 		},
 		Entries: map[string]state.StateEntry{
-			"prometheus/apps/v1/Deployment/monitoring/prometheus":   {ContentHash: "newHash"},
-			"prometheus//v1/ConfigMap/monitoring/prometheus-config": {ContentHash: "hash2"},
+			"prometheus/apps/Deployment/monitoring/prometheus":   {ContentHash: "newHash"},
+			"prometheus//ConfigMap/monitoring/prometheus-config": {ContentHash: "hash2"},
 		},
 	}
 
@@ -127,7 +128,9 @@ func TestConfigMapStateStore_Save_Update(t *testing.T) {
 		Name:      "tazuna-state-prometheus",
 	}, cm)
 	assert.NoError(t, err)
-	assert.Contains(t, cm.Data, "prometheus____v1__ConfigMap__monitoring__prometheus-config")
+	assert.Contains(t, cm.Data, "prometheus____ConfigMap__monitoring__prometheus-config")
+	assert.NotContains(t, cm.Data, "prometheus__apps__v1__Deployment__monitoring__prometheus", "legacy key must be replaced")
+	assert.Contains(t, cm.Data["_metadata"], `"schemaVersion":2`)
 	assert.Contains(t, cm.Data["_metadata"], "new123")
 }
 
@@ -155,9 +158,9 @@ func TestConfigMapStateStore_SaveAndGet_RoundTrip(t *testing.T) {
 			LastSyncedAt:  "2026-04-03T10:00:00Z",
 		},
 		Entries: map[string]state.StateEntry{
-			"myapp/apps/v1/Deployment/default/nginx":                     {ContentHash: "hash1"},
-			"myapp//v1/Service/default/nginx-svc":                        {ContentHash: "hash2"},
-			"myapp/rbac.authorization.k8s.io/v1/ClusterRole/myapp-admin": {ContentHash: "hash3"},
+			"myapp/apps/Deployment/default/nginx":                     {ContentHash: "hash1"},
+			"myapp//Service/default/nginx-svc":                        {ContentHash: "hash2"},
+			"myapp/rbac.authorization.k8s.io/ClusterRole/myapp-admin": {ContentHash: "hash3"},
 		},
 	}
 
@@ -166,6 +169,8 @@ func TestConfigMapStateStore_SaveAndGet_RoundTrip(t *testing.T) {
 
 	loaded, err := store.Get(context.Background(), "myapp")
 	assert.NoError(t, err)
-	assert.Equal(t, original.Metadata, loaded.Metadata)
+	wantMeta := original.Metadata
+	wantMeta.SchemaVersion = state.CurrentSchemaVersion
+	assert.Equal(t, wantMeta, loaded.Metadata)
 	assert.Equal(t, original.Entries, loaded.Entries)
 }
