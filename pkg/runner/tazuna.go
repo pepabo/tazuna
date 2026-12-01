@@ -62,6 +62,11 @@ type TazunaRunner struct {
 	// 設定する。テストや state_drift/status など render を行わない経路では nil で
 	// 構わない。
 	restConfig *rest.Config
+	// allowCapabilitiesFallback は restConfig があるのに discovery に失敗した場合でも
+	// helm SDK の DefaultCapabilities で render を続けるかどうか。デフォルト (false)
+	// ではエラーにする。cluster を変更しない build でのみ WithCapabilitiesFallback で
+	// 有効にする。
+	allowCapabilitiesFallback bool
 	// colorMode は plan 出力への ANSI カラー付与モード。未設定 (空文字列) は auto 相当。
 	colorMode ColorMode
 	// tfstateResolver は spec.tfstates[] の名前付き tfstate ソースを解決する。
@@ -110,6 +115,7 @@ func setupManagers(
 	providersBaseDir string,
 	environment string,
 	restConfig *rest.Config,
+	allowCapabilitiesFallback bool,
 	tfstates *tfstate.Resolver,
 ) (map[string]manager.Manager, error) {
 	registry, err := buildProviderRegistry(opClient, providers, providersBaseDir, tfstates)
@@ -121,7 +127,7 @@ func setupManagers(
 	m[string(v1.ManifestTypeGenesisSecret)] = manager.NewGenesisSecret(k8sClient, registry)
 	kustomizeManager := manager.NewKustomize(k8sClient)
 	m[string(v1.ManifestTypeKustomize)] = kustomizeManager
-	helmfileManager := manager.NewHelmfile(k8sClient, opClient).WithEnvironment(environment).WithRESTConfig(restConfig).WithTFStateResolver(tfstates)
+	helmfileManager := manager.NewHelmfile(k8sClient, opClient).WithEnvironment(environment).WithRESTConfig(restConfig).WithCapabilitiesFallback(allowCapabilitiesFallback).WithTFStateResolver(tfstates)
 	m[string(v1.ManifestTypeHelmfile)] = helmfileManager
 	// ORAS managerはartifact pull後にhelmfile/kustomize managerへ委譲する
 	m[string(v1.ManifestTypeORAS)] = newORASManager(helmfileManager, kustomizeManager, orasOpts)
@@ -258,6 +264,16 @@ func WithEnvironment(environment string) RunnerOption {
 func WithRESTConfig(cfg *rest.Config) RunnerOption {
 	return func(r *TazunaRunner) {
 		r.restConfig = cfg
+	}
+}
+
+// WithCapabilitiesFallback は helmfile manager が cluster からの discovery に失敗した
+// 場合に、エラーにせず helm SDK の DefaultCapabilities で render を続けるようにします。
+// 一時的な API 障害で普段と異なるマニフェストが適用されるのを防ぐため、plan/apply/
+// destroy/state diff では使わず、cluster を変更しない build でのみ指定します。
+func WithCapabilitiesFallback() RunnerOption {
+	return func(r *TazunaRunner) {
+		r.allowCapabilitiesFallback = true
 	}
 }
 

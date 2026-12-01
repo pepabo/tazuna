@@ -20,6 +20,13 @@ import (
 // API server を立てる。core v1 に加えて CRD 相当の example.com/v1 を公開する。
 func newFakeDiscoveryServer(t *testing.T) *httptest.Server {
 	t.Helper()
+	return newFakeDiscoveryServerWithFailures(t, nil)
+}
+
+// newFakeDiscoveryServerWithFailures は newFakeDiscoveryServer と同じエンドポイントを
+// 公開しつつ、failures に指定したパスだけ指定のステータスコードで失敗させる。
+func newFakeDiscoveryServerWithFailures(t *testing.T, failures map[string]int) *httptest.Server {
+	t.Helper()
 	responses := map[string]any{
 		"/version": map[string]any{
 			"major":      "1",
@@ -56,6 +63,10 @@ func newFakeDiscoveryServer(t *testing.T) *httptest.Server {
 		},
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if code, ok := failures[r.URL.Path]; ok {
+			http.Error(w, "injected failure", code)
+			return
+		}
 		body, ok := responses[r.URL.Path]
 		if !ok {
 			http.NotFound(w, r)
@@ -114,5 +125,55 @@ func TestHelmfile_Build_ClusterCapabilities(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Contains(t, out, `kube-version: "v1.29.0"`)
 		assert.Contains(t, out, `has-example-api: "false"`)
+	})
+}
+
+// TestHelmfile_Build_DiscoveryFailure は restConfig が設定されているのに discovery に
+// 失敗した場合、黙って helm の DefaultCapabilities にフォールバックせずエラーにする
+// ことを確認する。一時的な API 障害時に普段と異なるマニフェストが apply / plan に
+// 使われるのを防ぐための回帰テスト。
+func TestHelmfile_Build_DiscoveryFailure(t *testing.T) {
+	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
+	manifest := v1.Manifest{
+		Path:     "testdata/helmfile-capabilities/helmfile.yaml",
+		Helmfile: &v1.ManifestHelmfile{},
+	}
+
+	t.Run("server version failure is an error by default", func(t *testing.T) {
+		srv := newFakeDiscoveryServerWithFailures(t, map[string]int{"/version": http.StatusInternalServerError})
+		m := manager.NewHelmfile(fake.NewFakeClient(), nil).WithRESTConfig(&rest.Config{Host: srv.URL})
+
+		_, err := m.Build(context.Background(), logger, manifest)
+		assert.ErrorContains(t, err, "failed to discover cluster capabilities")
+	})
+
+	t.Run("api group list failure is an error by default", func(t *testing.T) {
+		srv := newFakeDiscoveryServerWithFailures(t, map[string]int{"/apis": http.StatusInternalServerError})
+		m := manager.NewHelmfile(fake.NewFakeClient(), nil).WithRESTConfig(&rest.Config{Host: srv.URL})
+
+		_, err := m.Build(context.Background(), logger, manifest)
+		assert.ErrorContains(t, err, "failed to discover cluster capabilities")
+	})
+
+	t.Run("fallback allowed renders with DefaultCapabilities", func(t *testing.T) {
+		srv := newFakeDiscoveryServerWithFailures(t, map[string]int{"/version": http.StatusInternalServerError})
+		m := manager.NewHelmfile(fake.NewFakeClient(), nil).
+			WithRESTConfig(&rest.Config{Host: srv.URL}).
+			WithCapabilitiesFallback(true)
+
+		out, err := m.Build(context.Background(), logger, manifest)
+		assert.NoError(t, err)
+		assert.Contains(t, out, `has-example-api: "false"`)
+	})
+
+	t.Run("partial group discovery failure uses the discovered subset", func(t *testing.T) {
+		srv := newFakeDiscoveryServerWithFailures(t, map[string]int{"/apis/example.com/v1": http.StatusServiceUnavailable})
+		m := manager.NewHelmfile(fake.NewFakeClient(), nil).WithRESTConfig(&rest.Config{Host: srv.URL})
+
+		out, err := m.Build(context.Background(), logger, manifest)
+		assert.NoError(t, err)
+		assert.Contains(t, out, `kube-version: "v1.30.0"`)
+		// GroupVersion 自体は /apis から取れているので APIVersions に含まれる。
+		assert.Contains(t, out, `has-example-api: "true"`)
 	})
 }
