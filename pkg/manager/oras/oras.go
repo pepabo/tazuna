@@ -218,6 +218,8 @@ func buildDelegateManifest(m v1.Manifest, localPath string) (v1.Manifest, error)
 		Tags:        m.Tags,
 		Path:        fullPath,
 		Tests:       m.Tests,
+		// 委譲先が artifact 外のファイルを読まないよう root を伝える。
+		ArtifactRoot: absLocal,
 	}
 	switch spec.Delegate.Type {
 	case v1.ORASDelegateTypeHelmfile:

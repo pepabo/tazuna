@@ -115,6 +115,9 @@ func TestORAS_Apply_DelegatesToHelmfile(t *testing.T) {
 	if got.Name != "test" {
 		t.Errorf("delegated.Name = %q, want test", got.Name)
 	}
+	if got.ArtifactRoot != tmp {
+		t.Errorf("delegated.ArtifactRoot = %q, want %q", got.ArtifactRoot, tmp)
+	}
 }
 
 func TestORAS_Apply_DelegatesToKustomizeWithTargetSubpath(t *testing.T) {
@@ -149,6 +152,10 @@ func TestORAS_Apply_DelegatesToKustomizeWithTargetSubpath(t *testing.T) {
 	}
 	if km.lastManifest.Kustomize != kustSpec {
 		t.Errorf("delegated.Kustomize pointer not propagated")
+	}
+	// target を指定しても、閉じ込め先は target ではなく artifact root 全体。
+	if km.lastManifest.ArtifactRoot != tmp {
+		t.Errorf("delegated.ArtifactRoot = %q, want %q", km.lastManifest.ArtifactRoot, tmp)
 	}
 }
 

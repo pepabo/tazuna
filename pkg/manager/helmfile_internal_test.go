@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -218,7 +219,7 @@ thanosEnabled: {{ $thanosEnabled }}
 	}
 
 	vars := map[string]any{"env": "staging"}
-	got, err := loadValueFile(dir, "values.yaml.gotmpl", vars, "default")
+	got, err := loadValueFile("", dir, "values.yaml.gotmpl", vars, "default")
 	if err != nil {
 		t.Fatalf("loadValueFile: %v", err)
 	}
@@ -246,7 +247,7 @@ func TestLoadValueFile_PlainYamlNotRendered(t *testing.T) {
 		t.Fatalf("write fixture: %v", err)
 	}
 
-	got, err := loadValueFile(dir, "values.yaml", map[string]any{"env": "staging"}, "default")
+	got, err := loadValueFile("", dir, "values.yaml", map[string]any{"env": "staging"}, "default")
 	if err != nil {
 		t.Fatalf("loadValueFile: %v", err)
 	}
@@ -257,5 +258,79 @@ func TestLoadValueFile_PlainYamlNotRendered(t *testing.T) {
 	}
 	if image["tag"] != "{{ .Chart.AppVersion }}" {
 		t.Fatalf("plain yaml was templated: got tag=%v", image["tag"])
+	}
+}
+
+// TestResolveArtifactPath は ORAS 経由の helmfile で、artifact 由来のパスが
+// artifact root 配下に閉じ込められることを確認する (S-3)。
+func TestResolveArtifactPath(t *testing.T) {
+	tmp := t.TempDir()
+	root := filepath.Join(tmp, "artifact")
+	baseDir := filepath.Join(root, "app")
+	mustMkdir := func(p string) {
+		t.Helper()
+		if err := os.MkdirAll(p, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mustWrite := func(p string) {
+		t.Helper()
+		if err := os.WriteFile(p, []byte("k: v\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mustSymlink := func(target, link string) {
+		t.Helper()
+		if err := os.Symlink(target, link); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mustMkdir(baseDir)
+	mustWrite(filepath.Join(baseDir, "values.yaml"))
+	mustWrite(filepath.Join(root, "shared.yaml"))
+	mustWrite(filepath.Join(tmp, "secret.yaml"))
+	// root 内を指す symlink と、root 外を指す symlink (キャッシュ改竄の想定)。
+	mustSymlink(filepath.Join(root, "shared.yaml"), filepath.Join(baseDir, "inside-link.yaml"))
+	mustSymlink(filepath.Join(tmp, "secret.yaml"), filepath.Join(baseDir, "outside-link.yaml"))
+	mustSymlink(tmp, filepath.Join(baseDir, "outside-dir"))
+
+	tests := []struct {
+		name    string
+		root    string
+		path    string
+		want    string
+		wantErr string
+	}{
+		{name: "no root: relative is joined", root: "", path: "values.yaml", want: filepath.Join(baseDir, "values.yaml")},
+		{name: "no root: parent traversal is allowed", root: "", path: "../../secret.yaml", want: filepath.Join(tmp, "secret.yaml")},
+		{name: "no root: absolute is kept", root: "", path: "/etc/hosts", want: "/etc/hosts"},
+		{name: "root: relative inside", root: root, path: "values.yaml", want: filepath.Join(baseDir, "values.yaml")},
+		{name: "root: parent within root", root: root, path: "../shared.yaml", want: filepath.Join(root, "shared.yaml")},
+		{name: "root: symlink inside root", root: root, path: "inside-link.yaml", want: filepath.Join(baseDir, "inside-link.yaml")},
+		{name: "root: parent traversal escapes", root: root, path: "../../secret.yaml", wantErr: "escapes artifact root"},
+		{name: "root: absolute path rejected", root: root, path: filepath.Join(tmp, "secret.yaml"), wantErr: "is absolute"},
+		{name: "root: symlink to outside file", root: root, path: "outside-link.yaml", wantErr: "escapes artifact root"},
+		{name: "root: path through symlinked dir to outside", root: root, path: "outside-dir/secret.yaml", wantErr: "escapes artifact root"},
+		{name: "root: nonexistent path", root: root, path: "missing.yaml", wantErr: "failed to resolve path"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := resolveArtifactPath(tt.root, baseDir, tt.path)
+			if tt.wantErr != "" {
+				if err == nil {
+					t.Fatalf("resolveArtifactPath() = %q, want error containing %q", got, tt.wantErr)
+				}
+				if !strings.Contains(err.Error(), tt.wantErr) {
+					t.Fatalf("resolveArtifactPath() error = %v, want containing %q", err, tt.wantErr)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("resolveArtifactPath() unexpected error: %v", err)
+			}
+			if got != tt.want {
+				t.Errorf("resolveArtifactPath() = %q, want %q", got, tt.want)
+			}
+		})
 	}
 }

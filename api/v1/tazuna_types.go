@@ -108,6 +108,12 @@ type Manifest struct {
 	DependsOn []string `json:"dependsOn,omitempty"`
 	// Testsはマニフェストapply後に行われる各種テストを記載します
 	Tests []TestPluginSpec `json:"tests"`
+
+	// ArtifactRoot は ORAS manager が委譲時に設定する、展開済み artifact の root の
+	// 絶対パスです。空でなければ委譲先は artifact 由来のパス (helmfile release の
+	// values ファイルやローカル chart) をこの配下に制限します。
+	// 実行時専用のフィールドであり、tazuna.yaml からは設定できません。
+	ArtifactRoot string `json:"-"`
 }
 
 type ManifestType string
