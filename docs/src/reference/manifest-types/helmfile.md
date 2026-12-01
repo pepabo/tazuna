@@ -159,7 +159,7 @@ helmfile でレンダリングした結果を [`type: kustomize`](./kustomize.md
 | 操作      | 内部処理 |
 |-----------|----------|
 | `Build`   | helm の in-memory render の結果 YAML を返す。 |
-| `Apply`   | render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-Side Apply。`wait` が `true` なら Ready 待ち。 |
+| `Apply`   | render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-Side Apply。Job / Pod は内容に変更があるときだけ Delete → Create（[Job / Pod の再作成判定](../state.md#job--pod-の再作成判定)）。`wait` が `true` なら Ready 待ち。 |
 | `Destroy` | render 結果を unstructured 化し、`defaultNamespace` を補完して順に削除。`wait` は適用されません。 |
 
 `Apply` / `Destroy` / `Build` のいずれも render の段階で `vars` を解決します。

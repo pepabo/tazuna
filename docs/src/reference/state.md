@@ -137,6 +137,7 @@ Tazuna は **server-side で付与される field** と **`status`** を除い�
 | `metadata.managedFields`      | server-side apply の追跡情報 |
 | `metadata.selfLink`           | クラスタ採番 |
 | `status`                      | コントローラが書く動的フィールド |
+| `metadata.annotations."tazuna.pepabo.com/applied-content-hash"` | Tazuna が Job / Pod に付与する再作成判定用の値（[Job / Pod の再作成判定](#job--pod-の再作成判定) 参照） |
 
 計算手順:
 
@@ -147,6 +148,25 @@ Tazuna は **server-side で付与される field** と **`status`** を除い�
 
 `status` を含めると Pod の再起動などで毎回ハッシュが変わってしまうので、
 **「`tazuna.yaml` から見て同じ状態か」** を判定できる粒度に絞っています。
+
+### Job / Pod の再作成判定
+
+Job と Pod は spec の大半が immutable で Server-Side Apply では更新できないため、
+Tazuna は Delete → Create で適用します。ただし作り直すのは **内容に変更があるときだけ** です。
+
+1. desired の ContentHash を計算し、`tazuna.pepabo.com/applied-content-hash`
+   アノテーションとして付与したうえで作成する。
+2. 次回の apply では、ライブのアノテーションと desired の ContentHash を比較する。
+   一致すれば何もしない（Job は再実行されない）。
+3. 一致しない、またはアノテーションが無い場合は `propagationPolicy: Background` で削除し、
+   削除完了を待ってから作成し直す。旧 Job の Pod もガベージコレクションで消えます。
+
+この判定は `--sync` の有無や Manifest の種類（helmfile / kustomize）を問わず行われます。
+アノテーションは ContentHash の計算対象から外しているので、`state diff` / `state drift` /
+`plan` の差分には現れません。
+
+> アノテーションを付与しない旧バージョンの Tazuna で作成した Job / Pod は、
+> アップグレード後の初回 apply で 1 回だけ再作成されます。
 
 ## Diff type
 
