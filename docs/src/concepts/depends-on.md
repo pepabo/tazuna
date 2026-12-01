@@ -85,6 +85,10 @@ DAG モードでは Kahn のアルゴリズムでトポロジカルソートし�
 
 いずれかに違反していると、クラスタには一切触れずにエラー終了します。
 
+また `tazuna apply --tags` では、選ばれた Manifest の `dependsOn` に **タグで除外された
+Manifest** が含まれているとエラー終了します。依存先が未完了のまま依存元だけが
+apply されるのを防ぐためです。依存先のタグも `--tags` に含めてください。
+
 ## なぜ `parallel` ではなく `dependsOn` なのか
 
 以前の Tazuna には `type: parallel` という Manifest type がありました。

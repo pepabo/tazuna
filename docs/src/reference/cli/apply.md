@@ -16,6 +16,8 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 2. `spec.context_matches` が設定されていれば、current-context と照合する。
    合致しなければ即終了する。
 3. `--tags` でフィルタする。
+   選ばれた Manifest の `dependsOn` にタグで除外された Manifest が含まれていれば、
+   クラスタに触れずにエラー終了する（依存先のタグも `--tags` に含める）。
 4. `manifests[]` を **`dependsOn` から導出した層** に分割する。
    `dependsOn` が 1 つも使われていなければ層数 = manifest 数となり、
    従来の宣言順・順次実行と完全に同じ挙動になる。

@@ -233,3 +233,85 @@ func TestApply_DependsOn_LayerFailureStopsNextLayer(t *testing.T) {
 	assert.True(t, bApplied.Load(), "layer 1 (b) must have been attempted")
 	assert.False(t, cApplied.Load(), "layer 2 (c) must NOT be applied after layer 1 failure")
 }
+
+// TestApply_DependsOn_TagExcludedDependencyFails は --tags で依存先が除外され
+// 依存元だけが選ばれた場合に、どの manifest も適用せずエラーになることを縛る。
+func TestApply_DependsOn_TagExcludedDependencyFails(t *testing.T) {
+	t.Parallel()
+
+	var mu sync.Mutex
+	var applied []string
+	recorder := &fakeDAGManager{
+		onApply: func(name string) error {
+			mu.Lock()
+			defer mu.Unlock()
+			applied = append(applied, name)
+			return nil
+		},
+	}
+	managers := map[string]manager.Manager{
+		string(v1.ManifestTypeKustomize): recorder,
+	}
+
+	c := fake.NewClientBuilder().Build()
+	r := NewTazunaRunner(discardLoggerForDAG(), c, nil,
+		WithManagersOverride(managers), WithTags([]string{"app"}))
+
+	tazuna := v1.Tazuna{
+		Spec: v1.TazunaSpec{
+			Manifests: []v1.Manifest{
+				{Name: "other", Type: v1.ManifestTypeKustomize, Tags: []string{"app"}},
+				{Name: "a", Type: v1.ManifestTypeKustomize, Tags: []string{"infra"}},
+				{Name: "b", Type: v1.ManifestTypeKustomize, Tags: []string{"app"}, DependsOn: []string{"a"}},
+			},
+		},
+	}
+
+	err := r.ApplyToCluster(context.Background(), tazuna)
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), `"b" depends on "a"`)
+
+	mu.Lock()
+	defer mu.Unlock()
+	assert.Empty(t, applied, "no manifest must be applied when a dependency is excluded by tags")
+}
+
+// TestApply_DependsOn_TagIncludesDependency は依存先のタグも --tags に含めれば
+// 従来どおり依存順に適用されることを縛る。
+func TestApply_DependsOn_TagIncludesDependency(t *testing.T) {
+	t.Parallel()
+
+	var mu sync.Mutex
+	var applied []string
+	recorder := &fakeDAGManager{
+		onApply: func(name string) error {
+			mu.Lock()
+			defer mu.Unlock()
+			applied = append(applied, name)
+			return nil
+		},
+	}
+	managers := map[string]manager.Manager{
+		string(v1.ManifestTypeKustomize): recorder,
+	}
+
+	c := fake.NewClientBuilder().Build()
+	r := NewTazunaRunner(discardLoggerForDAG(), c, nil,
+		WithManagersOverride(managers), WithTags([]string{"app", "infra"}))
+
+	tazuna := v1.Tazuna{
+		Spec: v1.TazunaSpec{
+			Manifests: []v1.Manifest{
+				{Name: "b", Type: v1.ManifestTypeKustomize, Tags: []string{"app"}, DependsOn: []string{"a"}},
+				{Name: "a", Type: v1.ManifestTypeKustomize, Tags: []string{"infra"}},
+				{Name: "skipped", Type: v1.ManifestTypeKustomize, Tags: []string{"batch"}},
+			},
+		},
+	}
+
+	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
+
+	mu.Lock()
+	defer mu.Unlock()
+	assert.Equal(t, []string{"a", "b"}, applied)
+}
