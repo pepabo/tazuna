@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-01T15:29:14+09:00\n"
+"POT-Creation-Date: 2026-12-01T15:27:21+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -15757,10 +15757,34 @@ msgstr ""
 "into `en.po`."
 
 #: src/contributing/documentation.md:81
+msgid "$(mktemp -d)"
+msgstr "$(mktemp -d)"
+
+#: src/contributing/documentation.md:82
 msgid "messages.pot"
 msgstr "messages.pot"
 
-#: src/contributing/documentation.md:86
+#: src/contributing/documentation.md:82 src/contributing/documentation.md:84
+msgid "\"$POT_DIR\""
+msgstr "\"$POT_DIR\""
+
+#: src/contributing/documentation.md:83
+msgid "\"$POT_DIR/xgettext/messages.pot\""
+msgstr "\"$POT_DIR/xgettext/messages.pot\""
+
+#: src/contributing/documentation.md:87
+msgid ""
+"HTML と xgettext の 2 つの renderer が有効なため、mdbook は renderer ごとの "
+"サブディレクトリに出力し、テンプレートは `$POT_DIR/xgettext/messages.pot` に "
+"できます。一時ディレクトリにビルドするのは、生成される HTML を `po/` に残さな"
+"い ためです。"
+msgstr ""
+"With both the HTML and xgettext renderers enabled, mdbook writes each "
+"renderer's output to its own subdirectory, so the template ends up at "
+"`$POT_DIR/xgettext/messages.pot`. Building into a temporary directory keeps "
+"the generated HTML out of `po/`."
+
+#: src/contributing/documentation.md:92
 msgid ""
 "このあと `po/en.po` を開いて、追加された `msgid` に対応する `msgstr` を埋めま"
 "す。 ソース側（日本語）と英語訳の対応が崩れているとサイト上で空白や欠落が見え"
@@ -15771,15 +15795,15 @@ msgstr ""
 "blanks or missing items appear on the site, so the basic flow is to update "
 "`en.po` in the same PR as the source change."
 
-#: src/contributing/documentation.md:90
+#: src/contributing/documentation.md:96
 msgid "デプロイ"
 msgstr "Deployment"
 
-#: src/contributing/documentation.md:92
+#: src/contributing/documentation.md:98
 msgid "`.github/workflows/docs.yaml` が公開を担当します。"
 msgstr "`.github/workflows/docs.yaml` handles publishing."
 
-#: src/contributing/documentation.md:94
+#: src/contributing/documentation.md:100
 msgid ""
 "`main` への push: サイトをビルドし、GitHub Pages へ公開する （`actions/"
 "upload-pages-artifact` + `actions/deploy-pages`）"
@@ -15787,7 +15811,7 @@ msgstr ""
 "Push to `main`: build the site and publish to GitHub Pages (`actions/upload-"
 "pages-artifact` + `actions/deploy-pages`)."
 
-#: src/contributing/documentation.md:96
+#: src/contributing/documentation.md:102
 msgid ""
 "PR: ビルドのみ。生成物は `github-pages` という名前で workflow run の "
 "artifact として ダウンロードできます。ローカルで展開して目で見るのが推奨レ"
@@ -15797,7 +15821,7 @@ msgstr ""
 "named `github-pages`. The recommended review process is to extract it "
 "locally and look at it."
 
-#: src/contributing/documentation.md:99
+#: src/contributing/documentation.md:105
 msgid ""
 "GitHub Pages は 1 サイトにつき 1 デプロイメントしか持てないため、PR ごとの "
 "live プレビュー URL は意図的に提供していません。"
@@ -15805,11 +15829,11 @@ msgstr ""
 "Since GitHub Pages allows only one deployment per site, per-PR live preview "
 "URLs are intentionally not provided."
 
-#: src/contributing/documentation.md:102
+#: src/contributing/documentation.md:108
 msgid "サードパーティ資産"
 msgstr "Third-party Assets"
 
-#: src/contributing/documentation.md:104
+#: src/contributing/documentation.md:110
 msgid ""
 "サイトは Google Fonts の [M PLUS U](https://fonts.google.com/specimen/"
 "M+PLUS+U) を ランタイムでロードしています。フォント / アイコン / 画像など新し"
@@ -15821,17 +15845,17 @@ msgstr ""
 "icons / images, add license and attribution to [`docs/THIRDPARTY.md`]"
 "(https://github.com/pepabo/tazuna/blob/main/docs/THIRDPARTY.md)."
 
-#: src/contributing/documentation.md:109
+#: src/contributing/documentation.md:115
 msgid "ドキュメント側の規約"
 msgstr "Documentation-side Conventions"
 
-#: src/contributing/documentation.md:111
+#: src/contributing/documentation.md:117
 msgid ""
 "ここまでに書いた既存ページが従っている規約を、参考として残しておきます。"
 msgstr ""
 "The conventions that existing pages follow are noted here for reference."
 
-#: src/contributing/documentation.md:113
+#: src/contributing/documentation.md:119
 msgid ""
 "**トーンの使い分け**: 概念は散文中心（[concepts/](../concepts/index.md)）、ガ"
 "イドは「目的→前提→手順」、 リファレンスはフィールド表とコード断片中心。"
@@ -15840,7 +15864,7 @@ msgstr ""
 "index.md)), guides are \"purpose → prerequisites → procedure,\" reference is "
 "field tables and code fragments."
 
-#: src/contributing/documentation.md:116
+#: src/contributing/documentation.md:122
 msgid ""
 "**アンカーリンク**: glossary や他リファレンスへの導線は `#anchor` まで含めて"
 "貼る。 例: `[Manifest type](../concepts/glossary.md#manifest-type)`。"
@@ -15848,7 +15872,7 @@ msgstr ""
 "**Anchor links**: links into glossary or other references include the "
 "`#anchor`. Example: `[Manifest type](../concepts/glossary.md#manifest-type)`."
 
-#: src/contributing/documentation.md:119
+#: src/contributing/documentation.md:125
 msgid ""
 "**コードと識別子**: `tazuna.yaml` のフィールド名、CLI フラグ、Go の型名はバッ"
 "ククォートで囲む。"
@@ -15856,7 +15880,7 @@ msgstr ""
 "**Code and identifiers**: `tazuna.yaml` field names, CLI flags, and Go type "
 "names are wrapped in backticks."
 
-#: src/contributing/documentation.md:121
+#: src/contributing/documentation.md:127
 msgid ""
 "**言語ポリシー**: ソースは日本語で書く。コード中のコメントは日本語で書いてよ"
 "いが、 ログ・エラーメッセージ・CLI 出力は英語に統一する（プロジェクト全体の方"

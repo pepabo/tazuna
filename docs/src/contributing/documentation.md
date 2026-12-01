@@ -78,10 +78,16 @@ cp static/index.html book/index.html
 
 ```bash
 cd docs
-MDBOOK_OUTPUT__XGETTEXT__POT_FILE=messages.pot \
-  mdbook build -d po --no-create-missing
-msgmerge --update po/en.po po/messages.pot
+POT_DIR=$(mktemp -d)
+MDBOOK_OUTPUT__XGETTEXT__POT_FILE=messages.pot mdbook build -d "$POT_DIR"
+msgmerge --update --backup=none po/en.po "$POT_DIR/xgettext/messages.pot"
+rm -rf "$POT_DIR"
 ```
+
+HTML と xgettext の 2 つの renderer が有効なため、mdbook は renderer ごとの
+サブディレクトリに出力し、テンプレートは `$POT_DIR/xgettext/messages.pot` に
+できます。一時ディレクトリにビルドするのは、生成される HTML を `po/` に残さない
+ためです。
 
 このあと `po/en.po` を開いて、追加された `msgid` に対応する `msgstr` を埋めます。
 ソース側（日本語）と英語訳の対応が崩れているとサイト上で空白や欠落が見えるので、

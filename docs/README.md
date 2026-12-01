@@ -65,10 +65,16 @@ After editing files under `src/`, refresh the PO template and merge:
 
 ```sh
 cd docs
-MDBOOK_OUTPUT__XGETTEXT__POT_FILE=messages.pot \
-  mdbook build -d po --no-create-missing
-msgmerge --update po/en.po po/messages.pot
+POT_DIR=$(mktemp -d)
+MDBOOK_OUTPUT__XGETTEXT__POT_FILE=messages.pot mdbook build -d "$POT_DIR"
+msgmerge --update --backup=none po/en.po "$POT_DIR/xgettext/messages.pot"
+rm -rf "$POT_DIR"
 ```
+
+With both the HTML and xgettext renderers enabled, mdbook writes each
+renderer's output to its own subdirectory, so the template ends up at
+`$POT_DIR/xgettext/messages.pot`. Building into a temporary directory keeps
+the generated HTML out of `po/`.
 
 Then open `po/en.po` and translate the new `msgid` entries.
 
