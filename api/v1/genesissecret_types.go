@@ -1,7 +1,16 @@
 package v1
 
+import metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+
+// GenesisSecret は genesissecret manifest が指す YAML のルートです。
+// strict にパースするため、ここに無いフィールドを書くとエラーになります。
 type GenesisSecret struct {
-	Spec GenesisSecretSpec `json:"spec"`
+	// APIVersion / Kind / Metadata は Kubernetes manifest と同形式で書けるように
+	// 受け付けるだけのフィールドで、Tazuna の処理では参照しません。
+	APIVersion string             `json:"apiVersion,omitempty"`
+	Kind       string             `json:"kind,omitempty"`
+	Metadata   *metav1.ObjectMeta `json:"metadata,omitempty"`
+	Spec       GenesisSecretSpec  `json:"spec"`
 }
 
 type GenesisSecretSpec struct {
@@ -37,7 +46,6 @@ type GenesisSecretOutput struct {
 type GenesisSecretOutputStdout struct{}
 
 type GenesisSecretOutputKubernetesSecret struct {
-	Context     string            `json:"context"`
 	Namespace   string            `json:"namespace"`
 	Name        string            `json:"name"`
 	Labels      map[string]string `json:"labels"`

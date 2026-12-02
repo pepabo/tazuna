@@ -28,7 +28,6 @@ func TestGenesisSecret_RoundTrip(t *testing.T) {
 			Outputs: []GenesisSecretOutput{
 				{
 					KubernetesSecret: &GenesisSecretOutputKubernetesSecret{
-						Context:     "kind-tazuna",
 						Namespace:   "default",
 						Name:        "app-secret",
 						Labels:      map[string]string{"app": "myapp"},

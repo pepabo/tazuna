@@ -11,10 +11,12 @@ import (
 	"strings"
 	"testing"
 
+	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/op"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+	"sigs.k8s.io/yaml"
 )
 
 // TestSecretToGenesisSecret_DryRun は options 構造体経由の呼び出しで
@@ -295,4 +297,57 @@ func TestItemCreateCommandsFromItems(t *testing.T) {
 			t.Errorf("cmds[1] missing title: %s", args1)
 		}
 	})
+}
+
+// TestSecretToGenesisSecret_OutputParsesStrictly は生成した GenesisSecret YAML が
+// strict パースに通り、削除済みの outputs[].kubernetesSecret.context を含まない
+// ことを確認する。以前は context: "" が出力され、strict パースでエラーになっていた。
+func TestSecretToGenesisSecret_OutputParsesStrictly(t *testing.T) {
+	t.Parallel()
+
+	secret := corev1.Secret{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      "app-secret",
+			Namespace: "default",
+			Labels:    map[string]string{"team": "platform"},
+		},
+		Data: map[string][]byte{"password": []byte("s3cret")},
+	}
+	k8sClient := fake.NewClientBuilder().WithObjects(&secret).Build()
+
+	// vault に同名 item が既に存在する状態にして op CLI の実行を回避する
+	opClient := op.NewFakeClient()
+	opClient.Vaults["my-vault"] = []op.Item{
+		{ID: "app-secret", Title: "app-secret"},
+	}
+
+	r := NewTazunaRunner(slog.New(slog.NewTextHandler(io.Discard, nil)), k8sClient, opClient)
+
+	dumpDir := t.TempDir()
+	err := r.SecretToGenesisSecret(context.Background(), SecretToGenesisSecretOptions{
+		LabelSelector: "team=platform",
+		Vault:         "my-vault",
+		Namespace:     "default",
+		DumpDir:       dumpDir,
+		Note:          "test",
+		OpHost:        "example.1password.com",
+	}, io.Discard)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	data, err := os.ReadFile(filepath.Join(dumpDir, "app-secret.yaml"))
+	if err != nil {
+		t.Fatalf("read generated file: %v", err)
+	}
+	if strings.Contains(string(data), "context") {
+		t.Errorf("generated GenesisSecret must not contain context:\n%s", data)
+	}
+	gs := v1.GenesisSecret{}
+	if err := yaml.UnmarshalStrict(data, &gs); err != nil {
+		t.Fatalf("generated GenesisSecret does not parse strictly: %v\n%s", err, data)
+	}
+	if got := gs.Spec.Outputs[0].KubernetesSecret.Name; got != "app-secret" {
+		t.Errorf("outputs[0].kubernetesSecret.name = %q, want app-secret", got)
+	}
 }

@@ -121,13 +121,8 @@ func (g *GenesisSecret) Apply(ctx context.Context, logger *slog.Logger, m v1.Man
 		span.End()
 	}()
 
-	data, err := os.ReadFile(m.Path)
+	genesisSecret, err := loadGenesisSecret(m.Path)
 	if err != nil {
-		return nil, errors.WithStack(err)
-	}
-
-	genesisSecret := v1.GenesisSecret{}
-	if err := yaml.Unmarshal(data, &genesisSecret); err != nil {
 		return nil, errors.WithStack(err)
 	}
 
@@ -174,6 +169,11 @@ func (g *GenesisSecret) Apply(ctx context.Context, logger *slog.Logger, m v1.Man
 
 			_, err := controllerutil.CreateOrUpdate(ctx, g.client, &secret, func() error {
 				applySecretFields(&secret, o, items)
+				// StringData は既存の data にマージされるだけなので、GenesisSecret から
+				// 消したキーが Secret に残り続ける。data を丸ごと置き換えて、
+				// Secret の内容を GenesisSecret の宣言と一致させる。
+				secret.Data = secretDataFromItems(items)
+				secret.StringData = nil
 				return nil
 			})
 			if err != nil {
@@ -193,6 +193,9 @@ func (g *GenesisSecret) Apply(ctx context.Context, logger *slog.Logger, m v1.Man
 // applySecretFields は KubernetesSecret 出力の設定値を corev1.Secret に反映します。
 // Apply (controllerutil 経由) と Build/stateObjects (Secret 構築) で共通利用し、
 // 生成される Secret が一致することを保証します。
+// 値は StringData に入れます。Apply はこの後で Data に移し替えて既存の data を
+// 置き換えますが、Build / state hash は従来どおり StringData のままにして、
+// 保存済みの state と hash が変わらないようにしています。
 func applySecretFields(secret *corev1.Secret, o v1.GenesisSecretOutput, items map[string]string) {
 	secret.SetLabels(o.KubernetesSecret.Labels)
 	secret.SetAnnotations(o.KubernetesSecret.Annotations)
@@ -269,13 +272,8 @@ func (g *GenesisSecret) Destroy(ctx context.Context, logger *slog.Logger, m v1.M
 		span.End()
 	}()
 
-	data, err := os.ReadFile(m.Path)
+	genesisSecret, err := loadGenesisSecret(m.Path)
 	if err != nil {
-		return errors.WithStack(err)
-	}
-
-	genesisSecret := v1.GenesisSecret{}
-	if err := yaml.Unmarshal(data, &genesisSecret); err != nil {
 		return errors.WithStack(err)
 	}
 
@@ -325,13 +323,8 @@ func (g *GenesisSecret) Build(ctx context.Context, logger *slog.Logger, m v1.Man
 		span.End()
 	}()
 
-	data, err := os.ReadFile(m.Path)
+	genesisSecret, err := loadGenesisSecret(m.Path)
 	if err != nil {
-		return "", errors.WithStack(err)
-	}
-
-	genesisSecret := v1.GenesisSecret{}
-	if err := yaml.Unmarshal(data, &genesisSecret); err != nil {
 		return "", errors.WithStack(err)
 	}
 
@@ -357,6 +350,31 @@ func (g *GenesisSecret) Build(ctx context.Context, logger *slog.Logger, m v1.Man
 	// 全 kubernetesSecret outputs を render する。stdout 出力のみの場合は
 	// 空文字を返し、state save 経路でも 0 entries となり state が書き込まれない。
 	return renderKubernetesSecretOutputs(genesisSecret, items)
+}
+
+// loadGenesisSecret は path の GenesisSecret YAML を strict にパースします。
+// 未知フィールド (typo や削除済みの outputs[].kubernetesSecret.context) を
+// 黙って無視すると、効いたつもりの設定が反映されないためエラーにします。
+func loadGenesisSecret(path string) (v1.GenesisSecret, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return v1.GenesisSecret{}, errors.WithStack(err)
+	}
+
+	genesisSecret := v1.GenesisSecret{}
+	if err := yaml.UnmarshalStrict(data, &genesisSecret); err != nil {
+		return v1.GenesisSecret{}, errors.Wrapf(err, "failed to parse GenesisSecret %s", path)
+	}
+	return genesisSecret, nil
+}
+
+// secretDataFromItems は items を corev1.Secret の Data 形式に変換します。
+func secretDataFromItems(items map[string]string) map[string][]byte {
+	data := make(map[string][]byte, len(items))
+	for k, v := range items {
+		data[k] = []byte(v)
+	}
+	return data
 }
 
 func merge(m1, m2 map[string]string) map[string]string {
