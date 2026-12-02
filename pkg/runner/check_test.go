@@ -187,3 +187,29 @@ func TestCheck_WithIncludesValid(t *testing.T) {
 	}, "testdata/ok/tazuna.yaml")
 	assert.NoError(t, err)
 }
+
+// TestCheck_IncludeFileStrict は include ファイルも tazuna.yaml 本体と同じく strict に
+// パースされ、未知フィールド (typo) がエラーになることを確認します。
+func TestCheck_IncludeFileStrict(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	include := `spec:
+  manifests:
+    - name: nginx
+      type: kustomize
+      pth: ./nginx
+`
+	assert.NoError(t, os.WriteFile(filepath.Join(dir, "include.yaml"), []byte(include), 0o644))
+
+	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
+	r := runner.NewTazunaRunner(logger, nil, nil)
+	err := r.Check(context.Background(), &v1.Tazuna{
+		Spec: v1.TazunaSpec{
+			Manifests: []v1.Manifest{
+				{Name: "included", Includes: []v1.IncludeFile{{Path: "include.yaml"}}},
+			},
+		},
+	}, filepath.Join(dir, "tazuna.yaml"))
+	assert.Error(t, err)
+	assert.Contains(t, err.Error(), `unknown field "pth"`)
+}

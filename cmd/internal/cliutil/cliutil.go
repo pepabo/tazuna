@@ -91,6 +91,9 @@ func LoadTazunaYAML(ctx context.Context, path, environment string, logger *slog.
 	if err != nil {
 		return nil, nil, errors.WithStack(err)
 	}
+	// pass 1 はあえて非 strict でデコードする。新しい tazuna 向けのフィールドを含む
+	// tazuna.yaml を古い tazuna で読んだとき、unknown field ではなく
+	// minimumSupportedTazunaVersion による分かりやすいエラーを先に返すため。
 	var pre v1.Tazuna
 	if err := yaml.Unmarshal(firstPass, &pre); err != nil {
 		return nil, nil, errors.WithStack(err)
@@ -109,9 +112,10 @@ func LoadTazunaYAML(ctx context.Context, path, environment string, logger *slog.
 	if err != nil {
 		return nil, nil, errors.WithStack(err)
 	}
+	// pass 2 は strict にデコードし、未知フィールド (typo) や重複キーをエラーにする。
 	tazuna := v1.Tazuna{}
-	if err := yaml.Unmarshal(rendered, &tazuna); err != nil {
-		return nil, nil, errors.WithStack(err)
+	if err := yaml.UnmarshalStrict(rendered, &tazuna); err != nil {
+		return nil, nil, errors.Wrapf(err, "failed to parse %s", path)
 	}
 	return &tazuna, resolver, nil
 }

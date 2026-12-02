@@ -334,3 +334,63 @@ func TestResolveArtifactPath(t *testing.T) {
 		})
 	}
 }
+
+// TestRenderHelmfileTemplate_MissingKey は helmfile.yaml テンプレートで未定義の
+// vars (typo 等) を参照したとき、"<no value>" やゼロ値で描画されずにエラーになることと、
+// get / hasKey による任意値の参照は引き続き使えることを確認します。
+func TestRenderHelmfileTemplate_MissingKey(t *testing.T) {
+	vars := map[string]any{"env": "staging"}
+
+	tests := []struct {
+		name    string
+		tmpl    string
+		want    string
+		wantErr bool
+	}{
+		{name: "defined key", tmpl: `env: {{ .StateValues.env }}`, want: "env: staging"},
+		{name: "typo in StateValues", tmpl: `env: {{ .StateValues.evn }}`, wantErr: true},
+		{name: "typo in Values", tmpl: `env: {{ .Values.evn }}`, wantErr: true},
+		{name: "default on missing key", tmpl: `env: {{ .Values.evn | default "x" }}`, wantErr: true},
+		{name: "get with default", tmpl: `env: {{ get .Values "evn" | default "x" }}`, want: "env: x"},
+		{name: "hasKey", tmpl: `{{ if hasKey .Values "evn" }}yes{{ else }}no{{ end }}`, want: "no"},
+		{name: "environment name", tmpl: `{{ .Environment.Name }}`, want: "default"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := renderHelmfileTemplate("helmfile.yaml", []byte(tt.tmpl), vars, "")
+			if tt.wantErr {
+				if err == nil {
+					t.Fatalf("expected error, got %q", string(got))
+				}
+				if !strings.Contains(err.Error(), "map has no entry for key") {
+					t.Fatalf("unexpected error: %v", err)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("renderHelmfileTemplate: %v", err)
+			}
+			if string(got) != tt.want {
+				t.Fatalf("got %q, want %q", string(got), tt.want)
+			}
+		})
+	}
+}
+
+// TestLoadValueFile_GotmplMissingKey は .gotmpl の values ファイルでも未定義の vars
+// 参照がエラーになることを確認します。
+func TestLoadValueFile_GotmplMissingKey(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "values.yaml.gotmpl")
+	if err := os.WriteFile(path, []byte("env: {{ .StateValues.evn | quote }}\n"), 0o600); err != nil {
+		t.Fatalf("write fixture: %v", err)
+	}
+
+	_, err := loadValueFile("", dir, "values.yaml.gotmpl", map[string]any{"env": "staging"}, "default")
+	if err == nil {
+		t.Fatal("expected error for undefined key, got nil")
+	}
+	if !strings.Contains(err.Error(), "map has no entry for key") {
+		t.Fatalf("unexpected error: %v", err)
+	}
+}

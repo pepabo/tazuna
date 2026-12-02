@@ -257,8 +257,8 @@ func (h *Helmfile) ConstructHelmfileVars(ctx context.Context, m *v1.Manifest) (m
 			}
 			vars[k] = val
 		default:
-			// typo等の未知のFromを黙って無視するとvarが欠落したまま
-			// missingkey=zeroでゼロ値レンダリングされるため、明示的にエラーにする
+			// typo等の未知のFromを黙って無視するとvarが欠落し、テンプレート側で
+			// 原因の分かりにくい未定義キーエラーになるため、ここで明示的にエラーにする
 			return nil, errors.Errorf("helmfile var %s has unsupported From field: %s, supported From is 'env/static/op/tfstate'", k, v.From)
 		}
 	}
@@ -949,10 +949,14 @@ func fromJSON(str string) map[string]any {
 // helmfile 互換のため .StateValues と .Values の双方から vars を参照できるようにします。
 // environment は {{ .Environment.Name }} に注入される。空文字なら helmfile の
 // 慣習に合わせて "default" になる。
+//
+// missingkey=error を指定しているため、未定義の vars (typo 等) を参照すると
+// "<no value>" やゼロ値で描画されずにエラーになる。任意の値は
+// {{ get .Values "foo" | default "x" }} や {{ if hasKey .Values "foo" }} で扱う。
 func renderHelmfileTemplate(path string, raw []byte, vars map[string]any, environment string) ([]byte, error) {
 	tmpl, err := template.New(filepath.Base(path)).
 		Funcs(helmfileTemplateFuncs()).
-		Option("missingkey=zero").
+		Option("missingkey=error").
 		Parse(string(raw))
 	if err != nil {
 		return nil, errors.WithStack(err)
