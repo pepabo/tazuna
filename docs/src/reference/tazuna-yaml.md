@@ -28,6 +28,12 @@ spec:
       path: ./kustomize/nginx
 ```
 
+`tazuna.yaml`（および `includes` で読み込まれるファイル）は strict にパースされます。
+スキーマに無いフィールド（`context_matchs` のような typo を含む）や重複したキーがあると
+エラーになります。ただし [`minimumSupportedTazunaVersion`](#minimumsupportedtazunaversion)
+の判定はこの検査より先に行われるため、新しい tazuna 向けのフィールドを使った
+`tazuna.yaml` を古い tazuna で読んだ場合は、バージョン不足のエラーが返ります。
+
 ## TazunaSpec
 
 | フィールド             | 型                          | 必須 | デフォルト | 説明 |

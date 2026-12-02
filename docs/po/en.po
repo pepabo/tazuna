@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-01T15:27:21+09:00\n"
+"POT-Creation-Date: 2026-12-02T10:24:04+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -517,11 +517,11 @@ msgid "必須？"
 msgstr "Required?"
 
 #: src/getting-started/index.md:74 src/operations/observability.md:14
-#: src/reference/tazuna-yaml.md:13 src/reference/tazuna-yaml.md:33
-#: src/reference/tazuna-yaml.md:101 src/reference/tazuna-yaml.md:172
-#: src/reference/tazuna-yaml.md:178 src/reference/tazuna-yaml.md:209
-#: src/reference/tazuna-yaml.md:327 src/reference/tazuna-yaml.md:360
-#: src/reference/tazuna-yaml.md:372 src/reference/tazuna-hint-yaml.md:21
+#: src/reference/tazuna-yaml.md:13 src/reference/tazuna-yaml.md:39
+#: src/reference/tazuna-yaml.md:107 src/reference/tazuna-yaml.md:178
+#: src/reference/tazuna-yaml.md:184 src/reference/tazuna-yaml.md:215
+#: src/reference/tazuna-yaml.md:333 src/reference/tazuna-yaml.md:366
+#: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
 #: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
 #: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
@@ -533,10 +533,10 @@ msgstr "Required?"
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
 #: src/reference/test-plugin.md:112 src/reference/state.md:101
 #: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:86
-#: src/reference/manifest-types/helmfile.md:111
-#: src/reference/manifest-types/helmfile.md:126
-#: src/reference/manifest-types/helmfile.md:135
+#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:132
+#: src/reference/manifest-types/helmfile.md:141
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
@@ -1512,10 +1512,10 @@ msgstr ""
 #: src/guides/environments.md:95 src/guides/terraform-values.md:42
 #: src/guides/terraform-values.md:109 src/guides/terraform-values.md:126
 #: src/operations/destroy-runbook.md:21 src/reference/tazuna-yaml.md:23
-#: src/reference/tazuna-yaml.md:58 src/reference/tazuna-yaml.md:84
-#: src/reference/tazuna-yaml.md:125 src/reference/tazuna-yaml.md:290
-#: src/reference/tazuna-yaml.md:316 src/reference/tazuna-yaml.md:344
-#: src/reference/tazuna-yaml.md:379 src/reference/genesis-secret.md:110
+#: src/reference/tazuna-yaml.md:64 src/reference/tazuna-yaml.md:90
+#: src/reference/tazuna-yaml.md:131 src/reference/tazuna-yaml.md:296
+#: src/reference/tazuna-yaml.md:322 src/reference/tazuna-yaml.md:350
+#: src/reference/tazuna-yaml.md:385 src/reference/genesis-secret.md:110
 #: src/reference/genesis-secret.md:211 src/reference/genesis-secret.md:231
 #: src/reference/secret-providers.md:29 src/reference/secret-providers.md:82
 #: src/reference/secret-providers.md:100 src/reference/secret-providers.md:128
@@ -1530,13 +1530,13 @@ msgstr "spec"
 #: src/guides/environments.md:103 src/guides/terraform-values.md:59
 #: src/guides/terraform-values.md:70 src/guides/terraform-values.md:115
 #: src/operations/destroy-runbook.md:25 src/reference/tazuna-yaml.md:25
-#: src/reference/tazuna-yaml.md:60 src/reference/tazuna-yaml.md:89
-#: src/reference/tazuna-yaml.md:139 src/reference/tazuna-yaml.md:291
-#: src/reference/tazuna-yaml.md:380 src/reference/genesis-secret.md:14
+#: src/reference/tazuna-yaml.md:66 src/reference/tazuna-yaml.md:95
+#: src/reference/tazuna-yaml.md:145 src/reference/tazuna-yaml.md:297
+#: src/reference/tazuna-yaml.md:386 src/reference/genesis-secret.md:14
 #: src/reference/secret-providers.md:58 src/reference/tfstate.md:32
 #: src/reference/tfstate.md:201 src/reference/tfstate.md:243
 #: src/reference/manifest-types/kustomize.md:35
-#: src/reference/manifest-types/helmfile.md:175
+#: src/reference/manifest-types/helmfile.md:181
 #: src/reference/manifest-types/oras.md:136
 #: src/reference/manifest-types/oras.md:152
 #: src/reference/manifest-types/genesissecret.md:17
@@ -1558,12 +1558,12 @@ msgstr "manifests"
 #: src/operations/ci-pipeline.md:27 src/operations/ci-pipeline.md:30
 #: src/operations/ci-pipeline.md:42 src/operations/ci-pipeline.md:45
 #: src/operations/ci-pipeline.md:70 src/operations/observability.md:71
-#: src/reference/tazuna-yaml.md:26 src/reference/tazuna-yaml.md:140
-#: src/reference/tazuna-yaml.md:292 src/reference/tazuna-yaml.md:295
-#: src/reference/tazuna-yaml.md:299 src/reference/tazuna-yaml.md:303
-#: src/reference/tazuna-yaml.md:318 src/reference/tazuna-yaml.md:321
-#: src/reference/tazuna-yaml.md:346 src/reference/tazuna-yaml.md:353
-#: src/reference/tazuna-yaml.md:381 src/reference/genesis-secret.md:15
+#: src/reference/tazuna-yaml.md:26 src/reference/tazuna-yaml.md:146
+#: src/reference/tazuna-yaml.md:298 src/reference/tazuna-yaml.md:301
+#: src/reference/tazuna-yaml.md:305 src/reference/tazuna-yaml.md:309
+#: src/reference/tazuna-yaml.md:324 src/reference/tazuna-yaml.md:327
+#: src/reference/tazuna-yaml.md:352 src/reference/tazuna-yaml.md:359
+#: src/reference/tazuna-yaml.md:387 src/reference/genesis-secret.md:15
 #: src/reference/genesis-secret.md:124 src/reference/genesis-secret.md:224
 #: src/reference/genesis-secret.md:244 src/reference/secret-providers.md:40
 #: src/reference/secret-providers.md:51 src/reference/secret-providers.md:54
@@ -1580,7 +1580,7 @@ msgstr "manifests"
 #: src/reference/manifest-types/kustomize.md:42
 #: src/reference/manifest-types/helmfile.md:37
 #: src/reference/manifest-types/helmfile.md:44
-#: src/reference/manifest-types/helmfile.md:176
+#: src/reference/manifest-types/helmfile.md:182
 #: src/reference/manifest-types/oras.md:137
 #: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/genesissecret.md:18
@@ -1590,8 +1590,8 @@ msgstr "name"
 
 #: src/concepts/depends-on.md:16 src/concepts/depends-on.md:35
 #: src/concepts/depends-on.md:41 src/concepts/depends-on.md:45
-#: src/reference/tazuna-yaml.md:292 src/reference/tazuna-yaml.md:298
-#: src/reference/tazuna-yaml.md:302
+#: src/reference/tazuna-yaml.md:298 src/reference/tazuna-yaml.md:304
+#: src/reference/tazuna-yaml.md:308
 msgid "cni"
 msgstr "cni"
 
@@ -1604,11 +1604,11 @@ msgstr "cni"
 #: src/guides/terraform-values.md:54 src/guides/terraform-values.md:72
 #: src/guides/terraform-values.md:112 src/guides/terraform-values.md:117
 #: src/guides/terraform-values.md:172 src/guides/terraform-values.md:187
-#: src/reference/tazuna-yaml.md:27 src/reference/tazuna-yaml.md:141
-#: src/reference/tazuna-yaml.md:293 src/reference/tazuna-yaml.md:296
-#: src/reference/tazuna-yaml.md:300 src/reference/tazuna-yaml.md:304
-#: src/reference/tazuna-yaml.md:319 src/reference/tazuna-yaml.md:322
-#: src/reference/tazuna-yaml.md:348 src/reference/tazuna-yaml.md:355
+#: src/reference/tazuna-yaml.md:27 src/reference/tazuna-yaml.md:147
+#: src/reference/tazuna-yaml.md:299 src/reference/tazuna-yaml.md:302
+#: src/reference/tazuna-yaml.md:306 src/reference/tazuna-yaml.md:310
+#: src/reference/tazuna-yaml.md:325 src/reference/tazuna-yaml.md:328
+#: src/reference/tazuna-yaml.md:354 src/reference/tazuna-yaml.md:361
 #: src/reference/tazuna-hint-yaml.md:39 src/reference/tazuna-hint-yaml.md:42
 #: src/reference/tazuna-hint-yaml.md:109 src/reference/genesis-secret.md:16
 #: src/reference/genesis-secret.md:120 src/reference/genesis-secret.md:245
@@ -1624,7 +1624,7 @@ msgstr "cni"
 #: src/reference/test-plugin.md:129 src/reference/test-plugin.md:139
 #: src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
-#: src/reference/manifest-types/helmfile.md:177
+#: src/reference/manifest-types/helmfile.md:183
 #: src/reference/manifest-types/oras.md:138
 #: src/reference/manifest-types/oras.md:143
 #: src/reference/manifest-types/oras.md:154
@@ -1640,8 +1640,8 @@ msgstr "type"
 #: src/guides/environments.md:26 src/guides/environments.md:64
 #: src/guides/environments.md:105 src/guides/terraform-values.md:187
 #: src/guides/terraform-values.md:189 src/reference/tazuna-yaml.md:27
-#: src/reference/tazuna-yaml.md:141 src/reference/tazuna-yaml.md:293
-#: src/reference/tazuna-yaml.md:304 src/reference/tfstate.md:245
+#: src/reference/tazuna-yaml.md:147 src/reference/tazuna-yaml.md:299
+#: src/reference/tazuna-yaml.md:310 src/reference/tfstate.md:245
 #: src/reference/tfstate.md:247 src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/kustomize.md:45
@@ -1657,48 +1657,48 @@ msgstr "kustomize"
 #: src/guides/environments.md:27 src/guides/environments.md:65
 #: src/guides/environments.md:106 src/guides/terraform-values.md:73
 #: src/guides/terraform-values.md:118 src/guides/terraform-values.md:188
-#: src/reference/tazuna-yaml.md:28 src/reference/tazuna-yaml.md:142
-#: src/reference/tazuna-yaml.md:294 src/reference/tazuna-yaml.md:297
-#: src/reference/tazuna-yaml.md:301 src/reference/tazuna-yaml.md:305
-#: src/reference/tazuna-yaml.md:324 src/reference/tazuna-yaml.md:357
-#: src/reference/tazuna-yaml.md:383 src/reference/tazuna-yaml.md:384
+#: src/reference/tazuna-yaml.md:28 src/reference/tazuna-yaml.md:148
+#: src/reference/tazuna-yaml.md:300 src/reference/tazuna-yaml.md:303
+#: src/reference/tazuna-yaml.md:307 src/reference/tazuna-yaml.md:311
+#: src/reference/tazuna-yaml.md:330 src/reference/tazuna-yaml.md:363
+#: src/reference/tazuna-yaml.md:389 src/reference/tazuna-yaml.md:390
 #: src/reference/genesis-secret.md:17 src/reference/secret-providers.md:57
 #: src/reference/secret-providers.md:61 src/reference/secret-providers.md:105
 #: src/reference/tfstate.md:35 src/reference/tfstate.md:204
 #: src/reference/tfstate.md:246 src/reference/manifest-types/kustomize.md:38
 #: src/reference/manifest-types/kustomize.md:44
-#: src/reference/manifest-types/helmfile.md:178
+#: src/reference/manifest-types/helmfile.md:184
 #: src/reference/manifest-types/genesissecret.md:20
 #: src/reference/manifest-types/genesissecret.md:34
 msgid "path"
 msgstr "path"
 
 #: src/concepts/depends-on.md:18 src/concepts/depends-on.md:37
-#: src/reference/tazuna-yaml.md:294
+#: src/reference/tazuna-yaml.md:300
 msgid "./cni"
 msgstr "./cni"
 
 #: src/concepts/depends-on.md:19 src/concepts/depends-on.md:42
-#: src/concepts/depends-on.md:49 src/reference/tazuna-yaml.md:299
-#: src/reference/tazuna-yaml.md:306
+#: src/concepts/depends-on.md:49 src/reference/tazuna-yaml.md:305
+#: src/reference/tazuna-yaml.md:312
 msgid "ingress"
 msgstr "ingress"
 
 #: src/concepts/depends-on.md:20 src/concepts/depends-on.md:39
 #: src/concepts/depends-on.md:43 src/concepts/glossary.md:150
 #: src/guides/terraform-values.md:72 src/guides/terraform-values.md:74
-#: src/reference/tazuna-yaml.md:296 src/reference/tazuna-yaml.md:300
+#: src/reference/tazuna-yaml.md:302 src/reference/tazuna-yaml.md:306
 #: src/reference/tfstate.md:34 src/reference/tfstate.md:36
 #: src/reference/tfstate.md:203 src/reference/tfstate.md:205
-#: src/reference/manifest-types/helmfile.md:177
-#: src/reference/manifest-types/helmfile.md:179
+#: src/reference/manifest-types/helmfile.md:183
+#: src/reference/manifest-types/helmfile.md:185
 #: src/reference/manifest-types/oras.md:143
 #: src/reference/manifest-types/oras.md:144
 msgid "helmfile"
 msgstr "helmfile"
 
 #: src/concepts/depends-on.md:21 src/concepts/depends-on.md:44
-#: src/reference/tazuna-yaml.md:301
+#: src/reference/tazuna-yaml.md:307
 msgid "./ingress"
 msgstr "./ingress"
 
@@ -1707,14 +1707,14 @@ msgstr "./ingress"
 #: src/guides/first-tazuna-yaml.md:98 src/guides/environments.md:25
 #: src/guides/environments.md:63 src/guides/environments.md:104
 #: src/guides/terraform-values.md:135 src/guides/terraform-values.md:186
-#: src/reference/tazuna-yaml.md:140 src/reference/tazuna-yaml.md:303
+#: src/reference/tazuna-yaml.md:146 src/reference/tazuna-yaml.md:309
 #: src/reference/tfstate.md:33 src/reference/tfstate.md:244
 #: src/reference/tfstate.md:297
 msgid "app"
 msgstr "app"
 
 #: src/concepts/depends-on.md:24 src/concepts/depends-on.md:48
-#: src/reference/tazuna-yaml.md:305
+#: src/reference/tazuna-yaml.md:311
 msgid "./app"
 msgstr "./app"
 
@@ -1733,19 +1733,19 @@ msgstr ""
 "If **even one** Manifest has a `dependsOn`, the Runner switches to DAG mode."
 
 #: src/concepts/depends-on.md:38 src/concepts/depends-on.md:49
-#: src/reference/tazuna-yaml.md:295 src/reference/tazuna-yaml.md:306
-#: src/reference/manifest-types/helmfile.md:176
+#: src/reference/tazuna-yaml.md:301 src/reference/tazuna-yaml.md:312
+#: src/reference/manifest-types/helmfile.md:182
 #: src/reference/manifest-types/oras.md:137
 msgid "cert-manager"
 msgstr "cert-manager"
 
-#: src/concepts/depends-on.md:40 src/reference/tazuna-yaml.md:297
+#: src/concepts/depends-on.md:40 src/reference/tazuna-yaml.md:303
 msgid "./cert-manager"
 msgstr "./cert-manager"
 
 #: src/concepts/depends-on.md:41 src/concepts/depends-on.md:45
-#: src/concepts/depends-on.md:49 src/reference/tazuna-yaml.md:298
-#: src/reference/tazuna-yaml.md:302 src/reference/tazuna-yaml.md:306
+#: src/concepts/depends-on.md:49 src/reference/tazuna-yaml.md:304
+#: src/reference/tazuna-yaml.md:308 src/reference/tazuna-yaml.md:312
 msgid "dependsOn"
 msgstr "dependsOn"
 
@@ -1758,7 +1758,7 @@ msgid "層"
 msgstr "Layer"
 
 #: src/concepts/depends-on.md:54 src/concepts/glossary.md:12
-#: src/reference/tazuna-yaml.md:204
+#: src/reference/tazuna-yaml.md:210
 msgid "Manifest"
 msgstr "Manifest"
 
@@ -1978,7 +1978,7 @@ msgstr ""
 #: src/reference/genesis-secret.md:250 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:192 src/reference/manifest-types/kustomize.md:49
-#: src/reference/manifest-types/helmfile.md:206
+#: src/reference/manifest-types/helmfile.md:212
 #: src/reference/manifest-types/oras.md:167
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:101
@@ -2220,8 +2220,8 @@ msgstr ""
 "backward-compatibility fallback when a GenesisSecret's `spec.provider` is an "
 "empty string. This name cannot be re-declared in `spec.providers[]`."
 
-#: src/concepts/glossary.md:80 src/reference/tazuna-yaml.md:216
-#: src/reference/tazuna-yaml.md:274
+#: src/concepts/glossary.md:80 src/reference/tazuna-yaml.md:222
+#: src/reference/tazuna-yaml.md:280
 msgid "`dependsOn`"
 msgstr "`dependsOn`"
 
@@ -2269,8 +2269,8 @@ msgstr ""
 "resource whose State hash and live-cluster hash do not match; `live-missing` "
 "is a resource recorded in State but NotFound on the live cluster."
 
-#: src/concepts/glossary.md:96 src/reference/tazuna-yaml.md:37
-#: src/reference/tazuna-yaml.md:63 src/reference/tazuna-yaml.md:103
+#: src/concepts/glossary.md:96 src/reference/tazuna-yaml.md:43
+#: src/reference/tazuna-yaml.md:69 src/reference/tazuna-yaml.md:109
 msgid "`context_matches`"
 msgstr "`context_matches`"
 
@@ -2283,8 +2283,8 @@ msgstr ""
 "current kubeconfig context name must match — a guard against applying to the "
 "wrong cluster."
 
-#: src/concepts/glossary.md:101 src/reference/tazuna-yaml.md:38
-#: src/reference/tazuna-yaml.md:75 src/reference/tazuna-yaml.md:104
+#: src/concepts/glossary.md:101 src/reference/tazuna-yaml.md:44
+#: src/reference/tazuna-yaml.md:81 src/reference/tazuna-yaml.md:110
 msgid "`context_match_mode`"
 msgstr "`context_match_mode`"
 
@@ -2293,7 +2293,7 @@ msgid "`context_matches` の評価方式。`or`（デフォルト）または `a
 msgstr ""
 "The evaluation mode for `context_matches`: `or` (the default) or `and`."
 
-#: src/concepts/glossary.md:104 src/reference/tazuna-yaml.md:382
+#: src/concepts/glossary.md:104 src/reference/tazuna-yaml.md:388
 msgid "includes"
 msgstr "includes"
 
@@ -2896,12 +2896,12 @@ msgid "Tazuna"
 msgstr "Tazuna"
 
 #: src/guides/first-tazuna-yaml.md:128 src/guides/first-tazuna-yaml.md:147
-#: src/reference/tazuna-yaml.md:59
+#: src/reference/tazuna-yaml.md:65
 msgid "minimumSupportedTazunaVersion"
 msgstr "minimumSupportedTazunaVersion"
 
 #: src/guides/first-tazuna-yaml.md:128 src/guides/first-tazuna-yaml.md:147
-#: src/reference/tazuna-yaml.md:59 src/reference/cli/init.md:30
+#: src/reference/tazuna-yaml.md:65 src/reference/cli/init.md:30
 msgid "\"1.4.0\""
 msgstr "\"1.4.0\""
 
@@ -3248,7 +3248,7 @@ msgid "まず、環境名でマニフェストのパスを切り替えます。"
 msgstr "First, switch the manifest path by environment name."
 
 #: src/guides/environments.md:27 src/guides/environments.md:65
-#: src/guides/environments.md:106 src/reference/tazuna-yaml.md:142
+#: src/guides/environments.md:106 src/reference/tazuna-yaml.md:148
 msgid "./overlays/{{ .Environment }}"
 msgstr "./overlays/{{ .Environment }}"
 
@@ -3287,12 +3287,12 @@ msgstr ""
 "declare `context_matches` (a regular expression for the allowed kubeconfig "
 "context names) per environment under `spec.environments`."
 
-#: src/guides/environments.md:52 src/reference/tazuna-yaml.md:129
+#: src/guides/environments.md:52 src/reference/tazuna-yaml.md:135
 msgid "environments"
 msgstr "environments"
 
 #: src/guides/environments.md:53 src/guides/environments.md:99
-#: src/reference/tazuna-yaml.md:130
+#: src/reference/tazuna-yaml.md:136
 #: src/reference/manifest-types/kustomize.md:46
 msgid "staging"
 msgstr "staging"
@@ -3300,42 +3300,42 @@ msgstr "staging"
 #: src/guides/environments.md:54 src/guides/environments.md:59
 #: src/guides/environments.md:96 src/guides/environments.md:100
 #: src/guides/environments.md:102 src/operations/destroy-runbook.md:22
-#: src/reference/tazuna-yaml.md:85 src/reference/tazuna-yaml.md:131
-#: src/reference/tazuna-yaml.md:136
+#: src/reference/tazuna-yaml.md:91 src/reference/tazuna-yaml.md:137
+#: src/reference/tazuna-yaml.md:142
 msgid "context_matches"
 msgstr "context_matches"
 
-#: src/guides/environments.md:55 src/reference/tazuna-yaml.md:132
+#: src/guides/environments.md:55 src/reference/tazuna-yaml.md:138
 msgid "^staging-tokyo$"
 msgstr "^staging-tokyo$"
 
-#: src/guides/environments.md:56 src/reference/tazuna-yaml.md:133
+#: src/guides/environments.md:56 src/reference/tazuna-yaml.md:139
 msgid "^staging-osaka$"
 msgstr "^staging-osaka$"
 
 #: src/guides/environments.md:57 src/guides/environments.md:61
-#: src/operations/destroy-runbook.md:24 src/reference/tazuna-yaml.md:88
-#: src/reference/tazuna-yaml.md:134 src/reference/tazuna-yaml.md:138
+#: src/operations/destroy-runbook.md:24 src/reference/tazuna-yaml.md:94
+#: src/reference/tazuna-yaml.md:140 src/reference/tazuna-yaml.md:144
 msgid "context_match_mode"
 msgstr "context_match_mode"
 
 #: src/guides/environments.md:57 src/operations/destroy-runbook.md:24
-#: src/reference/tazuna-yaml.md:134
+#: src/reference/tazuna-yaml.md:140
 msgid "or"
 msgstr "or"
 
 #: src/guides/environments.md:58 src/guides/environments.md:101
-#: src/reference/tazuna-yaml.md:135
+#: src/reference/tazuna-yaml.md:141
 msgid "production"
 msgstr "production"
 
 #: src/guides/environments.md:60 src/operations/destroy-runbook.md:23
-#: src/reference/tazuna-yaml.md:137
+#: src/reference/tazuna-yaml.md:143
 msgid "^prod-tokyo$"
 msgstr "^prod-tokyo$"
 
-#: src/guides/environments.md:61 src/reference/tazuna-yaml.md:88
-#: src/reference/tazuna-yaml.md:138
+#: src/guides/environments.md:61 src/reference/tazuna-yaml.md:94
+#: src/reference/tazuna-yaml.md:144
 msgid "and"
 msgstr "and"
 
@@ -3418,7 +3418,7 @@ msgstr ""
 "^kind-        # used for local runs without -e\n"
 "  environments"
 
-#: src/guides/environments.md:100 src/reference/tazuna-yaml.md:86
+#: src/guides/environments.md:100 src/reference/tazuna-yaml.md:92
 msgid "^staging-"
 msgstr "^staging-"
 
@@ -3442,7 +3442,7 @@ msgstr "Mechanism"
 msgid "環境名で値・パスを差し替える"
 msgstr "Substitute values / paths by environment name"
 
-#: src/guides/environments.md:113 src/reference/tazuna-yaml.md:174
+#: src/guides/environments.md:113 src/reference/tazuna-yaml.md:180
 msgid "`{{ .Environment }}`"
 msgstr "`{{ .Environment }}`"
 
@@ -3555,7 +3555,7 @@ msgstr ""
 "the terraform backend configuration."
 
 #: src/guides/terraform-values.md:44 src/guides/terraform-values.md:169
-#: src/reference/tazuna-yaml.md:337 src/reference/tazuna-yaml.md:345
+#: src/reference/tazuna-yaml.md:343 src/reference/tazuna-yaml.md:351
 #: src/reference/secret-providers.md:129 src/reference/tfstate.md:105
 #: src/reference/tfstate.md:134 src/reference/tfstate.md:266
 msgid "tfstates"
@@ -3563,7 +3563,7 @@ msgstr "tfstates"
 
 #: src/guides/terraform-values.md:45 src/guides/terraform-values.md:79
 #: src/guides/terraform-values.md:84 src/guides/terraform-values.md:170
-#: src/reference/tazuna-yaml.md:346 src/reference/tfstate.md:17
+#: src/reference/tazuna-yaml.md:352 src/reference/tfstate.md:17
 #: src/reference/tfstate.md:30 src/reference/tfstate.md:42
 #: src/reference/tfstate.md:135 src/reference/tfstate.md:210
 #: src/reference/tfstate.md:215
@@ -3571,8 +3571,8 @@ msgid "network"
 msgstr "network"
 
 #: src/guides/terraform-values.md:46 src/guides/terraform-values.md:53
-#: src/guides/terraform-values.md:171 src/reference/tazuna-yaml.md:347
-#: src/reference/tazuna-yaml.md:354 src/reference/secret-providers.md:131
+#: src/guides/terraform-values.md:171 src/reference/tazuna-yaml.md:353
+#: src/reference/tazuna-yaml.md:360 src/reference/secret-providers.md:131
 #: src/reference/tfstate.md:18 src/reference/tfstate.md:107
 #: src/reference/tfstate.md:136 src/reference/tfstate.md:268
 msgid "backend"
@@ -3581,7 +3581,7 @@ msgstr "backend"
 #: src/guides/terraform-values.md:47 src/guides/terraform-values.md:48
 #: src/guides/terraform-values.md:54 src/guides/terraform-values.md:55
 #: src/guides/terraform-values.md:172 src/guides/terraform-values.md:173
-#: src/reference/tazuna-yaml.md:348 src/reference/tazuna-yaml.md:349
+#: src/reference/tazuna-yaml.md:354 src/reference/tazuna-yaml.md:355
 #: src/reference/secret-providers.md:132 src/reference/secret-providers.md:133
 #: src/reference/tfstate.md:19 src/reference/tfstate.md:20
 #: src/reference/tfstate.md:108 src/reference/tfstate.md:109
@@ -3591,7 +3591,7 @@ msgid "s3"
 msgstr "s3"
 
 #: src/guides/terraform-values.md:49 src/guides/terraform-values.md:56
-#: src/guides/terraform-values.md:174 src/reference/tazuna-yaml.md:350
+#: src/guides/terraform-values.md:174 src/reference/tazuna-yaml.md:356
 #: src/reference/secret-providers.md:134 src/reference/tfstate.md:21
 #: src/reference/tfstate.md:110 src/reference/tfstate.md:139
 #: src/reference/tfstate.md:271
@@ -3599,7 +3599,7 @@ msgid "bucket"
 msgstr "bucket"
 
 #: src/guides/terraform-values.md:49 src/guides/terraform-values.md:56
-#: src/guides/terraform-values.md:174 src/reference/tazuna-yaml.md:350
+#: src/guides/terraform-values.md:174 src/reference/tazuna-yaml.md:356
 #: src/reference/secret-providers.md:134 src/reference/tfstate.md:21
 #: src/reference/tfstate.md:110 src/reference/tfstate.md:139
 #: src/reference/tfstate.md:271
@@ -3607,28 +3607,28 @@ msgid "example-tfstate"
 msgstr "example-tfstate"
 
 #: src/guides/terraform-values.md:50 src/guides/terraform-values.md:57
-#: src/guides/terraform-values.md:175 src/reference/tazuna-yaml.md:351
+#: src/guides/terraform-values.md:175 src/reference/tazuna-yaml.md:357
 #: src/reference/secret-providers.md:135 src/reference/tfstate.md:22
 #: src/reference/tfstate.md:111 src/reference/tfstate.md:140
-#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:190
+#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:196
 msgid "key"
 msgstr "key"
 
 #: src/guides/terraform-values.md:50 src/guides/terraform-values.md:175
-#: src/reference/tazuna-yaml.md:351 src/reference/tfstate.md:22
+#: src/reference/tazuna-yaml.md:357 src/reference/tfstate.md:22
 #: src/reference/tfstate.md:111 src/reference/tfstate.md:140
 msgid "network/terraform.tfstate"
 msgstr "network/terraform.tfstate"
 
 #: src/guides/terraform-values.md:51 src/guides/terraform-values.md:58
-#: src/reference/tazuna-yaml.md:352 src/reference/secret-providers.md:136
+#: src/reference/tazuna-yaml.md:358 src/reference/secret-providers.md:136
 #: src/reference/tfstate.md:23 src/reference/tfstate.md:113
 #: src/reference/tfstate.md:142 src/reference/tfstate.md:273
 msgid "region"
 msgstr "region"
 
 #: src/guides/terraform-values.md:51 src/guides/terraform-values.md:58
-#: src/guides/terraform-values.md:177 src/reference/tazuna-yaml.md:352
+#: src/guides/terraform-values.md:177 src/reference/tazuna-yaml.md:358
 #: src/reference/secret-providers.md:136 src/reference/tfstate.md:23
 #: src/reference/tfstate.md:113 src/reference/tfstate.md:142
 #: src/reference/tfstate.md:273
@@ -3679,7 +3679,7 @@ msgstr "./helmfile/aws-load-balancer-controller"
 
 #: src/guides/terraform-values.md:75 src/reference/tazuna-hint-yaml.md:36
 #: src/reference/tazuna-hint-yaml.md:110 src/reference/tfstate.md:37
-#: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:183
+#: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:189
 msgid "vars"
 msgstr "vars"
 
@@ -3691,10 +3691,10 @@ msgstr "vpcId"
 #: src/guides/terraform-values.md:77 src/guides/terraform-values.md:82
 #: src/reference/tfstate.md:40 src/reference/tfstate.md:208
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:218
-#: src/reference/manifest-types/helmfile.md:185
-#: src/reference/manifest-types/helmfile.md:188
-#: src/reference/manifest-types/helmfile.md:195
-#: src/reference/manifest-types/helmfile.md:200
+#: src/reference/manifest-types/helmfile.md:191
+#: src/reference/manifest-types/helmfile.md:194
+#: src/reference/manifest-types/helmfile.md:201
+#: src/reference/manifest-types/helmfile.md:206
 msgid "from"
 msgstr "from"
 
@@ -3708,8 +3708,8 @@ msgstr "from"
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:214
 #: src/reference/tfstate.md:218 src/reference/tfstate.md:219
 #: src/reference/tfstate.md:276 src/reference/tfstate.md:277
-#: src/reference/manifest-types/helmfile.md:200
-#: src/reference/manifest-types/helmfile.md:201
+#: src/reference/manifest-types/helmfile.md:206
+#: src/reference/manifest-types/helmfile.md:207
 msgid "tfstate"
 msgstr "tfstate"
 
@@ -3718,7 +3718,7 @@ msgstr "tfstate"
 #: src/reference/tfstate.md:30 src/reference/tfstate.md:42
 #: src/reference/tfstate.md:210 src/reference/tfstate.md:215
 #: src/reference/tfstate.md:220 src/reference/tfstate.md:278
-#: src/reference/manifest-types/helmfile.md:202
+#: src/reference/manifest-types/helmfile.md:208
 msgid "source"
 msgstr "source"
 
@@ -3799,7 +3799,7 @@ msgstr ""
 "through GenesisSecret rather than helmfile vars. Declare a provider of "
 "`type: tfstate`."
 
-#: src/guides/terraform-values.md:110 src/reference/tazuna-yaml.md:317
+#: src/guides/terraform-values.md:110 src/reference/tazuna-yaml.md:323
 #: src/reference/secret-providers.md:50 src/reference/secret-providers.md:83
 #: src/reference/secret-providers.md:101 src/reference/secret-providers.md:137
 #: src/reference/tfstate.md:274
@@ -5446,10 +5446,10 @@ msgid "フラグ"
 msgstr "Flag"
 
 #: src/operations/observability.md:14 src/reference/tazuna-yaml.md:13
-#: src/reference/tazuna-yaml.md:33 src/reference/tazuna-yaml.md:101
-#: src/reference/tazuna-yaml.md:172 src/reference/tazuna-yaml.md:209
-#: src/reference/tazuna-yaml.md:327 src/reference/tazuna-yaml.md:360
-#: src/reference/tazuna-yaml.md:372 src/reference/tazuna-hint-yaml.md:21
+#: src/reference/tazuna-yaml.md:39 src/reference/tazuna-yaml.md:107
+#: src/reference/tazuna-yaml.md:178 src/reference/tazuna-yaml.md:215
+#: src/reference/tazuna-yaml.md:333 src/reference/tazuna-yaml.md:366
+#: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
 #: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
 #: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
@@ -5461,10 +5461,10 @@ msgstr "Flag"
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
 #: src/reference/test-plugin.md:112 src/reference/state.md:101
 #: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:86
-#: src/reference/manifest-types/helmfile.md:111
-#: src/reference/manifest-types/helmfile.md:126
-#: src/reference/manifest-types/helmfile.md:135
+#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:132
+#: src/reference/manifest-types/helmfile.md:141
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
@@ -5476,9 +5476,9 @@ msgid "型"
 msgstr "Type"
 
 #: src/operations/observability.md:14 src/reference/tazuna-yaml.md:13
-#: src/reference/tazuna-yaml.md:33 src/reference/tazuna-yaml.md:101
-#: src/reference/tazuna-yaml.md:209 src/reference/tazuna-yaml.md:327
-#: src/reference/tazuna-yaml.md:372 src/reference/tazuna-hint-yaml.md:21
+#: src/reference/tazuna-yaml.md:39 src/reference/tazuna-yaml.md:107
+#: src/reference/tazuna-yaml.md:215 src/reference/tazuna-yaml.md:333
+#: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
 #: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
 #: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
@@ -5486,7 +5486,7 @@ msgstr "Type"
 #: src/reference/secret-providers.md:64 src/reference/secret-providers.md:108
 #: src/reference/secret-providers.md:144 src/reference/tfstate.md:79
 #: src/reference/test-plugin.md:25 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:86
+#: src/reference/manifest-types/helmfile.md:92
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
 #: src/reference/cli/init.md:60 src/reference/cli/apply.md:51
@@ -5501,13 +5501,13 @@ msgid "`--otlp-endpoint`"
 msgstr "`--otlp-endpoint`"
 
 #: src/operations/observability.md:16 src/reference/tazuna-yaml.md:15
-#: src/reference/tazuna-yaml.md:16 src/reference/tazuna-yaml.md:35
-#: src/reference/tazuna-yaml.md:38 src/reference/tazuna-yaml.md:104
-#: src/reference/tazuna-yaml.md:174 src/reference/tazuna-yaml.md:211
-#: src/reference/tazuna-yaml.md:212 src/reference/tazuna-yaml.md:213
-#: src/reference/tazuna-yaml.md:214 src/reference/tazuna-yaml.md:329
-#: src/reference/tazuna-yaml.md:330 src/reference/tazuna-yaml.md:362
-#: src/reference/tazuna-yaml.md:374 src/reference/tazuna-hint-yaml.md:23
+#: src/reference/tazuna-yaml.md:16 src/reference/tazuna-yaml.md:41
+#: src/reference/tazuna-yaml.md:44 src/reference/tazuna-yaml.md:110
+#: src/reference/tazuna-yaml.md:180 src/reference/tazuna-yaml.md:217
+#: src/reference/tazuna-yaml.md:218 src/reference/tazuna-yaml.md:219
+#: src/reference/tazuna-yaml.md:220 src/reference/tazuna-yaml.md:335
+#: src/reference/tazuna-yaml.md:336 src/reference/tazuna-yaml.md:368
+#: src/reference/tazuna-yaml.md:380 src/reference/tazuna-hint-yaml.md:23
 #: src/reference/tazuna-hint-yaml.md:24 src/reference/tazuna-hint-yaml.md:39
 #: src/reference/tazuna-hint-yaml.md:42 src/reference/tazuna-hint-yaml.md:52
 #: src/reference/tazuna-hint-yaml.md:55 src/reference/tazuna-hint-yaml.md:56
@@ -5532,17 +5532,17 @@ msgstr "`--otlp-endpoint`"
 #: src/reference/test-plugin.md:117 src/reference/state.md:103
 #: src/reference/state.md:116 src/reference/state.md:117
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:90
-#: src/reference/manifest-types/helmfile.md:94
-#: src/reference/manifest-types/helmfile.md:113
-#: src/reference/manifest-types/helmfile.md:114
-#: src/reference/manifest-types/helmfile.md:115
-#: src/reference/manifest-types/helmfile.md:128
-#: src/reference/manifest-types/helmfile.md:129
-#: src/reference/manifest-types/helmfile.md:130
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:96
+#: src/reference/manifest-types/helmfile.md:100
+#: src/reference/manifest-types/helmfile.md:119
+#: src/reference/manifest-types/helmfile.md:120
+#: src/reference/manifest-types/helmfile.md:121
+#: src/reference/manifest-types/helmfile.md:134
+#: src/reference/manifest-types/helmfile.md:135
+#: src/reference/manifest-types/helmfile.md:136
 #: src/reference/manifest-types/helmfile.md:137
-#: src/reference/manifest-types/helmfile.md:138
+#: src/reference/manifest-types/helmfile.md:143
+#: src/reference/manifest-types/helmfile.md:144
 #: src/reference/manifest-types/oras.md:23
 #: src/reference/manifest-types/oras.md:24
 #: src/reference/manifest-types/oras.md:34
@@ -5559,14 +5559,14 @@ msgstr "`--otlp-endpoint`"
 msgid "string"
 msgstr "string"
 
-#: src/operations/observability.md:16 src/reference/tazuna-yaml.md:35
-#: src/reference/tazuna-yaml.md:212 src/reference/tazuna-hint-yaml.md:55
+#: src/operations/observability.md:16 src/reference/tazuna-yaml.md:41
+#: src/reference/tazuna-yaml.md:218 src/reference/tazuna-hint-yaml.md:55
 #: src/reference/tazuna-hint-yaml.md:56 src/reference/tazuna-hint-yaml.md:101
 #: src/reference/genesis-secret.md:39 src/reference/genesis-secret.md:175
 #: src/reference/tfstate.md:85 src/reference/tfstate.md:87
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:90
-#: src/reference/manifest-types/helmfile.md:94
+#: src/reference/manifest-types/helmfile.md:96
+#: src/reference/manifest-types/helmfile.md:100
 #: src/reference/manifest-types/oras.md:24 src/reference/cli/index.md:34
 #: src/reference/cli/secret-to-genesissecret.md:38
 #: src/reference/cli/secret-to-genesissecret.md:39
@@ -5589,8 +5589,8 @@ msgstr "`--otlp-insecure`"
 
 #: src/operations/observability.md:17 src/reference/tazuna-hint-yaml.md:53
 #: src/reference/genesis-secret.md:52 src/reference/tfstate.md:88
-#: src/reference/test-plugin.md:118 src/reference/manifest-types/helmfile.md:89
-#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/test-plugin.md:118 src/reference/manifest-types/helmfile.md:95
+#: src/reference/manifest-types/helmfile.md:98
 #: src/reference/manifest-types/oras.md:25
 #: src/reference/manifest-types/oras.md:26 src/reference/cli/index.md:35
 #: src/reference/cli/init.md:62 src/reference/cli/apply.md:54
@@ -5792,8 +5792,8 @@ msgid "tazuna apply (with tracing)"
 msgstr "tazuna apply (with tracing)"
 
 #: src/operations/observability.md:72
-#: src/reference/manifest-types/helmfile.md:185
-#: src/reference/manifest-types/helmfile.md:186
+#: src/reference/manifest-types/helmfile.md:191
+#: src/reference/manifest-types/helmfile.md:192
 msgid "env"
 msgstr "env"
 
@@ -6009,10 +6009,10 @@ msgstr ""
 "The root object of `tazuna.yaml`. Like a Kubernetes manifest, it has three "
 "fields: `apiVersion` / `kind` / `spec`."
 
-#: src/reference/tazuna-yaml.md:13 src/reference/tazuna-yaml.md:33
-#: src/reference/tazuna-yaml.md:101 src/reference/tazuna-yaml.md:209
-#: src/reference/tazuna-yaml.md:327 src/reference/tazuna-yaml.md:360
-#: src/reference/tazuna-yaml.md:372 src/reference/tazuna-yaml.md:404
+#: src/reference/tazuna-yaml.md:13 src/reference/tazuna-yaml.md:39
+#: src/reference/tazuna-yaml.md:107 src/reference/tazuna-yaml.md:215
+#: src/reference/tazuna-yaml.md:333 src/reference/tazuna-yaml.md:366
+#: src/reference/tazuna-yaml.md:378 src/reference/tazuna-yaml.md:410
 #: src/reference/tazuna-hint-yaml.md:21 src/reference/tazuna-hint-yaml.md:50
 #: src/reference/tazuna-hint-yaml.md:97 src/reference/genesis-secret.md:25
 #: src/reference/genesis-secret.md:37 src/reference/genesis-secret.md:48
@@ -6025,20 +6025,20 @@ msgstr ""
 #: src/reference/test-plugin.md:66 src/reference/test-plugin.md:112
 #: src/reference/state.md:101 src/reference/state.md:114
 #: src/reference/state.md:131 src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:86
-#: src/reference/manifest-types/helmfile.md:111
-#: src/reference/manifest-types/helmfile.md:126
-#: src/reference/manifest-types/helmfile.md:135
+#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:132
+#: src/reference/manifest-types/helmfile.md:141
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41
 msgid "フィールド"
 msgstr "Field"
 
-#: src/reference/tazuna-yaml.md:13 src/reference/tazuna-yaml.md:33
-#: src/reference/tazuna-yaml.md:101 src/reference/tazuna-yaml.md:209
-#: src/reference/tazuna-yaml.md:327 src/reference/tazuna-yaml.md:360
-#: src/reference/tazuna-yaml.md:372 src/reference/tazuna-hint-yaml.md:21
+#: src/reference/tazuna-yaml.md:13 src/reference/tazuna-yaml.md:39
+#: src/reference/tazuna-yaml.md:107 src/reference/tazuna-yaml.md:215
+#: src/reference/tazuna-yaml.md:333 src/reference/tazuna-yaml.md:366
+#: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
 #: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
 #: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
@@ -6050,10 +6050,10 @@ msgstr "Field"
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
 #: src/reference/test-plugin.md:112
 #: src/reference/manifest-types/kustomize.md:17
-#: src/reference/manifest-types/helmfile.md:86
-#: src/reference/manifest-types/helmfile.md:111
-#: src/reference/manifest-types/helmfile.md:126
-#: src/reference/manifest-types/helmfile.md:135
+#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:132
+#: src/reference/manifest-types/helmfile.md:141
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41
@@ -6067,19 +6067,19 @@ msgid "`apiVersion`"
 msgstr "`apiVersion`"
 
 #: src/reference/tazuna-yaml.md:15 src/reference/tazuna-yaml.md:16
-#: src/reference/tazuna-yaml.md:17 src/reference/tazuna-yaml.md:35
-#: src/reference/tazuna-yaml.md:36 src/reference/tazuna-yaml.md:37
-#: src/reference/tazuna-yaml.md:38 src/reference/tazuna-yaml.md:39
-#: src/reference/tazuna-yaml.md:40 src/reference/tazuna-yaml.md:41
-#: src/reference/tazuna-yaml.md:42 src/reference/tazuna-yaml.md:103
-#: src/reference/tazuna-yaml.md:104 src/reference/tazuna-yaml.md:211
-#: src/reference/tazuna-yaml.md:212 src/reference/tazuna-yaml.md:213
-#: src/reference/tazuna-yaml.md:214 src/reference/tazuna-yaml.md:215
-#: src/reference/tazuna-yaml.md:216 src/reference/tazuna-yaml.md:217
+#: src/reference/tazuna-yaml.md:17 src/reference/tazuna-yaml.md:41
+#: src/reference/tazuna-yaml.md:42 src/reference/tazuna-yaml.md:43
+#: src/reference/tazuna-yaml.md:44 src/reference/tazuna-yaml.md:45
+#: src/reference/tazuna-yaml.md:46 src/reference/tazuna-yaml.md:47
+#: src/reference/tazuna-yaml.md:48 src/reference/tazuna-yaml.md:109
+#: src/reference/tazuna-yaml.md:110 src/reference/tazuna-yaml.md:217
 #: src/reference/tazuna-yaml.md:218 src/reference/tazuna-yaml.md:219
 #: src/reference/tazuna-yaml.md:220 src/reference/tazuna-yaml.md:221
-#: src/reference/tazuna-yaml.md:222 src/reference/tazuna-yaml.md:329
-#: src/reference/tazuna-yaml.md:330 src/reference/tazuna-yaml.md:374
+#: src/reference/tazuna-yaml.md:222 src/reference/tazuna-yaml.md:223
+#: src/reference/tazuna-yaml.md:224 src/reference/tazuna-yaml.md:225
+#: src/reference/tazuna-yaml.md:226 src/reference/tazuna-yaml.md:227
+#: src/reference/tazuna-yaml.md:228 src/reference/tazuna-yaml.md:335
+#: src/reference/tazuna-yaml.md:336 src/reference/tazuna-yaml.md:380
 #: src/reference/tazuna-hint-yaml.md:23 src/reference/tazuna-hint-yaml.md:24
 #: src/reference/tazuna-hint-yaml.md:25 src/reference/tazuna-hint-yaml.md:26
 #: src/reference/tazuna-hint-yaml.md:52 src/reference/tazuna-hint-yaml.md:53
@@ -6105,13 +6105,13 @@ msgstr "`apiVersion`"
 #: src/reference/test-plugin.md:30 src/reference/test-plugin.md:31
 #: src/reference/test-plugin.md:32 src/reference/test-plugin.md:33
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:88
-#: src/reference/manifest-types/helmfile.md:89
-#: src/reference/manifest-types/helmfile.md:90
-#: src/reference/manifest-types/helmfile.md:91
-#: src/reference/manifest-types/helmfile.md:92
-#: src/reference/manifest-types/helmfile.md:93
 #: src/reference/manifest-types/helmfile.md:94
+#: src/reference/manifest-types/helmfile.md:95
+#: src/reference/manifest-types/helmfile.md:96
+#: src/reference/manifest-types/helmfile.md:97
+#: src/reference/manifest-types/helmfile.md:98
+#: src/reference/manifest-types/helmfile.md:99
+#: src/reference/manifest-types/helmfile.md:100
 #: src/reference/manifest-types/oras.md:23
 #: src/reference/manifest-types/oras.md:24
 #: src/reference/manifest-types/oras.md:25
@@ -6164,10 +6164,10 @@ msgstr "`spec`"
 msgid "[TazunaSpec](#tazunaspec)"
 msgstr "[TazunaSpec](#tazunaspec)"
 
-#: src/reference/tazuna-yaml.md:17 src/reference/tazuna-yaml.md:36
-#: src/reference/tazuna-yaml.md:211 src/reference/tazuna-yaml.md:329
-#: src/reference/tazuna-yaml.md:330 src/reference/tazuna-yaml.md:362
-#: src/reference/tazuna-yaml.md:363 src/reference/tazuna-yaml.md:374
+#: src/reference/tazuna-yaml.md:17 src/reference/tazuna-yaml.md:42
+#: src/reference/tazuna-yaml.md:217 src/reference/tazuna-yaml.md:335
+#: src/reference/tazuna-yaml.md:336 src/reference/tazuna-yaml.md:368
+#: src/reference/tazuna-yaml.md:369 src/reference/tazuna-yaml.md:380
 #: src/reference/tazuna-hint-yaml.md:25 src/reference/tazuna-hint-yaml.md:52
 #: src/reference/tazuna-hint-yaml.md:99 src/reference/tazuna-hint-yaml.md:100
 #: src/reference/genesis-secret.md:29 src/reference/genesis-secret.md:40
@@ -6186,13 +6186,13 @@ msgstr "[TazunaSpec](#tazunaspec)"
 #: src/reference/test-plugin.md:114 src/reference/test-plugin.md:115
 #: src/reference/test-plugin.md:116 src/reference/test-plugin.md:117
 #: src/reference/test-plugin.md:118
-#: src/reference/manifest-types/helmfile.md:113
-#: src/reference/manifest-types/helmfile.md:128
-#: src/reference/manifest-types/helmfile.md:129
-#: src/reference/manifest-types/helmfile.md:130
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:119
+#: src/reference/manifest-types/helmfile.md:134
+#: src/reference/manifest-types/helmfile.md:135
+#: src/reference/manifest-types/helmfile.md:136
 #: src/reference/manifest-types/helmfile.md:137
-#: src/reference/manifest-types/helmfile.md:138
+#: src/reference/manifest-types/helmfile.md:143
+#: src/reference/manifest-types/helmfile.md:144
 #: src/reference/manifest-types/oras.md:23
 #: src/reference/manifest-types/oras.md:28
 #: src/reference/manifest-types/oras.md:43
@@ -6210,14 +6210,31 @@ msgid "最小例:"
 msgstr "Minimal example:"
 
 #: src/reference/tazuna-yaml.md:31
+msgid ""
+"`tazuna.yaml`（および `includes` で読み込まれるファイル）は strict にパースさ"
+"れます。 スキーマに無いフィールド（`context_matchs` のような typo を含む）や"
+"重複したキーがあると エラーになります。ただし "
+"[`minimumSupportedTazunaVersion`](#minimumsupportedtazunaversion) の判定はこ"
+"の検査より先に行われるため、新しい tazuna 向けのフィールドを使った "
+"`tazuna.yaml` を古い tazuna で読んだ場合は、バージョン不足のエラーが返りま"
+"す。"
+msgstr ""
+"`tazuna.yaml` (and files loaded via `includes`) is parsed strictly. Fields "
+"that are not in the schema (including typos such as `context_matchs`) and "
+"duplicate keys cause an error. However, the "
+"[`minimumSupportedTazunaVersion`](#minimumsupportedtazunaversion) check runs "
+"before this validation, so reading a `tazuna.yaml` that uses fields for a "
+"newer tazuna with an older tazuna returns a version error instead."
+
+#: src/reference/tazuna-yaml.md:37
 msgid "TazunaSpec"
 msgstr "TazunaSpec"
 
-#: src/reference/tazuna-yaml.md:35 src/reference/tazuna-yaml.md:44
+#: src/reference/tazuna-yaml.md:41 src/reference/tazuna-yaml.md:50
 msgid "`minimumSupportedTazunaVersion`"
 msgstr "`minimumSupportedTazunaVersion`"
 
-#: src/reference/tazuna-yaml.md:35
+#: src/reference/tazuna-yaml.md:41
 msgid ""
 "この `tazuna.yaml` を処理するのに必要な tazuna バイナリの最小バージョン"
 "（semver）。詳細は [`minimumSupportedTazunaVersion`]"
@@ -6227,15 +6244,15 @@ msgstr ""
 "`tazuna.yaml`. See [`minimumSupportedTazunaVersion`]"
 "(#minimumsupportedtazunaversion) for details."
 
-#: src/reference/tazuna-yaml.md:36
+#: src/reference/tazuna-yaml.md:42
 msgid "`manifests`"
 msgstr "`manifests`"
 
-#: src/reference/tazuna-yaml.md:36
+#: src/reference/tazuna-yaml.md:42
 msgid "\\[[Manifest](#manifest)\\]"
 msgstr "\\[[Manifest](#manifest)\\]"
 
-#: src/reference/tazuna-yaml.md:36
+#: src/reference/tazuna-yaml.md:42
 msgid ""
 "Tazuna が処理する Manifest の配列。空配列は許容されません。`dependsOn` が使わ"
 "れていれば依存グラフから導出した層順、未使用なら宣言順で実行されます。"
@@ -6244,28 +6261,28 @@ msgstr ""
 "`dependsOn` is used, they run in the layer order derived from the dependency "
 "graph; otherwise in declaration order."
 
-#: src/reference/tazuna-yaml.md:37 src/reference/tazuna-yaml.md:103
-#: src/reference/tazuna-yaml.md:215 src/reference/tazuna-yaml.md:216
+#: src/reference/tazuna-yaml.md:43 src/reference/tazuna-yaml.md:109
+#: src/reference/tazuna-yaml.md:221 src/reference/tazuna-yaml.md:222
 #: src/reference/tazuna-hint-yaml.md:57 src/reference/tazuna-hint-yaml.md:58
 #: src/reference/tazuna-hint-yaml.md:100
-#: src/reference/manifest-types/helmfile.md:91
-#: src/reference/manifest-types/helmfile.md:116
+#: src/reference/manifest-types/helmfile.md:97
+#: src/reference/manifest-types/helmfile.md:122
 msgid "\\[string\\]"
 msgstr "\\[string\\]"
 
-#: src/reference/tazuna-yaml.md:37 src/reference/tazuna-yaml.md:40
-#: src/reference/tazuna-yaml.md:41 src/reference/tazuna-yaml.md:42
-#: src/reference/tazuna-yaml.md:103 src/reference/tazuna-yaml.md:215
-#: src/reference/tazuna-yaml.md:216 src/reference/tazuna-yaml.md:217
-#: src/reference/tazuna-yaml.md:222 src/reference/tazuna-hint-yaml.md:26
+#: src/reference/tazuna-yaml.md:43 src/reference/tazuna-yaml.md:46
+#: src/reference/tazuna-yaml.md:47 src/reference/tazuna-yaml.md:48
+#: src/reference/tazuna-yaml.md:109 src/reference/tazuna-yaml.md:221
+#: src/reference/tazuna-yaml.md:222 src/reference/tazuna-yaml.md:223
+#: src/reference/tazuna-yaml.md:228 src/reference/tazuna-hint-yaml.md:26
 #: src/reference/tazuna-hint-yaml.md:57 src/reference/tazuna-hint-yaml.md:58
-#: src/reference/manifest-types/helmfile.md:91 src/reference/cli/apply.md:53
+#: src/reference/manifest-types/helmfile.md:97 src/reference/cli/apply.md:53
 #: src/reference/cli/build.md:27 src/reference/cli/destroy.md:37
 #: src/reference/cli/plan.md:78 src/reference/cli/tags.md:33
 msgid "`[]`"
 msgstr "`[]`"
 
-#: src/reference/tazuna-yaml.md:37
+#: src/reference/tazuna-yaml.md:43
 msgid ""
 "現在の kubeconfig context 名がマッチすべき正規表現の配列。空でなければ "
 "`apply` / `destroy` 前に評価されます。"
@@ -6273,11 +6290,11 @@ msgstr ""
 "An array of regular expressions that the current kubeconfig context name "
 "must match. If non-empty, it is evaluated before `apply` / `destroy`."
 
-#: src/reference/tazuna-yaml.md:38
+#: src/reference/tazuna-yaml.md:44
 msgid "`or`"
 msgstr "`or`"
 
-#: src/reference/tazuna-yaml.md:38
+#: src/reference/tazuna-yaml.md:44
 msgid ""
 "`context_matches` の評価モード。`or`（いずれかに一致）または `and`（すべてに"
 "一致）。"
@@ -6285,19 +6302,19 @@ msgstr ""
 "Evaluation mode for `context_matches`. Either `or` (match any) or `and` "
 "(match all)."
 
-#: src/reference/tazuna-yaml.md:39 src/reference/tazuna-yaml.md:92
+#: src/reference/tazuna-yaml.md:45 src/reference/tazuna-yaml.md:98
 msgid "`environments`"
 msgstr "`environments`"
 
-#: src/reference/tazuna-yaml.md:39
+#: src/reference/tazuna-yaml.md:45
 msgid "map\\[string\\][EnvironmentSpec](#environments)"
 msgstr "map\\[string\\][EnvironmentSpec](#environments)"
 
-#: src/reference/tazuna-yaml.md:39 src/reference/manifest-types/helmfile.md:88
+#: src/reference/tazuna-yaml.md:45 src/reference/manifest-types/helmfile.md:94
 msgid "`{}`"
 msgstr "`{}`"
 
-#: src/reference/tazuna-yaml.md:39
+#: src/reference/tazuna-yaml.md:45
 msgid ""
 "環境名をキーとする環境ごとの設定マップ。`-e/--environment <name>` で選択しま"
 "す。詳細は [`environments`](#environments) 参照。"
@@ -6305,27 +6322,27 @@ msgstr ""
 "A per-environment configuration map keyed by environment name. Selected with "
 "`-e/--environment <name>`. See [`environments`](#environments) for details."
 
-#: src/reference/tazuna-yaml.md:40 src/reference/tazuna-yaml.md:222
+#: src/reference/tazuna-yaml.md:46 src/reference/tazuna-yaml.md:228
 msgid "`tests`"
 msgstr "`tests`"
 
-#: src/reference/tazuna-yaml.md:40
+#: src/reference/tazuna-yaml.md:46
 msgid "\\[[TestPluginSpec](#tests-フィールド)\\]"
 msgstr "\\[[TestPluginSpec](#tests-フィールド)\\]"
 
-#: src/reference/tazuna-yaml.md:40
+#: src/reference/tazuna-yaml.md:46
 msgid "すべての Manifest 適用後に実行される Test plugin の配列。"
 msgstr "An array of Test plugins to run after all Manifests have been applied."
 
-#: src/reference/tazuna-yaml.md:41
+#: src/reference/tazuna-yaml.md:47
 msgid "`providers`"
 msgstr "`providers`"
 
-#: src/reference/tazuna-yaml.md:41
+#: src/reference/tazuna-yaml.md:47
 msgid "\\[[ProviderConfig](#providers)\\]"
 msgstr "\\[[ProviderConfig](#providers)\\]"
 
-#: src/reference/tazuna-yaml.md:41
+#: src/reference/tazuna-yaml.md:47
 msgid ""
 "GenesisSecret から参照される Secret provider の宣言リスト。組み込みの "
 "`default-op` 以外を使う場合に書きます。"
@@ -6333,15 +6350,15 @@ msgstr ""
 "The list of Secret provider declarations referenced by GenesisSecret. Write "
 "it when you use something other than the built-in `default-op`."
 
-#: src/reference/tazuna-yaml.md:42
+#: src/reference/tazuna-yaml.md:48
 msgid "`tfstates`"
 msgstr "`tfstates`"
 
-#: src/reference/tazuna-yaml.md:42
+#: src/reference/tazuna-yaml.md:48
 msgid "\\[[TFStateSource](#tfstates)\\]"
 msgstr "\\[[TFStateSource](#tfstates)\\]"
 
-#: src/reference/tazuna-yaml.md:42
+#: src/reference/tazuna-yaml.md:48
 msgid ""
 "参照する Terraform state の宣言リスト。詳細は [`tfstates`](#tfstates) と "
 "[tfstate 参照](./tfstate.md)。"
@@ -6349,7 +6366,7 @@ msgstr ""
 "Declarations of the Terraform states to reference. See [`tfstates`]"
 "(#tfstates) and [tfstate References](./tfstate.md)."
 
-#: src/reference/tazuna-yaml.md:46
+#: src/reference/tazuna-yaml.md:52
 msgid ""
 "この `tazuna.yaml` を安全に処理できる tazuna バイナリの **最小バージョン** "
 "を semver 形式で宣言します（例: `1.4.0`）。先頭の `v` は許容されます"
@@ -6359,7 +6376,7 @@ msgstr ""
 "can safely process this `tazuna.yaml` (e.g. `1.4.0`). A leading `v` is "
 "accepted (`v1.4.0` also works)."
 
-#: src/reference/tazuna-yaml.md:48
+#: src/reference/tazuna-yaml.md:54
 msgid ""
 "`tazuna.yaml` を読み込む **任意の操作**（`apply` / `destroy` / `plan` / "
 "`build` / `check` / `status` / `tags` / `state *` など）で、実行中の tazuna "
@@ -6372,15 +6389,15 @@ msgstr ""
 "This prevents accidentally processing a `tazuna.yaml` that requires newer "
 "syntax with an old binary."
 
-#: src/reference/tazuna-yaml.md:52
+#: src/reference/tazuna-yaml.md:58
 msgid "未設定（空文字）の場合は制約なしです。"
 msgstr "When unset (empty string), there is no constraint."
 
-#: src/reference/tazuna-yaml.md:53
+#: src/reference/tazuna-yaml.md:59
 msgid "値が semver として不正な場合は設定エラーになります。"
 msgstr "If the value is not a valid semver, it is a configuration error."
 
-#: src/reference/tazuna-yaml.md:54
+#: src/reference/tazuna-yaml.md:60
 msgid ""
 "実行中の tazuna がローカルビルド（`dev` など semver でないバージョン）の場合"
 "は 比較をスキップします。ローカル開発がこのゲートでブロックされないようにする"
@@ -6390,7 +6407,7 @@ msgstr ""
 "`dev`), the comparison is skipped, so that local development is not blocked "
 "by this gate."
 
-#: src/reference/tazuna-yaml.md:65
+#: src/reference/tazuna-yaml.md:71
 msgid ""
 "各要素は Go の `regexp` パッケージでコンパイル可能な正規表現でなければなりま"
 "せん。 コンパイルに失敗すると `tazuna check` の段階で弾かれます。"
@@ -6398,7 +6415,7 @@ msgstr ""
 "Each element must be a regular expression compilable with Go's `regexp` "
 "package. Compilation failure is caught at the `tazuna check` stage."
 
-#: src/reference/tazuna-yaml.md:67
+#: src/reference/tazuna-yaml.md:73
 msgid ""
 "パターンは context 名全体に対する **完全一致** として評価されます (内部で "
 "`^(?:...)$` で包まれます)。`prod` が `preprod-cluster` に マッチすることはあ"
@@ -6409,11 +6426,11 @@ msgstr ""
 "`preprod-cluster`. If you want a partial match, write it explicitly like "
 "`.*prod.*`."
 
-#: src/reference/tazuna-yaml.md:71
+#: src/reference/tazuna-yaml.md:77
 msgid "空配列または未設定の場合、context のチェックは行われません。"
 msgstr "If empty or unset, the context check is skipped."
 
-#: src/reference/tazuna-yaml.md:72
+#: src/reference/tazuna-yaml.md:78
 msgid ""
 "設定されている場合、`tazuna apply` / `tazuna destroy` はクラスタに触る前に "
 "current-context を検証します。マッチしないと処理を中断します。"
@@ -6421,30 +6438,30 @@ msgstr ""
 "When set, `tazuna apply` / `tazuna destroy` verify current-context before "
 "touching the cluster. Mismatch aborts processing."
 
-#: src/reference/tazuna-yaml.md:77
+#: src/reference/tazuna-yaml.md:83
 msgid ""
 "`or`（デフォルト）: `context_matches` のいずれか 1 つにでもマッチすれば OK。"
 msgstr "`or` (default): matching any one of `context_matches` is enough."
 
-#: src/reference/tazuna-yaml.md:78
+#: src/reference/tazuna-yaml.md:84
 msgid "`and`: `context_matches` の **すべて** にマッチする必要があります。"
 msgstr "`and`: must match **all** of `context_matches`."
 
-#: src/reference/tazuna-yaml.md:79
+#: src/reference/tazuna-yaml.md:85
 msgid "それ以外の値を指定するとバリデーションエラーになります。"
 msgstr "Any other value is a validation error."
 
-#: src/reference/tazuna-yaml.md:81 src/reference/tazuna-yaml.md:122
-#: src/reference/tazuna-yaml.md:287 src/reference/genesis-secret.md:65
+#: src/reference/tazuna-yaml.md:87 src/reference/tazuna-yaml.md:128
+#: src/reference/tazuna-yaml.md:293 src/reference/genesis-secret.md:65
 #: src/reference/genesis-secret.md:82
 msgid "例:"
 msgstr "Example:"
 
-#: src/reference/tazuna-yaml.md:87
+#: src/reference/tazuna-yaml.md:93
 msgid "-tokyo$"
 msgstr "-tokyo$"
 
-#: src/reference/tazuna-yaml.md:94
+#: src/reference/tazuna-yaml.md:100
 msgid ""
 "`environments` は **環境名をキーとするマップ** です。`-e/--environment "
 "<name>` フラグで環境を選択すると、ルート直下の `context_matches` / "
@@ -6458,11 +6475,11 @@ msgstr ""
 "`context_match_mode`. It is the mechanism for safely reusing the same "
 "`tazuna.yaml` across multiple clusters such as staging / production."
 
-#: src/reference/tazuna-yaml.md:99
+#: src/reference/tazuna-yaml.md:105
 msgid "各エントリ（`EnvironmentSpec`）は次のフィールドを持ちます。"
 msgstr "Each entry (`EnvironmentSpec`) has the following fields."
 
-#: src/reference/tazuna-yaml.md:103
+#: src/reference/tazuna-yaml.md:109
 msgid ""
 "この環境で有効にする `context_matches` パターン。ルート直下の "
 "`context_matches` を **完全に置き換えます**（マージしません）。"
@@ -6470,11 +6487,11 @@ msgstr ""
 "The `context_matches` patterns to enable for this environment. It "
 "**completely replaces** the top-level `context_matches` (it does not merge)."
 
-#: src/reference/tazuna-yaml.md:104
+#: src/reference/tazuna-yaml.md:110
 msgid "ルートの値"
 msgstr "Root value"
 
-#: src/reference/tazuna-yaml.md:104
+#: src/reference/tazuna-yaml.md:110
 msgid ""
 "この環境における評価モード。空ならルート直下の `context_match_mode` を継承"
 "し、それも空なら `or` になります。"
@@ -6482,11 +6499,11 @@ msgstr ""
 "The evaluation mode for this environment. If empty, it inherits the top-"
 "level `context_match_mode`; if that is also empty, it defaults to `or`."
 
-#: src/reference/tazuna-yaml.md:106
+#: src/reference/tazuna-yaml.md:112
 msgid "解決ルール:"
 msgstr "Resolution rules:"
 
-#: src/reference/tazuna-yaml.md:108
+#: src/reference/tazuna-yaml.md:114
 msgid ""
 "`-e` を **渡さない** 場合、`environments` は無視され、ルート直下の "
 "`context_matches` / `context_match_mode` が使われます（従来どおりの挙動）。"
@@ -6495,7 +6512,7 @@ msgstr ""
 "`context_matches` / `context_match_mode` are used (the conventional "
 "behavior)."
 
-#: src/reference/tazuna-yaml.md:110
+#: src/reference/tazuna-yaml.md:116
 msgid ""
 "`-e <name>` を渡した場合、`environments.<name>` が使われます。ルート直下の "
 "`context_matches` は参照されません。"
@@ -6503,7 +6520,7 @@ msgstr ""
 "If you pass `-e <name>`, `environments.<name>` is used. The top-level "
 "`context_matches` is not referenced."
 
-#: src/reference/tazuna-yaml.md:112
+#: src/reference/tazuna-yaml.md:118
 msgid ""
 "`-e <name>` に対応する環境が `environments` に **宣言されていない** 場合、 "
 "`apply` / `destroy` / `check` はエラーで終了します。"
@@ -6511,7 +6528,7 @@ msgstr ""
 "If the environment corresponding to `-e <name>` is **not declared** under "
 "`environments`, `apply` / `destroy` / `check` exit with an error."
 
-#: src/reference/tazuna-yaml.md:114
+#: src/reference/tazuna-yaml.md:120
 msgid ""
 "`environments.<name>.context_matches` が空（または未設定）の場合、その環境で"
 "は context チェックは行われません。"
@@ -6519,7 +6536,7 @@ msgstr ""
 "If `environments.<name>.context_matches` is empty (or unset), no context "
 "check is performed for that environment."
 
-#: src/reference/tazuna-yaml.md:117
+#: src/reference/tazuna-yaml.md:123
 msgid ""
 "`-e` は同時に `{{ .Environment }}` テンプレート変数の値にもなります （[テンプ"
 "レート変数](#テンプレート変数) 参照）。`environments` と組み合わせると、 「環"
@@ -6532,7 +6549,7 @@ msgstr ""
 "environment name while allowing only the contexts intended for that "
 "environment."
 
-#: src/reference/tazuna-yaml.md:126
+#: src/reference/tazuna-yaml.md:132
 msgid ""
 "# -e を渡さないローカル実行ではこちらが使われる\n"
 "  context_matches"
@@ -6540,15 +6557,15 @@ msgstr ""
 "# used for local runs where -e is not passed\n"
 "  context_matches"
 
-#: src/reference/tazuna-yaml.md:128
+#: src/reference/tazuna-yaml.md:134
 msgid "^kind-"
 msgstr "^kind-"
 
-#: src/reference/tazuna-yaml.md:153
+#: src/reference/tazuna-yaml.md:159
 msgid "テンプレート変数"
 msgstr "Template Variables"
 
-#: src/reference/tazuna-yaml.md:155
+#: src/reference/tazuna-yaml.md:161
 msgid ""
 "`tazuna.yaml`（および `includes` で読み込まれるファイル）は、YAML としてパー"
 "スされる **前に一度 Go の [text/template](https://pkg.go.dev/text/template) "
@@ -6560,32 +6577,32 @@ msgstr ""
 "YAML. This lets you inject different values per environment from a single "
 "file."
 
-#: src/reference/tazuna-yaml.md:159
+#: src/reference/tazuna-yaml.md:165
 msgid "仕組みと動き"
 msgstr "How It Works"
 
-#: src/reference/tazuna-yaml.md:161
+#: src/reference/tazuna-yaml.md:167
 msgid "`tazuna` は指定された `tazuna.yaml` を読み込みます。"
 msgstr "`tazuna` loads the specified `tazuna.yaml`."
 
-#: src/reference/tazuna-yaml.md:162
+#: src/reference/tazuna-yaml.md:168
 msgid ""
 "ファイル全体を Go template として解釈し、後述の変数を適用して描画します。"
 msgstr ""
 "The entire file is interpreted as a Go template and rendered by applying the "
 "variables described below."
 
-#: src/reference/tazuna-yaml.md:163
+#: src/reference/tazuna-yaml.md:169
 msgid "描画後の文字列を YAML としてパースします。"
 msgstr "The rendered string is parsed as YAML."
 
-#: src/reference/tazuna-yaml.md:164
+#: src/reference/tazuna-yaml.md:170
 msgid "`includes` で読み込まれるファイルも、同じ変数で同様に描画されます。"
 msgstr ""
 "Files loaded via `includes` are rendered the same way, with the same "
 "variables."
 
-#: src/reference/tazuna-yaml.md:166
+#: src/reference/tazuna-yaml.md:172
 msgid ""
 "`apply` / `destroy` / `build` / `plan` / `check` / `status` / `tags` / "
 "`state *` など、 `tazuna.yaml` を読み込む **すべての操作** で描画が行われま"
@@ -6597,32 +6614,32 @@ msgstr ""
 "`state *`. If you do not pass `-e`, `{{ .Environment }}` expands to an "
 "**empty string**."
 
-#: src/reference/tazuna-yaml.md:170
+#: src/reference/tazuna-yaml.md:176
 msgid "対応している変数"
 msgstr "Supported Variables"
 
-#: src/reference/tazuna-yaml.md:172
+#: src/reference/tazuna-yaml.md:178
 msgid "変数"
 msgstr "Variable"
 
-#: src/reference/tazuna-yaml.md:174
+#: src/reference/tazuna-yaml.md:180
 msgid "`-e/--environment` フラグの値。未指定時は空文字列。"
 msgstr ""
 "The value of the `-e/--environment` flag. Empty string when unspecified."
 
-#: src/reference/tazuna-yaml.md:176
+#: src/reference/tazuna-yaml.md:182
 msgid "対応している関数"
 msgstr "Supported functions"
 
-#: src/reference/tazuna-yaml.md:178 src/reference/tfstate.md:237
+#: src/reference/tazuna-yaml.md:184 src/reference/tfstate.md:237
 msgid "関数"
 msgstr "Function"
 
-#: src/reference/tazuna-yaml.md:180 src/reference/tfstate.md:239
+#: src/reference/tazuna-yaml.md:186 src/reference/tfstate.md:239
 msgid "`{{ tfstate \"<source>\" \"<address>\" }}`"
 msgstr "`{{ tfstate \"<source>\" \"<address>\" }}`"
 
-#: src/reference/tazuna-yaml.md:180
+#: src/reference/tazuna-yaml.md:186
 msgid ""
 "`spec.tfstates[]` で宣言した tfstate から値を読み、文字列として埋め込みます。"
 "list / map は JSON になります。"
@@ -6630,18 +6647,18 @@ msgstr ""
 "Reads a value from a tfstate declared in `spec.tfstates[]` and embeds it as "
 "a string. Lists and maps become JSON."
 
-#: src/reference/tazuna-yaml.md:181 src/reference/tfstate.md:240
+#: src/reference/tazuna-yaml.md:187 src/reference/tfstate.md:240
 msgid "`{{ tfstateJSON \"<source>\" \"<address>\" }}`"
 msgstr "`{{ tfstateJSON \"<source>\" \"<address>\" }}`"
 
-#: src/reference/tazuna-yaml.md:181
+#: src/reference/tazuna-yaml.md:187
 msgid ""
 "値を JSON として埋め込みます。list / map を YAML の flow 形式で書きたいときに"
 "使います。"
 msgstr ""
 "Embeds the value as JSON. Use it to write lists and maps in YAML flow style."
 
-#: src/reference/tazuna-yaml.md:183
+#: src/reference/tazuna-yaml.md:189
 msgid ""
 "詳しくは [tfstate 参照 - template 関数から参照する](./tfstate.md#template-関"
 "数から参照する) を参照してください。 `spec.tfstates[]` を読み取るために、"
@@ -6653,11 +6670,11 @@ msgstr ""
 "`spec.tfstates[]`, `tazuna.yaml` is rendered twice ([How loading works](./"
 "tfstate.md#how-loading-works))."
 
-#: src/reference/tazuna-yaml.md:187
+#: src/reference/tazuna-yaml.md:193
 msgid "注意点"
 msgstr "Notes"
 
-#: src/reference/tazuna-yaml.md:189
+#: src/reference/tazuna-yaml.md:195
 msgid ""
 "描画は **ファイル全体** に対して行われます。`{{` や `}}` を YAML の値として "
 "そのまま出力したい場合は `{{ \"{{\" }}` / `{{ \"}}\" }}` のようにエスケープし"
@@ -6667,14 +6684,14 @@ msgstr ""
 "`}}` literally as YAML values, escape them like `{{ \"{{\" }}` / `{{ \"}}"
 "\" }}`."
 
-#: src/reference/tazuna-yaml.md:191
+#: src/reference/tazuna-yaml.md:197
 msgid ""
 "存在しない変数（例: `{{ .Unknown }}`）を参照すると描画時にエラーになります。"
 msgstr ""
 "Referencing a nonexistent variable (e.g. `{{ .Unknown }}`) causes an error "
 "during rendering."
 
-#: src/reference/tazuna-yaml.md:192
+#: src/reference/tazuna-yaml.md:198
 msgid ""
 "Helmfile の value ファイルや Helm chart のテンプレートは `tazuna` の描画対象"
 "では ありません（それらは helmfile / helm 側で処理されます）。あくまで "
@@ -6684,11 +6701,11 @@ msgstr ""
 "`tazuna` (they are handled by helmfile / helm). Only the `tazuna.yaml` body "
 "itself and files targeted by `includes` are rendered."
 
-#: src/reference/tazuna-yaml.md:196
+#: src/reference/tazuna-yaml.md:202
 msgid "ユースケース"
 msgstr "Use Cases"
 
-#: src/reference/tazuna-yaml.md:198
+#: src/reference/tazuna-yaml.md:204
 msgid ""
 "**オーバーレイの切り替え**: `path: ./overlays/{{ .Environment }}` のように、 "
 "環境名でマニフェストのパスを切り替える。"
@@ -6696,7 +6713,7 @@ msgstr ""
 "**Switching overlays**: switch the manifest path by environment name, as in "
 "`path: ./overlays/{{ .Environment }}`."
 
-#: src/reference/tazuna-yaml.md:200
+#: src/reference/tazuna-yaml.md:206
 msgid ""
 "**ネームスペースやラベルの差し替え**: `defaultNamespace: {{ .Environment }}` "
 "など。"
@@ -6704,7 +6721,7 @@ msgstr ""
 "**Substituting namespaces or labels**: e.g. `defaultNamespace: "
 "{{ .Environment }}`."
 
-#: src/reference/tazuna-yaml.md:201
+#: src/reference/tazuna-yaml.md:207
 msgid ""
 "**`environments` と併用**: `{{ .Environment }}` で値を差し替えつつ、その環境"
 "の `context_matches` で対象クラスタを限定し、誤ったクラスタへの適用を防ぐ。"
@@ -6713,7 +6730,7 @@ msgstr ""
 "` while limiting target clusters via that environment's `context_matches`, "
 "preventing application to the wrong cluster."
 
-#: src/reference/tazuna-yaml.md:206
+#: src/reference/tazuna-yaml.md:212
 msgid ""
 "`spec.manifests[]` の各要素です。1 つの Manifest が、1 つのバックエンド "
 "（kustomize / helmfile / 他）による「クラスタへ入れる単位」に対応します。"
@@ -6722,15 +6739,15 @@ msgstr ""
 "to install into the cluster\" handled by one backend (kustomize / helmfile / "
 "others)."
 
-#: src/reference/tazuna-yaml.md:211 src/reference/tazuna-yaml.md:228
-#: src/reference/tazuna-yaml.md:329 src/reference/tazuna-yaml.md:362
+#: src/reference/tazuna-yaml.md:217 src/reference/tazuna-yaml.md:234
+#: src/reference/tazuna-yaml.md:335 src/reference/tazuna-yaml.md:368
 #: src/reference/genesis-secret.md:171 src/reference/secret-providers.md:66
 #: src/reference/tfstate.md:60 src/reference/test-plugin.md:71
 #: src/reference/test-plugin.md:117
 msgid "`name`"
 msgstr "`name`"
 
-#: src/reference/tazuna-yaml.md:211
+#: src/reference/tazuna-yaml.md:217
 msgid ""
 "Manifest 識別子。小文字英数と `-` のみ (DNS-1123 相当、`^[a-z0-9]([a-"
 "z0-9-]*[a-z0-9])?$`、最大 240 文字) で、`includes` 展開後の全 Manifest 間でユ"
@@ -6741,16 +6758,16 @@ msgstr ""
 "Manifests after `includes` expansion. `_metadata` is reserved and cannot be "
 "used."
 
-#: src/reference/tazuna-yaml.md:212 src/reference/tazuna-hint-yaml.md:55
+#: src/reference/tazuna-yaml.md:218 src/reference/tazuna-hint-yaml.md:55
 msgid "`description`"
 msgstr "`description`"
 
-#: src/reference/tazuna-yaml.md:212 src/reference/tazuna-hint-yaml.md:55
+#: src/reference/tazuna-yaml.md:218 src/reference/tazuna-hint-yaml.md:55
 msgid "人間向けの説明。挙動には影響しません。"
 msgstr "Human-facing description. Has no effect on behavior."
 
-#: src/reference/tazuna-yaml.md:213 src/reference/tazuna-yaml.md:253
-#: src/reference/tazuna-yaml.md:262 src/reference/tazuna-yaml.md:330
+#: src/reference/tazuna-yaml.md:219 src/reference/tazuna-yaml.md:259
+#: src/reference/tazuna-yaml.md:268 src/reference/tazuna-yaml.md:336
 #: src/reference/tazuna-hint-yaml.md:52 src/reference/tazuna-hint-yaml.md:99
 #: src/reference/genesis-secret.md:174 src/reference/secret-providers.md:67
 #: src/reference/tfstate.md:67 src/reference/test-plugin.md:27
@@ -6760,24 +6777,24 @@ msgstr "Human-facing description. Has no effect on behavior."
 msgid "`type`"
 msgstr "`type`"
 
-#: src/reference/tazuna-yaml.md:213 src/reference/tazuna-yaml.md:214
+#: src/reference/tazuna-yaml.md:219 src/reference/tazuna-yaml.md:220
 #: src/reference/genesis-secret.md:138 src/reference/genesis-secret.md:139
 #: src/reference/test-plugin.md:28 src/reference/test-plugin.md:29
-#: src/reference/manifest-types/helmfile.md:114
-#: src/reference/manifest-types/helmfile.md:115
-#: src/reference/manifest-types/helmfile.md:116
-#: src/reference/manifest-types/helmfile.md:117
-#: src/reference/manifest-types/helmfile.md:118
-#: src/reference/manifest-types/helmfile.md:119
+#: src/reference/manifest-types/helmfile.md:120
+#: src/reference/manifest-types/helmfile.md:121
+#: src/reference/manifest-types/helmfile.md:122
+#: src/reference/manifest-types/helmfile.md:123
+#: src/reference/manifest-types/helmfile.md:124
+#: src/reference/manifest-types/helmfile.md:125
 msgid "△ (※)"
 msgstr "Conditional (*)"
 
-#: src/reference/tazuna-yaml.md:213
+#: src/reference/tazuna-yaml.md:219
 msgid "`kustomize` / `helmfile` / `genesissecret` / `oras` のいずれか。"
 msgstr "One of `kustomize` / `helmfile` / `genesissecret` / `oras`."
 
-#: src/reference/tazuna-yaml.md:214 src/reference/tazuna-yaml.md:244
-#: src/reference/tazuna-yaml.md:374 src/reference/secret-providers.md:110
+#: src/reference/tazuna-yaml.md:220 src/reference/tazuna-yaml.md:250
+#: src/reference/tazuna-yaml.md:380 src/reference/secret-providers.md:110
 #: src/reference/tfstate.md:123 src/reference/manifest-types/kustomize.md:7
 #: src/reference/manifest-types/helmfile.md:23
 #: src/reference/manifest-types/oras.md:9
@@ -6785,22 +6802,22 @@ msgstr "One of `kustomize` / `helmfile` / `genesissecret` / `oras`."
 msgid "`path`"
 msgstr "`path`"
 
-#: src/reference/tazuna-yaml.md:214
+#: src/reference/tazuna-yaml.md:220
 msgid "`tazuna.yaml` 自身の置かれているディレクトリ起点の相対パス。"
 msgstr ""
 "A path relative to the directory in which `tazuna.yaml` itself resides."
 
-#: src/reference/tazuna-yaml.md:215 src/reference/tazuna-yaml.md:268
+#: src/reference/tazuna-yaml.md:221 src/reference/tazuna-yaml.md:274
 msgid "`tags`"
 msgstr "`tags`"
 
-#: src/reference/tazuna-yaml.md:215
+#: src/reference/tazuna-yaml.md:221
 msgid "`tazuna apply --tags ...` などで絞り込みに使うタグ。OR 評価。"
 msgstr ""
 "Tags used for filtering by `tazuna apply --tags ...` and so on. OR "
 "evaluation."
 
-#: src/reference/tazuna-yaml.md:216
+#: src/reference/tazuna-yaml.md:222
 msgid ""
 "この Manifest の apply 前に完了している必要がある Manifest 名のリスト。詳細"
 "は [`dependsOn`](#dependson) 参照。"
@@ -6808,15 +6825,15 @@ msgstr ""
 "The list of Manifest names that must complete before this Manifest is "
 "applied. See [`dependsOn`](#dependson) for details."
 
-#: src/reference/tazuna-yaml.md:217
+#: src/reference/tazuna-yaml.md:223
 msgid "`includes`"
 msgstr "`includes`"
 
-#: src/reference/tazuna-yaml.md:217
+#: src/reference/tazuna-yaml.md:223
 msgid "\\[[IncludeFile](#includefile)\\]"
 msgstr "\\[[IncludeFile](#includefile)\\]"
 
-#: src/reference/tazuna-yaml.md:217
+#: src/reference/tazuna-yaml.md:223
 msgid ""
 "別の `tazuna.yaml` を読み込むエントリ。設定時は他の Manifest 固有フィールドは"
 "無視されます。詳細は [includes を使う](#includes-を使う) を参照。"
@@ -6825,21 +6842,21 @@ msgstr ""
 "specific fields are ignored. See [Using includes](#includes-を使う) for "
 "details."
 
-#: src/reference/tazuna-yaml.md:218 src/reference/tazuna-yaml.md:255
-#: src/reference/tazuna-yaml.md:406 src/reference/manifest-types/index.md:30
+#: src/reference/tazuna-yaml.md:224 src/reference/tazuna-yaml.md:261
+#: src/reference/tazuna-yaml.md:412 src/reference/manifest-types/index.md:30
 #: src/reference/manifest-types/index.md:45
 #: src/reference/manifest-types/oras.md:45
 msgid "`kustomize`"
 msgstr "`kustomize`"
 
-#: src/reference/tazuna-yaml.md:218
+#: src/reference/tazuna-yaml.md:224
 msgid "[ManifestKustomize](#manifest-type-別フィールド)"
 msgstr "[ManifestKustomize](#manifest-type-別フィールド)"
 
-#: src/reference/tazuna-yaml.md:218 src/reference/tazuna-yaml.md:219
-#: src/reference/tazuna-yaml.md:220 src/reference/tazuna-yaml.md:221
-#: src/reference/tazuna-yaml.md:331 src/reference/tazuna-yaml.md:332
-#: src/reference/tazuna-yaml.md:333 src/reference/tazuna-hint-yaml.md:54
+#: src/reference/tazuna-yaml.md:224 src/reference/tazuna-yaml.md:225
+#: src/reference/tazuna-yaml.md:226 src/reference/tazuna-yaml.md:227
+#: src/reference/tazuna-yaml.md:337 src/reference/tazuna-yaml.md:338
+#: src/reference/tazuna-yaml.md:339 src/reference/tazuna-hint-yaml.md:54
 #: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:138
 #: src/reference/genesis-secret.md:139 src/reference/genesis-secret.md:172
 #: src/reference/genesis-secret.md:173 src/reference/secret-providers.md:68
@@ -6851,67 +6868,67 @@ msgstr "[ManifestKustomize](#manifest-type-別フィールド)"
 msgid "`null`"
 msgstr "`null`"
 
-#: src/reference/tazuna-yaml.md:218
+#: src/reference/tazuna-yaml.md:224
 msgid "`type: kustomize` のときに参照されるオプション。"
 msgstr "Options referenced when `type: kustomize`."
 
-#: src/reference/tazuna-yaml.md:219 src/reference/tazuna-yaml.md:256
-#: src/reference/tazuna-yaml.md:407 src/reference/manifest-types/index.md:31
+#: src/reference/tazuna-yaml.md:225 src/reference/tazuna-yaml.md:262
+#: src/reference/tazuna-yaml.md:413 src/reference/manifest-types/index.md:31
 #: src/reference/manifest-types/index.md:46
 #: src/reference/manifest-types/oras.md:44
 msgid "`helmfile`"
 msgstr "`helmfile`"
 
-#: src/reference/tazuna-yaml.md:219
+#: src/reference/tazuna-yaml.md:225
 msgid "[ManifestHelmfile](#manifest-type-別フィールド)"
 msgstr "[ManifestHelmfile](#manifest-type-別フィールド)"
 
-#: src/reference/tazuna-yaml.md:219
+#: src/reference/tazuna-yaml.md:225
 msgid "`type: helmfile` のときに参照されるオプション。"
 msgstr "Options referenced when `type: helmfile`."
 
-#: src/reference/tazuna-yaml.md:220 src/reference/tazuna-yaml.md:408
+#: src/reference/tazuna-yaml.md:226 src/reference/tazuna-yaml.md:414
 #: src/reference/manifest-types/index.md:33
 msgid "`genesisSecret`"
 msgstr "`genesisSecret`"
 
-#: src/reference/tazuna-yaml.md:220 src/reference/tazuna-yaml.md:331
-#: src/reference/tazuna-yaml.md:332 src/reference/tazuna-yaml.md:333
-#: src/reference/tazuna-yaml.md:363 src/reference/genesis-secret.md:139
+#: src/reference/tazuna-yaml.md:226 src/reference/tazuna-yaml.md:337
+#: src/reference/tazuna-yaml.md:338 src/reference/tazuna-yaml.md:339
+#: src/reference/tazuna-yaml.md:369 src/reference/genesis-secret.md:139
 #: src/reference/secret-providers.md:68 src/reference/secret-providers.md:69
 #: src/reference/secret-providers.md:70
 msgid "object"
 msgstr "object"
 
-#: src/reference/tazuna-yaml.md:220
+#: src/reference/tazuna-yaml.md:226
 msgid ""
 "`type: genesissecret` のときに参照されるオプション。現状は空オブジェクト。"
 msgstr ""
 "Options referenced when `type: genesissecret`. Currently an empty object."
 
-#: src/reference/tazuna-yaml.md:221 src/reference/tazuna-yaml.md:258
-#: src/reference/tazuna-yaml.md:409 src/reference/manifest-types/index.md:32
+#: src/reference/tazuna-yaml.md:227 src/reference/tazuna-yaml.md:264
+#: src/reference/tazuna-yaml.md:415 src/reference/manifest-types/index.md:32
 #: src/reference/manifest-types/index.md:47
 msgid "`oras`"
 msgstr "`oras`"
 
-#: src/reference/tazuna-yaml.md:221
+#: src/reference/tazuna-yaml.md:227
 msgid "[ManifestORAS](#manifest-type-別フィールド)"
 msgstr "[ManifestORAS](#manifest-type-別フィールド)"
 
-#: src/reference/tazuna-yaml.md:221
+#: src/reference/tazuna-yaml.md:227
 msgid "`type: oras` のときに参照されるオプション。"
 msgstr "Options referenced when `type: oras`."
 
-#: src/reference/tazuna-yaml.md:222
+#: src/reference/tazuna-yaml.md:228
 msgid "\\[TestPluginSpec\\]"
 msgstr "\\[TestPluginSpec\\]"
 
-#: src/reference/tazuna-yaml.md:222
+#: src/reference/tazuna-yaml.md:228
 msgid "この Manifest の apply 後に実行される Test plugin の配列。"
 msgstr "An array of Test plugins to run after this Manifest is applied."
 
-#: src/reference/tazuna-yaml.md:224
+#: src/reference/tazuna-yaml.md:230
 msgid ""
 "(※) `includes` を指定するときは `type` / `path` は不要。 それ以外のときは "
 "`type` が必須で、`path` も原則必須です。 ただし `type: oras` の場合は `path` "
@@ -6921,11 +6938,11 @@ msgstr ""
 "`type` is required, and `path` is also required in principle — except for "
 "`type: oras`, which does not use `path`."
 
-#: src/reference/tazuna-yaml.md:230
+#: src/reference/tazuna-yaml.md:236
 msgid "必須。"
 msgstr "Required."
 
-#: src/reference/tazuna-yaml.md:231
+#: src/reference/tazuna-yaml.md:237
 msgid ""
 "使える文字種は小文字英数と `-` のみ (`^[a-z0-9]([a-z0-9-]*[a-z0-9])?$`、最大 "
 "240 文字)。 Manifest 名は state ConfigMap 名 (`tazuna-state-<name>`) にそのま"
@@ -6937,14 +6954,14 @@ msgstr ""
 "the state ConfigMap name (`tazuna-state-<name>`), so uppercase letters and "
 "`_`, which are invalid in Kubernetes resource names, cannot be used."
 
-#: src/reference/tazuna-yaml.md:234
+#: src/reference/tazuna-yaml.md:240
 msgid ""
 "`_metadata` は内部利用のため予約されており、Manifest 名としては使えません。"
 msgstr ""
 "`_metadata` is reserved for internal use and cannot be used as a Manifest "
 "name."
 
-#: src/reference/tazuna-yaml.md:235
+#: src/reference/tazuna-yaml.md:241
 msgid ""
 "`includes` 展開後の全 Manifest 間で **一意** である必要があります。 重複して"
 "いると `tazuna check` でエラーになります。"
@@ -6952,7 +6969,7 @@ msgstr ""
 "Must be **unique** across all Manifests after `includes` expansion. "
 "Duplicates fail at `tazuna check`."
 
-#: src/reference/tazuna-yaml.md:238
+#: src/reference/tazuna-yaml.md:244
 msgid ""
 "`tazuna check` では `name` のバリデーションは **エラー** として扱います。 "
 "`tazuna apply` / `build` / `destroy` では移行期間として **警告ログのみ** が出"
@@ -6967,7 +6984,7 @@ msgstr ""
 "dependency resolution). When adopting Tazuna, it is safest to pass `tazuna "
 "check` first."
 
-#: src/reference/tazuna-yaml.md:246
+#: src/reference/tazuna-yaml.md:252
 msgid ""
 "`includes` を使わず、かつ `type: oras` 以外のときは必須。 `type: oras` は "
 "`path` を使わないため省略できます。"
@@ -6975,7 +6992,7 @@ msgstr ""
 "Required unless `includes` is used or `type` is `oras`. `type: oras` does "
 "not use `path`, so it can be omitted."
 
-#: src/reference/tazuna-yaml.md:248
+#: src/reference/tazuna-yaml.md:254
 msgid ""
 "**`tazuna.yaml` 自身の置かれているディレクトリ起点** の相対パスとして解釈され"
 "ます。 コマンドを実行した cwd 起点ではありません。"
@@ -6983,65 +7000,65 @@ msgstr ""
 "Interpreted as a path relative to **the directory in which `tazuna.yaml` "
 "itself resides**, not the cwd from which the command was run."
 
-#: src/reference/tazuna-yaml.md:250
+#: src/reference/tazuna-yaml.md:256
 msgid "`tazuna check` の時点で実在チェックが行われます。"
 msgstr "Existence is checked at `tazuna check` time."
 
-#: src/reference/tazuna-yaml.md:251
+#: src/reference/tazuna-yaml.md:257
 msgid "type ごとに `path` が指すべき先が異なります。"
 msgstr "What `path` should point to differs by type."
 
-#: src/reference/tazuna-yaml.md:253 src/reference/manifest-types/index.md:43
+#: src/reference/tazuna-yaml.md:259 src/reference/manifest-types/index.md:43
 msgid "`path` が指す先"
 msgstr "What `path` points to"
 
-#: src/reference/tazuna-yaml.md:255 src/reference/manifest-types/index.md:45
+#: src/reference/tazuna-yaml.md:261 src/reference/manifest-types/index.md:45
 msgid "`kustomization.yaml` を含むディレクトリ"
 msgstr "A directory containing `kustomization.yaml`"
 
-#: src/reference/tazuna-yaml.md:256 src/reference/manifest-types/index.md:46
+#: src/reference/tazuna-yaml.md:262 src/reference/manifest-types/index.md:46
 msgid "`helmfile.yaml` を含むディレクトリ"
 msgstr "A directory containing `helmfile.yaml`"
 
-#: src/reference/tazuna-yaml.md:257 src/reference/manifest-types/index.md:33
+#: src/reference/tazuna-yaml.md:263 src/reference/manifest-types/index.md:33
 #: src/reference/manifest-types/index.md:48
 msgid "`genesissecret`"
 msgstr "`genesissecret`"
 
-#: src/reference/tazuna-yaml.md:257
+#: src/reference/tazuna-yaml.md:263
 msgid "GenesisSecret 定義 YAML **ファイル**（ディレクトリではない）"
 msgstr "The GenesisSecret definition YAML **file** (not a directory)"
 
-#: src/reference/tazuna-yaml.md:258 src/reference/manifest-types/index.md:47
+#: src/reference/tazuna-yaml.md:264 src/reference/manifest-types/index.md:47
 msgid "実体としては使用されないため **指定不要**（省略可能）。"
 msgstr "Not actually used, so **no need to specify it** (optional)."
 
-#: src/reference/tazuna-yaml.md:260
+#: src/reference/tazuna-yaml.md:266
 msgid ""
 "詳細な解釈は各 [Manifest type 別ページ](./manifest-types/index.md) を参照して"
 "ください。"
 msgstr "See each [Manifest-type page](./manifest-types/index.md) for details."
 
-#: src/reference/tazuna-yaml.md:264
+#: src/reference/tazuna-yaml.md:270
 msgid "`includes` を使わないときは必須。"
 msgstr "Required when not using `includes`."
 
-#: src/reference/tazuna-yaml.md:265
+#: src/reference/tazuna-yaml.md:271
 msgid ""
 "値の一覧は [Manifest type](../concepts/glossary.md#manifest-type) を参照。"
 msgstr ""
 "See [Manifest type](../concepts/glossary.md#manifest-type) for the value "
 "list."
 
-#: src/reference/tazuna-yaml.md:266
+#: src/reference/tazuna-yaml.md:272
 msgid "未対応の値を指定するとバリデーションエラーになります。"
 msgstr "Unsupported values raise a validation error."
 
-#: src/reference/tazuna-yaml.md:270
+#: src/reference/tazuna-yaml.md:276
 msgid "文字列の配列。Tazuna 自身は内容を解釈しません。"
 msgstr "An array of strings. Tazuna itself does not interpret the contents."
 
-#: src/reference/tazuna-yaml.md:271
+#: src/reference/tazuna-yaml.md:277
 msgid ""
 "`--tags` フラグでの絞り込み時に、**指定されたタグのいずれかが付いている** "
 "Manifest だけが処理対象になります（OR 評価）。"
@@ -7049,7 +7066,7 @@ msgstr ""
 "When filtering with the `--tags` flag, only Manifests **with at least one of "
 "the specified tags** are targeted (OR evaluation)."
 
-#: src/reference/tazuna-yaml.md:276
+#: src/reference/tazuna-yaml.md:282
 msgid ""
 "この Manifest を apply する前に **必ず完了している必要がある** Manifest 名の"
 "配列。"
@@ -7057,24 +7074,24 @@ msgstr ""
 "An array of Manifest names that **must have completed** before this Manifest "
 "is applied."
 
-#: src/reference/tazuna-yaml.md:277
+#: src/reference/tazuna-yaml.md:283
 msgid "`includes` 展開後の全 Manifest 集合に含まれる名前でなければなりません。"
 msgstr ""
 "Must be a name contained in the full set of Manifests after `includes` "
 "expansion."
 
-#: src/reference/tazuna-yaml.md:278
+#: src/reference/tazuna-yaml.md:284
 msgid ""
 "自分自身を含めることはできません（自己依存は循環の特殊例として弾かれます）。"
 msgstr ""
 "It cannot include itself (self-dependency is rejected as a special case of a "
 "cycle)."
 
-#: src/reference/tazuna-yaml.md:279
+#: src/reference/tazuna-yaml.md:285
 msgid "全体の依存関係に循環が含まれていてはなりません。"
 msgstr "The overall dependency graph must not contain a cycle."
 
-#: src/reference/tazuna-yaml.md:280
+#: src/reference/tazuna-yaml.md:286
 msgid ""
 "`tazuna apply --tags` で依存元だけが選ばれ、依存先がタグで除外される場合はエ"
 "ラーになります。"
@@ -7082,7 +7099,7 @@ msgstr ""
 "`tazuna apply --tags` fails with an error when a dependent is selected but "
 "its dependency is excluded by the tags."
 
-#: src/reference/tazuna-yaml.md:281
+#: src/reference/tazuna-yaml.md:287
 msgid ""
 "`tazuna.yaml` 内で 1 つでも `dependsOn` が使われていれば Runner は DAG モード"
 "に 切り替わり、同じ依存深度の Manifest を **並列に** 実行します。1 つも使われ"
@@ -7092,7 +7109,7 @@ msgstr ""
 "mode and runs Manifests at the same dependency depth **in parallel**. If "
 "none is used, it runs one at a time in declaration order as before."
 
-#: src/reference/tazuna-yaml.md:285
+#: src/reference/tazuna-yaml.md:291
 msgid ""
 "詳細と動機は [`dependsOn` による DAG 実行](../concepts/depends-on.md) を参照"
 "してください。"
@@ -7100,11 +7117,11 @@ msgstr ""
 "See [DAG Execution via `dependsOn`](../concepts/depends-on.md) for details "
 "and motivation."
 
-#: src/reference/tazuna-yaml.md:309
+#: src/reference/tazuna-yaml.md:315
 msgid "Providers"
 msgstr "Providers"
 
-#: src/reference/tazuna-yaml.md:311
+#: src/reference/tazuna-yaml.md:317
 msgid ""
 "`spec.providers[]` は GenesisSecret から参照される Secret provider の宣言リス"
 "トです。 組み込みの `default-op`（1Password）以外を使う、または provider を複"
@@ -7115,34 +7132,34 @@ msgstr ""
 "`default-op` (1Password), or when you want to line up multiple providers and "
 "select between them."
 
-#: src/reference/tazuna-yaml.md:318 src/reference/secret-providers.md:51
+#: src/reference/tazuna-yaml.md:324 src/reference/secret-providers.md:51
 #: src/reference/secret-providers.md:84
 msgid "primary-op"
 msgstr "primary-op"
 
-#: src/reference/tazuna-yaml.md:319 src/reference/tazuna-yaml.md:320
+#: src/reference/tazuna-yaml.md:325 src/reference/tazuna-yaml.md:326
 #: src/reference/secret-providers.md:52 src/reference/secret-providers.md:53
 #: src/reference/secret-providers.md:85 src/reference/secret-providers.md:86
 msgid "onepassword"
 msgstr "onepassword"
 
-#: src/reference/tazuna-yaml.md:321 src/reference/secret-providers.md:54
+#: src/reference/tazuna-yaml.md:327 src/reference/secret-providers.md:54
 #: src/reference/secret-providers.md:102
 msgid "ops-envfile"
 msgstr "ops-envfile"
 
-#: src/reference/tazuna-yaml.md:322 src/reference/tazuna-yaml.md:323
+#: src/reference/tazuna-yaml.md:328 src/reference/tazuna-yaml.md:329
 #: src/reference/secret-providers.md:55 src/reference/secret-providers.md:56
 #: src/reference/secret-providers.md:103 src/reference/secret-providers.md:104
 msgid "envfile"
 msgstr "envfile"
 
-#: src/reference/tazuna-yaml.md:324 src/reference/secret-providers.md:57
+#: src/reference/tazuna-yaml.md:330 src/reference/secret-providers.md:57
 #: src/reference/secret-providers.md:105
 msgid "./secrets/ops.env"
 msgstr "./secrets/ops.env"
 
-#: src/reference/tazuna-yaml.md:329
+#: src/reference/tazuna-yaml.md:335
 msgid ""
 "GenesisSecret の `spec.provider` から参照される名前。`default-op` は予約名で"
 "使用不可。"
@@ -7150,51 +7167,51 @@ msgstr ""
 "The name referenced from a GenesisSecret's `spec.provider`. `default-op` is "
 "a reserved name and cannot be used."
 
-#: src/reference/tazuna-yaml.md:330
+#: src/reference/tazuna-yaml.md:336
 msgid "provider 種別。`onepassword` / `envfile` / `tfstate` のいずれか。"
 msgstr "Provider type: `onepassword`, `envfile`, or `tfstate`."
 
-#: src/reference/tazuna-yaml.md:331 src/reference/secret-providers.md:68
+#: src/reference/tazuna-yaml.md:337 src/reference/secret-providers.md:68
 msgid "`onepassword`"
 msgstr "`onepassword`"
 
-#: src/reference/tazuna-yaml.md:331 src/reference/tazuna-yaml.md:332
-#: src/reference/tazuna-yaml.md:333 src/reference/secret-providers.md:68
+#: src/reference/tazuna-yaml.md:337 src/reference/tazuna-yaml.md:338
+#: src/reference/tazuna-yaml.md:339 src/reference/secret-providers.md:68
 #: src/reference/secret-providers.md:69 src/reference/secret-providers.md:70
 #: src/reference/tfstate.md:68 src/reference/tfstate.md:69
 msgid "△"
 msgstr "△"
 
-#: src/reference/tazuna-yaml.md:331
+#: src/reference/tazuna-yaml.md:337
 msgid "`type: onepassword` のときに使う追加設定（現状は空オブジェクト）。"
 msgstr ""
 "Additional config used when `type: onepassword` (currently an empty object)."
 
-#: src/reference/tazuna-yaml.md:332 src/reference/secret-providers.md:69
+#: src/reference/tazuna-yaml.md:338 src/reference/secret-providers.md:69
 msgid "`envfile`"
 msgstr "`envfile`"
 
-#: src/reference/tazuna-yaml.md:332
+#: src/reference/tazuna-yaml.md:338
 msgid "`type: envfile` のときに使う追加設定。`path` を持つ。"
 msgstr "Additional config used when `type: envfile`. Has `path`."
 
-#: src/reference/tazuna-yaml.md:333 src/reference/secret-providers.md:70
-#: src/reference/manifest-types/helmfile.md:119
+#: src/reference/tazuna-yaml.md:339 src/reference/secret-providers.md:70
+#: src/reference/manifest-types/helmfile.md:125
 msgid "`tfstate`"
 msgstr "`tfstate`"
 
-#: src/reference/tazuna-yaml.md:333
+#: src/reference/tazuna-yaml.md:339
 msgid ""
 "`type: tfstate` のときに使う追加設定。`source`（`spec.tfstates[].name`）を持"
 "つ。"
 msgstr ""
 "Extra settings for `type: tfstate`. Has `source` (a `spec.tfstates[].name`)."
 
-#: src/reference/tazuna-yaml.md:335
+#: src/reference/tazuna-yaml.md:341
 msgid "詳細は [Secret provider](./secret-providers.md) を参照してください。"
 msgstr "See [Secret provider](./secret-providers.md) for details."
 
-#: src/reference/tazuna-yaml.md:339
+#: src/reference/tazuna-yaml.md:345
 msgid ""
 "`spec.tfstates[]` は、`tazuna.yaml` から参照する Terraform state の宣言リスト"
 "です。 helmfile vars の `from: tfstate`、template 関数 `tfstate` / "
@@ -7206,32 +7223,32 @@ msgstr ""
 "`tfstateJSON` template functions, and Secret providers of `type: tfstate` "
 "all select their source by the `name` given here."
 
-#: src/reference/tazuna-yaml.md:353
+#: src/reference/tazuna-yaml.md:359
 msgid "local-dev"
 msgstr "local-dev"
 
-#: src/reference/tazuna-yaml.md:355 src/reference/tazuna-yaml.md:356
+#: src/reference/tazuna-yaml.md:361 src/reference/tazuna-yaml.md:362
 msgid "local"
 msgstr "local"
 
-#: src/reference/tazuna-yaml.md:357
+#: src/reference/tazuna-yaml.md:363
 msgid "./terraform/terraform.tfstate"
 msgstr "./terraform/terraform.tfstate"
 
-#: src/reference/tazuna-yaml.md:362
+#: src/reference/tazuna-yaml.md:368
 msgid "ソースの名前。`spec.tfstates[]` 内で一意。"
 msgstr "Name of the source. Must be unique within `spec.tfstates[]`."
 
-#: src/reference/tazuna-yaml.md:363 src/reference/tfstate.md:61
+#: src/reference/tazuna-yaml.md:369 src/reference/tfstate.md:61
 msgid "`backend`"
 msgstr "`backend`"
 
-#: src/reference/tazuna-yaml.md:363
+#: src/reference/tazuna-yaml.md:369
 msgid "`type`（`s3` / `local`）と、`type` に対応する設定（`s3` / `local`）。"
 msgstr ""
 "`type` (`s3` / `local`) and the settings for that type (`s3` / `local`)."
 
-#: src/reference/tazuna-yaml.md:365
+#: src/reference/tazuna-yaml.md:371
 msgid ""
 "backend ごとのフィールド、アドレスの書式、キャッシュの挙動は [tfstate 参照]"
 "(./tfstate.md) を参照してください。"
@@ -7239,11 +7256,11 @@ msgstr ""
 "See [tfstate References](./tfstate.md) for the per-backend fields, the "
 "address syntax, and caching behavior."
 
-#: src/reference/tazuna-yaml.md:367
+#: src/reference/tazuna-yaml.md:373
 msgid "IncludeFile"
 msgstr "IncludeFile"
 
-#: src/reference/tazuna-yaml.md:369
+#: src/reference/tazuna-yaml.md:375
 msgid ""
 "`manifests[].includes[]` の各要素です。別の `tazuna.yaml` を読み込み、その "
 "`manifests[]` を展開します。"
@@ -7251,7 +7268,7 @@ msgstr ""
 "Each element of `manifests[].includes[]`. Loads another `tazuna.yaml` and "
 "expands its `manifests[]`."
 
-#: src/reference/tazuna-yaml.md:374
+#: src/reference/tazuna-yaml.md:380
 msgid ""
 "読み込む `tazuna.yaml` のパス。**呼び出し元の `tazuna.yaml` からの相対** で書"
 "きます。"
@@ -7259,24 +7276,24 @@ msgstr ""
 "Path to the `tazuna.yaml` to load. Written **relative to the calling "
 "`tazuna.yaml`**."
 
-#: src/reference/tazuna-yaml.md:376
+#: src/reference/tazuna-yaml.md:382
 msgid "includes を使う"
 msgstr "Using includes"
 
-#: src/reference/tazuna-yaml.md:381
+#: src/reference/tazuna-yaml.md:387
 #: src/reference/manifest-types/kustomize.md:40
 msgid "infra"
 msgstr "infra"
 
-#: src/reference/tazuna-yaml.md:383
+#: src/reference/tazuna-yaml.md:389
 msgid "./infra/tazuna.yaml"
 msgstr "./infra/tazuna.yaml"
 
-#: src/reference/tazuna-yaml.md:384
+#: src/reference/tazuna-yaml.md:390
 msgid "./addons/tazuna.yaml"
 msgstr "./addons/tazuna.yaml"
 
-#: src/reference/tazuna-yaml.md:387
+#: src/reference/tazuna-yaml.md:393
 msgid ""
 "`includes` を持つ Manifest は、自身が持つ `type` / `path` / `tags` などの "
 "「Manifest 本体」のフィールドは **無視** されます。"
@@ -7284,7 +7301,7 @@ msgstr ""
 "Manifests that have `includes` have their own \"Manifest-body\" fields "
 "(`type` / `path` / `tags`, etc.) **ignored**."
 
-#: src/reference/tazuna-yaml.md:389
+#: src/reference/tazuna-yaml.md:395
 msgid ""
 "`includes` は **ネスト不可** です。include 先の `tazuna.yaml` が さらに "
 "`includes` を持っていても展開されません。"
@@ -7292,7 +7309,7 @@ msgstr ""
 "`includes` is **non-nestable**. Even if the included `tazuna.yaml` has its "
 "own `includes`, those are not expanded."
 
-#: src/reference/tazuna-yaml.md:391
+#: src/reference/tazuna-yaml.md:397
 msgid ""
 "include 先で定義された Manifest の `name` も含めて、最終的な全 Manifest 間で "
 "`name` がユニークである必要があります。"
@@ -7300,7 +7317,7 @@ msgstr ""
 "`name`s of Manifests defined in the include target must also be unique "
 "across all final Manifests."
 
-#: src/reference/tazuna-yaml.md:393
+#: src/reference/tazuna-yaml.md:399
 msgid ""
 "include 先ファイル内の Manifest の `path` は **ルートの `tazuna.yaml` の ディ"
 "レクトリ起点** で解決されます。include ファイル自身のディレクトリ起点 ではな"
@@ -7310,11 +7327,11 @@ msgstr ""
 "directory of the root `tazuna.yaml`**. Note that it is not the include "
 "file's own directory."
 
-#: src/reference/tazuna-yaml.md:397
+#: src/reference/tazuna-yaml.md:403
 msgid "Manifest type 別フィールド"
 msgstr "Manifest-Type-Specific Fields"
 
-#: src/reference/tazuna-yaml.md:399
+#: src/reference/tazuna-yaml.md:405
 msgid ""
 "`type` に対応するフィールド（`kustomize` / `helmfile` / `genesisSecret` / "
 "`oras`）は、それぞれ専用のリファレンスページに切り出しています。"
@@ -7323,15 +7340,15 @@ msgstr ""
 "`genesisSecret` / `oras`) are each broken out to their own dedicated "
 "reference page."
 
-#: src/reference/tazuna-yaml.md:402
+#: src/reference/tazuna-yaml.md:408
 msgid "ここでは存在と最低限の役割だけを示します。"
 msgstr "Here we only indicate their existence and minimum role."
 
-#: src/reference/tazuna-yaml.md:404 src/contributing/development.md:59
+#: src/reference/tazuna-yaml.md:410 src/contributing/development.md:59
 msgid "役割"
 msgstr "Role"
 
-#: src/reference/tazuna-yaml.md:406
+#: src/reference/tazuna-yaml.md:412
 msgid ""
 "[`type: kustomize`](./manifest-types/kustomize.md) 向けオプション。"
 "`defaultNamespace` を持つ。"
@@ -7339,7 +7356,7 @@ msgstr ""
 "Options for [`type: kustomize`](./manifest-types/kustomize.md). Has "
 "`defaultNamespace`."
 
-#: src/reference/tazuna-yaml.md:407
+#: src/reference/tazuna-yaml.md:413
 msgid ""
 "[`type: helmfile`](./manifest-types/helmfile.md) 向けオプション。`vars` / "
 "`includeCRDs` / `wait` / `kubeVersion` などを持つ。"
@@ -7347,7 +7364,7 @@ msgstr ""
 "Options for [`type: helmfile`](./manifest-types/helmfile.md). Has `vars` / "
 "`includeCRDs` / `wait` / `kubeVersion` and so on."
 
-#: src/reference/tazuna-yaml.md:408
+#: src/reference/tazuna-yaml.md:414
 msgid ""
 "[`type: genesissecret`](./manifest-types/genesissecret.md) 向けの拡張点。現"
 "バージョンでは空オブジェクト。"
@@ -7355,7 +7372,7 @@ msgstr ""
 "Extension point for [`type: genesissecret`](./manifest-types/"
 "genesissecret.md). An empty object in the current version."
 
-#: src/reference/tazuna-yaml.md:409
+#: src/reference/tazuna-yaml.md:415
 msgid ""
 "[`type: oras`](./manifest-types/oras.md) 向けオプション。`reference` / "
 "`delegate` を持つ。"
@@ -7363,11 +7380,11 @@ msgstr ""
 "Options for [`type: oras`](./manifest-types/oras.md). Has `reference` / "
 "`delegate`."
 
-#: src/reference/tazuna-yaml.md:411
+#: src/reference/tazuna-yaml.md:417
 msgid "`tests` フィールド"
 msgstr "`tests` Field"
 
-#: src/reference/tazuna-yaml.md:413
+#: src/reference/tazuna-yaml.md:419
 msgid ""
 "`spec.tests` および `manifests[].tests` の要素である `TestPluginSpec` の詳細"
 "仕様は [Test plugin](./test-plugin.md) を参照してください。 ここでは置かれる"
@@ -7377,7 +7394,7 @@ msgstr ""
 "and `manifests[].tests`), see [Test plugin](./test-plugin.md). Here we only "
 "describe placement and timing."
 
-#: src/reference/tazuna-yaml.md:417
+#: src/reference/tazuna-yaml.md:423
 msgid ""
 "**全体 `tests`** (`spec.tests`): すべての Manifest 適用が終わったあとに実行さ"
 "れます。"
@@ -7385,7 +7402,7 @@ msgstr ""
 "**Overall `tests`** (`spec.tests`): executed after all Manifests have been "
 "applied."
 
-#: src/reference/tazuna-yaml.md:418
+#: src/reference/tazuna-yaml.md:424
 msgid ""
 "**個別 `tests`** (`manifests[].tests`): その Manifest の適用直後に実行されま"
 "す。"
@@ -7393,11 +7410,11 @@ msgstr ""
 "**Per-Manifest `tests`** (`manifests[].tests`): executed immediately after "
 "that Manifest is applied."
 
-#: src/reference/tazuna-yaml.md:420
+#: src/reference/tazuna-yaml.md:426
 msgid "バリデーションのまとめ"
 msgstr "Validation Summary"
 
-#: src/reference/tazuna-yaml.md:422
+#: src/reference/tazuna-yaml.md:428
 msgid ""
 "`tazuna check` が `tazuna.yaml` に対して行う検証を一覧にしておきます。 **クラ"
 "スタには触れず**、ここで失敗するものはすべて事前に弾けます。"
@@ -7406,13 +7423,13 @@ msgstr ""
 "`tazuna.yaml`. **No cluster access is involved**, and anything that fails "
 "here is caught in advance."
 
-#: src/reference/tazuna-yaml.md:425
+#: src/reference/tazuna-yaml.md:431
 msgid "`apiVersion` / `kind` を設定するなら値が正規値と完全一致すること。"
 msgstr ""
 "If `apiVersion` / `kind` are set, they must equal the canonical values "
 "exactly."
 
-#: src/reference/tazuna-yaml.md:426
+#: src/reference/tazuna-yaml.md:432
 msgid ""
 "`spec.minimumSupportedTazunaVersion` を設定するなら semver として妥当で、実行"
 "中の tazuna のバージョンがそれ以上であること（ローカルビルドは比較をスキッ"
@@ -7424,11 +7441,11 @@ msgstr ""
 "skip the comparison). Note that this check runs not only on `check` but on "
 "every operation that loads `tazuna.yaml`."
 
-#: src/reference/tazuna-yaml.md:429
+#: src/reference/tazuna-yaml.md:435
 msgid "`spec.manifests[]` の各要素について:"
 msgstr "For each element of `spec.manifests[]`:"
 
-#: src/reference/tazuna-yaml.md:430
+#: src/reference/tazuna-yaml.md:436
 msgid ""
 "`includes` が無い場合: `type` が設定されていること。`path` は `type: oras` 以"
 "外で設定されていること（`oras` は `path` 不要）。"
@@ -7436,7 +7453,7 @@ msgstr ""
 "When `includes` is absent: `type` must be set, and `path` must be set except "
 "for `type: oras` (`oras` does not need `path`)."
 
-#: src/reference/tazuna-yaml.md:432
+#: src/reference/tazuna-yaml.md:438
 msgid ""
 "`type` が既知の値（`kustomize` / `helmfile` / `genesissecret` / `oras`）であ"
 "ること。"
@@ -7444,12 +7461,12 @@ msgstr ""
 "`type` must be a known value (`kustomize` / `helmfile` / `genesissecret` / "
 "`oras`)."
 
-#: src/reference/tazuna-yaml.md:434
+#: src/reference/tazuna-yaml.md:440
 msgid "`path` の指す場所が実在すること（`type: oras` を除く）。"
 msgstr ""
 "The location pointed to by `path` must exist (except for `type: oras`)."
 
-#: src/reference/tazuna-yaml.md:435
+#: src/reference/tazuna-yaml.md:441
 msgid ""
 "`spec.manifests[].name` が必須・使用可能文字・ユニーク・予約語禁止を満たすこ"
 "と。"
@@ -7457,7 +7474,7 @@ msgstr ""
 "`spec.manifests[].name` must be present, use allowed characters, be unique, "
 "and not be a reserved word."
 
-#: src/reference/tazuna-yaml.md:436
+#: src/reference/tazuna-yaml.md:442
 msgid ""
 "`spec.manifests[].dependsOn` が既存 Manifest 名のみを参照し、自己参照・循環依"
 "存を含まないこと。"
@@ -7465,16 +7482,16 @@ msgstr ""
 "`spec.manifests[].dependsOn` must reference only existing Manifest names and "
 "contain no self-reference or circular dependency."
 
-#: src/reference/tazuna-yaml.md:437
+#: src/reference/tazuna-yaml.md:443
 msgid "`spec.context_matches` が正規表現としてコンパイル可能であること。"
 msgstr "`spec.context_matches` must be compilable as regular expressions."
 
-#: src/reference/tazuna-yaml.md:438
+#: src/reference/tazuna-yaml.md:444
 msgid ""
 "`spec.context_match_mode` が `or` / `and` / 未設定のいずれかであること。"
 msgstr "`spec.context_match_mode` must be one of `or` / `and` / unset."
 
-#: src/reference/tazuna-yaml.md:439
+#: src/reference/tazuna-yaml.md:445
 msgid ""
 "`spec.providers[]` の各要素について: `name` がユニークかつ非空、`default-op` "
 "を含まないこと、 `type` が `onepassword` / `envfile` のいずれかであること、"
@@ -7484,7 +7501,7 @@ msgstr ""
 "must not be `default-op`, `type` must be one of `onepassword` / `envfile`, "
 "and it must have config consistent with `type`."
 
-#: src/reference/tazuna-yaml.md:441
+#: src/reference/tazuna-yaml.md:447
 msgid ""
 "`type: helmfile` の場合: `helmfile.vars` の各値が `env` / `static` / `op` の "
 "いずれかを満たすこと（詳細は helmfile のリファレンスページ）。"
@@ -7492,7 +7509,7 @@ msgstr ""
 "For `type: helmfile`: each value in `helmfile.vars` must satisfy one of "
 "`env` / `static` / `op` (see the helmfile reference page)."
 
-#: src/reference/tazuna-yaml.md:443
+#: src/reference/tazuna-yaml.md:449
 msgid ""
 "`type: oras` の場合: `oras.reference` が必須、`oras.delegate.type` が "
 "`helmfile` / `kustomize` のいずれかであること。"
@@ -7500,7 +7517,7 @@ msgstr ""
 "For `type: oras`: `oras.reference` is required, and `oras.delegate.type` "
 "must be either `helmfile` or `kustomize`."
 
-#: src/reference/tazuna-yaml.md:445
+#: src/reference/tazuna-yaml.md:451
 msgid ""
 "`includes` を指定する場合: 各 `include.path` が必須で、ファイルが実在するこ"
 "と。"
@@ -7571,8 +7588,8 @@ msgid "リソース種別を示します。値は現状検証されません。"
 msgstr "Indicates the resource kind. The value is currently not validated."
 
 #: src/reference/tazuna-hint-yaml.md:25 src/reference/tazuna-hint-yaml.md:100
-#: src/reference/manifest-types/helmfile.md:88
-#: src/reference/manifest-types/helmfile.md:96
+#: src/reference/manifest-types/helmfile.md:94
+#: src/reference/manifest-types/helmfile.md:102
 msgid "`vars`"
 msgstr "`vars`"
 
@@ -7639,8 +7656,8 @@ msgid "`required`"
 msgstr "`required`"
 
 #: src/reference/tazuna-hint-yaml.md:53 src/reference/genesis-secret.md:52
-#: src/reference/tfstate.md:88 src/reference/manifest-types/helmfile.md:89
-#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/tfstate.md:88 src/reference/manifest-types/helmfile.md:95
+#: src/reference/manifest-types/helmfile.md:98
 #: src/reference/manifest-types/oras.md:25
 #: src/reference/manifest-types/oras.md:26 src/reference/cli/init.md:62
 #: src/reference/cli/apply.md:54 src/reference/cli/apply.md:55
@@ -8152,13 +8169,13 @@ msgid "取得対象。複数書けます。"
 msgstr "Retrieval targets. Multiple may be written."
 
 #: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:96
-#: src/reference/manifest-types/helmfile.md:115
+#: src/reference/manifest-types/helmfile.md:121
 msgid "`static`"
 msgstr "`static`"
 
 #: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:172
 #: src/reference/genesis-secret.md:173
-#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:123
 msgid "map\\<string, string\\>"
 msgstr "map\\<string, string\\>"
 
@@ -8377,7 +8394,7 @@ msgid "sshPrivateKey"
 msgstr "sshPrivateKey"
 
 #: src/reference/genesis-secret.md:118
-#: src/reference/manifest-types/helmfile.md:195
+#: src/reference/manifest-types/helmfile.md:201
 msgid "static"
 msgstr "static"
 
@@ -8648,7 +8665,7 @@ msgstr ""
 
 #: src/reference/genesis-secret.md:205 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
-#: src/reference/manifest-types/helmfile.md:172
+#: src/reference/manifest-types/helmfile.md:178
 #: src/reference/manifest-types/oras.md:131 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:62 src/reference/cli/build.md:33
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:49
@@ -8700,12 +8717,12 @@ msgid "kubernetes.io/tls"
 msgstr "kubernetes.io/tls"
 
 #: src/reference/genesis-secret.md:247
-#: src/reference/manifest-types/helmfile.md:197
+#: src/reference/manifest-types/helmfile.md:203
 msgid "managed-by"
 msgstr "managed-by"
 
 #: src/reference/genesis-secret.md:247
-#: src/reference/manifest-types/helmfile.md:197
+#: src/reference/manifest-types/helmfile.md:203
 msgid "tazuna"
 msgstr "tazuna"
 
@@ -8958,12 +8975,12 @@ msgstr ""
 "`spec.tfstates[]` and refer to it by name with `tfstate.source`."
 
 #: src/reference/secret-providers.md:146
-#: src/reference/manifest-types/helmfile.md:137
+#: src/reference/manifest-types/helmfile.md:143
 msgid "`source`"
 msgstr "`source`"
 
 #: src/reference/secret-providers.md:146 src/reference/tfstate.md:226
-#: src/reference/manifest-types/helmfile.md:137
+#: src/reference/manifest-types/helmfile.md:143
 msgid "`spec.tfstates[].name` のいずれか。"
 msgstr "One of the `spec.tfstates[].name` values."
 
@@ -9336,7 +9353,7 @@ msgstr "`bucket`"
 msgid "tfstate が置かれているバケット。"
 msgstr "The bucket that holds the tfstate."
 
-#: src/reference/tfstate.md:82 src/reference/manifest-types/helmfile.md:128
+#: src/reference/tfstate.md:82 src/reference/manifest-types/helmfile.md:134
 msgid "`key`"
 msgstr "`key`"
 
@@ -10209,7 +10226,7 @@ msgstr "`minConsecutiveSuccessCount`"
 
 #: src/reference/test-plugin.md:30 src/reference/test-plugin.md:31
 #: src/reference/test-plugin.md:32 src/reference/test-plugin.md:33
-#: src/reference/state.md:118 src/reference/manifest-types/helmfile.md:93
+#: src/reference/state.md:118 src/reference/manifest-types/helmfile.md:99
 msgid "int"
 msgstr "int"
 
@@ -10230,7 +10247,7 @@ msgid "`minConsecutiveFailureCount`"
 msgstr "`minConsecutiveFailureCount`"
 
 #: src/reference/test-plugin.md:31 src/reference/test-plugin.md:33
-#: src/reference/manifest-types/helmfile.md:93 src/reference/cli/index.md:76
+#: src/reference/manifest-types/helmfile.md:99 src/reference/cli/index.md:76
 msgid "`0`"
 msgstr "`0`"
 
@@ -10244,7 +10261,7 @@ msgstr ""
 "plugin is **aborted as failure**. When `0`, this check is not performed, and "
 "only `timeoutSeconds` is the stop condition."
 
-#: src/reference/test-plugin.md:32 src/reference/manifest-types/helmfile.md:93
+#: src/reference/test-plugin.md:32 src/reference/manifest-types/helmfile.md:99
 msgid "`timeoutSeconds`"
 msgstr "`timeoutSeconds`"
 
@@ -10339,7 +10356,7 @@ msgstr "WaitUntil"
 
 #: src/reference/test-plugin.md:55 src/reference/test-plugin.md:97
 #: src/reference/test-plugin.md:140
-#: src/reference/manifest-types/helmfile.md:182
+#: src/reference/manifest-types/helmfile.md:188
 msgid "timeoutSeconds"
 msgstr "timeoutSeconds"
 
@@ -11337,7 +11354,7 @@ msgstr ""
 "not have a valid `kustomization.yaml`, `tazuna build` / `apply` fails."
 
 #: src/reference/manifest-types/kustomize.md:13
-#: src/reference/manifest-types/helmfile.md:82
+#: src/reference/manifest-types/helmfile.md:88
 #: src/reference/manifest-types/oras.md:17
 #: src/reference/manifest-types/genesissecret.md:23
 msgid "固有フィールド"
@@ -11348,7 +11365,7 @@ msgid "`manifests[].kustomize` のオブジェクトに書きます。"
 msgstr "Written inside the `manifests[].kustomize` object."
 
 #: src/reference/manifest-types/kustomize.md:19
-#: src/reference/manifest-types/helmfile.md:90
+#: src/reference/manifest-types/helmfile.md:96
 msgid "`defaultNamespace`"
 msgstr "`defaultNamespace`"
 
@@ -11363,7 +11380,7 @@ msgstr ""
 "default `default` if absent) is used."
 
 #: src/reference/manifest-types/kustomize.md:21
-#: src/reference/manifest-types/helmfile.md:161
+#: src/reference/manifest-types/helmfile.md:167
 #: src/reference/manifest-types/oras.md:47
 #: src/reference/manifest-types/genesissecret.md:38
 #: src/reference/cli/init.md:10 src/reference/cli/apply.md:11
@@ -11378,21 +11395,21 @@ msgid "振る舞い"
 msgstr "Behavior"
 
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:163
+#: src/reference/manifest-types/helmfile.md:169
 #: src/reference/manifest-types/oras.md:49
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "操作"
 msgstr "Operation"
 
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:163
+#: src/reference/manifest-types/helmfile.md:169
 #: src/reference/manifest-types/oras.md:49
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "内部処理"
 msgstr "Internal processing"
 
 #: src/reference/manifest-types/kustomize.md:25
-#: src/reference/manifest-types/helmfile.md:165
+#: src/reference/manifest-types/helmfile.md:171
 #: src/reference/manifest-types/oras.md:51
 #: src/reference/manifest-types/genesissecret.md:42
 msgid "`Build`"
@@ -11407,7 +11424,7 @@ msgstr ""
 "to stdout."
 
 #: src/reference/manifest-types/kustomize.md:26
-#: src/reference/manifest-types/helmfile.md:166
+#: src/reference/manifest-types/helmfile.md:172
 #: src/reference/manifest-types/oras.md:52
 #: src/reference/manifest-types/genesissecret.md:43
 msgid "`Apply`"
@@ -11427,7 +11444,7 @@ msgstr ""
 "check))."
 
 #: src/reference/manifest-types/kustomize.md:27
-#: src/reference/manifest-types/helmfile.md:167
+#: src/reference/manifest-types/helmfile.md:173
 #: src/reference/manifest-types/oras.md:53
 #: src/reference/manifest-types/genesissecret.md:44
 msgid "`Destroy`"
@@ -11627,10 +11644,24 @@ msgstr ""
 "(#vars)."
 
 #: src/reference/manifest-types/helmfile.md:59
+msgid ""
+"定義されていない vars (typo を含む) を参照するとエラーになります。 `<no "
+"value>` や空文字のまま描画されることはありません。 `{{ .Values.foo | default "
+"\"x\" }}` も `foo` が未定義ならエラーになるため、 省略可能な値は "
+"`{{ get .Values \"foo\" | default \"x\" }}` や `{{ if hasKey .Values "
+"\"foo\" }}` で参照してください。 `.gotmpl` の values ファイルも同じ扱いです。"
+msgstr ""
+"Referencing an undefined var (including typos) is an error; it is never "
+"rendered as `<no value>` or an empty string. Because `{{ .Values.foo | "
+"default \"x\" }}` also fails when `foo` is undefined, reference optional "
+"values with `{{ get .Values \"foo\" | default \"x\" }}` or `{{ if hasKey "
+".Values \"foo\" }}`. `.gotmpl` values files behave the same way."
+
+#: src/reference/manifest-types/helmfile.md:65
 msgid "`chart` は次の 3 形式に対応します。"
 msgstr "`chart` supports the following three forms."
 
-#: src/reference/manifest-types/helmfile.md:60
+#: src/reference/manifest-types/helmfile.md:66
 msgid ""
 "**ローカルチャートへの相対パス** (例: `./mychart`、`charts/mychart`)。 相対パ"
 "スは `helmfile.yaml` のあるディレクトリ起点で解決します。"
@@ -11638,7 +11669,7 @@ msgstr ""
 "**Relative path to a local chart** (e.g. `./mychart`, `charts/mychart`). "
 "Relative paths are resolved from the directory containing `helmfile.yaml`."
 
-#: src/reference/manifest-types/helmfile.md:62
+#: src/reference/manifest-types/helmfile.md:68
 msgid ""
 "**OCI チャート参照** (例: `oci://public.ecr.aws/karpenter/karpenter-crd`)。 "
 "`version` を指定し、helm registry client 経由で pull します。"
@@ -11646,7 +11677,7 @@ msgstr ""
 "**OCI chart reference** (e.g. `oci://public.ecr.aws/karpenter/karpenter-"
 "crd`). Specify `version`; the chart is pulled via the helm registry client."
 
-#: src/reference/manifest-types/helmfile.md:64
+#: src/reference/manifest-types/helmfile.md:70
 msgid ""
 "**リポジトリ alias 形式** (`<alias>/<chart>`、例: `argo-cd/argo-cd`)。 "
 "`<alias>` が `repositories:` で宣言された名前と一致する場合、その `url` "
@@ -11659,7 +11690,7 @@ msgstr ""
 "needed. When `<alias>` is not declared, it is resolved as a local relative "
 "path as before."
 
-#: src/reference/manifest-types/helmfile.md:69
+#: src/reference/manifest-types/helmfile.md:75
 msgid ""
 "`values` は value ファイルのパスとインライン map を順にマージし、最後に "
 "[`extraValueFiles`](#固有フィールド) を上書きとしてマージします。"
@@ -11667,7 +11698,7 @@ msgstr ""
 "`values` merges value file paths and inline maps in order, and finally "
 "merges [`extraValueFiles`](#specific-fields) as an override."
 
-#: src/reference/manifest-types/helmfile.md:71
+#: src/reference/manifest-types/helmfile.md:77
 msgid ""
 "[`type: oras`](./oras.md) で取得した artifact 内の helmfile では、`values` "
 "の ファイルパスとローカルチャートのパスは artifact root 配下の相対パスに限ら"
@@ -11679,7 +11710,7 @@ msgstr ""
 "under the artifact root. Absolute paths and paths that point outside the "
 "artifact root are rejected (see [Security notes](./oras.md#security-notes))."
 
-#: src/reference/manifest-types/helmfile.md:76
+#: src/reference/manifest-types/helmfile.md:82
 msgid ""
 "helmfile 本体の以下の機能は **未対応** です: environments / `bases` / "
 "release 間の `needs` / `hooks` / `--selector` 等。これらが必要な場合は "
@@ -11695,27 +11726,27 @@ msgstr ""
 "inside templates can be referenced, and the value of tazuna's `-e/--"
 "environment` flag is injected (`\"default\"` when unspecified)."
 
-#: src/reference/manifest-types/helmfile.md:84
+#: src/reference/manifest-types/helmfile.md:90
 msgid "`manifests[].helmfile` のオブジェクトに書きます。"
 msgstr "Written inside the `manifests[].helmfile` object."
 
-#: src/reference/manifest-types/helmfile.md:88
+#: src/reference/manifest-types/helmfile.md:94
 msgid "map\\<string, [HelmFileVar](#helmfilevar)\\>"
 msgstr "map\\<string, [HelmFileVar](#helmfilevar)\\>"
 
-#: src/reference/manifest-types/helmfile.md:88
+#: src/reference/manifest-types/helmfile.md:94
 msgid "helmfile に渡す変数。詳細は [vars](#vars) 参照。"
 msgstr "Variables passed to helmfile. See [vars](#vars) for details."
 
-#: src/reference/manifest-types/helmfile.md:89
+#: src/reference/manifest-types/helmfile.md:95
 msgid "`includeCRDs`"
 msgstr "`includeCRDs`"
 
-#: src/reference/manifest-types/helmfile.md:89
+#: src/reference/manifest-types/helmfile.md:95
 msgid "helmfile template に `--include-crds` 相当を渡します。"
 msgstr "Passes the equivalent of `--include-crds` to helmfile template."
 
-#: src/reference/manifest-types/helmfile.md:90
+#: src/reference/manifest-types/helmfile.md:96
 msgid ""
 "レンダリング結果のリソースで `metadata.namespace` が未指定のものに付与する "
 "namespace。"
@@ -11723,19 +11754,19 @@ msgstr ""
 "The namespace assigned to rendered resources whose `metadata.namespace` is "
 "unset."
 
-#: src/reference/manifest-types/helmfile.md:91
+#: src/reference/manifest-types/helmfile.md:97
 msgid "`extraValueFiles`"
 msgstr "`extraValueFiles`"
 
-#: src/reference/manifest-types/helmfile.md:91
+#: src/reference/manifest-types/helmfile.md:97
 msgid "helmfile template に追加で渡す `--values` ファイル群。"
 msgstr "Additional `--values` files passed to helmfile template."
 
-#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:98
 msgid "`wait`"
 msgstr "`wait`"
 
-#: src/reference/manifest-types/helmfile.md:92
+#: src/reference/manifest-types/helmfile.md:98
 msgid ""
 "`true` のとき、`Apply` 後に対象リソースが Ready になるまで待ちます。詳細は "
 "[wait の挙動](#wait-の挙動) 参照。"
@@ -11743,18 +11774,18 @@ msgstr ""
 "When `true`, wait after `Apply` until the target resources become Ready. See "
 "[wait behavior](#wait-の挙動) for details."
 
-#: src/reference/manifest-types/helmfile.md:93
+#: src/reference/manifest-types/helmfile.md:99
 msgid ""
 "`wait` の最大待機秒数。`0` のときは内部で `300` 秒（5 分）が使われます。"
 msgstr ""
 "Maximum wait seconds for `wait`. With `0`, `300` seconds (5 minutes) is used "
 "internally."
 
-#: src/reference/manifest-types/helmfile.md:94
+#: src/reference/manifest-types/helmfile.md:100
 msgid "`kubeVersion`"
 msgstr "`kubeVersion`"
 
-#: src/reference/manifest-types/helmfile.md:94
+#: src/reference/manifest-types/helmfile.md:100
 msgid ""
 "helmfile template に渡す `--kube-version` の値。未指定のときは cluster から "
 "discover した値を使います。指定しても `.Capabilities.APIVersions` は cluster "
@@ -11771,26 +11802,26 @@ msgstr ""
 "warning and renders with helm's default capabilities). If only some API "
 "groups cannot be discovered, rendering continues with the discovered subset."
 
-#: src/reference/manifest-types/helmfile.md:98
+#: src/reference/manifest-types/helmfile.md:104
 msgid ""
 "`vars` のキーは helmfile 側の変数名、値が [HelmFileVar](#helmfilevar) です。"
 msgstr ""
 "`vars` keys are helmfile-side variable names; values are [HelmFileVar]"
 "(#helmfilevar)."
 
-#: src/reference/manifest-types/helmfile.md:100
+#: src/reference/manifest-types/helmfile.md:106
 msgid "`tazuna.yaml` のロード時、`vars` は次の順序で解決されます。"
 msgstr ""
 "At `tazuna.yaml` load time, `vars` are resolved in the following order."
 
-#: src/reference/manifest-types/helmfile.md:102
+#: src/reference/manifest-types/helmfile.md:108
 msgid ""
 "各 var の `from` (`env` / `static` / `op` / `tfstate`) に応じて値を取得する。"
 msgstr ""
 "Fetch each var's value according to its `from` (`env` / `static` / `op` / "
 "`tfstate`)."
 
-#: src/reference/manifest-types/helmfile.md:103
+#: src/reference/manifest-types/helmfile.md:109
 msgid ""
 "同じディレクトリに [`tazuna.hint.yaml`](../tazuna-hint-yaml.md) があれば、"
 "`tazuna.hint.yaml` の 検証・デフォルト注入を行う。"
@@ -11798,7 +11829,7 @@ msgstr ""
 "If a [`tazuna.hint.yaml`](../tazuna-hint-yaml.md) is in the same directory, "
 "run its validation and default injection."
 
-#: src/reference/manifest-types/helmfile.md:106
+#: src/reference/manifest-types/helmfile.md:112
 msgid ""
 "`vars` に書かないでも `tazuna.hint.yaml` の `default` から値が入る、という"
 "ケースもあります。 逆に `tazuna.hint.yaml` の制約に違反するとここでエラーにな"
@@ -11808,68 +11839,68 @@ msgstr ""
 "`vars` does not specify it. Conversely, violating a `tazuna.hint.yaml` "
 "constraint causes an error here."
 
-#: src/reference/manifest-types/helmfile.md:109
+#: src/reference/manifest-types/helmfile.md:115
 msgid "HelmFileVar"
 msgstr "HelmFileVar"
 
-#: src/reference/manifest-types/helmfile.md:113
+#: src/reference/manifest-types/helmfile.md:119
 msgid "`from`"
 msgstr "`from`"
 
-#: src/reference/manifest-types/helmfile.md:113
+#: src/reference/manifest-types/helmfile.md:119
 msgid "値の取得元。`env` / `static` / `op` / `tfstate` のいずれか。"
 msgstr "Where to fetch the value from: `env`, `static`, `op`, or `tfstate`."
 
-#: src/reference/manifest-types/helmfile.md:114
+#: src/reference/manifest-types/helmfile.md:120
 msgid "`env`"
 msgstr "`env`"
 
-#: src/reference/manifest-types/helmfile.md:114
+#: src/reference/manifest-types/helmfile.md:120
 msgid "`from: env` のとき必須。参照する環境変数名。"
 msgstr ""
 "Required when `from: env`. The name of the environment variable to reference."
 
-#: src/reference/manifest-types/helmfile.md:115
+#: src/reference/manifest-types/helmfile.md:121
 msgid "`from: static` のときに使う。スカラー値。"
 msgstr "Used when `from: static`. A scalar value."
 
-#: src/reference/manifest-types/helmfile.md:116
+#: src/reference/manifest-types/helmfile.md:122
 msgid "`staticSlice`"
 msgstr "`staticSlice`"
 
-#: src/reference/manifest-types/helmfile.md:116
+#: src/reference/manifest-types/helmfile.md:122
 msgid "`from: static` のときに使う。スライス値。"
 msgstr "Used when `from: static`. A slice value."
 
-#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:123
 msgid "`staticMap`"
 msgstr "`staticMap`"
 
-#: src/reference/manifest-types/helmfile.md:117
+#: src/reference/manifest-types/helmfile.md:123
 msgid "`from: static` のときに使う。マップ値。"
 msgstr "Used when `from: static`. A map value."
 
-#: src/reference/manifest-types/helmfile.md:118
+#: src/reference/manifest-types/helmfile.md:124
 msgid "`op`"
 msgstr "`op`"
 
-#: src/reference/manifest-types/helmfile.md:118
+#: src/reference/manifest-types/helmfile.md:124
 msgid "[OnePasswordVaultSelector](#onepasswordvaultselector)"
 msgstr "[OnePasswordVaultSelector](#onepasswordvaultselector)"
 
-#: src/reference/manifest-types/helmfile.md:118
+#: src/reference/manifest-types/helmfile.md:124
 msgid "`from: op` のとき必須。"
 msgstr "Required when `from: op`."
 
-#: src/reference/manifest-types/helmfile.md:119
+#: src/reference/manifest-types/helmfile.md:125
 msgid "[TFStateRef](#tfstateref)"
 msgstr "[TFStateRef](#tfstateref)"
 
-#: src/reference/manifest-types/helmfile.md:119
+#: src/reference/manifest-types/helmfile.md:125
 msgid "`from: tfstate` のとき必須。"
 msgstr "Required when `from: tfstate`."
 
-#: src/reference/manifest-types/helmfile.md:121
+#: src/reference/manifest-types/helmfile.md:127
 msgid ""
 "(※) `from` の値に応じて、`env` / `static` 系のいずれか 1 つ / `op` / "
 "`tfstate` が必須です。 `from: static` の場合、`static` / `staticSlice` / "
@@ -11879,52 +11910,52 @@ msgstr ""
 "`tfstate` is required. With `from: static`, **exactly one** of `static` / "
 "`staticSlice` / `staticMap` must be set."
 
-#: src/reference/manifest-types/helmfile.md:124
+#: src/reference/manifest-types/helmfile.md:130
 msgid "OnePasswordVaultSelector"
 msgstr "OnePasswordVaultSelector"
 
-#: src/reference/manifest-types/helmfile.md:128
+#: src/reference/manifest-types/helmfile.md:134
 msgid ""
 "フィールドを `id` で参照するか `label` で参照するか。`id` または `label`。"
 msgstr ""
 "Whether to reference the field by `id` or `label`. Either `id` or `label`."
 
-#: src/reference/manifest-types/helmfile.md:129
+#: src/reference/manifest-types/helmfile.md:135
 msgid "`vault`"
 msgstr "`vault`"
 
-#: src/reference/manifest-types/helmfile.md:129
+#: src/reference/manifest-types/helmfile.md:135
 msgid "1Password の Vault 名。"
 msgstr "1Password vault name."
 
-#: src/reference/manifest-types/helmfile.md:130
+#: src/reference/manifest-types/helmfile.md:136
 msgid "`item`"
 msgstr "`item`"
 
-#: src/reference/manifest-types/helmfile.md:130
+#: src/reference/manifest-types/helmfile.md:136
 msgid "1Password の Item 名。"
 msgstr "1Password item name."
 
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:137
 msgid "`field`"
 msgstr "`field`"
 
-#: src/reference/manifest-types/helmfile.md:131
+#: src/reference/manifest-types/helmfile.md:137
 msgid ""
 "取得するフィールド。`key` が `id` ならフィールドの ID、`label` ならラベル。"
 msgstr ""
 "Field to retrieve. The field ID when `key` is `id`, or the label when `key` "
 "is `label`."
 
-#: src/reference/manifest-types/helmfile.md:133
+#: src/reference/manifest-types/helmfile.md:139
 msgid "TFStateRef"
 msgstr "TFStateRef"
 
-#: src/reference/manifest-types/helmfile.md:138
+#: src/reference/manifest-types/helmfile.md:144
 msgid "`address`"
 msgstr "`address`"
 
-#: src/reference/manifest-types/helmfile.md:138
+#: src/reference/manifest-types/helmfile.md:144
 msgid ""
 "tfstate 内の値のアドレス（例: `output.vpc_id`、`aws_subnet.private[0].id`）。"
 "書式は [tfstate 参照 - アドレスの書式](../tfstate.md#アドレスの書式) を参照。"
@@ -11933,7 +11964,7 @@ msgstr ""
 "`aws_subnet.private[0].id`). See [tfstate References - Address syntax](../"
 "tfstate.md#address-syntax) for the syntax."
 
-#: src/reference/manifest-types/helmfile.md:140
+#: src/reference/manifest-types/helmfile.md:146
 msgid ""
 "`from: tfstate` の値は tfstate の型のまま（string / number / bool / list / "
 "map）渡されます。 値が `null` の場合はエラーになります。"
@@ -11941,11 +11972,11 @@ msgstr ""
 "Values from `from: tfstate` are passed with their tfstate type (string / "
 "number / bool / list / map). A `null` value is an error."
 
-#: src/reference/manifest-types/helmfile.md:143
+#: src/reference/manifest-types/helmfile.md:149
 msgid "`wait` の挙動"
 msgstr "`wait` Behavior"
 
-#: src/reference/manifest-types/helmfile.md:145
+#: src/reference/manifest-types/helmfile.md:151
 msgid ""
 "`wait: true` のとき、`Apply` の終わりに対象リソース全部の Ready 待ちが走りま"
 "す。 2 秒間隔で polling し、`timeoutSeconds`（未指定なら 300 秒）を超えるとエ"
@@ -11955,23 +11986,23 @@ msgstr ""
 "to become Ready. Polling happens at 2-second intervals; exceeding "
 "`timeoutSeconds` (300 by default) is an error."
 
-#: src/reference/manifest-types/helmfile.md:148
+#: src/reference/manifest-types/helmfile.md:154
 msgid "各 Kind の Ready 判定:"
 msgstr "Ready judgment per Kind:"
 
-#: src/reference/manifest-types/helmfile.md:150 src/reference/cli/status.md:36
+#: src/reference/manifest-types/helmfile.md:156 src/reference/cli/status.md:36
 msgid "Kind"
 msgstr "Kind"
 
-#: src/reference/manifest-types/helmfile.md:150
+#: src/reference/manifest-types/helmfile.md:156
 msgid "Ready 条件"
 msgstr "Ready condition"
 
-#: src/reference/manifest-types/helmfile.md:152 src/reference/cli/status.md:38
+#: src/reference/manifest-types/helmfile.md:158 src/reference/cli/status.md:38
 msgid "`Deployment`"
 msgstr "`Deployment`"
 
-#: src/reference/manifest-types/helmfile.md:152
+#: src/reference/manifest-types/helmfile.md:158
 msgid ""
 "`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
 "status.replicas` かつ `status.availableReplicas == status.replicas` かつ "
@@ -11981,11 +12012,11 @@ msgstr ""
 "== status.replicas` AND `status.availableReplicas == status.replicas` AND "
 "`status.replicas > 0`"
 
-#: src/reference/manifest-types/helmfile.md:153 src/reference/cli/status.md:39
+#: src/reference/manifest-types/helmfile.md:159 src/reference/cli/status.md:39
 msgid "`StatefulSet`"
 msgstr "`StatefulSet`"
 
-#: src/reference/manifest-types/helmfile.md:153
+#: src/reference/manifest-types/helmfile.md:159
 msgid ""
 "`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
 "status.replicas` かつ `status.replicas > 0`"
@@ -11993,11 +12024,11 @@ msgstr ""
 "Immediately Ready if `spec.replicas == 0`. Otherwise: `status.readyReplicas "
 "== status.replicas` AND `status.replicas > 0`"
 
-#: src/reference/manifest-types/helmfile.md:154 src/reference/cli/status.md:40
+#: src/reference/manifest-types/helmfile.md:160 src/reference/cli/status.md:40
 msgid "`DaemonSet`"
 msgstr "`DaemonSet`"
 
-#: src/reference/manifest-types/helmfile.md:154
+#: src/reference/manifest-types/helmfile.md:160
 msgid ""
 "`status.numberReady == status.desiredNumberScheduled` かつ "
 "`status.desiredNumberScheduled > 0`"
@@ -12005,25 +12036,25 @@ msgstr ""
 "`status.numberReady == status.desiredNumberScheduled` AND "
 "`status.desiredNumberScheduled > 0`"
 
-#: src/reference/manifest-types/helmfile.md:155 src/reference/cli/status.md:41
+#: src/reference/manifest-types/helmfile.md:161 src/reference/cli/status.md:41
 msgid "`Pod`"
 msgstr "`Pod`"
 
-#: src/reference/manifest-types/helmfile.md:155 src/reference/cli/status.md:41
+#: src/reference/manifest-types/helmfile.md:161 src/reference/cli/status.md:41
 msgid "`status.phase == \"Running\"` かつ `Ready` condition が `True`"
 msgstr "`status.phase == \"Running\"` AND `Ready` condition is `True`"
 
-#: src/reference/manifest-types/helmfile.md:156 src/reference/cli/status.md:42
+#: src/reference/manifest-types/helmfile.md:162 src/reference/cli/status.md:42
 msgid "その他"
 msgstr "Others"
 
-#: src/reference/manifest-types/helmfile.md:156
+#: src/reference/manifest-types/helmfile.md:162
 msgid "取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` など）"
 msgstr ""
 "Treated as Ready as soon as retrievable (`ConfigMap` / `Secret` / `Service`, "
 "etc.)"
 
-#: src/reference/manifest-types/helmfile.md:158
+#: src/reference/manifest-types/helmfile.md:164
 msgid ""
 "`wait` で待ちきれないリソース固有の条件（CRD の status など）を表現したい場合"
 "は、 [Test plugin](../test-plugin.md) の `WaitUntil`（CEL 式）を使うほうが柔"
@@ -12033,11 +12064,11 @@ msgstr ""
 "handle (such as a CRD's status), using [Test plugin](../test-plugin.md)'s "
 "`WaitUntil` (CEL expression) is more flexible."
 
-#: src/reference/manifest-types/helmfile.md:165
+#: src/reference/manifest-types/helmfile.md:171
 msgid "helm の in-memory render の結果 YAML を返す。"
 msgstr "Returns the YAML result of helm's in-memory render."
 
-#: src/reference/manifest-types/helmfile.md:166
+#: src/reference/manifest-types/helmfile.md:172
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-"
 "Side Apply。Job / Pod は内容に変更があるときだけ Delete → Create（[Job / Pod "
@@ -12050,7 +12081,7 @@ msgstr ""
 "Pod recreation check](../state.md#job--pod-recreation-check)). If `wait` is "
 "`true`, wait for Ready."
 
-#: src/reference/manifest-types/helmfile.md:167
+#: src/reference/manifest-types/helmfile.md:173
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に削除。"
 "`wait` は適用されません。"
@@ -12058,7 +12089,7 @@ msgstr ""
 "Convert the render result to unstructured form, supplement "
 "`defaultNamespace`, and delete in order. `wait` is not applied."
 
-#: src/reference/manifest-types/helmfile.md:169
+#: src/reference/manifest-types/helmfile.md:175
 msgid ""
 "`Apply` / `Destroy` / `Build` のいずれも render の段階で `vars` を解決しま"
 "す。 解決に失敗した場合（環境変数未設定、1Password の Item にフィールドが無い"
@@ -12068,86 +12099,86 @@ msgstr ""
 "resolution fails (environment variable unset, field missing in the 1Password "
 "item, etc.), it fails without touching the cluster."
 
-#: src/reference/manifest-types/helmfile.md:178
+#: src/reference/manifest-types/helmfile.md:184
 msgid "./helmfile/cert-manager"
 msgstr "./helmfile/cert-manager"
 
-#: src/reference/manifest-types/helmfile.md:180
+#: src/reference/manifest-types/helmfile.md:186
 #: src/reference/manifest-types/oras.md:145
 msgid "includeCRDs"
 msgstr "includeCRDs"
 
-#: src/reference/manifest-types/helmfile.md:181
+#: src/reference/manifest-types/helmfile.md:187
 #: src/reference/manifest-types/oras.md:146
 msgid "wait"
 msgstr "wait"
 
-#: src/reference/manifest-types/helmfile.md:184
+#: src/reference/manifest-types/helmfile.md:190
 msgid "clusterIssuerEmail"
 msgstr "clusterIssuerEmail"
 
-#: src/reference/manifest-types/helmfile.md:186
+#: src/reference/manifest-types/helmfile.md:192
 msgid "CLUSTER_ISSUER_EMAIL"
 msgstr "CLUSTER_ISSUER_EMAIL"
 
-#: src/reference/manifest-types/helmfile.md:187
+#: src/reference/manifest-types/helmfile.md:193
 msgid "dnsProviderApiToken"
 msgstr "dnsProviderApiToken"
 
-#: src/reference/manifest-types/helmfile.md:188
-#: src/reference/manifest-types/helmfile.md:189
+#: src/reference/manifest-types/helmfile.md:194
+#: src/reference/manifest-types/helmfile.md:195
 msgid "op"
 msgstr "op"
 
-#: src/reference/manifest-types/helmfile.md:190
+#: src/reference/manifest-types/helmfile.md:196
 msgid "label"
 msgstr "label"
 
-#: src/reference/manifest-types/helmfile.md:191
+#: src/reference/manifest-types/helmfile.md:197
 msgid "vault"
 msgstr "vault"
 
-#: src/reference/manifest-types/helmfile.md:191
+#: src/reference/manifest-types/helmfile.md:197
 msgid "example-vault"
 msgstr "example-vault"
 
-#: src/reference/manifest-types/helmfile.md:192
+#: src/reference/manifest-types/helmfile.md:198
 msgid "item"
 msgstr "item"
 
-#: src/reference/manifest-types/helmfile.md:192
+#: src/reference/manifest-types/helmfile.md:198
 msgid "dns-provider"
 msgstr "dns-provider"
 
-#: src/reference/manifest-types/helmfile.md:193
+#: src/reference/manifest-types/helmfile.md:199
 msgid "field"
 msgstr "field"
 
-#: src/reference/manifest-types/helmfile.md:193
+#: src/reference/manifest-types/helmfile.md:199
 msgid "dns-provider-api-token"
 msgstr "dns-provider-api-token"
 
-#: src/reference/manifest-types/helmfile.md:194
+#: src/reference/manifest-types/helmfile.md:200
 msgid "extraLabels"
 msgstr "extraLabels"
 
-#: src/reference/manifest-types/helmfile.md:196
+#: src/reference/manifest-types/helmfile.md:202
 msgid "staticMap"
 msgstr "staticMap"
 
-#: src/reference/manifest-types/helmfile.md:198
+#: src/reference/manifest-types/helmfile.md:204
 msgid "tier"
 msgstr "tier"
 
-#: src/reference/manifest-types/helmfile.md:198
+#: src/reference/manifest-types/helmfile.md:204
 msgid "platform"
 msgstr "platform"
 
-#: src/reference/manifest-types/helmfile.md:199
+#: src/reference/manifest-types/helmfile.md:205
 msgid "hostedZoneId"
 msgstr "hostedZoneId"
 
-#: src/reference/manifest-types/helmfile.md:202
+#: src/reference/manifest-types/helmfile.md:208
 msgid ""
 "dns            # spec.tfstates[].name\n"
 "            address"
@@ -12155,22 +12186,22 @@ msgstr ""
 "dns            # spec.tfstates[].name\n"
 "            address"
 
-#: src/reference/manifest-types/helmfile.md:203
+#: src/reference/manifest-types/helmfile.md:209
 msgid "output.hosted_zone_id"
 msgstr "output.hosted_zone_id"
 
-#: src/reference/manifest-types/helmfile.md:208
+#: src/reference/manifest-types/helmfile.md:214
 msgid ""
 "helmfile.vars の制約: [`tazuna.hint.yaml` スキーマ](../tazuna-hint-yaml.md)"
 msgstr ""
 "helmfile.vars constraints: [`tazuna.hint.yaml` schema](../tazuna-hint-"
 "yaml.md)"
 
-#: src/reference/manifest-types/helmfile.md:209
+#: src/reference/manifest-types/helmfile.md:215
 msgid "`from: tfstate`: [tfstate 参照](../tfstate.md)"
 msgstr "`from: tfstate`: [tfstate References](../tfstate.md)"
 
-#: src/reference/manifest-types/helmfile.md:210
+#: src/reference/manifest-types/helmfile.md:216
 msgid ""
 "用語: [helmfile](../../concepts/glossary.md#helmfile) / [Helm](../../"
 "concepts/glossary.md#helm) / [1Password](../../concepts/"

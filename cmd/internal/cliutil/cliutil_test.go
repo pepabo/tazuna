@@ -356,3 +356,86 @@ func TestLoadTazunaYAML_NoTFStateAccessWithoutTemplate(t *testing.T) {
 		t.Fatalf("LoadTazunaYAML returned error: %v", err)
 	}
 }
+
+// TestLoadTazunaYAML_Strict は tazuna.yaml の未知フィールド (typo) や重複キーが
+// 黙って無視されずにエラーになることを確認します。
+func TestLoadTazunaYAML_Strict(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		yaml    string
+		wantErr string
+	}{
+		{
+			name: "typo in spec field",
+			yaml: `apiVersion: tazuna.pepabo.com/v1
+kind: Tazuna
+spec:
+  context_matchs:
+    - "^prod$"
+  manifests: []
+`,
+			wantErr: `unknown field "context_matchs"`,
+		},
+		{
+			name: "typo in manifest field",
+			yaml: `spec:
+  manifests:
+    - name: nginx
+      type: kustomize
+      pth: ./kustomize/nginx
+`,
+			wantErr: `unknown field "pth"`,
+		},
+		{
+			name: "duplicate key",
+			yaml: `spec:
+  manifests: []
+  manifests: []
+`,
+			wantErr: `"manifests" already set`,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			path := filepath.Join(t.TempDir(), "tazuna.yaml")
+			if err := os.WriteFile(path, []byte(tt.yaml), 0o644); err != nil {
+				t.Fatalf("write tmp file: %v", err)
+			}
+			_, _, err := cliutil.LoadTazunaYAML(context.Background(), path, "", nil)
+			if err == nil {
+				t.Fatal("expected error, got nil")
+			}
+			if !strings.Contains(err.Error(), tt.wantErr) {
+				t.Fatalf("error %q does not contain %q", err.Error(), tt.wantErr)
+			}
+		})
+	}
+}
+
+// TestLoadTazunaYAML_MinimumVersionCheckedBeforeStrict は、新しい tazuna 向けの
+// (今の tazuna にとって未知の) フィールドを含む tazuna.yaml を読んだとき、
+// unknown field ではなく minimumSupportedTazunaVersion のエラーが先に返ることを確認します。
+func TestLoadTazunaYAML_MinimumVersionCheckedBeforeStrict(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "tazuna.yaml")
+	yaml := `spec:
+  minimumSupportedTazunaVersion: "9.9.9"
+  someFutureField: true
+  manifests: []
+`
+	if err := os.WriteFile(path, []byte(yaml), 0o644); err != nil {
+		t.Fatalf("write tmp file: %v", err)
+	}
+
+	cliutil.SetCurrentVersion("1.0.0")
+	t.Cleanup(func() { cliutil.SetCurrentVersion("dev") })
+	_, _, err := cliutil.LoadTazunaYAML(context.Background(), path, "", nil)
+	if err == nil {
+		t.Fatal("expected error, got nil")
+	}
+	if strings.Contains(err.Error(), "unknown field") || !strings.Contains(err.Error(), "9.9.9") {
+		t.Fatalf("expected minimum version error, got %q", err.Error())
+	}
+}

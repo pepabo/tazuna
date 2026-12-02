@@ -56,6 +56,12 @@ releases:
   ただし `env` / `expandenv` は使えません (ORAS 経由で取得したリモートの
   helmfile が実行者の環境変数を読み取るのを防ぐため)。環境変数は
   [`vars`](#vars) の `from: env` で明示的に渡してください。
+- 定義されていない vars (typo を含む) を参照するとエラーになります。
+  `<no value>` や空文字のまま描画されることはありません。
+  `{{ .Values.foo | default "x" }}` も `foo` が未定義ならエラーになるため、
+  省略可能な値は `{{ get .Values "foo" | default "x" }}` や
+  `{{ if hasKey .Values "foo" }}` で参照してください。
+  `.gotmpl` の values ファイルも同じ扱いです。
 - `chart` は次の 3 形式に対応します。
   - **ローカルチャートへの相対パス** (例: `./mychart`、`charts/mychart`)。
     相対パスは `helmfile.yaml` のあるディレクトリ起点で解決します。
