@@ -122,13 +122,13 @@ spec:
 	opSecret := &corev1.Secret{}
 	require.NoError(t, c.Get(context.Background(),
 		client.ObjectKey{Namespace: "default", Name: "op-secret"}, opSecret))
-	assert.Equal(t, "op-value-from-1p", opSecret.StringData["from-1p"])
+	assert.Equal(t, "op-value-from-1p", string(opSecret.Data["from-1p"]))
 
 	// envfile 側 Secret
 	envSecret := &corev1.Secret{}
 	require.NoError(t, c.Get(context.Background(),
 		client.ObjectKey{Namespace: "default", Name: "env-secret"}, envSecret))
-	assert.Equal(t, "value-from-envfile", envSecret.StringData["from-envfile"])
+	assert.Equal(t, "value-from-envfile", string(envSecret.Data["from-envfile"]))
 }
 
 // TestApplyToCluster_DefaultProviderFallback は GenesisSecret の .spec.provider が
@@ -189,5 +189,5 @@ spec:
 	got := &corev1.Secret{}
 	require.NoError(t, c.Get(context.Background(),
 		client.ObjectKey{Namespace: "default", Name: "default-fallback"}, got))
-	assert.Equal(t, "v1", got.StringData["out"])
+	assert.Equal(t, "v1", string(got.Data["out"]))
 }

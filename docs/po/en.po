@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-02T10:24:04+09:00\n"
+"POT-Creation-Date: 2026-12-02T14:48:04+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -523,9 +523,9 @@ msgstr "Required?"
 #: src/reference/tazuna-yaml.md:333 src/reference/tazuna-yaml.md:366
 #: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
-#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
-#: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
-#: src/reference/genesis-secret.md:136 src/reference/genesis-secret.md:168
+#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:42
+#: src/reference/genesis-secret.md:53 src/reference/genesis-secret.md:83
+#: src/reference/genesis-secret.md:141 src/reference/genesis-secret.md:173
 #: src/reference/secret-providers.md:64 src/reference/secret-providers.md:108
 #: src/reference/secret-providers.md:144 src/reference/tfstate.md:58
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
@@ -1515,8 +1515,8 @@ msgstr ""
 #: src/reference/tazuna-yaml.md:64 src/reference/tazuna-yaml.md:90
 #: src/reference/tazuna-yaml.md:131 src/reference/tazuna-yaml.md:296
 #: src/reference/tazuna-yaml.md:322 src/reference/tazuna-yaml.md:350
-#: src/reference/tazuna-yaml.md:385 src/reference/genesis-secret.md:110
-#: src/reference/genesis-secret.md:211 src/reference/genesis-secret.md:231
+#: src/reference/tazuna-yaml.md:385 src/reference/genesis-secret.md:115
+#: src/reference/genesis-secret.md:221 src/reference/genesis-secret.md:241
 #: src/reference/secret-providers.md:29 src/reference/secret-providers.md:82
 #: src/reference/secret-providers.md:100 src/reference/secret-providers.md:128
 #: src/reference/secret-providers.md:151 src/reference/tfstate.md:14
@@ -1564,8 +1564,8 @@ msgstr "manifests"
 #: src/reference/tazuna-yaml.md:324 src/reference/tazuna-yaml.md:327
 #: src/reference/tazuna-yaml.md:352 src/reference/tazuna-yaml.md:359
 #: src/reference/tazuna-yaml.md:387 src/reference/genesis-secret.md:15
-#: src/reference/genesis-secret.md:124 src/reference/genesis-secret.md:224
-#: src/reference/genesis-secret.md:244 src/reference/secret-providers.md:40
+#: src/reference/genesis-secret.md:129 src/reference/genesis-secret.md:234
+#: src/reference/genesis-secret.md:254 src/reference/secret-providers.md:40
 #: src/reference/secret-providers.md:51 src/reference/secret-providers.md:54
 #: src/reference/secret-providers.md:59 src/reference/secret-providers.md:84
 #: src/reference/secret-providers.md:102 src/reference/secret-providers.md:130
@@ -1611,7 +1611,7 @@ msgstr "cni"
 #: src/reference/tazuna-yaml.md:354 src/reference/tazuna-yaml.md:361
 #: src/reference/tazuna-hint-yaml.md:39 src/reference/tazuna-hint-yaml.md:42
 #: src/reference/tazuna-hint-yaml.md:109 src/reference/genesis-secret.md:16
-#: src/reference/genesis-secret.md:120 src/reference/genesis-secret.md:245
+#: src/reference/genesis-secret.md:125 src/reference/genesis-secret.md:255
 #: src/reference/secret-providers.md:52 src/reference/secret-providers.md:55
 #: src/reference/secret-providers.md:60 src/reference/secret-providers.md:85
 #: src/reference/secret-providers.md:103 src/reference/secret-providers.md:132
@@ -1975,7 +1975,7 @@ msgstr ""
 #: src/concepts/depends-on.md:115 src/operations/destroy-runbook.md:101
 #: src/operations/drift-monitoring.md:155 src/operations/ci-pipeline.md:150
 #: src/operations/observability.md:80 src/reference/tazuna-hint-yaml.md:144
-#: src/reference/genesis-secret.md:250 src/reference/secret-providers.md:191
+#: src/reference/genesis-secret.md:260 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:192 src/reference/manifest-types/kustomize.md:49
 #: src/reference/manifest-types/helmfile.md:212
@@ -2170,8 +2170,8 @@ msgstr ""
 "treatment."
 
 #: src/concepts/glossary.md:64 src/guides/terraform-values.md:126
-#: src/reference/genesis-secret.md:110 src/reference/genesis-secret.md:211
-#: src/reference/genesis-secret.md:231 src/reference/secret-providers.md:29
+#: src/reference/genesis-secret.md:115 src/reference/genesis-secret.md:221
+#: src/reference/genesis-secret.md:241 src/reference/secret-providers.md:29
 #: src/reference/tfstate.md:284 src/reference/cli/state-drift.md:34
 msgid "GenesisSecret"
 msgstr "GenesisSecret"
@@ -2747,8 +2747,8 @@ msgstr "`my-cluster/kustomize/nginx/deployment.yaml`:"
 #: src/guides/first-tazuna-yaml.md:144 src/guides/environments.md:21
 #: src/guides/environments.md:49 src/guides/terraform-values.md:41
 #: src/reference/tazuna-yaml.md:22 src/reference/tazuna-hint-yaml.md:35
-#: src/reference/genesis-secret.md:109 src/reference/genesis-secret.md:210
-#: src/reference/genesis-secret.md:230 src/reference/test-plugin.md:101
+#: src/reference/genesis-secret.md:114 src/reference/genesis-secret.md:220
+#: src/reference/genesis-secret.md:240 src/reference/test-plugin.md:101
 #: src/reference/test-plugin.md:132 src/reference/test-plugin.md:144
 #: src/reference/cli/init.md:25
 msgid "apiVersion"
@@ -2763,8 +2763,8 @@ msgstr "apps/v1"
 #: src/guides/first-tazuna-yaml.md:144 src/guides/environments.md:21
 #: src/guides/environments.md:49 src/guides/terraform-values.md:41
 #: src/guides/terraform-values.md:125 src/reference/tazuna-yaml.md:22
-#: src/reference/tazuna-hint-yaml.md:35 src/reference/genesis-secret.md:109
-#: src/reference/genesis-secret.md:210 src/reference/genesis-secret.md:230
+#: src/reference/tazuna-hint-yaml.md:35 src/reference/genesis-secret.md:114
+#: src/reference/genesis-secret.md:220 src/reference/genesis-secret.md:240
 #: src/reference/secret-providers.md:28 src/reference/tfstate.md:283
 #: src/reference/test-plugin.md:102 src/reference/test-plugin.md:133
 #: src/reference/test-plugin.md:145 src/reference/cli/init.md:25
@@ -2788,8 +2788,8 @@ msgid "nginx"
 msgstr "nginx"
 
 #: src/guides/first-tazuna-yaml.md:87 src/guides/terraform-values.md:95
-#: src/guides/terraform-values.md:135 src/reference/genesis-secret.md:123
-#: src/reference/genesis-secret.md:223 src/reference/genesis-secret.md:243
+#: src/guides/terraform-values.md:135 src/reference/genesis-secret.md:128
+#: src/reference/genesis-secret.md:233 src/reference/genesis-secret.md:253
 #: src/reference/secret-providers.md:39 src/reference/tfstate.md:297
 #: src/reference/test-plugin.md:103 src/reference/test-plugin.md:134
 #: src/reference/test-plugin.md:146 src/reference/manifest-types/helmfile.md:45
@@ -2797,12 +2797,12 @@ msgid "namespace"
 msgstr "namespace"
 
 #: src/guides/first-tazuna-yaml.md:87 src/reference/tazuna-hint-yaml.md:43
-#: src/reference/genesis-secret.md:223 src/reference/secret-providers.md:39
+#: src/reference/genesis-secret.md:233 src/reference/secret-providers.md:39
 msgid "default"
 msgstr "default"
 
 #: src/guides/first-tazuna-yaml.md:88 src/guides/first-tazuna-yaml.md:97
-#: src/reference/genesis-secret.md:125 src/reference/genesis-secret.md:246
+#: src/reference/genesis-secret.md:130 src/reference/genesis-secret.md:256
 msgid "labels"
 msgstr "labels"
 
@@ -2882,8 +2882,8 @@ msgstr ""
 #: src/guides/environments.md:21 src/guides/environments.md:49
 #: src/guides/terraform-values.md:41 src/guides/terraform-values.md:125
 #: src/reference/tazuna-yaml.md:22 src/reference/tazuna-hint-yaml.md:35
-#: src/reference/genesis-secret.md:109 src/reference/genesis-secret.md:210
-#: src/reference/genesis-secret.md:230 src/reference/secret-providers.md:28
+#: src/reference/genesis-secret.md:114 src/reference/genesis-secret.md:220
+#: src/reference/genesis-secret.md:240 src/reference/secret-providers.md:28
 #: src/reference/tfstate.md:283 src/reference/cli/init.md:25
 msgid "tazuna.pepabo.com/v1"
 msgstr "tazuna.pepabo.com/v1"
@@ -3844,15 +3844,15 @@ msgstr ""
 msgid "provider"
 msgstr "provider"
 
-#: src/guides/terraform-values.md:129 src/reference/genesis-secret.md:112
-#: src/reference/genesis-secret.md:213 src/reference/genesis-secret.md:233
+#: src/guides/terraform-values.md:129 src/reference/genesis-secret.md:117
+#: src/reference/genesis-secret.md:223 src/reference/genesis-secret.md:243
 #: src/reference/secret-providers.md:153 src/reference/tfstate.md:287
 msgid "secrets"
 msgstr "secrets"
 
-#: src/guides/terraform-values.md:130 src/reference/genesis-secret.md:85
-#: src/reference/genesis-secret.md:115 src/reference/genesis-secret.md:216
-#: src/reference/genesis-secret.md:236 src/reference/secret-providers.md:34
+#: src/guides/terraform-values.md:130 src/reference/genesis-secret.md:90
+#: src/reference/genesis-secret.md:120 src/reference/genesis-secret.md:226
+#: src/reference/genesis-secret.md:246 src/reference/secret-providers.md:34
 #: src/reference/secret-providers.md:154 src/reference/tfstate.md:288
 msgid "items"
 msgstr "items"
@@ -3862,10 +3862,10 @@ msgstr "items"
 msgid "output.master_password"
 msgstr "output.master_password"
 
-#: src/guides/terraform-values.md:132 src/reference/genesis-secret.md:87
-#: src/reference/genesis-secret.md:89 src/reference/genesis-secret.md:117
-#: src/reference/genesis-secret.md:218 src/reference/genesis-secret.md:220
-#: src/reference/genesis-secret.md:238 src/reference/genesis-secret.md:240
+#: src/guides/terraform-values.md:132 src/reference/genesis-secret.md:92
+#: src/reference/genesis-secret.md:94 src/reference/genesis-secret.md:122
+#: src/reference/genesis-secret.md:228 src/reference/genesis-secret.md:230
+#: src/reference/genesis-secret.md:248 src/reference/genesis-secret.md:250
 #: src/reference/secret-providers.md:36 src/reference/secret-providers.md:156
 #: src/reference/secret-providers.md:158 src/reference/tfstate.md:290
 #: src/reference/tfstate.md:292 src/reference/tfstate.md:294
@@ -3877,14 +3877,14 @@ msgstr "mapTo"
 msgid "DB_PASSWORD"
 msgstr "DB_PASSWORD"
 
-#: src/guides/terraform-values.md:133 src/reference/genesis-secret.md:121
-#: src/reference/genesis-secret.md:152 src/reference/genesis-secret.md:221
-#: src/reference/genesis-secret.md:241 src/reference/secret-providers.md:37
+#: src/guides/terraform-values.md:133 src/reference/genesis-secret.md:126
+#: src/reference/genesis-secret.md:157 src/reference/genesis-secret.md:231
+#: src/reference/genesis-secret.md:251 src/reference/secret-providers.md:37
 msgid "outputs"
 msgstr "outputs"
 
-#: src/guides/terraform-values.md:134 src/reference/genesis-secret.md:122
-#: src/reference/genesis-secret.md:222 src/reference/genesis-secret.md:242
+#: src/guides/terraform-values.md:134 src/reference/genesis-secret.md:127
+#: src/reference/genesis-secret.md:232 src/reference/genesis-secret.md:252
 #: src/reference/secret-providers.md:38 src/reference/tfstate.md:296
 msgid "kubernetesSecret"
 msgstr "kubernetesSecret"
@@ -5451,9 +5451,9 @@ msgstr "Flag"
 #: src/reference/tazuna-yaml.md:333 src/reference/tazuna-yaml.md:366
 #: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
-#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
-#: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
-#: src/reference/genesis-secret.md:136 src/reference/genesis-secret.md:168
+#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:42
+#: src/reference/genesis-secret.md:53 src/reference/genesis-secret.md:83
+#: src/reference/genesis-secret.md:141 src/reference/genesis-secret.md:173
 #: src/reference/secret-providers.md:64 src/reference/secret-providers.md:108
 #: src/reference/secret-providers.md:144 src/reference/tfstate.md:58
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
@@ -5480,9 +5480,9 @@ msgstr "Type"
 #: src/reference/tazuna-yaml.md:215 src/reference/tazuna-yaml.md:333
 #: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
-#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
-#: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
-#: src/reference/genesis-secret.md:136 src/reference/genesis-secret.md:168
+#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:42
+#: src/reference/genesis-secret.md:53 src/reference/genesis-secret.md:83
+#: src/reference/genesis-secret.md:141 src/reference/genesis-secret.md:173
 #: src/reference/secret-providers.md:64 src/reference/secret-providers.md:108
 #: src/reference/secret-providers.md:144 src/reference/tfstate.md:79
 #: src/reference/test-plugin.md:25 src/reference/manifest-types/kustomize.md:17
@@ -5513,25 +5513,24 @@ msgstr "`--otlp-endpoint`"
 #: src/reference/tazuna-hint-yaml.md:55 src/reference/tazuna-hint-yaml.md:56
 #: src/reference/tazuna-hint-yaml.md:99 src/reference/tazuna-hint-yaml.md:101
 #: src/reference/genesis-secret.md:27 src/reference/genesis-secret.md:28
-#: src/reference/genesis-secret.md:39 src/reference/genesis-secret.md:50
-#: src/reference/genesis-secret.md:80 src/reference/genesis-secret.md:170
-#: src/reference/genesis-secret.md:171 src/reference/genesis-secret.md:174
-#: src/reference/genesis-secret.md:175 src/reference/secret-providers.md:66
-#: src/reference/secret-providers.md:67 src/reference/secret-providers.md:110
-#: src/reference/secret-providers.md:146 src/reference/tfstate.md:60
-#: src/reference/tfstate.md:67 src/reference/tfstate.md:81
-#: src/reference/tfstate.md:82 src/reference/tfstate.md:83
-#: src/reference/tfstate.md:84 src/reference/tfstate.md:85
-#: src/reference/tfstate.md:86 src/reference/tfstate.md:87
-#: src/reference/tfstate.md:123 src/reference/tfstate.md:226
-#: src/reference/tfstate.md:227 src/reference/test-plugin.md:27
-#: src/reference/test-plugin.md:68 src/reference/test-plugin.md:69
-#: src/reference/test-plugin.md:70 src/reference/test-plugin.md:71
-#: src/reference/test-plugin.md:72 src/reference/test-plugin.md:114
-#: src/reference/test-plugin.md:115 src/reference/test-plugin.md:116
-#: src/reference/test-plugin.md:117 src/reference/state.md:103
-#: src/reference/state.md:116 src/reference/state.md:117
-#: src/reference/manifest-types/kustomize.md:19
+#: src/reference/genesis-secret.md:44 src/reference/genesis-secret.md:55
+#: src/reference/genesis-secret.md:85 src/reference/genesis-secret.md:175
+#: src/reference/genesis-secret.md:176 src/reference/genesis-secret.md:179
+#: src/reference/secret-providers.md:66 src/reference/secret-providers.md:67
+#: src/reference/secret-providers.md:110 src/reference/secret-providers.md:146
+#: src/reference/tfstate.md:60 src/reference/tfstate.md:67
+#: src/reference/tfstate.md:81 src/reference/tfstate.md:82
+#: src/reference/tfstate.md:83 src/reference/tfstate.md:84
+#: src/reference/tfstate.md:85 src/reference/tfstate.md:86
+#: src/reference/tfstate.md:87 src/reference/tfstate.md:123
+#: src/reference/tfstate.md:226 src/reference/tfstate.md:227
+#: src/reference/test-plugin.md:27 src/reference/test-plugin.md:68
+#: src/reference/test-plugin.md:69 src/reference/test-plugin.md:70
+#: src/reference/test-plugin.md:71 src/reference/test-plugin.md:72
+#: src/reference/test-plugin.md:114 src/reference/test-plugin.md:115
+#: src/reference/test-plugin.md:116 src/reference/test-plugin.md:117
+#: src/reference/state.md:103 src/reference/state.md:116
+#: src/reference/state.md:117 src/reference/manifest-types/kustomize.md:19
 #: src/reference/manifest-types/helmfile.md:96
 #: src/reference/manifest-types/helmfile.md:100
 #: src/reference/manifest-types/helmfile.md:119
@@ -5562,9 +5561,8 @@ msgstr "string"
 #: src/operations/observability.md:16 src/reference/tazuna-yaml.md:41
 #: src/reference/tazuna-yaml.md:218 src/reference/tazuna-hint-yaml.md:55
 #: src/reference/tazuna-hint-yaml.md:56 src/reference/tazuna-hint-yaml.md:101
-#: src/reference/genesis-secret.md:39 src/reference/genesis-secret.md:175
-#: src/reference/tfstate.md:85 src/reference/tfstate.md:87
-#: src/reference/manifest-types/kustomize.md:19
+#: src/reference/genesis-secret.md:44 src/reference/tfstate.md:85
+#: src/reference/tfstate.md:87 src/reference/manifest-types/kustomize.md:19
 #: src/reference/manifest-types/helmfile.md:96
 #: src/reference/manifest-types/helmfile.md:100
 #: src/reference/manifest-types/oras.md:24 src/reference/cli/index.md:34
@@ -5588,7 +5586,7 @@ msgid "`--otlp-insecure`"
 msgstr "`--otlp-insecure`"
 
 #: src/operations/observability.md:17 src/reference/tazuna-hint-yaml.md:53
-#: src/reference/genesis-secret.md:52 src/reference/tfstate.md:88
+#: src/reference/genesis-secret.md:57 src/reference/tfstate.md:88
 #: src/reference/test-plugin.md:118 src/reference/manifest-types/helmfile.md:95
 #: src/reference/manifest-types/helmfile.md:98
 #: src/reference/manifest-types/oras.md:25
@@ -6015,9 +6013,9 @@ msgstr ""
 #: src/reference/tazuna-yaml.md:378 src/reference/tazuna-yaml.md:410
 #: src/reference/tazuna-hint-yaml.md:21 src/reference/tazuna-hint-yaml.md:50
 #: src/reference/tazuna-hint-yaml.md:97 src/reference/genesis-secret.md:25
-#: src/reference/genesis-secret.md:37 src/reference/genesis-secret.md:48
-#: src/reference/genesis-secret.md:78 src/reference/genesis-secret.md:136
-#: src/reference/genesis-secret.md:168 src/reference/secret-providers.md:64
+#: src/reference/genesis-secret.md:42 src/reference/genesis-secret.md:53
+#: src/reference/genesis-secret.md:83 src/reference/genesis-secret.md:141
+#: src/reference/genesis-secret.md:173 src/reference/secret-providers.md:64
 #: src/reference/secret-providers.md:108 src/reference/secret-providers.md:144
 #: src/reference/tfstate.md:58 src/reference/tfstate.md:65
 #: src/reference/tfstate.md:79 src/reference/tfstate.md:121
@@ -6040,9 +6038,9 @@ msgstr "Field"
 #: src/reference/tazuna-yaml.md:333 src/reference/tazuna-yaml.md:366
 #: src/reference/tazuna-yaml.md:378 src/reference/tazuna-hint-yaml.md:21
 #: src/reference/tazuna-hint-yaml.md:50 src/reference/tazuna-hint-yaml.md:97
-#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:37
-#: src/reference/genesis-secret.md:48 src/reference/genesis-secret.md:78
-#: src/reference/genesis-secret.md:136 src/reference/genesis-secret.md:168
+#: src/reference/genesis-secret.md:25 src/reference/genesis-secret.md:42
+#: src/reference/genesis-secret.md:53 src/reference/genesis-secret.md:83
+#: src/reference/genesis-secret.md:141 src/reference/genesis-secret.md:173
 #: src/reference/secret-providers.md:64 src/reference/secret-providers.md:108
 #: src/reference/secret-providers.md:144 src/reference/tfstate.md:58
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
@@ -6088,14 +6086,14 @@ msgstr "`apiVersion`"
 #: src/reference/tazuna-hint-yaml.md:58 src/reference/tazuna-hint-yaml.md:99
 #: src/reference/tazuna-hint-yaml.md:100 src/reference/tazuna-hint-yaml.md:101
 #: src/reference/genesis-secret.md:27 src/reference/genesis-secret.md:28
-#: src/reference/genesis-secret.md:29 src/reference/genesis-secret.md:39
-#: src/reference/genesis-secret.md:40 src/reference/genesis-secret.md:41
-#: src/reference/genesis-secret.md:42 src/reference/genesis-secret.md:50
-#: src/reference/genesis-secret.md:51 src/reference/genesis-secret.md:52
-#: src/reference/genesis-secret.md:80 src/reference/genesis-secret.md:170
-#: src/reference/genesis-secret.md:171 src/reference/genesis-secret.md:172
-#: src/reference/genesis-secret.md:173 src/reference/genesis-secret.md:174
-#: src/reference/genesis-secret.md:175 src/reference/secret-providers.md:66
+#: src/reference/genesis-secret.md:29 src/reference/genesis-secret.md:30
+#: src/reference/genesis-secret.md:44 src/reference/genesis-secret.md:45
+#: src/reference/genesis-secret.md:46 src/reference/genesis-secret.md:47
+#: src/reference/genesis-secret.md:55 src/reference/genesis-secret.md:56
+#: src/reference/genesis-secret.md:57 src/reference/genesis-secret.md:85
+#: src/reference/genesis-secret.md:175 src/reference/genesis-secret.md:176
+#: src/reference/genesis-secret.md:177 src/reference/genesis-secret.md:178
+#: src/reference/genesis-secret.md:179 src/reference/secret-providers.md:66
 #: src/reference/secret-providers.md:67 src/reference/secret-providers.md:110
 #: src/reference/secret-providers.md:146 src/reference/tfstate.md:81
 #: src/reference/tfstate.md:82 src/reference/tfstate.md:83
@@ -6156,7 +6154,7 @@ msgstr "`kind`"
 msgid "設定する場合は `Tazuna` と完全一致である必要があります。省略可。"
 msgstr "When set, must be exactly `Tazuna`. May be omitted."
 
-#: src/reference/tazuna-yaml.md:17 src/reference/genesis-secret.md:29
+#: src/reference/tazuna-yaml.md:17 src/reference/genesis-secret.md:30
 msgid "`spec`"
 msgstr "`spec`"
 
@@ -6170,10 +6168,10 @@ msgstr "[TazunaSpec](#tazunaspec)"
 #: src/reference/tazuna-yaml.md:369 src/reference/tazuna-yaml.md:380
 #: src/reference/tazuna-hint-yaml.md:25 src/reference/tazuna-hint-yaml.md:52
 #: src/reference/tazuna-hint-yaml.md:99 src/reference/tazuna-hint-yaml.md:100
-#: src/reference/genesis-secret.md:29 src/reference/genesis-secret.md:40
-#: src/reference/genesis-secret.md:42 src/reference/genesis-secret.md:50
-#: src/reference/genesis-secret.md:51 src/reference/genesis-secret.md:80
-#: src/reference/genesis-secret.md:170 src/reference/genesis-secret.md:171
+#: src/reference/genesis-secret.md:30 src/reference/genesis-secret.md:45
+#: src/reference/genesis-secret.md:47 src/reference/genesis-secret.md:55
+#: src/reference/genesis-secret.md:56 src/reference/genesis-secret.md:85
+#: src/reference/genesis-secret.md:175 src/reference/genesis-secret.md:176
 #: src/reference/secret-providers.md:66 src/reference/secret-providers.md:67
 #: src/reference/secret-providers.md:110 src/reference/secret-providers.md:146
 #: src/reference/tfstate.md:60 src/reference/tfstate.md:61
@@ -6205,7 +6203,7 @@ msgid "Tazuna の振る舞いを定義する本体。"
 msgstr "The body that defines Tazuna's behavior."
 
 #: src/reference/tazuna-yaml.md:19 src/reference/tazuna-hint-yaml.md:32
-#: src/reference/genesis-secret.md:207
+#: src/reference/genesis-secret.md:217
 msgid "最小例:"
 msgstr "Minimal example:"
 
@@ -6221,10 +6219,10 @@ msgid ""
 msgstr ""
 "`tazuna.yaml` (and files loaded via `includes`) is parsed strictly. Fields "
 "that are not in the schema (including typos such as `context_matchs`) and "
-"duplicate keys cause an error. However, the "
-"[`minimumSupportedTazunaVersion`](#minimumsupportedtazunaversion) check runs "
-"before this validation, so reading a `tazuna.yaml` that uses fields for a "
-"newer tazuna with an older tazuna returns a version error instead."
+"duplicate keys cause an error. However, the [`minimumSupportedTazunaVersion`]"
+"(#minimumsupportedtazunaversion) check runs before this validation, so "
+"reading a `tazuna.yaml` that uses fields for a newer tazuna with an older "
+"tazuna returns a version error instead."
 
 #: src/reference/tazuna-yaml.md:37
 msgid "TazunaSpec"
@@ -6452,8 +6450,8 @@ msgid "それ以外の値を指定するとバリデーションエラーにな�
 msgstr "Any other value is a validation error."
 
 #: src/reference/tazuna-yaml.md:87 src/reference/tazuna-yaml.md:128
-#: src/reference/tazuna-yaml.md:293 src/reference/genesis-secret.md:65
-#: src/reference/genesis-secret.md:82
+#: src/reference/tazuna-yaml.md:293 src/reference/genesis-secret.md:70
+#: src/reference/genesis-secret.md:87
 msgid "例:"
 msgstr "Example:"
 
@@ -6741,7 +6739,7 @@ msgstr ""
 
 #: src/reference/tazuna-yaml.md:217 src/reference/tazuna-yaml.md:234
 #: src/reference/tazuna-yaml.md:335 src/reference/tazuna-yaml.md:368
-#: src/reference/genesis-secret.md:171 src/reference/secret-providers.md:66
+#: src/reference/genesis-secret.md:176 src/reference/secret-providers.md:66
 #: src/reference/tfstate.md:60 src/reference/test-plugin.md:71
 #: src/reference/test-plugin.md:117
 msgid "`name`"
@@ -6769,7 +6767,7 @@ msgstr "Human-facing description. Has no effect on behavior."
 #: src/reference/tazuna-yaml.md:219 src/reference/tazuna-yaml.md:259
 #: src/reference/tazuna-yaml.md:268 src/reference/tazuna-yaml.md:336
 #: src/reference/tazuna-hint-yaml.md:52 src/reference/tazuna-hint-yaml.md:99
-#: src/reference/genesis-secret.md:174 src/reference/secret-providers.md:67
+#: src/reference/genesis-secret.md:179 src/reference/secret-providers.md:67
 #: src/reference/tfstate.md:67 src/reference/test-plugin.md:27
 #: src/reference/manifest-types/index.md:28
 #: src/reference/manifest-types/index.md:43
@@ -6778,7 +6776,7 @@ msgid "`type`"
 msgstr "`type`"
 
 #: src/reference/tazuna-yaml.md:219 src/reference/tazuna-yaml.md:220
-#: src/reference/genesis-secret.md:138 src/reference/genesis-secret.md:139
+#: src/reference/genesis-secret.md:143 src/reference/genesis-secret.md:144
 #: src/reference/test-plugin.md:28 src/reference/test-plugin.md:29
 #: src/reference/manifest-types/helmfile.md:120
 #: src/reference/manifest-types/helmfile.md:121
@@ -6857,9 +6855,9 @@ msgstr "[ManifestKustomize](#manifest-type-別フィールド)"
 #: src/reference/tazuna-yaml.md:226 src/reference/tazuna-yaml.md:227
 #: src/reference/tazuna-yaml.md:337 src/reference/tazuna-yaml.md:338
 #: src/reference/tazuna-yaml.md:339 src/reference/tazuna-hint-yaml.md:54
-#: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:138
-#: src/reference/genesis-secret.md:139 src/reference/genesis-secret.md:172
-#: src/reference/genesis-secret.md:173 src/reference/secret-providers.md:68
+#: src/reference/genesis-secret.md:46 src/reference/genesis-secret.md:143
+#: src/reference/genesis-secret.md:144 src/reference/genesis-secret.md:177
+#: src/reference/genesis-secret.md:178 src/reference/secret-providers.md:68
 #: src/reference/secret-providers.md:69 src/reference/secret-providers.md:70
 #: src/reference/test-plugin.md:28 src/reference/test-plugin.md:29
 #: src/reference/manifest-types/oras.md:27
@@ -6894,9 +6892,9 @@ msgstr "`genesisSecret`"
 
 #: src/reference/tazuna-yaml.md:226 src/reference/tazuna-yaml.md:337
 #: src/reference/tazuna-yaml.md:338 src/reference/tazuna-yaml.md:339
-#: src/reference/tazuna-yaml.md:369 src/reference/genesis-secret.md:139
-#: src/reference/secret-providers.md:68 src/reference/secret-providers.md:69
-#: src/reference/secret-providers.md:70
+#: src/reference/tazuna-yaml.md:369 src/reference/genesis-secret.md:29
+#: src/reference/genesis-secret.md:144 src/reference/secret-providers.md:68
+#: src/reference/secret-providers.md:69 src/reference/secret-providers.md:70
 msgid "object"
 msgstr "object"
 
@@ -7655,7 +7653,7 @@ msgstr "The var's type. One of `string` / `slice` / `map`."
 msgid "`required`"
 msgstr "`required`"
 
-#: src/reference/tazuna-hint-yaml.md:53 src/reference/genesis-secret.md:52
+#: src/reference/tazuna-hint-yaml.md:53 src/reference/genesis-secret.md:57
 #: src/reference/tfstate.md:88 src/reference/manifest-types/helmfile.md:95
 #: src/reference/manifest-types/helmfile.md:98
 #: src/reference/manifest-types/oras.md:25
@@ -8093,7 +8091,7 @@ msgstr ""
 "# tazuna.yaml\n"
 "spec"
 
-#: src/reference/genesis-secret.md:15 src/reference/genesis-secret.md:224
+#: src/reference/genesis-secret.md:15 src/reference/genesis-secret.md:234
 #: src/reference/manifest-types/genesissecret.md:18
 #: src/reference/manifest-types/genesissecret.md:32
 msgid "cloud-credentials"
@@ -8117,33 +8115,56 @@ msgid "ルート (`GenesisSecret`)"
 msgstr "Root (`GenesisSecret`)"
 
 #: src/reference/genesis-secret.md:29
+msgid "`metadata`"
+msgstr "`metadata`"
+
+#: src/reference/genesis-secret.md:29
+msgid ""
+"Kubernetes の `ObjectMeta` と同じ形式で書けます。Tazuna の処理では参照されま"
+"せん。"
+msgstr ""
+"Can be written in the same format as Kubernetes `ObjectMeta`. It is not "
+"referenced by Tazuna."
+
+#: src/reference/genesis-secret.md:30
 msgid "[GenesisSecretSpec](#genesissecretspec)"
 msgstr "[GenesisSecretSpec](#genesissecretspec)"
 
-#: src/reference/genesis-secret.md:29
+#: src/reference/genesis-secret.md:30
 msgid "GenesisSecret 本体。"
 msgstr "The GenesisSecret body."
 
-#: src/reference/genesis-secret.md:31
+#: src/reference/genesis-secret.md:32
 msgid ""
-"`apiVersion` / `kind` のフィールドは構造体に対応する宣言がなく、書いても 読ま"
-"れずに無視されますが、慣習として `apiVersion: tazuna.pepabo.com/v1` / `kind: "
-"GenesisSecret` を書いておくと、後から検証が入っても揃えやすくなります。"
+"`apiVersion` / `kind` / `metadata` は Kubernetes manifest と同じ形で書けるよ"
+"うに 受け付けているだけで、値は使われません。慣習として `apiVersion: "
+"tazuna.pepabo.com/v1` / `kind: GenesisSecret` を書いておくと、後から検証が"
+"入っても揃えやすくなります。"
 msgstr ""
-"There is no struct field corresponding to `apiVersion` / `kind`; writing "
-"them is ignored without being read. By convention, writing `apiVersion: "
-"tazuna.pepabo.com/v1` / `kind: GenesisSecret` makes it easier to align if "
-"validation is added later."
+"`apiVersion` / `kind` / `metadata` are accepted only so that the file can be "
+"written in the same shape as a Kubernetes manifest; their values are not "
+"used. By convention, writing `apiVersion: tazuna.pepabo.com/v1` / `kind: "
+"GenesisSecret` makes it easier to align if validation is added later."
 
-#: src/reference/genesis-secret.md:35
+#: src/reference/genesis-secret.md:36
+msgid ""
+"GenesisSecret YAML は strict にパースされます。スキーマに無いフィールド"
+"（typo を含む）や 重複したキーがあると、`tazuna check` などの validation と "
+"`apply` / `build` / `destroy` の いずれでもエラーになります。"
+msgstr ""
+"GenesisSecret YAML is parsed strictly. Fields not in the schema (including "
+"typos) and duplicate keys cause an error both in validation such as `tazuna "
+"check` and in `apply` / `build` / `destroy`."
+
+#: src/reference/genesis-secret.md:40
 msgid "GenesisSecretSpec"
 msgstr "GenesisSecretSpec"
 
-#: src/reference/genesis-secret.md:39
+#: src/reference/genesis-secret.md:44
 msgid "`provider`"
 msgstr "`provider`"
 
-#: src/reference/genesis-secret.md:39
+#: src/reference/genesis-secret.md:44
 msgid ""
 "取得元 Provider の名前。`tazuna.yaml` の [`spec.providers[]`](./tazuna-"
 "yaml.md#providers) に宣言された `name` のいずれか、または組み込みの `default-"
@@ -8156,86 +8177,86 @@ msgstr ""
 "backward compatibility. See [Secret provider](./secret-providers.md) for "
 "details."
 
-#: src/reference/genesis-secret.md:40
+#: src/reference/genesis-secret.md:45
 msgid "`secrets`"
 msgstr "`secrets`"
 
-#: src/reference/genesis-secret.md:40
+#: src/reference/genesis-secret.md:45
 msgid "\\[[GenesisSecretGenerate](#genesissecretgenerate)\\]"
 msgstr "\\[[GenesisSecretGenerate](#genesissecretgenerate)\\]"
 
-#: src/reference/genesis-secret.md:40
+#: src/reference/genesis-secret.md:45
 msgid "取得対象。複数書けます。"
 msgstr "Retrieval targets. Multiple may be written."
 
-#: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:96
+#: src/reference/genesis-secret.md:46 src/reference/genesis-secret.md:101
 #: src/reference/manifest-types/helmfile.md:121
 msgid "`static`"
 msgstr "`static`"
 
-#: src/reference/genesis-secret.md:41 src/reference/genesis-secret.md:172
-#: src/reference/genesis-secret.md:173
+#: src/reference/genesis-secret.md:46 src/reference/genesis-secret.md:177
+#: src/reference/genesis-secret.md:178
 #: src/reference/manifest-types/helmfile.md:123
 msgid "map\\<string, string\\>"
 msgstr "map\\<string, string\\>"
 
-#: src/reference/genesis-secret.md:41
+#: src/reference/genesis-secret.md:46
 msgid "Provider を経由しない固定値。詳細は [`static`](#static) 参照。"
 msgstr ""
 "Fixed values that do not go through a Provider. See [`static`](#static) for "
 "details."
 
-#: src/reference/genesis-secret.md:42
+#: src/reference/genesis-secret.md:47
 msgid "`outputs`"
 msgstr "`outputs`"
 
-#: src/reference/genesis-secret.md:42
+#: src/reference/genesis-secret.md:47
 msgid "\\[[GenesisSecretOutput](#genesissecretoutput)\\]"
 msgstr "\\[[GenesisSecretOutput](#genesissecretoutput)\\]"
 
-#: src/reference/genesis-secret.md:42
+#: src/reference/genesis-secret.md:47
 msgid "出力先。複数書けます。"
 msgstr "Output destinations. Multiple may be written."
 
-#: src/reference/genesis-secret.md:44
+#: src/reference/genesis-secret.md:49
 msgid "GenesisSecretGenerate"
 msgstr "GenesisSecretGenerate"
 
-#: src/reference/genesis-secret.md:46
+#: src/reference/genesis-secret.md:51
 msgid "`secrets[]` の各要素です。1 つの「Provider 上のアイテム」を表します。"
 msgstr "Each element of `secrets[]`. Represents one \"Provider-side item.\""
 
-#: src/reference/genesis-secret.md:50
+#: src/reference/genesis-secret.md:55
 msgid "`uri`"
 msgstr "`uri`"
 
-#: src/reference/genesis-secret.md:50
+#: src/reference/genesis-secret.md:55
 msgid ""
 "Provider 上のアイテムを指す URI。詳細は [`uri` の形式](#uri-の形式) 参照。"
 msgstr ""
 "URI pointing to the Provider item. See [`uri` format](#uri-の形式) for "
 "details."
 
-#: src/reference/genesis-secret.md:51
+#: src/reference/genesis-secret.md:56
 msgid "`items`"
 msgstr "`items`"
 
-#: src/reference/genesis-secret.md:51
+#: src/reference/genesis-secret.md:56
 msgid ""
 "map\\<string, [GenesisSecretGenerateItem](#genesissecretgenerateitem)\\>"
 msgstr ""
 "map\\<string, [GenesisSecretGenerateItem](#genesissecretgenerateitem)\\>"
 
-#: src/reference/genesis-secret.md:51
+#: src/reference/genesis-secret.md:56
 msgid "Provider から取得した key と、出力 Secret 上のキー名の対応表。"
 msgstr ""
 "Mapping from keys returned by the Provider to keys in the output Secret."
 
-#: src/reference/genesis-secret.md:52
+#: src/reference/genesis-secret.md:57
 msgid "`preferLabel`"
 msgstr "`preferLabel`"
 
-#: src/reference/genesis-secret.md:52
+#: src/reference/genesis-secret.md:57
 msgid ""
 "Provider が返したフィールドを **ラベル名** でキー化するかどうか。`false` のと"
 "きは ID（ランダム文字列になる場合がある）でキー化されます。1Password で人間が"
@@ -8246,11 +8267,11 @@ msgstr ""
 "when you want to write human-assigned field names from 1Password as `items` "
 "keys."
 
-#: src/reference/genesis-secret.md:54
+#: src/reference/genesis-secret.md:59
 msgid "`uri` の形式"
 msgstr "`uri` Format"
 
-#: src/reference/genesis-secret.md:56
+#: src/reference/genesis-secret.md:61
 msgid ""
 "1Password Provider では、`url.Parse` の結果のうち **path の 1 つ目を vault "
 "名、2 つ目を item 名** として解釈します。scheme やホストは現バージョンでは使"
@@ -8260,14 +8281,14 @@ msgstr ""
 "first path segment as the vault name and the second as the item name**. The "
 "scheme and host are not used in the current version."
 
-#: src/reference/genesis-secret.md:59
+#: src/reference/genesis-secret.md:64
 msgid ""
 "`tazuna secret-to-genesissecret` が自動生成するときは次の形式で書き出します。"
 msgstr ""
 "`tazuna secret-to-genesissecret` writes them out in this form when auto-"
 "generating:"
 
-#: src/reference/genesis-secret.md:61
+#: src/reference/genesis-secret.md:66
 msgid ""
 "```text\n"
 "op://<op-host>/<vault>/<item>\n"
@@ -8277,17 +8298,17 @@ msgstr ""
 "op://<op-host>/<vault>/<item>\n"
 "```"
 
-#: src/reference/genesis-secret.md:68 src/reference/genesis-secret.md:113
-#: src/reference/genesis-secret.md:214 src/reference/genesis-secret.md:234
+#: src/reference/genesis-secret.md:73 src/reference/genesis-secret.md:118
+#: src/reference/genesis-secret.md:224 src/reference/genesis-secret.md:244
 #: src/reference/secret-providers.md:33
 msgid "uri"
 msgstr "uri"
 
-#: src/reference/genesis-secret.md:68 src/reference/genesis-secret.md:214
+#: src/reference/genesis-secret.md:73 src/reference/genesis-secret.md:224
 msgid "op://example.1password.com/example-vault/cloud-credentials"
 msgstr "op://example.1password.com/example-vault/cloud-credentials"
 
-#: src/reference/genesis-secret.md:71
+#: src/reference/genesis-secret.md:76
 msgid ""
 "scheme やホストはパースには通りますが、参照されません。 将来別 Provider を増"
 "やしたときに使い分けるためのスペースとして残されている、と理解しておくと安全"
@@ -8297,11 +8318,11 @@ msgstr ""
 "space reserved for distinguishing between Providers in the future, and you "
 "are safe."
 
-#: src/reference/genesis-secret.md:74
+#: src/reference/genesis-secret.md:79
 msgid "GenesisSecretGenerateItem"
 msgstr "GenesisSecretGenerateItem"
 
-#: src/reference/genesis-secret.md:76
+#: src/reference/genesis-secret.md:81
 msgid ""
 "`items` マップの **値** にあたる構造です（キーは Provider から返ってきた "
 "field の ID または label）。"
@@ -8309,11 +8330,11 @@ msgstr ""
 "The structure corresponding to the **values** of the `items` map (keys are "
 "the Provider-returned field's ID or label)."
 
-#: src/reference/genesis-secret.md:80
+#: src/reference/genesis-secret.md:85
 msgid "`mapTo`"
 msgstr "`mapTo`"
 
-#: src/reference/genesis-secret.md:80
+#: src/reference/genesis-secret.md:85
 msgid ""
 "出力先 Kubernetes Secret の `data` キー名。Provider から取得した値はこのキー"
 "名で Secret に格納されます。"
@@ -8321,23 +8342,23 @@ msgstr ""
 "The `data` key name in the output Kubernetes Secret. The value retrieved "
 "from the Provider is stored under this key in the Secret."
 
-#: src/reference/genesis-secret.md:86 src/reference/genesis-secret.md:217
+#: src/reference/genesis-secret.md:91 src/reference/genesis-secret.md:227
 msgid "accessKeyID"
 msgstr "accessKeyID"
 
-#: src/reference/genesis-secret.md:87 src/reference/genesis-secret.md:218
+#: src/reference/genesis-secret.md:92 src/reference/genesis-secret.md:228
 msgid "AWS_ACCESS_KEY_ID"
 msgstr "AWS_ACCESS_KEY_ID"
 
-#: src/reference/genesis-secret.md:88 src/reference/genesis-secret.md:219
+#: src/reference/genesis-secret.md:93 src/reference/genesis-secret.md:229
 msgid "secretAccessKey"
 msgstr "secretAccessKey"
 
-#: src/reference/genesis-secret.md:89 src/reference/genesis-secret.md:220
+#: src/reference/genesis-secret.md:94 src/reference/genesis-secret.md:230
 msgid "AWS_SECRET_ACCESS_KEY"
 msgstr "AWS_SECRET_ACCESS_KEY"
 
-#: src/reference/genesis-secret.md:92
+#: src/reference/genesis-secret.md:97
 msgid ""
 "`items` のキー `accessKeyID` が Provider 上のフィールド名（`preferLabel: "
 "true` ならラベル名）に対応し、 `mapTo` がそのまま Kubernetes Secret のキー名"
@@ -8348,7 +8369,7 @@ msgstr ""
 "in the Kubernetes Secret as-is. If the `items` key does not exist on the "
 "Provider side, an error is raised."
 
-#: src/reference/genesis-secret.md:98
+#: src/reference/genesis-secret.md:103
 msgid ""
 "`spec.static` は、Provider を経由せず **この GenesisSecret YAML に直接書いた"
 "固定値**を 出力 Secret に含めるためのフィールドです。"
@@ -8356,7 +8377,7 @@ msgstr ""
 "`spec.static` includes **fixed values written directly in this GenesisSecret "
 "YAML** in the output Secret, without going through a Provider."
 
-#: src/reference/genesis-secret.md:101
+#: src/reference/genesis-secret.md:106
 msgid ""
 "`secrets[].items[].mapTo` と異なり、`static` の **キーがそのまま出力 Secret "
 "の data キー名**になります（リネームの仕組みはありません）。"
@@ -8364,7 +8385,7 @@ msgstr ""
 "Unlike `secrets[].items[].mapTo`, **the keys of `static` become the data key "
 "names of the output Secret as-is** (there is no renaming)."
 
-#: src/reference/genesis-secret.md:104
+#: src/reference/genesis-secret.md:109
 msgid ""
 "ArgoCD の repository Secret における `url` / `type` のように、同じ Secret に "
 "含める必要はあるものの値そのものは秘匿情報ではないフィールド向けです。 秘匿情"
@@ -8376,58 +8397,58 @@ msgstr ""
 "fetching secret values (such as `sshPrivateKey`) from a Provider through "
 "`secrets[]`."
 
-#: src/reference/genesis-secret.md:113
+#: src/reference/genesis-secret.md:118
 msgid "op://example.1password.com/example-vault/deploy-key"
 msgstr "op://example.1password.com/example-vault/deploy-key"
 
-#: src/reference/genesis-secret.md:114 src/reference/genesis-secret.md:215
-#: src/reference/genesis-secret.md:235
+#: src/reference/genesis-secret.md:119 src/reference/genesis-secret.md:225
+#: src/reference/genesis-secret.md:245
 msgid "preferLabel"
 msgstr "preferLabel"
 
-#: src/reference/genesis-secret.md:116
+#: src/reference/genesis-secret.md:121
 msgid "\"private key\""
 msgstr "\"private key\""
 
-#: src/reference/genesis-secret.md:117
+#: src/reference/genesis-secret.md:122
 msgid "sshPrivateKey"
 msgstr "sshPrivateKey"
 
-#: src/reference/genesis-secret.md:118
+#: src/reference/genesis-secret.md:123
 #: src/reference/manifest-types/helmfile.md:201
 msgid "static"
 msgstr "static"
 
-#: src/reference/genesis-secret.md:119
+#: src/reference/genesis-secret.md:124
 #: src/reference/manifest-types/helmfile.md:38
 msgid "url"
 msgstr "url"
 
-#: src/reference/genesis-secret.md:119
+#: src/reference/genesis-secret.md:124
 msgid "git@example.com:example/example.git"
 msgstr "git@example.com:example/example.git"
 
-#: src/reference/genesis-secret.md:120
+#: src/reference/genesis-secret.md:125
 msgid "git"
 msgstr "git"
 
-#: src/reference/genesis-secret.md:123
+#: src/reference/genesis-secret.md:128
 msgid "argocd"
 msgstr "argocd"
 
-#: src/reference/genesis-secret.md:124
+#: src/reference/genesis-secret.md:129
 msgid "example-repo-secret"
 msgstr "example-repo-secret"
 
-#: src/reference/genesis-secret.md:126
+#: src/reference/genesis-secret.md:131
 msgid "argocd.argoproj.io/secret-type"
 msgstr "argocd.argoproj.io/secret-type"
 
-#: src/reference/genesis-secret.md:126
+#: src/reference/genesis-secret.md:131
 msgid "repository"
 msgstr "repository"
 
-#: src/reference/genesis-secret.md:129
+#: src/reference/genesis-secret.md:134
 msgid ""
 "`secrets[]` の結果と `static` は同じ `map[string]string` にマージされます。 "
 "キーが衝突した場合は **`static` の値が優先**されます。"
@@ -8435,33 +8456,33 @@ msgstr ""
 "The results of `secrets[]` and `static` are merged into the same "
 "`map[string]string`. When keys collide, **the `static` value wins**."
 
-#: src/reference/genesis-secret.md:132
+#: src/reference/genesis-secret.md:137
 msgid "GenesisSecretOutput"
 msgstr "GenesisSecretOutput"
 
-#: src/reference/genesis-secret.md:134
+#: src/reference/genesis-secret.md:139
 msgid "`outputs[]` の各要素です。1 つの「出力先」を表します。"
 msgstr "Each element of `outputs[]`. Represents one \"output destination.\""
 
-#: src/reference/genesis-secret.md:138
+#: src/reference/genesis-secret.md:143
 msgid "`kubernetesSecret`"
 msgstr "`kubernetesSecret`"
 
-#: src/reference/genesis-secret.md:138
+#: src/reference/genesis-secret.md:143
 msgid ""
 "[GenesisSecretOutputKubernetesSecret](#genesissecretoutputkubernetessecret)"
 msgstr ""
 "[GenesisSecretOutputKubernetesSecret](#genesissecretoutputkubernetessecret)"
 
-#: src/reference/genesis-secret.md:138
+#: src/reference/genesis-secret.md:143
 msgid "出力先として Kubernetes Secret を作る場合に指定します。"
 msgstr "Specify when the output destination is a Kubernetes Secret."
 
-#: src/reference/genesis-secret.md:139 src/reference/genesis-secret.md:145
+#: src/reference/genesis-secret.md:144 src/reference/genesis-secret.md:150
 msgid "`stdout`"
 msgstr "`stdout`"
 
-#: src/reference/genesis-secret.md:139
+#: src/reference/genesis-secret.md:144
 msgid ""
 "取得した値を標準出力に dotenv 形式（`KEY=VALUE` 1 行 1 ペア、ソート済み）で書"
 "き出す場合に指定します。現状フィールドは空オブジェクト `{}` で構いません。"
@@ -8470,7 +8491,7 @@ msgstr ""
 "format (`KEY=VALUE`, one pair per line, sorted). The field can currently be "
 "an empty object `{}`."
 
-#: src/reference/genesis-secret.md:141
+#: src/reference/genesis-secret.md:146
 msgid ""
 "(※) `outputs[]` の各要素は `kubernetesSecret` か `stdout` の **どちらか一方"
 "** を 指定する必要があります。両方を同時に指定したり、両方とも `null` の場合"
@@ -8480,7 +8501,7 @@ msgstr ""
 "`kubernetesSecret` or `stdout`. Specifying both at once, or leaving both "
 "`null`, is a validation error."
 
-#: src/reference/genesis-secret.md:147
+#: src/reference/genesis-secret.md:152
 msgid ""
 "`stdout: {}` を指定した output は、Provider から取得した値を **dotenv 形式** "
 "で 標準出力に書き出します。1Password で運用していた値を envfile に移行する作"
@@ -8491,15 +8512,15 @@ msgstr ""
 "managed in 1Password to an envfile, or for cases where you want to load them "
 "as environment variables via shell `eval`."
 
-#: src/reference/genesis-secret.md:153
+#: src/reference/genesis-secret.md:158
 msgid "stdout"
 msgstr "stdout"
 
-#: src/reference/genesis-secret.md:156
+#: src/reference/genesis-secret.md:161
 msgid "出力フォーマット:"
 msgstr "Output format:"
 
-#: src/reference/genesis-secret.md:163
+#: src/reference/genesis-secret.md:168
 msgid ""
 "行の並びは **キー名の昇順** で安定しています。 クラスタには触らないため、"
 "`kubectl` の権限を持たないオペレーターでも実行できます。"
@@ -8508,44 +8529,44 @@ msgstr ""
 "does not touch the cluster, even an operator without `kubectl` permissions "
 "can run it."
 
-#: src/reference/genesis-secret.md:166
+#: src/reference/genesis-secret.md:171
 msgid "GenesisSecretOutputKubernetesSecret"
 msgstr "GenesisSecretOutputKubernetesSecret"
 
-#: src/reference/genesis-secret.md:170 src/reference/test-plugin.md:70
+#: src/reference/genesis-secret.md:175 src/reference/test-plugin.md:70
 #: src/reference/test-plugin.md:116
 msgid "`namespace`"
 msgstr "`namespace`"
 
-#: src/reference/genesis-secret.md:170
+#: src/reference/genesis-secret.md:175
 msgid "出力する Secret の namespace。"
 msgstr "Namespace of the output Secret."
 
-#: src/reference/genesis-secret.md:171
+#: src/reference/genesis-secret.md:176
 msgid "出力する Secret の name。"
 msgstr "Name of the output Secret."
 
-#: src/reference/genesis-secret.md:172
+#: src/reference/genesis-secret.md:177
 msgid "`labels`"
 msgstr "`labels`"
 
-#: src/reference/genesis-secret.md:172
+#: src/reference/genesis-secret.md:177
 msgid "出力する Secret に付ける labels。"
 msgstr "Labels added to the output Secret."
 
-#: src/reference/genesis-secret.md:173
+#: src/reference/genesis-secret.md:178
 msgid "`annotations`"
 msgstr "`annotations`"
 
-#: src/reference/genesis-secret.md:173
+#: src/reference/genesis-secret.md:178
 msgid "出力する Secret に付ける annotations。"
 msgstr "Annotations added to the output Secret."
 
-#: src/reference/genesis-secret.md:174
+#: src/reference/genesis-secret.md:179
 msgid "`Opaque`"
 msgstr "`Opaque`"
 
-#: src/reference/genesis-secret.md:174
+#: src/reference/genesis-secret.md:179
 msgid ""
 "corev1 の SecretType。空文字列のときは `Opaque`（厳密には `kubernetes.io/"
 "opaque` ではなく Kubernetes のデフォルト `Opaque`）として扱われます。"
@@ -8555,23 +8576,25 @@ msgstr ""
 "default `Opaque`, not strictly `kubernetes.io/opaque`). You can specify "
 "`kubernetes.io/tls` and so on."
 
-#: src/reference/genesis-secret.md:175
-msgid "`context`"
-msgstr "`context`"
-
-#: src/reference/genesis-secret.md:175
+#: src/reference/genesis-secret.md:181
 msgid ""
-"構造体上は存在しますが、**現バージョンの Manager 実装では参照されません。** "
-"出力先クラスタは Tazuna 全体の current-context が使われます。"
+"Secret の書き込み先は、Tazuna 全体で使う current-context のクラスタです。"
+"output ごとに クラスタを切り替えることはできません。以前のバージョンにあった "
+"`context` フィールドは 参照されていなかったため削除しました。書いてあると未知"
+"フィールドとしてエラーになるので、 `tazuna secret-to-genesissecret` で生成し"
+"たファイルに残っている `context: \"\"` は削除してください。"
 msgstr ""
-"Exists structurally but **not referenced by the current Manager "
-"implementation**. The output cluster is Tazuna's overall current-context."
+"Secrets are written to the cluster of the current-context that Tazuna uses "
+"as a whole. You cannot switch clusters per output. The `context` field that "
+"existed in earlier versions was removed because it was never referenced. "
+"Since it is now rejected as an unknown field, remove any `context: \"\"` "
+"left in files generated by `tazuna secret-to-genesissecret`."
 
-#: src/reference/genesis-secret.md:177
+#: src/reference/genesis-secret.md:186
 msgid "解決の流れ"
 msgstr "Resolution Flow"
 
-#: src/reference/genesis-secret.md:179
+#: src/reference/genesis-secret.md:188
 msgid ""
 "`tazuna apply` 時、`type: genesissecret` の Manifest は次のように処理されま"
 "す。"
@@ -8579,7 +8602,7 @@ msgstr ""
 "During `tazuna apply`, a `type: genesissecret` Manifest is processed as "
 "follows."
 
-#: src/reference/genesis-secret.md:181
+#: src/reference/genesis-secret.md:190
 msgid ""
 "`manifests[].path` の指す **YAML ファイル**（`tazuna.yaml` 自身のディレクトリ"
 "起点）を読む。"
@@ -8587,13 +8610,13 @@ msgstr ""
 "Read the **YAML file** pointed to by `manifests[].path` (relative to the "
 "directory of `tazuna.yaml` itself)."
 
-#: src/reference/genesis-secret.md:182
+#: src/reference/genesis-secret.md:191
 msgid "`spec.secrets[]` の各要素を Provider に渡し、フィールド集合を取得する。"
 msgstr ""
 "Pass each element of `spec.secrets[]` to the Provider and retrieve the field "
 "set."
 
-#: src/reference/genesis-secret.md:183
+#: src/reference/genesis-secret.md:192
 msgid ""
 "`items` の `mapTo` でキー名をリネームしながら、すべての `secrets[]` の結果を "
 "1 つの `map[string]string` にマージする（同じキーが衝突した場合は **後勝ち"
@@ -8602,7 +8625,7 @@ msgstr ""
 "Merge the results of all `secrets[]` into one `map[string]string`, renaming "
 "keys using `items`'s `mapTo` (if a key collides, **the later one wins**)."
 
-#: src/reference/genesis-secret.md:185
+#: src/reference/genesis-secret.md:194
 msgid ""
 "`spec.static` の内容を 3. の結果にマージする（キーが衝突した場合は `static` "
 "が優先）。"
@@ -8610,7 +8633,7 @@ msgstr ""
 "Merge the contents of `spec.static` into the result of step 3 (`static` wins "
 "when keys collide)."
 
-#: src/reference/genesis-secret.md:186
+#: src/reference/genesis-secret.md:195
 msgid ""
 "`spec.outputs[]` の各 `kubernetesSecret` について、`namespace` / `name` を持"
 "つ Kubernetes `Secret` を `CreateOrUpdate` する。"
@@ -8618,15 +8641,20 @@ msgstr ""
 "For each `kubernetesSecret` of `spec.outputs[]`, `CreateOrUpdate` a "
 "Kubernetes `Secret` with the specified `namespace` / `name`."
 
-#: src/reference/genesis-secret.md:188
-msgid "`StringData` にマージ済みの map がそのまま入る。"
-msgstr "The merged map goes into `StringData` as-is."
+#: src/reference/genesis-secret.md:197
+msgid ""
+"`data` はマージ済みの map で **丸ごと置き換えられる**。GenesisSecret から消し"
+"たキーや、 手で追加したキーは Secret からも消える。"
+msgstr ""
+"`data` is **replaced entirely** with the merged map. Keys removed from the "
+"GenesisSecret, as well as keys added by hand, are also removed from the "
+"Secret."
 
-#: src/reference/genesis-secret.md:189
+#: src/reference/genesis-secret.md:199
 msgid "`labels` / `annotations` / `type` は宣言どおりに付与される。"
 msgstr "`labels` / `annotations` / `type` are set as declared."
 
-#: src/reference/genesis-secret.md:191
+#: src/reference/genesis-secret.md:201
 msgid ""
 "`tazuna destroy` 時も同じ Provider 取得が走り、`outputs[].kubernetesSecret` "
 "の `namespace` / `name` で示される `Secret` を削除します。"
@@ -8635,7 +8663,7 @@ msgstr ""
 "identified by `outputs[].kubernetesSecret`'s `namespace` / `name` are "
 "deleted."
 
-#: src/reference/genesis-secret.md:194
+#: src/reference/genesis-secret.md:204
 msgid ""
 "`tazuna build` 時は、出力対象が `outputs[0].kubernetesSecret` 1 件分の "
 "Secret YAML として 標準出力に書き出されます（複数 `outputs` を書いていても、"
@@ -8645,11 +8673,11 @@ msgstr ""
 "`outputs[0].kubernetesSecret`) is written to stdout (even if multiple "
 "`outputs` are declared, only the first is targeted by build)."
 
-#: src/reference/genesis-secret.md:197
+#: src/reference/genesis-secret.md:207
 msgid "State と always-sync"
 msgstr "State and always-sync"
 
-#: src/reference/genesis-secret.md:199
+#: src/reference/genesis-secret.md:209
 msgid ""
 "GenesisSecret から生成される Secret は、`tazuna state diff` 上で常に `always-"
 "sync` 分類になります。 ContentHash で差分判定できる対象ではなく、Provider 側"
@@ -8663,7 +8691,7 @@ msgstr ""
 "time. See [Diff type](../concepts/glossary.md#diff-type) / [always-sync](../"
 "concepts/glossary.md#always-sync) for details."
 
-#: src/reference/genesis-secret.md:205 src/reference/tfstate.md:161
+#: src/reference/genesis-secret.md:215 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
 #: src/reference/manifest-types/helmfile.md:178
 #: src/reference/manifest-types/oras.md:131 src/reference/cli/init.md:66
@@ -8677,56 +8705,56 @@ msgstr ""
 msgid "例"
 msgstr "Examples"
 
-#: src/reference/genesis-secret.md:227
+#: src/reference/genesis-secret.md:237
 msgid "`type: kubernetes.io/tls` を出力する例:"
 msgstr "Example outputting `type: kubernetes.io/tls`:"
 
-#: src/reference/genesis-secret.md:234
+#: src/reference/genesis-secret.md:244
 msgid "op://example.1password.com/example-vault/tls-certificate"
 msgstr "op://example.1password.com/example-vault/tls-certificate"
 
-#: src/reference/genesis-secret.md:237
+#: src/reference/genesis-secret.md:247
 msgid "certificate"
 msgstr "certificate"
 
-#: src/reference/genesis-secret.md:238
+#: src/reference/genesis-secret.md:248
 msgid "tls.crt"
 msgstr "tls.crt"
 
-#: src/reference/genesis-secret.md:239
+#: src/reference/genesis-secret.md:249
 msgid "privateKey"
 msgstr "privateKey"
 
-#: src/reference/genesis-secret.md:240
+#: src/reference/genesis-secret.md:250
 msgid "tls.key"
 msgstr "tls.key"
 
-#: src/reference/genesis-secret.md:243 src/reference/test-plugin.md:103
+#: src/reference/genesis-secret.md:253 src/reference/test-plugin.md:103
 #: src/reference/manifest-types/kustomize.md:36
 #: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/oras.md:164
 msgid "ingress-nginx"
 msgstr "ingress-nginx"
 
-#: src/reference/genesis-secret.md:244
+#: src/reference/genesis-secret.md:254
 msgid "example-tls"
 msgstr "example-tls"
 
-#: src/reference/genesis-secret.md:245
+#: src/reference/genesis-secret.md:255
 msgid "kubernetes.io/tls"
 msgstr "kubernetes.io/tls"
 
-#: src/reference/genesis-secret.md:247
+#: src/reference/genesis-secret.md:257
 #: src/reference/manifest-types/helmfile.md:203
 msgid "managed-by"
 msgstr "managed-by"
 
-#: src/reference/genesis-secret.md:247
+#: src/reference/genesis-secret.md:257
 #: src/reference/manifest-types/helmfile.md:203
 msgid "tazuna"
 msgstr "tazuna"
 
-#: src/reference/genesis-secret.md:252
+#: src/reference/genesis-secret.md:262
 msgid ""
 "`tazuna.yaml` 側からの参照: [`tazuna.yaml` Manifest type 別フィールド](./"
 "tazuna-yaml.md#manifest-type-別フィールド)"
@@ -8734,7 +8762,7 @@ msgstr ""
 "Reference from `tazuna.yaml`: [`tazuna.yaml` manifest-type-specific fields]"
 "(./tazuna-yaml.md#manifest-type-別フィールド)"
 
-#: src/reference/genesis-secret.md:253
+#: src/reference/genesis-secret.md:263
 msgid ""
 "Provider の語彙: [Provider (SecretProvider)](../concepts/"
 "glossary.md#provider-secretprovider)"
@@ -8742,7 +8770,7 @@ msgstr ""
 "Provider terminology: [Provider (SecretProvider)](../concepts/"
 "glossary.md#provider-secretprovider)"
 
-#: src/reference/genesis-secret.md:254
+#: src/reference/genesis-secret.md:264
 msgid ""
 "既存 Secret を 1Password と GenesisSecret に書き出す: [`tazuna secret-to-"
 "genesissecret`](./cli/secret-to-genesissecret.md)"
@@ -8750,7 +8778,7 @@ msgstr ""
 "Write an existing Secret out to 1Password and GenesisSecret: [`tazuna secret-"
 "to-genesissecret`](./cli/secret-to-genesissecret.md)"
 
-#: src/reference/genesis-secret.md:256
+#: src/reference/genesis-secret.md:266
 msgid "用語: [GenesisSecret](../concepts/glossary.md#genesissecret)"
 msgstr "Term: [GenesisSecret](../concepts/glossary.md#genesissecret)"
 
@@ -11654,8 +11682,8 @@ msgstr ""
 "Referencing an undefined var (including typos) is an error; it is never "
 "rendered as `<no value>` or an empty string. Because `{{ .Values.foo | "
 "default \"x\" }}` also fails when `foo` is undefined, reference optional "
-"values with `{{ get .Values \"foo\" | default \"x\" }}` or `{{ if hasKey "
-".Values \"foo\" }}`. `.gotmpl` values files behave the same way."
+"values with `{{ get .Values \"foo\" | default \"x\" }}` or `{{ if "
+"hasKey .Values \"foo\" }}`. `.gotmpl` values files behave the same way."
 
 #: src/reference/manifest-types/helmfile.md:65
 msgid "`chart` は次の 3 形式に対応します。"

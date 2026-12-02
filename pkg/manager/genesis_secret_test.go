@@ -14,6 +14,8 @@ import (
 	"github.com/pepabo/tazuna/pkg/manager"
 	"github.com/stretchr/testify/assert"
 	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
@@ -82,7 +84,7 @@ spec:
 	} {
 		secret := corev1.Secret{}
 		assert.NoError(t, client.Get(context.Background(), key, &secret), "secret %s should exist", key)
-		assert.Equal(t, "s3cret", secret.StringData["PASSWORD"])
+		assert.Equal(t, "s3cret", string(secret.Data["PASSWORD"]))
 	}
 }
 
@@ -128,10 +130,10 @@ spec:
 
 	secret := corev1.Secret{}
 	assert.NoError(t, client.Get(context.Background(), types.NamespacedName{Namespace: "argocd", Name: "repo-secret"}, &secret))
-	assert.Equal(t, "-----BEGIN...", secret.StringData["sshPrivateKey"])
-	assert.Equal(t, "git@example.com:example/example.git", secret.StringData["url"])
+	assert.Equal(t, "-----BEGIN...", string(secret.Data["sshPrivateKey"]))
+	assert.Equal(t, "git@example.com:example/example.git", string(secret.Data["url"]))
 	// static の値が provider から取得した同名キーより優先される
-	assert.Equal(t, "git", secret.StringData["type"])
+	assert.Equal(t, "git", string(secret.Data["type"]))
 }
 
 // TestGenesisSecret_Build_StdoutOnly は stdout 出力のみの場合に Build が
@@ -163,4 +165,145 @@ spec:
 	out, err := g.Build(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), v1.Manifest{Path: path})
 	assert.NoError(t, err)
 	assert.Empty(t, out)
+}
+
+// TestGenesisSecret_Apply_RemovesDeletedKeys は GenesisSecret から消したキーが
+// Apply 後の Secret からも消えることを確認する。StringData だけを設定すると
+// 既存の data にマージされ、消したキーが残り続けてしまう。
+func TestGenesisSecret_Apply_RemovesDeletedKeys(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	path := filepath.Join(dir, "genesis_secret.yaml")
+	err := os.WriteFile(path, []byte(`
+spec:
+  secrets:
+    - uri: op://example.1password.com/vault/item
+      items:
+        password:
+          mapTo: PASSWORD
+  outputs:
+    - kubernetesSecret:
+        namespace: default
+        name: app-secret
+`), 0o644)
+	assert.NoError(t, err)
+
+	registry := genesissecret.NewProviderRegistry()
+	err = registry.Register(v1.DefaultOnePasswordProviderName, &fakeUnitSecretProvider{
+		m: map[string]string{"PASSWORD": "new"},
+	})
+	assert.NoError(t, err)
+
+	// 以前の Apply で書かれた Secret。OLD_KEY は GenesisSecret から消したキー。
+	existing := &corev1.Secret{
+		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "app-secret"},
+		Data: map[string][]byte{
+			"PASSWORD": []byte("old"),
+			"OLD_KEY":  []byte("stale"),
+		},
+	}
+	client := fake.NewClientBuilder().WithObjects(existing).Build()
+	g := manager.NewGenesisSecret(client, registry).WithStdout(io.Discard)
+
+	_, err = g.Apply(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), v1.Manifest{Path: path})
+	assert.NoError(t, err)
+
+	secret := corev1.Secret{}
+	assert.NoError(t, client.Get(context.Background(), types.NamespacedName{Namespace: "default", Name: "app-secret"}, &secret))
+	assert.Equal(t, map[string][]byte{"PASSWORD": []byte("new")}, secret.Data)
+	assert.Empty(t, secret.StringData)
+}
+
+// TestGenesisSecret_RejectsUnknownFields は GenesisSecret YAML を strict に
+// パースし、未知フィールド (削除した outputs[].kubernetesSecret.context や typo) を
+// エラーにすることを確認する。黙って無視すると、current-context 以外に書いた
+// つもりの Secret が current-context に書かれてしまう。
+func TestGenesisSecret_RejectsUnknownFields(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		yaml string
+	}{
+		{
+			name: "removed context field",
+			yaml: `
+spec:
+  outputs:
+    - kubernetesSecret:
+        context: prod
+        namespace: default
+        name: app-secret
+`,
+		},
+		{
+			name: "typo in spec",
+			yaml: `
+spec:
+  statc:
+    url: https://example.com
+  outputs:
+    - kubernetesSecret:
+        namespace: default
+        name: app-secret
+`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			path := filepath.Join(t.TempDir(), "genesis_secret.yaml")
+			assert.NoError(t, os.WriteFile(path, []byte(tt.yaml), 0o644))
+
+			registry := genesissecret.NewProviderRegistry()
+			assert.NoError(t, registry.Register(v1.DefaultOnePasswordProviderName, &fakeUnitSecretProvider{}))
+			client := fake.NewFakeClient()
+			g := manager.NewGenesisSecret(client, registry).WithStdout(io.Discard)
+			logger := slog.New(slog.NewTextHandler(io.Discard, nil))
+			m := v1.Manifest{Path: path}
+
+			_, err := g.Apply(context.Background(), logger, m)
+			assert.ErrorContains(t, err, "unknown field")
+			_, err = g.Build(context.Background(), logger, m)
+			assert.ErrorContains(t, err, "unknown field")
+			assert.ErrorContains(t, g.Destroy(context.Background(), logger, m), "unknown field")
+
+			// エラーで止まり、Secret は作られていないこと
+			secret := corev1.Secret{}
+			err = client.Get(context.Background(), types.NamespacedName{Namespace: "default", Name: "app-secret"}, &secret)
+			assert.True(t, apierrors.IsNotFound(err))
+		})
+	}
+}
+
+// TestGenesisSecret_AcceptsKubernetesStyleHeader は apiVersion / kind / metadata を
+// 書いた GenesisSecret YAML を strict パースでも受け付けることを確認する。
+func TestGenesisSecret_AcceptsKubernetesStyleHeader(t *testing.T) {
+	t.Parallel()
+
+	registry := genesissecret.NewProviderRegistry()
+	assert.NoError(t, registry.Register(v1.DefaultOnePasswordProviderName, &fakeUnitSecretProvider{
+		m: map[string]string{"accessKeyID": "x"},
+	}))
+	g := manager.NewGenesisSecret(fake.NewFakeClient(), registry).WithStdout(io.Discard)
+
+	path := filepath.Join(t.TempDir(), "genesis_secret.yaml")
+	assert.NoError(t, os.WriteFile(path, []byte(`
+apiVersion: tazuna.pepabo.com/v1
+kind: GenesisSecret
+metadata:
+  name: test-secret
+  namespace: default
+spec:
+  outputs:
+    - kubernetesSecret:
+        namespace: default
+        name: app-secret
+`), 0o644))
+
+	_, err := g.Build(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), v1.Manifest{Path: path})
+	assert.NoError(t, err)
 }

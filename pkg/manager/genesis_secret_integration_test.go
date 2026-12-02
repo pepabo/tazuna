@@ -52,11 +52,11 @@ func TestGenesisSecret_Apply(t *testing.T) {
 		err = client.Get(context.Background(), key, &secret)
 		assert.NoError(t, err)
 
-		v, ok := secret.StringData["accessKeyID"]
+		data, ok := secret.Data["accessKeyID"]
 		assert.True(t, ok)
-		assert.Equal(t, "sampleAccessKeyID", v)
+		assert.Equal(t, "sampleAccessKeyID", string(data))
 
-		v, ok = secret.GetLabels()["foo"]
+		v, ok := secret.GetLabels()["foo"]
 		assert.True(t, ok)
 		assert.True(t, ok)
 		assert.Equal(t, "bar", v)

@@ -26,11 +26,16 @@ spec:
 |--------------|---------------------------------------|------|------------|------|
 | `apiVersion` | string                                | -    | -          | スキーマバージョンを示します。値は現状検証されません。 |
 | `kind`       | string                                | -    | -          | リソース種別を示します。値は現状検証されません。 |
+| `metadata`   | object                                | -    | -          | Kubernetes の `ObjectMeta` と同じ形式で書けます。Tazuna の処理では参照されません。 |
 | `spec`       | [GenesisSecretSpec](#genesissecretspec) | ◯  | -          | GenesisSecret 本体。 |
 
-`apiVersion` / `kind` のフィールドは構造体に対応する宣言がなく、書いても
-読まれずに無視されますが、慣習として `apiVersion: tazuna.pepabo.com/v1` /
+`apiVersion` / `kind` / `metadata` は Kubernetes manifest と同じ形で書けるように
+受け付けているだけで、値は使われません。慣習として `apiVersion: tazuna.pepabo.com/v1` /
 `kind: GenesisSecret` を書いておくと、後から検証が入っても揃えやすくなります。
+
+GenesisSecret YAML は strict にパースされます。スキーマに無いフィールド（typo を含む）や
+重複したキーがあると、`tazuna check` などの validation と `apply` / `build` / `destroy` の
+いずれでもエラーになります。
 
 ## GenesisSecretSpec
 
@@ -172,7 +177,11 @@ AWS_SECRET_ACCESS_KEY=...
 | `labels`        | map\<string, string\> | -    | `null`                | 出力する Secret に付ける labels。 |
 | `annotations`   | map\<string, string\> | -    | `null`                | 出力する Secret に付ける annotations。 |
 | `type`          | string            | -    | `Opaque`                  | corev1 の SecretType。空文字列のときは `Opaque`（厳密には `kubernetes.io/opaque` ではなく Kubernetes のデフォルト `Opaque`）として扱われます。`kubernetes.io/tls` などを指定できます。 |
-| `context`       | string            | -    | `""`                      | 構造体上は存在しますが、**現バージョンの Manager 実装では参照されません。** 出力先クラスタは Tazuna 全体の current-context が使われます。 |
+
+Secret の書き込み先は、Tazuna 全体で使う current-context のクラスタです。output ごとに
+クラスタを切り替えることはできません。以前のバージョンにあった `context` フィールドは
+参照されていなかったため削除しました。書いてあると未知フィールドとしてエラーになるので、
+`tazuna secret-to-genesissecret` で生成したファイルに残っている `context: ""` は削除してください。
 
 ## 解決の流れ
 
@@ -185,7 +194,8 @@ AWS_SECRET_ACCESS_KEY=...
 4. `spec.static` の内容を 3. の結果にマージする（キーが衝突した場合は `static` が優先）。
 5. `spec.outputs[]` の各 `kubernetesSecret` について、`namespace` / `name` を持つ
    Kubernetes `Secret` を `CreateOrUpdate` する。
-   - `StringData` にマージ済みの map がそのまま入る。
+   - `data` はマージ済みの map で **丸ごと置き換えられる**。GenesisSecret から消したキーや、
+     手で追加したキーは Secret からも消える。
    - `labels` / `annotations` / `type` は宣言どおりに付与される。
 
 `tazuna destroy` 時も同じ Provider 取得が走り、`outputs[].kubernetesSecret` の

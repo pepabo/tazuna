@@ -107,6 +107,38 @@ spec:
 		assert.Contains(t, err.Error(), "op://<host>/<vault>/<item>")
 	})
 
+	t.Run("unknown field fails", func(t *testing.T) {
+		t.Parallel()
+		dir, name := writeFile(t, `
+spec:
+  outputs:
+    - kubernetesSecret:
+        context: prod
+        namespace: default
+        name: app-secret
+`)
+		m := &v1.Manifest{Path: name, Type: v1.ManifestTypeGenesisSecret}
+		err := validator.ValidateManifestGenesisSecret(m, dir)
+		assert.ErrorContains(t, err, `unknown field "context"`)
+	})
+
+	t.Run("kubernetes style header passes", func(t *testing.T) {
+		t.Parallel()
+		dir, name := writeFile(t, `
+apiVersion: tazuna.pepabo.com/v1
+kind: GenesisSecret
+metadata:
+  name: app-secret
+spec:
+  outputs:
+    - kubernetesSecret:
+        namespace: default
+        name: app-secret
+`)
+		m := &v1.Manifest{Path: name, Type: v1.ManifestTypeGenesisSecret}
+		assert.NoError(t, validator.ValidateManifestGenesisSecret(m, dir))
+	})
+
 	t.Run("missing file is not an error here", func(t *testing.T) {
 		t.Parallel()
 		m := &v1.Manifest{Path: "no-such-file.yaml", Type: v1.ManifestTypeGenesisSecret}

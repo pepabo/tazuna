@@ -11,8 +11,10 @@ import (
 )
 
 // ValidateManifestGenesisSecret は genesissecret manifest が指す spec ファイルを読み、
-// 内容をバリデーションします。ファイルが存在しない・読めない・パースできない場合は
-// ここではエラーにしません（適用時に別途エラーとして報告されるため）。
+// 内容をバリデーションします。ファイルが存在しない・読めない場合はここでは
+// エラーにしません（適用時に別途エラーとして報告されるため）。
+// パースは manager と同じく strict に行い、未知フィールド (typo や削除済みの
+// outputs[].kubernetesSecret.context) はクラスタに触る前にここでエラーにします。
 func ValidateManifestGenesisSecret(manifest *v1.Manifest, basePath string) error {
 	path := manifest.Path
 	if basePath != "" {
@@ -25,8 +27,8 @@ func ValidateManifestGenesisSecret(manifest *v1.Manifest, basePath string) error
 	}
 
 	gs := v1.GenesisSecret{}
-	if err := yaml.Unmarshal(data, &gs); err != nil {
-		return nil
+	if err := yaml.UnmarshalStrict(data, &gs); err != nil {
+		return errors.Wrapf(err, "failed to parse GenesisSecret %s", path)
 	}
 
 	return errors.WithStack(ValidateGenesisSecretSpec(&gs.Spec))
