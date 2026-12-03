@@ -23,6 +23,55 @@ State は **クラスタ内** に保存されます。Tazuna のローカルフ�
 `includes` 展開後の各 Manifest 名はユニーク（[`tazuna.yaml` の `name`](./tazuna-yaml.md#name) 参照）なので、
 ConfigMap 名は衝突しません。
 
+### サイズの上限
+
+ConfigMap の `data` は key と value の合計で **1MiB** までです。
+State がこれを超える場合、`apply` は ConfigMap を書き込む前に、サイズとエントリ数を添えてエラー終了します。
+1 エントリはおおむね 100〜200 byte なので、数千リソースを 1 つの Manifest にまとめると上限に近づきます。
+その場合は Manifest を分割してください。
+
+## ロック
+
+同じ Manifest に対して `apply` が同時に走ると（CI と手元など）、後から保存した側が
+先に保存した側の State を上書きし、追加されたリソースが追跡から外れることがあります。
+これを防ぐため、`tazuna apply` は State を読む前に **Manifest ごとのロック** を取ります。
+
+| 要素         | 値 |
+|--------------|----|
+| 種類         | `coordination.k8s.io/v1` の Lease |
+| Namespace    | `tazuna` |
+| Lease 名     | `tazuna-lock-<manifest-name>` |
+| holder       | `<hostname>/<pid>/<乱数>` |
+| 有効期間     | 60 秒。保持中は 20 秒ごとに更新する |
+
+- 対象は `apply`（`--sync` / `--prune` / `--atomic` の有無を問わない）です。
+  `--tags` で除外した Manifest と、`name` の無い Manifest はロックしません。
+- `plan` / `state list` / `state diff` / `state drift` / `status` / `destroy` は State を書かないので、ロックしません。
+- 適用対象の Manifest のロックを最初にすべて取り、`spec.tests` まで終わってから解放します。
+  1 つでも別の `apply` が保持していれば、どの Manifest も適用せずに終了コード 1 で終わります。
+  エラーメッセージには保持者と有効期限が出ます。待ち合わせはしないので、必要なら CI 側で直列化するか再実行してください。
+- 保持者が異常終了して解放されなかったロックは、有効期限（最後の更新から 60 秒）が過ぎると次の `apply` が引き継ぎます。
+  保持者がもういないと分かっていれば、`kubectl -n tazuna delete lease tazuna-lock-<manifest-name>` で即座に解放できます。
+- 実行中にロックを失った場合（他者に奪われた・60 秒間更新できなかった）、`apply` はそれ以降のリソース適用と State 保存を止めてエラー終了します。
+
+`apply` を実行する主体には、`tazuna` namespace の ConfigMap に加えて Lease の権限が必要です
+（`tazuna` namespace が無い場合に作成するため、cluster-scoped の `namespaces` の get / create も必要です）。
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tazuna-state
+  namespace: tazuna
+rules:
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["get", "create", "update"]
+- apiGroups: ["coordination.k8s.io"]
+  resources: ["leases"]
+  verbs: ["get", "create", "update", "delete"]
+```
+
 ## State key
 
 State key は、ConfigMap 内の 1 エントリを指す識別子です。
