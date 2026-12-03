@@ -4,6 +4,7 @@ State は、Tazuna が「自分が入れたリソース」を追跡するため�
 クラスタ内の **ConfigMap** に保存され、`tazuna state list` / `tazuna state diff` /
 `tazuna state drift` / `tazuna status` / `tazuna plan` の起点になります。
 書き込みは `tazuna apply` の成功時に自動で行われます（`--sync` 有無を問わず）。
+Manifest から消したリソースのエントリは、`--prune` で削除するまで State に残ります（`--sync` 有無を問わず）。
 
 このページでは State の保存形式と、それを支える State key / ContentHash / Diff type の
 仕様をまとめます。

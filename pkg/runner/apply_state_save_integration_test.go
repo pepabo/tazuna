@@ -19,6 +19,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/yaml"
@@ -299,4 +300,91 @@ func TestApplyToCluster_StateSaved_GenesisSecret(t *testing.T) {
 		t.Skip("fake client scheme does not contain Secret kind; skipping")
 	}
 	assert.NoError(t, gerr, "secret object should be created in cluster by genesissecret manager")
+}
+
+// removeServiceFromKustomize は copyDir した testdata/ok/kustomize から Service を外す。
+func removeServiceFromKustomize(t *testing.T, kustomizeDir string) {
+	t.Helper()
+	require.NoError(t, os.Remove(filepath.Join(kustomizeDir, "service.yaml")))
+	require.NoError(t, os.WriteFile(
+		filepath.Join(kustomizeDir, "kustomization.yaml"),
+		[]byte("resources:\n  - deployment.yaml\n"),
+		0o644,
+	))
+}
+
+// TestApplyToCluster_StateSaved_KeepsRemovedEntries は通常 apply (--sync なし) が
+// manifest から消えたリソースのエントリを state から落とさず、旧 hash のまま残すことを縛る。
+// 落としてしまうと、後から apply --sync --prune を流しても removed として検出できない (T-7)。
+func TestApplyToCluster_StateSaved_KeepsRemovedEntries(t *testing.T) {
+	t.Parallel()
+
+	tmp := t.TempDir()
+	kustomizeDir := filepath.Join(tmp, "kustomize")
+	copyDir(t, "testdata/ok/kustomize", kustomizeDir)
+
+	c := newFakeClientBuilder().Build()
+	tazuna := makeSyncTazuna("keep-removed", kustomizeDir)
+	store := state.NewConfigMapStateStore(c)
+
+	r := runner.NewTazunaRunner(discardLogger(), c, nil)
+	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
+
+	before, err := store.Get(context.Background(), "keep-removed")
+	require.NoError(t, err)
+	var svcKey string
+	for key := range before.Entries {
+		if strings.Contains(key, "/Service/") {
+			svcKey = key
+		}
+	}
+	require.NotEmpty(t, svcKey, "service entry must exist after initial apply")
+
+	removeServiceFromKustomize(t, kustomizeDir)
+	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
+
+	after, err := store.Get(context.Background(), "keep-removed")
+	require.NoError(t, err)
+	assert.Equal(t, before.Entries, after.Entries,
+		"removed resource must stay in state with its previous hash, and other entries must be unchanged")
+}
+
+// TestApplyToCluster_NonSyncThenSyncPrune_DeletesRemoved は「通常 apply で manifest から
+// リソースを外した後に apply --sync --prune を流すと、そのリソースが削除される」ことを縛る。
+func TestApplyToCluster_NonSyncThenSyncPrune_DeletesRemoved(t *testing.T) {
+	t.Parallel()
+
+	tmp := t.TempDir()
+	kustomizeDir := filepath.Join(tmp, "kustomize")
+	copyDir(t, "testdata/ok/kustomize", kustomizeDir)
+
+	c := newFakeClientBuilder().Build()
+	tazuna := makeSyncTazuna("nonsync-then-prune", kustomizeDir)
+
+	r := runner.NewTazunaRunner(discardLogger(), c, nil)
+	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
+
+	removeServiceFromKustomize(t, kustomizeDir)
+	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
+
+	// 通常 apply は削除しないので Service はまだ残っている
+	require.NoError(t, c.Get(context.Background(),
+		client.ObjectKey{Namespace: "default", Name: "nginx"}, &corev1.Service{}),
+		"non-sync apply must not delete the removed service")
+
+	rPrune := runner.NewTazunaRunner(discardLogger(), c, nil,
+		runner.WithApplyOptions(runner.ApplyOptions{Sync: true, Prune: true}))
+	require.NoError(t, rPrune.ApplyToCluster(context.Background(), tazuna))
+
+	err := c.Get(context.Background(),
+		client.ObjectKey{Namespace: "default", Name: "nginx"}, &corev1.Service{})
+	assert.True(t, apierrors.IsNotFound(err),
+		"service removed via non-sync apply must be pruned by apply --sync --prune, got err=%v", err)
+
+	after, err := state.NewConfigMapStateStore(c).Get(context.Background(), "nonsync-then-prune")
+	require.NoError(t, err)
+	for key := range after.Entries {
+		assert.NotContains(t, key, "/Service/", "pruned service must be dropped from state: %s", key)
+	}
+	assert.NotEmpty(t, after.Entries, "deployment entry must remain")
 }

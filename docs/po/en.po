@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-02T14:48:04+09:00\n"
+"POT-Creation-Date: 2026-12-03T11:30:50+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -531,8 +531,8 @@ msgstr "Required?"
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
 #: src/reference/tfstate.md:121 src/reference/tfstate.md:224
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
-#: src/reference/test-plugin.md:112 src/reference/state.md:101
-#: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
+#: src/reference/test-plugin.md:112 src/reference/state.md:102
+#: src/reference/state.md:115 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:92
 #: src/reference/manifest-types/helmfile.md:117
 #: src/reference/manifest-types/helmfile.md:132
@@ -1977,7 +1977,7 @@ msgstr ""
 #: src/operations/observability.md:80 src/reference/tazuna-hint-yaml.md:144
 #: src/reference/genesis-secret.md:260 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
-#: src/reference/state.md:192 src/reference/manifest-types/kustomize.md:49
+#: src/reference/state.md:193 src/reference/manifest-types/kustomize.md:49
 #: src/reference/manifest-types/helmfile.md:212
 #: src/reference/manifest-types/oras.md:167
 #: src/reference/manifest-types/genesissecret.md:65
@@ -2101,7 +2101,7 @@ msgstr ""
 "stored in ConfigMaps under the in-cluster `tazuna` namespace (`tazuna-state-"
 "<manifest-name>`)."
 
-#: src/concepts/glossary.md:40 src/reference/state.md:25
+#: src/concepts/glossary.md:40 src/reference/state.md:26
 msgid "State key"
 msgstr "State key"
 
@@ -2115,7 +2115,7 @@ msgstr ""
 "resources it is `{manifest}/{group}/{kind}/{namespace}/{name}`; for cluster-"
 "scoped resources, `{manifest}/{group}/{kind}/{name}`."
 
-#: src/concepts/glossary.md:45 src/reference/state.md:124
+#: src/concepts/glossary.md:45 src/reference/state.md:125
 msgid "ContentHash"
 msgstr "ContentHash"
 
@@ -2132,7 +2132,7 @@ msgstr ""
 "this hash matches or not is the decision criterion for `state diff`."
 
 #: src/concepts/glossary.md:51 src/operations/drift-monitoring.md:28
-#: src/reference/state.md:171 src/reference/state.md:176
+#: src/reference/state.md:172 src/reference/state.md:177
 #: src/reference/cli/state-diff.md:17
 msgid "Diff type"
 msgstr "Diff type"
@@ -4506,12 +4506,12 @@ msgstr "Cases Detected"
 msgid "drift の典型例"
 msgstr "Typical example of drift"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:178
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:179
 #: src/reference/cli/state-diff.md:19
 msgid "`added`"
 msgstr "`added`"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:178
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:179
 msgid "Build 結果に存在し、State に無い"
 msgstr "Present in the Build result, absent from State"
 
@@ -4520,7 +4520,7 @@ msgid "`tazuna.yaml` を更新して Manifest を増やしたが、まだ反映�
 msgstr ""
 "Updated `tazuna.yaml` to add a Manifest, but it has not yet been applied"
 
-#: src/operations/drift-monitoring.md:31 src/reference/state.md:179
+#: src/operations/drift-monitoring.md:31 src/reference/state.md:180
 #: src/reference/cli/state-diff.md:20
 msgid "`modified`"
 msgstr "`modified`"
@@ -4535,7 +4535,7 @@ msgstr ""
 "Helm values change, kustomize overlay change, image tag update not yet "
 "reflected"
 
-#: src/operations/drift-monitoring.md:32 src/reference/state.md:180
+#: src/operations/drift-monitoring.md:32 src/reference/state.md:181
 #: src/reference/cli/state-diff.md:21
 msgid "`removed`"
 msgstr "`removed`"
@@ -4550,7 +4550,7 @@ msgstr ""
 "Removed a Manifest from `tazuna.yaml`, but the resource is still in the "
 "cluster"
 
-#: src/operations/drift-monitoring.md:33 src/reference/state.md:181
+#: src/operations/drift-monitoring.md:33 src/reference/state.md:182
 #: src/reference/cli/state-diff.md:22
 msgid "`always-sync`"
 msgstr "`always-sync`"
@@ -5459,8 +5459,8 @@ msgstr "Flag"
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
 #: src/reference/tfstate.md:121 src/reference/tfstate.md:224
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
-#: src/reference/test-plugin.md:112 src/reference/state.md:101
-#: src/reference/state.md:114 src/reference/manifest-types/kustomize.md:17
+#: src/reference/test-plugin.md:112 src/reference/state.md:102
+#: src/reference/state.md:115 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:92
 #: src/reference/manifest-types/helmfile.md:117
 #: src/reference/manifest-types/helmfile.md:132
@@ -5529,8 +5529,8 @@ msgstr "`--otlp-endpoint`"
 #: src/reference/test-plugin.md:71 src/reference/test-plugin.md:72
 #: src/reference/test-plugin.md:114 src/reference/test-plugin.md:115
 #: src/reference/test-plugin.md:116 src/reference/test-plugin.md:117
-#: src/reference/state.md:103 src/reference/state.md:116
-#: src/reference/state.md:117 src/reference/manifest-types/kustomize.md:19
+#: src/reference/state.md:104 src/reference/state.md:117
+#: src/reference/state.md:118 src/reference/manifest-types/kustomize.md:19
 #: src/reference/manifest-types/helmfile.md:96
 #: src/reference/manifest-types/helmfile.md:100
 #: src/reference/manifest-types/helmfile.md:119
@@ -6021,8 +6021,8 @@ msgstr ""
 #: src/reference/tfstate.md:79 src/reference/tfstate.md:121
 #: src/reference/tfstate.md:224 src/reference/test-plugin.md:25
 #: src/reference/test-plugin.md:66 src/reference/test-plugin.md:112
-#: src/reference/state.md:101 src/reference/state.md:114
-#: src/reference/state.md:131 src/reference/manifest-types/kustomize.md:17
+#: src/reference/state.md:102 src/reference/state.md:115
+#: src/reference/state.md:132 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:92
 #: src/reference/manifest-types/helmfile.md:117
 #: src/reference/manifest-types/helmfile.md:132
@@ -7783,7 +7783,7 @@ msgstr ""
 "is an empty string (including zero-value injection), validation is "
 "skipped**. Validation runs only when a non-empty string is present."
 
-#: src/reference/tazuna-hint-yaml.md:79 src/reference/state.md:15
+#: src/reference/tazuna-hint-yaml.md:79 src/reference/state.md:16
 #: src/reference/manifest-types/oras.md:84 src/reference/cli/index.md:86
 #: src/reference/cli/destroy.md:45 src/contributing/testing.md:50
 #: src/contributing/releases.md:23
@@ -10254,7 +10254,7 @@ msgstr "`minConsecutiveSuccessCount`"
 
 #: src/reference/test-plugin.md:30 src/reference/test-plugin.md:31
 #: src/reference/test-plugin.md:32 src/reference/test-plugin.md:33
-#: src/reference/state.md:118 src/reference/manifest-types/helmfile.md:99
+#: src/reference/state.md:119 src/reference/manifest-types/helmfile.md:99
 msgid "int"
 msgstr "int"
 
@@ -10609,15 +10609,19 @@ msgid ""
 "State は、Tazuna が「自分が入れたリソース」を追跡するための記録です。 クラス"
 "タ内の **ConfigMap** に保存され、`tazuna state list` / `tazuna state diff` / "
 "`tazuna state drift` / `tazuna status` / `tazuna plan` の起点になります。 書"
-"き込みは `tazuna apply` の成功時に自動で行われます（`--sync` 有無を問わず）。"
+"き込みは `tazuna apply` の成功時に自動で行われます（`--sync` 有無を問わ"
+"ず）。 Manifest から消したリソースのエントリは、`--prune` で削除するまで "
+"State に残ります（`--sync` 有無を問わず）。"
 msgstr ""
 "State is the record Tazuna uses to track \"resources I installed.\" It is "
 "stored in a **ConfigMap** inside the cluster and is the starting point for "
 "`tazuna state list` / `tazuna state diff` / `tazuna state drift` / `tazuna "
 "status` / `tazuna plan`. Writes happen automatically on a successful `tazuna "
-"apply` (regardless of `--sync`)."
+"apply` (regardless of `--sync`). Entries for resources removed from a "
+"Manifest stay in State until they are deleted with `--prune` (regardless of "
+"`--sync`)."
 
-#: src/reference/state.md:8
+#: src/reference/state.md:9
 msgid ""
 "このページでは State の保存形式と、それを支える State key / ContentHash / "
 "Diff type の 仕様をまとめます。"
@@ -10625,11 +10629,11 @@ msgstr ""
 "This page covers the storage format of State and the spec of State key / "
 "ContentHash / Diff type that support it."
 
-#: src/reference/state.md:11
+#: src/reference/state.md:12
 msgid "保存場所"
 msgstr "Storage Location"
 
-#: src/reference/state.md:13
+#: src/reference/state.md:14
 msgid ""
 "State は **クラスタ内** に保存されます。Tazuna のローカルファイルやリモートス"
 "トレージは使いません。"
@@ -10637,35 +10641,35 @@ msgstr ""
 "State is stored **inside the cluster**. Tazuna does not use local files or "
 "remote storage."
 
-#: src/reference/state.md:15
+#: src/reference/state.md:16
 msgid "要素"
 msgstr "Element"
 
-#: src/reference/state.md:17
+#: src/reference/state.md:18
 msgid "Namespace"
 msgstr "Namespace"
 
-#: src/reference/state.md:17
+#: src/reference/state.md:18
 msgid "`tazuna`（無ければ自動作成される）"
 msgstr "`tazuna` (auto-created if absent)"
 
-#: src/reference/state.md:18
+#: src/reference/state.md:19
 msgid "ConfigMap 名"
 msgstr "ConfigMap name"
 
-#: src/reference/state.md:18
+#: src/reference/state.md:19
 msgid "`tazuna-state-<manifest-name>`"
 msgstr "`tazuna-state-<manifest-name>`"
 
-#: src/reference/state.md:19 src/reference/state.md:31
+#: src/reference/state.md:20 src/reference/state.md:32
 msgid "形式"
 msgstr "Format"
 
-#: src/reference/state.md:19
+#: src/reference/state.md:20
 msgid "`ConfigMap.data` に key/value で 1 リソース 1 エントリ"
 msgstr "One entry per resource as a key/value pair in `ConfigMap.data`"
 
-#: src/reference/state.md:21
+#: src/reference/state.md:22
 msgid ""
 "1 つの Manifest が 1 つの ConfigMap に対応します。 `includes` 展開後の各 "
 "Manifest 名はユニーク（[`tazuna.yaml` の `name`](./tazuna-yaml.md#name) 参"
@@ -10675,7 +10679,7 @@ msgstr ""
 "after `includes` expansion is unique (see [`tazuna.yaml`'s `name`](./tazuna-"
 "yaml.md#name)), ConfigMap names do not collide."
 
-#: src/reference/state.md:27
+#: src/reference/state.md:28
 msgid ""
 "State key は、ConfigMap 内の 1 エントリを指す識別子です。 構造体としては "
 "`manifestName` / `group` / `kind` / `namespace` / `name` を持ち、 文字列化の"
@@ -10685,39 +10689,39 @@ msgstr ""
 "struct it carries `manifestName` / `group` / `kind` / `namespace` / `name`; "
 "its string format comes in two variants."
 
-#: src/reference/state.md:31
+#: src/reference/state.md:32
 msgid "リソースのスコープ"
 msgstr "Resource scope"
 
-#: src/reference/state.md:31
+#: src/reference/state.md:32
 msgid "パート数"
 msgstr "Number of parts"
 
-#: src/reference/state.md:33
+#: src/reference/state.md:34
 msgid "namespaced"
 msgstr "namespaced"
 
-#: src/reference/state.md:33
+#: src/reference/state.md:34
 msgid "`{manifest}/{group}/{kind}/{namespace}/{name}`"
 msgstr "`{manifest}/{group}/{kind}/{namespace}/{name}`"
 
-#: src/reference/state.md:33
+#: src/reference/state.md:34
 msgid "5"
 msgstr "5"
 
-#: src/reference/state.md:34
+#: src/reference/state.md:35
 msgid "cluster-scoped"
 msgstr "cluster-scoped"
 
-#: src/reference/state.md:34
+#: src/reference/state.md:35
 msgid "`{manifest}/{group}/{kind}/{name}`"
 msgstr "`{manifest}/{group}/{kind}/{name}`"
 
-#: src/reference/state.md:34
+#: src/reference/state.md:35
 msgid "4"
 msgstr "4"
 
-#: src/reference/state.md:36
+#: src/reference/state.md:37
 msgid ""
 "`group` は core group（`\"\"`）の場合は空セグメントになります。 例: core/v1 "
 "の `ConfigMap`（namespaced）であれば、`my-manifest//ConfigMap/default/my-cm` "
@@ -10727,11 +10731,11 @@ msgstr ""
 "v1 `ConfigMap` (namespaced) is written like `my-manifest//ConfigMap/default/"
 "my-cm`, with the gap between the first and second slashes empty."
 
-#: src/reference/state.md:40
+#: src/reference/state.md:41
 msgid "API version とスコープの扱い"
 msgstr "How API versions and scopes are handled"
 
-#: src/reference/state.md:42
+#: src/reference/state.md:43
 msgid ""
 "State key には **API version を含めません**。 `v1beta1` から `v1` への昇格の"
 "ように apiVersion だけが変わっても、同じオブジェクトは同じ key になります。 "
@@ -10749,7 +10753,7 @@ msgstr ""
 "(for example, because its CRD was deleted), the object is treated as not "
 "existing either."
 
-#: src/reference/state.md:48
+#: src/reference/state.md:49
 msgid ""
 "`namespace` セグメントの有無は、manifest に書かれた `metadata.namespace` では"
 "なく **リソースの種類のスコープ** で決まります。 `defaultNamespace` は "
@@ -10771,40 +10775,40 @@ msgstr ""
 "neither can determine the scope, Tazuna falls back to whether "
 "`metadata.namespace` is set and emits a warning."
 
-#: src/reference/state.md:57
+#: src/reference/state.md:58
 msgid "schema version と旧形式からの移行"
 msgstr "Schema version and migrating from the legacy format"
 
-#: src/reference/state.md:59
+#: src/reference/state.md:60
 msgid "`_metadata` の `schemaVersion` は、key 形式のバージョンを表します。"
 msgstr ""
 "`schemaVersion` in `_metadata` indicates the version of the key format."
 
-#: src/reference/state.md:61 src/reference/state.md:118
+#: src/reference/state.md:62 src/reference/state.md:119
 msgid "`schemaVersion`"
 msgstr "`schemaVersion`"
 
-#: src/reference/state.md:61
+#: src/reference/state.md:62
 msgid "key 形式"
 msgstr "Key format"
 
-#: src/reference/state.md:63
+#: src/reference/state.md:64
 msgid "なし（= 1）"
 msgstr "absent (= 1)"
 
-#: src/reference/state.md:63
+#: src/reference/state.md:64
 msgid "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}`（旧形式）"
 msgstr "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}` (legacy)"
 
-#: src/reference/state.md:64
+#: src/reference/state.md:65
 msgid "`2`"
 msgstr "`2`"
 
-#: src/reference/state.md:64
+#: src/reference/state.md:65
 msgid "`{manifest}/{group}/{kind}/[{namespace}/]{name}`（現行）"
 msgstr "`{manifest}/{group}/{kind}/[{namespace}/]{name}` (current)"
 
-#: src/reference/state.md:66
+#: src/reference/state.md:67
 msgid ""
 "旧形式の State は、読み込むときに自動で現行形式へ変換されます。手作業での移行"
 "は不要です。"
@@ -10812,7 +10816,7 @@ msgstr ""
 "State in the legacy format is converted to the current format automatically "
 "when it is read. No manual migration is needed."
 
-#: src/reference/state.md:68
+#: src/reference/state.md:69
 msgid ""
 "key から version を取り除きます。同じオブジェクトが複数の version で記録され"
 "ていた場合は、1 つのエントリにまとめます。"
@@ -10820,7 +10824,7 @@ msgstr ""
 "The version is removed from each key. If the same object was recorded under "
 "multiple versions, the entries are merged into one."
 
-#: src/reference/state.md:69
+#: src/reference/state.md:70
 msgid ""
 "cluster-scoped リソースの key に残っていた注入 namespace を、RESTMapper の判"
 "定に基づいて取り除きます。"
@@ -10828,7 +10832,7 @@ msgstr ""
 "Injected namespaces left in the keys of cluster-scoped resources are "
 "removed, based on the RESTMapper."
 
-#: src/reference/state.md:71
+#: src/reference/state.md:72
 msgid ""
 "変換後の State は、次に保存されるとき（`apply`、または差分がある `apply --"
 "sync`）に現行形式で書き直されます。"
@@ -10836,11 +10840,11 @@ msgstr ""
 "The converted State is rewritten in the current format the next time it is "
 "saved (`apply`, or `apply --sync` with changes)."
 
-#: src/reference/state.md:73
+#: src/reference/state.md:74
 msgid "**ダウングレードについて**"
 msgstr "**About downgrading**"
 
-#: src/reference/state.md:75
+#: src/reference/state.md:76
 msgid ""
 "現行形式で書き直された State は、旧バージョンの Tazuna では正しく読めません "
 "（key のパート数が変わるため、別のリソースとして解釈されます）。 旧バージョン"
@@ -10852,11 +10856,11 @@ msgstr ""
 "different resources). If you go back to an older version, delete the `tazuna-"
 "state-*` ConfigMaps and run `apply` again."
 
-#: src/reference/state.md:79
+#: src/reference/state.md:80
 msgid "ConfigMap data key へのエンコード"
 msgstr "Encoding to ConfigMap data Key"
 
-#: src/reference/state.md:81
+#: src/reference/state.md:82
 msgid ""
 "Kubernetes の `ConfigMap.data` の key は `[-._a-zA-Z0-9]+` しか許さず、`/` を"
 "含められません。 そのため Tazuna は ConfigMap への書き込み時に State key 文字"
@@ -10867,7 +10871,7 @@ msgstr ""
 "string with `__` when writing to the ConfigMap, and reverses the "
 "substitution on read."
 
-#: src/reference/state.md:90
+#: src/reference/state.md:91
 msgid ""
 "Kubernetes の DNS-1123 名（manifest 名 / group / namespace / name）に `_` は"
 "含まれないため、 `__` は安全なセパレータとして使えます。"
@@ -10875,30 +10879,30 @@ msgstr ""
 "Since the Kubernetes DNS-1123 names (manifest name / group / namespace / "
 "name) do not contain `_`, `__` works safely as a separator."
 
-#: src/reference/state.md:93
+#: src/reference/state.md:94
 msgid "State エントリ (`StateEntry`)"
 msgstr "State Entry (`StateEntry`)"
 
-#: src/reference/state.md:95
+#: src/reference/state.md:96
 msgid ""
 "各エントリは ConfigMap 上 1 つの value として、次の JSON 形で書き込まれます。"
 msgstr ""
 "Each entry is written into one value in the ConfigMap as the following JSON "
 "form."
 
-#: src/reference/state.md:98
+#: src/reference/state.md:99
 msgid "\"contentHash\""
 msgstr "\"contentHash\""
 
-#: src/reference/state.md:98
+#: src/reference/state.md:99
 msgid "\"<hex sha256>\""
 msgstr "\"<hex sha256>\""
 
-#: src/reference/state.md:103
+#: src/reference/state.md:104
 msgid "`contentHash`"
 msgstr "`contentHash`"
 
-#: src/reference/state.md:103
+#: src/reference/state.md:104
 msgid ""
 "リソースの内容に対する SHA-256 ハッシュ。詳細は [ContentHash](#contenthash) "
 "参照。"
@@ -10906,11 +10910,11 @@ msgstr ""
 "The SHA-256 hash of the resource's contents. See [ContentHash](#contenthash) "
 "for details."
 
-#: src/reference/state.md:105
+#: src/reference/state.md:106
 msgid "`_metadata` キー"
 msgstr "`_metadata` Key"
 
-#: src/reference/state.md:107
+#: src/reference/state.md:108
 msgid ""
 "ConfigMap には予約キー `_metadata` がもう 1 つ入ります。 これは State エント"
 "リではなく、State 全体のメタ情報です。"
@@ -10918,43 +10922,43 @@ msgstr ""
 "ConfigMaps also contain one more reserved key, `_metadata`. This is not a "
 "State entry but metadata for the State as a whole."
 
-#: src/reference/state.md:111
+#: src/reference/state.md:112
 msgid "\"gitCommitHash\""
 msgstr "\"gitCommitHash\""
 
-#: src/reference/state.md:111
+#: src/reference/state.md:112
 msgid "\"<sha>\""
 msgstr "\"<sha>\""
 
-#: src/reference/state.md:111
+#: src/reference/state.md:112
 msgid "\"lastSyncedAt\""
 msgstr "\"lastSyncedAt\""
 
-#: src/reference/state.md:111
+#: src/reference/state.md:112
 msgid "\"<rfc3339>\""
 msgstr "\"<rfc3339>\""
 
-#: src/reference/state.md:111
+#: src/reference/state.md:112
 msgid "\"schemaVersion\""
 msgstr "\"schemaVersion\""
 
-#: src/reference/state.md:116
+#: src/reference/state.md:117
 msgid "`gitCommitHash`"
 msgstr "`gitCommitHash`"
 
-#: src/reference/state.md:116
+#: src/reference/state.md:117
 msgid "同期時に記録された git commit hash。"
 msgstr "The git commit hash recorded at sync time."
 
-#: src/reference/state.md:117
+#: src/reference/state.md:118
 msgid "`lastSyncedAt`"
 msgstr "`lastSyncedAt`"
 
-#: src/reference/state.md:117
+#: src/reference/state.md:118
 msgid "同期時刻。"
 msgstr "Sync timestamp."
 
-#: src/reference/state.md:118
+#: src/reference/state.md:119
 msgid ""
 "State key 形式のバージョン。詳細は [schema version と旧形式からの移行]"
 "(#schema-version-と旧形式からの移行) 参照。"
@@ -10963,7 +10967,7 @@ msgstr ""
 "legacy format](#schema-version-and-migrating-from-the-legacy-format) for "
 "details."
 
-#: src/reference/state.md:120
+#: src/reference/state.md:121
 msgid ""
 "Manifest の `name` には `_metadata` は使えません （[`tazuna.yaml` の `name`]"
 "(./tazuna-yaml.md#name) で予約語として扱われています）。 この衝突を避けるため"
@@ -10973,7 +10977,7 @@ msgstr ""
 "reserved word in [`tazuna.yaml`'s `name`](./tazuna-yaml.md#name)). This is a "
 "guard against the collision."
 
-#: src/reference/state.md:126
+#: src/reference/state.md:127
 msgid ""
 "ContentHash は、各リソースの YAML 表現から計算される SHA-256 の hex 文字列で"
 "す。 Tazuna は **server-side で付与される field** と **`status`** を除いて計"
@@ -10983,68 +10987,68 @@ msgstr ""
 "representation. Tazuna computes it after stripping **server-side-assigned "
 "fields** and **`status`**."
 
-#: src/reference/state.md:129
+#: src/reference/state.md:130
 msgid "除外するフィールド:"
 msgstr "Excluded fields:"
 
-#: src/reference/state.md:131
+#: src/reference/state.md:132
 msgid "除外理由"
 msgstr "Reason for exclusion"
 
-#: src/reference/state.md:133
+#: src/reference/state.md:134
 msgid "`metadata.resourceVersion`"
 msgstr "`metadata.resourceVersion`"
 
-#: src/reference/state.md:133
+#: src/reference/state.md:134
 msgid "クラスタの世代管理用、適用ごとに変動するため"
 msgstr "Used for cluster generation tracking; changes on every apply"
 
-#: src/reference/state.md:134
+#: src/reference/state.md:135
 msgid "`metadata.uid`"
 msgstr "`metadata.uid`"
 
-#: src/reference/state.md:134 src/reference/state.md:135
-#: src/reference/state.md:136
+#: src/reference/state.md:135 src/reference/state.md:136
+#: src/reference/state.md:137
 msgid "クラスタ採番、適用ごとに変動するため"
 msgstr "Assigned by the cluster; changes on every apply"
 
-#: src/reference/state.md:135
+#: src/reference/state.md:136
 msgid "`metadata.creationTimestamp`"
 msgstr "`metadata.creationTimestamp`"
 
-#: src/reference/state.md:136
+#: src/reference/state.md:137
 msgid "`metadata.generation`"
 msgstr "`metadata.generation`"
 
-#: src/reference/state.md:137 src/reference/cli/plan.md:62
+#: src/reference/state.md:138 src/reference/cli/plan.md:62
 msgid "`metadata.managedFields`"
 msgstr "`metadata.managedFields`"
 
-#: src/reference/state.md:137
+#: src/reference/state.md:138
 msgid "server-side apply の追跡情報"
 msgstr "Server-side apply tracking information"
 
-#: src/reference/state.md:138
+#: src/reference/state.md:139
 msgid "`metadata.selfLink`"
 msgstr "`metadata.selfLink`"
 
-#: src/reference/state.md:138
+#: src/reference/state.md:139
 msgid "クラスタ採番"
 msgstr "Assigned by the cluster"
 
-#: src/reference/state.md:139 src/reference/cli/plan.md:64
+#: src/reference/state.md:140 src/reference/cli/plan.md:64
 msgid "`status`"
 msgstr "`status`"
 
-#: src/reference/state.md:139
+#: src/reference/state.md:140
 msgid "コントローラが書く動的フィールド"
 msgstr "Dynamic field written by controllers"
 
-#: src/reference/state.md:140
+#: src/reference/state.md:141
 msgid "`metadata.annotations.\"tazuna.pepabo.com/applied-content-hash\"`"
 msgstr "`metadata.annotations.\"tazuna.pepabo.com/applied-content-hash\"`"
 
-#: src/reference/state.md:140
+#: src/reference/state.md:141
 msgid ""
 "Tazuna が Job / Pod に付与する再作成判定用の値（[Job / Pod の再作成判定]"
 "(#job--pod-の再作成判定) 参照）"
@@ -11052,27 +11056,27 @@ msgstr ""
 "Value Tazuna attaches to Jobs / Pods to decide whether to recreate them (see "
 "[Job / Pod recreation check](#job--pod-recreation-check))"
 
-#: src/reference/state.md:142
+#: src/reference/state.md:143
 msgid "計算手順:"
 msgstr "Computation procedure:"
 
-#: src/reference/state.md:144
+#: src/reference/state.md:145
 msgid "オブジェクトを JSON マーシャル / アンマーシャルして deep copy する。"
 msgstr "Deep-copy the object via JSON marshal / unmarshal."
 
-#: src/reference/state.md:145
+#: src/reference/state.md:146
 msgid "上記の除外対象フィールドを削除する。"
 msgstr "Remove the excluded fields above."
 
-#: src/reference/state.md:146
+#: src/reference/state.md:147
 msgid "残りを JSON マーシャルする。"
 msgstr "JSON-marshal the rest."
 
-#: src/reference/state.md:147
+#: src/reference/state.md:148
 msgid "SHA-256 を取り hex 文字列化する。"
 msgstr "Take SHA-256 and convert to a hex string."
 
-#: src/reference/state.md:149
+#: src/reference/state.md:150
 msgid ""
 "`status` を含めると Pod の再起動などで毎回ハッシュが変わってしまうので、 **"
 "「`tazuna.yaml` から見て同じ状態か」** を判定できる粒度に絞っています。"
@@ -11081,11 +11085,11 @@ msgstr ""
 "it down to the granularity \"is this the same state as expressed by "
 "`tazuna.yaml`.\""
 
-#: src/reference/state.md:152
+#: src/reference/state.md:153
 msgid "Job / Pod の再作成判定"
 msgstr "Job / Pod recreation check"
 
-#: src/reference/state.md:154
+#: src/reference/state.md:155
 msgid ""
 "Job と Pod は spec の大半が immutable で Server-Side Apply では更新できないた"
 "め、 Tazuna は Delete → Create で適用します。ただし作り直すのは **内容に変更"
@@ -11095,7 +11099,7 @@ msgstr ""
 "Server-Side Apply, so Tazuna applies them with Delete → Create. However, it "
 "recreates them **only when their content has changed**."
 
-#: src/reference/state.md:157
+#: src/reference/state.md:158
 msgid ""
 "desired の ContentHash を計算し、`tazuna.pepabo.com/applied-content-hash` ア"
 "ノテーションとして付与したうえで作成する。"
@@ -11103,7 +11107,7 @@ msgstr ""
 "Compute the ContentHash of the desired object, attach it as the "
 "`tazuna.pepabo.com/applied-content-hash` annotation, and create the object."
 
-#: src/reference/state.md:159
+#: src/reference/state.md:160
 msgid ""
 "次回の apply では、ライブのアノテーションと desired の ContentHash を比較す"
 "る。 一致すれば何もしない（Job は再実行されない）。"
@@ -11111,7 +11115,7 @@ msgstr ""
 "On the next apply, compare the live annotation with the ContentHash of the "
 "desired object. If they match, do nothing (the Job is not re-run)."
 
-#: src/reference/state.md:161
+#: src/reference/state.md:162
 msgid ""
 "一致しない、またはアノテーションが無い場合は `propagationPolicy: Background` "
 "で削除し、 削除完了を待ってから作成し直す。旧 Job の Pod もガベージコレクショ"
@@ -11122,7 +11126,7 @@ msgstr ""
 "create it again. The Pods of the old Job are also removed by garbage "
 "collection."
 
-#: src/reference/state.md:164
+#: src/reference/state.md:165
 msgid ""
 "この判定は `--sync` の有無や Manifest の種類（helmfile / kustomize）を問わず"
 "行われます。 アノテーションは ContentHash の計算対象から外しているので、"
@@ -11132,7 +11136,7 @@ msgstr ""
 "(helmfile / kustomize). The annotation is excluded from the ContentHash, so "
 "it does not show up in `state diff` / `state drift` / `plan` differences."
 
-#: src/reference/state.md:168
+#: src/reference/state.md:169
 msgid ""
 "アノテーションを付与しない旧バージョンの Tazuna で作成した Job / Pod は、 "
 "アップグレード後の初回 apply で 1 回だけ再作成されます。"
@@ -11140,7 +11144,7 @@ msgstr ""
 "Jobs / Pods created by older versions of Tazuna, which do not attach the "
 "annotation, are recreated once on the first apply after upgrading."
 
-#: src/reference/state.md:173
+#: src/reference/state.md:174
 msgid ""
 "`tazuna state diff` と `tazuna apply --sync` は、`Build` 結果と既存 State の"
 "比較結果を **Diff type** で分類します。"
@@ -11148,37 +11152,37 @@ msgstr ""
 "`tazuna state diff` and `tazuna apply --sync` classify the comparison "
 "between the `Build` result and existing State by **Diff type**."
 
-#: src/reference/state.md:176 src/reference/cli/index.md:74
+#: src/reference/state.md:177 src/reference/cli/index.md:74
 #: src/reference/cli/state-diff.md:17
 msgid "意味"
 msgstr "Meaning"
 
-#: src/reference/state.md:176
+#: src/reference/state.md:177
 msgid "`apply --sync` の挙動"
 msgstr "`apply --sync` behavior"
 
-#: src/reference/state.md:178 src/reference/state.md:179
-#: src/reference/state.md:181
+#: src/reference/state.md:179 src/reference/state.md:180
+#: src/reference/state.md:182
 msgid "反映する"
 msgstr "Apply"
 
-#: src/reference/state.md:179
+#: src/reference/state.md:180
 msgid "両方に存在するが、ContentHash が異なる"
 msgstr "Present in both, but with different ContentHash"
 
-#: src/reference/state.md:180
+#: src/reference/state.md:181
 msgid "State に存在し、Build 結果に無い"
 msgstr "Present in State, absent from the Build result"
 
-#: src/reference/state.md:180
+#: src/reference/state.md:181
 msgid "デフォルトはスキップ。`--prune` のときだけ削除"
 msgstr "Skipped by default. Deleted only with `--prune`"
 
-#: src/reference/state.md:181
+#: src/reference/state.md:182
 msgid "差分計算をスキップし、常に同期扱いとする"
 msgstr "Skip diff computation; always treat as a sync target"
 
-#: src/reference/state.md:183
+#: src/reference/state.md:184
 msgid ""
 "`state diff` の出力は **`added` → `modified` → `removed` → `always-sync`** の"
 "順、 同 Diff type 内は State key 昇順で安定ソートされます。"
@@ -11186,11 +11190,11 @@ msgstr ""
 "`state diff` output is stably sorted in the order **`added` → `modified` → "
 "`removed` → `always-sync`**, with State keys ascending within each Diff type."
 
-#: src/reference/state.md:186
+#: src/reference/state.md:187
 msgid "`always-sync` の対象"
 msgstr "`always-sync` Targets"
 
-#: src/reference/state.md:188
+#: src/reference/state.md:189
 msgid ""
 "現バージョンでは、`type: genesissecret` 由来の Secret が `always-sync` 分類に"
 "なります。 これらは Provider 側を真実の源として毎回同期する性質を持ち、"
@@ -11204,7 +11208,7 @@ msgstr ""
 "based diffing. See [GenesisSecret schema - State and always-sync](./genesis-"
 "secret.md#state-と-always-sync) for details."
 
-#: src/reference/state.md:194
+#: src/reference/state.md:195
 msgid ""
 "操作する CLI: [`tazuna state list`](./cli/state-list.md) / [`tazuna state "
 "diff`](./cli/state-diff.md) / [`tazuna state drift`](./cli/state-drift.md) / "
@@ -11217,7 +11221,7 @@ msgstr ""
 "plan.md) / [`tazuna apply --sync`](./cli/apply.md#state-連携---sync----"
 "prune----atomic)"
 
-#: src/reference/state.md:200
+#: src/reference/state.md:201
 msgid ""
 "用語: [State](../concepts/glossary.md#state) / [State key](../concepts/"
 "glossary.md#state-key) / [ContentHash](../concepts/"
@@ -13521,10 +13525,12 @@ msgstr "None"
 #: src/reference/cli/apply.md:40
 msgid ""
 "すべての Manifest を Manager の `Apply()` 経由で **無条件に** 反映し、その後 "
-"state を保存する。"
+"state を保存する。Manifest から消したリソースは削除せず、state のエントリも残"
+"す（後で `--sync --prune` を流すと削除される）。"
 msgstr ""
 "Apply every Manifest **unconditionally** via the Manager's `Apply()`, then "
-"save state."
+"save state. Resources removed from a Manifest are not deleted and their state "
+"entries are kept (a later `--sync --prune` deletes them)."
 
 #: src/reference/cli/apply.md:41 src/reference/cli/apply.md:56
 msgid "`--sync`"
