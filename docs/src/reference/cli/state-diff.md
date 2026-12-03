@@ -4,7 +4,7 @@
 リソース単位の差分を出力します。クラスタは変更しません。
 
 ```text
-tazuna state diff [-f tazuna.yaml]
+tazuna state diff [-f tazuna.yaml] [--exit-code]
 ```
 
 ## 振る舞い
@@ -40,13 +40,21 @@ tazuna state diff [-f tazuna.yaml]
 
 ## フラグ
 
-[グローバルフラグ](./index.md#グローバルフラグ) 以外に固有フラグはありません。
+[グローバルフラグ](./index.md#グローバルフラグ) に加えて次を受け付けます。
+
+| フラグ        | エイリアス | 型   | デフォルト | 説明 |
+|---------------|------------|------|------------|------|
+| `--exit-code` | -          | bool | `false`    | 差分の有無を終了コードで返します。差分なしは `0`、エラーは `1`、差分ありは `2` です。 |
+
+`--exit-code` を付けなければ、差分があっても終了コードは `0` です。
+`always-sync` も差分として数えるので、GenesisSecret を含む `tazuna.yaml` では常に `2` になります。
 
 ## 例
 
 ```bash
 tazuna state diff
 tazuna state diff -f tazuna.yaml
+tazuna state diff -f tazuna.yaml --exit-code
 ```
 
 ## 関連

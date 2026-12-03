@@ -41,7 +41,8 @@ Main subcommands:
 // cmd.Context() を通じて graceful shutdown を可能にする。
 func ExecuteContext(ctx context.Context) {
 	err := rootCmd.ExecuteContext(ctx)
-	if err != nil {
+	code, report := resolveExitCode(err)
+	if report {
 		// 通常はメッセージのみ、--log-level debug のときだけフルスタックトレース
 		// (%+v) を出す。常に %+v だとユーザー向けエラーが読みにくいため。
 		format := "error: %v\n"
@@ -50,7 +51,9 @@ func ExecuteContext(ctx context.Context) {
 			format = "error: %+v\n"
 		}
 		fmt.Fprintf(os.Stderr, format, err)
-		os.Exit(1)
+	}
+	if code != 0 {
+		os.Exit(code)
 	}
 }
 

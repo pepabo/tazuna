@@ -52,10 +52,10 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 
 `tazuna destroy` 自体は次の順で動きます。
 
-1. `tazuna.yaml` をロード・バリデーションする。
-2. `context_matches` を評価する。不一致なら即終了。
-3. `--force` が無ければ Y/N のプロンプトを出す。
-4. `TAZUNA_DESTROY_EXECUTABLE=true` でなければ、ログだけ出して終了。
+1. `TAZUNA_DESTROY_EXECUTABLE=true` でなければ、エラー（終了コード `1`）で終了。
+2. `tazuna.yaml` をロード・バリデーションする。
+3. `context_matches` を評価する。不一致なら即終了。
+4. `--force` が無ければ Y/N のプロンプトを出す。
 5. すべて満たしていれば、Manager の Destroy を順に呼び出す。
 
 「プロンプトに Yes」と「環境変数 `TAZUNA_DESTROY_EXECUTABLE=true`」の **両方** が
@@ -82,8 +82,8 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 
 | シナリオ | どこで止まる / なぜ事故になるか | 推奨対応 |
 |----------|--------------------------------|----------|
-| current-context を staging のつもりが production になっていた | `context_matches` を書いていれば 2 で停止する。書いていないと進む。 | 本番系の `tazuna.yaml` には必ず `context_matches` を入れる。プロンプトで止まれるよう `--force` は付けない。 |
-| CI に destroy を組み込み、誤って `main` で発火 | 環境変数を付けていないなら 4 で止まる。`TAZUNA_DESTROY_EXECUTABLE=true` を CI 全体に常設していると進んでしまう。 | CI には destroy を組み込まない。どうしても必要なら、専用の手動 workflow を作り、その job だけで一時的に環境変数を渡す。 |
+| current-context を staging のつもりが production になっていた | `context_matches` を書いていれば 3 で停止する。書いていないと進む。 | 本番系の `tazuna.yaml` には必ず `context_matches` を入れる。プロンプトで止まれるよう `--force` は付けない。 |
+| CI に destroy を組み込み、誤って `main` で発火 | 環境変数を付けていないなら 1 でエラー終了し、CI ジョブも失敗する。`TAZUNA_DESTROY_EXECUTABLE=true` を CI 全体に常設していると進んでしまう。 | CI には destroy を組み込まない。どうしても必要なら、専用の手動 workflow を作り、その job だけで一時的に環境変数を渡す。 |
 | `--tags` を付け忘れて全消ししてしまう | プロンプトと環境変数の両方を満たすと進む。 | 「絞りなしの destroy」を本番に近いクラスタで打たない運用にする。打つときは事前 `state list` を必ず通す。 |
 | 手作業で `kubectl apply` したものは destroy で消えない | State に無いリソースは Tazuna 管理対象外として扱われ、`destroy` の対象にならない。 | 状態が乖離していると判断したら、`tazuna state diff` で乖離を見える化した上で対応を決める。 |
 

@@ -17,9 +17,16 @@ the cluster, and display added, modified, or removed resources.
 
 GenesisSecret resources are always shown as "always-sync" since they must be synced every time.
 
+By default the exit status does not depend on whether differences were found.
+With --exit-code, the command exits with:
+  0  no changes detected
+  1  an error occurred
+  2  differences were detected
+
 Examples:
   tazuna state diff
   tazuna state diff -f tazuna.yaml
+  tazuna state diff -f tazuna.yaml --exit-code
   tazuna state diff -f tazuna.yaml --otlp-endpoint=localhost:4317`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
@@ -30,6 +37,10 @@ Examples:
 		defer cliutil.ShutdownTracerWithWarn(shutdownTracer)
 
 		path, err := cmd.Flags().GetString("file-path")
+		if err != nil {
+			return errors.WithStack(err)
+		}
+		exitCode, err := cmd.Flags().GetBool("exit-code")
 		if err != nil {
 			return errors.WithStack(err)
 		}
@@ -49,13 +60,18 @@ Examples:
 		}
 		r := runner.NewTazunaRunner(logger, k8sClient, nil, runner.WithEnvironment(cliutil.Environment(cmd)), runner.WithRESTConfig(restConfig), runner.WithTFStateResolver(tfstates))
 
-		if err := r.StateDiff(ctx, *tazuna, path, os.Stdout); err != nil {
+		hasDiff, err := r.StateDiff(ctx, *tazuna, path, os.Stdout)
+		if err != nil {
 			return errors.WithStack(err)
+		}
+		if exitCode && hasDiff {
+			return &exitCodeError{code: exitCodeChangesDetected}
 		}
 		return nil
 	},
 }
 
 func init() {
+	stateDiffCmd.Flags().Bool("exit-code", false, "Exit with status 2 when differences are detected (0 = no changes, 1 = error, 2 = changes)")
 	stateCmd.AddCommand(stateDiffCmd)
 }

@@ -99,9 +99,10 @@ func TestStateDrift_NoDrift(t *testing.T) {
 	tazuna := makeDriftTazuna("kustomize", "testdata/ok/kustomize")
 
 	var buf bytes.Buffer
-	err := r.StateDrift(context.Background(), tazuna,
+	hasDrift, err := r.StateDrift(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
+	assert.False(t, hasDrift)
 
 	out := buf.String()
 	assert.Contains(t, out, "No drift detected.")
@@ -129,9 +130,10 @@ func TestStateDrift_LiveDrifted(t *testing.T) {
 	tazuna := makeDriftTazuna("kustomize", "testdata/ok/kustomize")
 
 	var buf bytes.Buffer
-	err := r.StateDrift(context.Background(), tazuna,
+	hasDrift, err := r.StateDrift(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
+	assert.True(t, hasDrift)
 
 	out := buf.String()
 	assert.Contains(t, out, "Manifest: kustomize")
@@ -158,9 +160,10 @@ func TestStateDrift_LiveMissing(t *testing.T) {
 	tazuna := makeDriftTazuna("kustomize", "testdata/ok/kustomize")
 
 	var buf bytes.Buffer
-	err := r.StateDrift(context.Background(), tazuna,
+	hasDrift, err := r.StateDrift(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
+	assert.True(t, hasDrift)
 
 	out := buf.String()
 	assert.Contains(t, out, "Manifest: kustomize")
@@ -181,9 +184,10 @@ func TestStateDrift_NoStateNoOp(t *testing.T) {
 	tazuna := makeDriftTazuna("no-state-manifest", "testdata/ok/kustomize")
 
 	var buf bytes.Buffer
-	err := r.StateDrift(context.Background(), tazuna,
+	hasDrift, err := r.StateDrift(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
+	assert.False(t, hasDrift)
 
 	out := buf.String()
 	assert.Contains(t, out, "No drift detected.")
@@ -214,9 +218,10 @@ func TestStateDrift_SkipGenesisSecret(t *testing.T) {
 	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
 
 	var buf bytes.Buffer
-	err := r.StateDrift(context.Background(), tazuna,
+	hasDrift, err := r.StateDrift(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
+	assert.False(t, hasDrift)
 
 	out := buf.String()
 	assert.Contains(t, out, "No drift detected.")

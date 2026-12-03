@@ -54,8 +54,8 @@ drift が無い場合は次の 1 行だけが出ます。
 No drift detected.
 ```
 
-`state drift` 自体は drift の有無で **終了コードを変えません**。CI で「drift あり」
-を失敗扱いにしたい場合は、出力に `No drift detected.` を含まないかどうかでフィルタします。
+デフォルトでは drift の有無で終了コードは変わりません。CI で「drift あり」を
+検知したい場合は `--exit-code` を付けます。drift があれば終了コード `2` で終わります。
 
 ## スキップされる Manifest
 
@@ -68,13 +68,18 @@ No drift detected.
 
 ## フラグ
 
-[グローバルフラグ](./index.md#グローバルフラグ) 以外に固有フラグはありません。
+[グローバルフラグ](./index.md#グローバルフラグ) に加えて次を受け付けます。
+
+| フラグ        | エイリアス | 型   | デフォルト | 説明 |
+|---------------|------------|------|------------|------|
+| `--exit-code` | -          | bool | `false`    | drift の有無を終了コードで返します。drift なしは `0`、エラーは `1`、drift ありは `2` です。 |
 
 ## 例
 
 ```bash
 tazuna state drift
 tazuna state drift -f tazuna.yaml
+tazuna state drift -f tazuna.yaml --exit-code
 tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317
 ```
 
