@@ -37,7 +37,7 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 
 | フラグ        | 振る舞い |
 |---------------|----------|
-| なし          | すべての Manifest を Manager の `Apply()` 経由で **無条件に** 反映し、その後 state を保存する。 |
+| なし          | すべての Manifest を Manager の `Apply()` 経由で **無条件に** 反映し、その後 state を保存する。Manifest から消したリソースは削除せず、state のエントリも残す（後で `--sync --prune` を流すと削除される）。 |
 | `--sync`      | 差分モードに切り替わる。各 Manager の `Build()` 結果と保存 state を比較し、`added` / `modified` / `always-sync` 分類のリソースだけを `CreateOrUpdate` する。 |
 | `--sync --prune` | 上記に加え、**state にあって Build 結果に無い** リソース（`removed`）を `Delete` する。`--sync` 必須。 |
 | `--sync --atomic` | 各 Manifest の state 保存を後段にまとめる。途中で 1 つでもエラーが出たら state は **一切更新せず** 終了する。`--sync` 必須。 |
