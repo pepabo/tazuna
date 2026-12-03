@@ -21,11 +21,14 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 4. `manifests[]` を **`dependsOn` から導出した層** に分割する。
    `dependsOn` が 1 つも使われていなければ層数 = manifest 数となり、
    従来の宣言順・順次実行と完全に同じ挙動になる。
-5. 各層内のマニフェストを **並列に** 対応 Manager に渡し、クラスタへ反映する。
-6. 各 Manifest の apply 成功後、`tests` を実行する。
-7. apply とテストが成功した Manifest について **state ConfigMap** に
+5. 適用対象の Manifest すべての **state ロック**（`tazuna` namespace の Lease）を取る。
+   別の `apply` が保持していれば、どの Manifest も適用せずにエラー終了する。
+   ロックは 9 の後まで保持し、終了時に解放する（[State のロック](../state.md#ロック) 参照）。
+6. 各層内のマニフェストを **並列に** 対応 Manager に渡し、クラスタへ反映する。
+7. 各 Manifest の apply 成功後、`tests` を実行する。
+8. apply とテストが成功した Manifest について **state ConfigMap** に
    content hash を書き戻す（以降の `state diff` / `state drift` / `plan` の起点）。
-8. すべての Manifest 適用後、`spec.tests`（全体 Tests）を実行する。
+9. すべての Manifest 適用後、`spec.tests`（全体 Tests）を実行する。
 
 `dependsOn` の挙動は [`dependsOn` による DAG 実行](../../concepts/depends-on.md) を参照してください。
 

@@ -159,6 +159,25 @@ func (t *TazunaRunner) ApplyToCluster(
 		return errors.Wrap(err, "failed to resolve manifest dependency order")
 	}
 
+	// 同じ manifest への同時 apply (CI と手元など) が state を後勝ちで上書きしないよう、
+	// 適用対象の manifest すべての state ロックを最初に取り、最後まで保持する。
+	// atomic モードの一括保存もロックの内側で行う。ロックを失うと lockCtx が cancel され、
+	// 以降の適用と state 保存は行われない。
+	lock, lockCtx, err := state.NewLocker(t.k8sClient).Acquire(ctx, lockTargetManifestNames(tazuna.Spec.Manifests, t.tags))
+	if err != nil {
+		return errors.Wrap(err, "failed to lock state")
+	}
+	defer func() {
+		lostCause := context.Cause(lockCtx)
+		if err := lock.Release(context.WithoutCancel(ctx)); err != nil {
+			t.logger.WarnContext(ctx, "failed to release state lock", slog.String("error", err.Error()))
+		}
+		if retErr != nil && errors.Is(lostCause, state.ErrLockLost) {
+			retErr = errors.WithSecondaryError(errors.Wrap(lostCause, "apply aborted"), retErr)
+		}
+	}()
+	ctx = lockCtx
+
 	for layerIdx, layer := range layers {
 		// 各層内のマニフェストを並列実行する。1 マニフェストしか入っていない層
 		// (= dependsOn 未使用時の従来挙動) でも同じコードパスを通すことで挙動を
@@ -461,6 +480,19 @@ func (t *TazunaRunner) SyncManifest(
 	}
 
 	return nil
+}
+
+// lockTargetManifestNames は state ロックの対象となる manifest 名を返す。
+// tags フィルタで除外されるものと、state を持たない name 無しの manifest は対象外。
+func lockTargetManifestNames(manifests []v1.Manifest, tags []string) []string {
+	names := make([]string, 0, len(manifests))
+	for _, m := range manifests {
+		if m.Name == "" || !matchesTags(m, tags) {
+			continue
+		}
+		names = append(names, m.Name)
+	}
+	return names
 }
 
 // manifestWaitConfig は manifest に wait 設定があるかどうかとタイムアウト秒数を返す。

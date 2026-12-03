@@ -1,0 +1,108 @@
+//go:build integration
+
+package state_test
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"testing"
+
+	"github.com/pepabo/tazuna/pkg/state"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
+	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	"k8s.io/apimachinery/pkg/types"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
+)
+
+func TestConfigMapStateStore_Save_TooLarge(t *testing.T) {
+	t.Parallel()
+	c := fake.NewClientBuilder().Build()
+	store := state.NewConfigMapStateStore(c)
+
+	entries := make(map[string]state.StateEntry)
+	hash := strings.Repeat("a", 64)
+	// 1 エントリ ~120 bytes なので 10000 件で 1MiB を超える
+	for i := 0; i < 10000; i++ {
+		entries[fmt.Sprintf("big/apps/Deployment/default/deployment-%05d", i)] = state.StateEntry{ContentHash: hash}
+	}
+
+	err := store.Save(context.Background(), "big", &state.StateData{Entries: entries})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "too large")
+	assert.Contains(t, err.Error(), "10000 entries")
+
+	cm := &corev1.ConfigMap{}
+	err = c.Get(context.Background(), types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("big")}, cm)
+	assert.True(t, apierrors.IsNotFound(err), "ConfigMap must not be written, got %v", err)
+}
+
+func TestConfigMapStateStore_Save_RetriesOnConflict(t *testing.T) {
+	t.Parallel()
+	ns := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: state.TazunaNamespace}}
+	existing := &corev1.ConfigMap{
+		ObjectMeta: metav1.ObjectMeta{Name: state.ConfigMapName("app"), Namespace: state.TazunaNamespace},
+		Data:       map[string]string{"_metadata": `{"schemaVersion":2}`},
+	}
+
+	updates := 0
+	c := fake.NewClientBuilder().WithObjects(ns, existing).WithInterceptorFuncs(interceptor.Funcs{
+		Update: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.UpdateOption) error {
+			updates++
+			if updates == 1 {
+				return apierrors.NewConflict(schema.GroupResource{Resource: "configmaps"}, obj.GetName(), fmt.Errorf("modified concurrently"))
+			}
+			return c.Update(ctx, obj, opts...)
+		},
+	}).Build()
+	store := state.NewConfigMapStateStore(c)
+
+	data := &state.StateData{Entries: map[string]state.StateEntry{
+		"app/apps/Deployment/default/app": {ContentHash: "h"},
+	}}
+	require.NoError(t, store.Save(context.Background(), "app", data))
+	assert.Equal(t, 2, updates, "Save should retry once after a conflict")
+
+	loaded, err := store.Get(context.Background(), "app")
+	require.NoError(t, err)
+	assert.Equal(t, data.Entries, loaded.Entries)
+}
+
+func TestConfigMapStateStore_Save_RetriesWhenCreatedConcurrently(t *testing.T) {
+	t.Parallel()
+	ns := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: state.TazunaNamespace}}
+
+	creates := 0
+	c := fake.NewClientBuilder().WithObjects(ns).WithInterceptorFuncs(interceptor.Funcs{
+		Create: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.CreateOption) error {
+			if _, ok := obj.(*corev1.ConfigMap); ok {
+				creates++
+				if creates == 1 {
+					// 他者が先に作成した状況を再現する
+					other := &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{Name: obj.GetName(), Namespace: obj.GetNamespace()}}
+					if err := c.Create(ctx, other); err != nil {
+						return err
+					}
+					return apierrors.NewAlreadyExists(schema.GroupResource{Resource: "configmaps"}, obj.GetName())
+				}
+			}
+			return c.Create(ctx, obj, opts...)
+		},
+	}).Build()
+	store := state.NewConfigMapStateStore(c)
+
+	data := &state.StateData{Entries: map[string]state.StateEntry{
+		"app/apps/Deployment/default/app": {ContentHash: "h"},
+	}}
+	require.NoError(t, store.Save(context.Background(), "app", data))
+
+	loaded, err := store.Get(context.Background(), "app")
+	require.NoError(t, err)
+	assert.Equal(t, data.Entries, loaded.Entries)
+}
