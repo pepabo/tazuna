@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -512,6 +513,31 @@ func (t *TazunaRunner) saveManifestState(
 			return errors.Wrapf(err, "failed to compute content hash for %s", key.String())
 		}
 		currentEntries[key.String()] = state.StateEntry{ContentHash: hash}
+	}
+
+	// manifest から消えたリソースのエントリは旧 hash のまま残す。今回の render 結果だけで
+	// state を作り直すと、後から apply --sync --prune を流しても removed として検出できず
+	// クラスタに orphan が残るため (--sync で prune しない場合と同じ扱いにする)。
+	prev, err := store.Get(ctx, m.Name)
+	if err != nil {
+		return errors.Wrapf(err, "failed to get state for manifest %q", m.Name)
+	}
+	// 旧形式 (schema version 1) のキーを現在の形式に揃えてから突き合わせる。
+	if err := scoper.normalizeStoredEntries(prev); err != nil {
+		return errors.Wrapf(err, "failed to normalize state keys for manifest %q", m.Name)
+	}
+	removedKeys := make([]string, 0)
+	for key := range prev.Entries {
+		if _, ok := currentEntries[key]; !ok {
+			removedKeys = append(removedKeys, key)
+		}
+	}
+	sort.Strings(removedKeys)
+	for _, key := range removedKeys {
+		currentEntries[key] = prev.Entries[key]
+		t.logger.WarnContext(ctx, "resource removed from manifest is kept in state; run apply --sync --prune to delete",
+			slog.String("manifest", m.Name),
+			slog.String("resource", formatDiffResourceKey(key)))
 	}
 
 	stateData := &state.StateData{
