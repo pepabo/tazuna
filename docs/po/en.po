@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-03T11:30:50+09:00\n"
+"POT-Creation-Date: 2026-12-03T12:56:27+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -542,9 +542,10 @@ msgstr "Required?"
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
 #: src/reference/cli/init.md:60 src/reference/cli/apply.md:51
 #: src/reference/cli/build.md:25 src/reference/cli/check.md:25
-#: src/reference/cli/destroy.md:34 src/reference/cli/destroy.md:45
-#: src/reference/cli/plan.md:76 src/reference/cli/secret-to-genesissecret.md:34
-#: src/reference/cli/tags.md:31
+#: src/reference/cli/destroy.md:36 src/reference/cli/destroy.md:47
+#: src/reference/cli/plan.md:76 src/reference/cli/state-diff.md:45
+#: src/reference/cli/state-drift.md:73
+#: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:31
 msgid "説明"
 msgstr "Description"
 
@@ -1973,7 +1974,7 @@ msgstr ""
 "-> app)."
 
 #: src/concepts/depends-on.md:115 src/operations/destroy-runbook.md:101
-#: src/operations/drift-monitoring.md:155 src/operations/ci-pipeline.md:150
+#: src/operations/drift-monitoring.md:165 src/operations/ci-pipeline.md:150
 #: src/operations/observability.md:80 src/reference/tazuna-hint-yaml.md:144
 #: src/reference/genesis-secret.md:260 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
@@ -1983,9 +1984,9 @@ msgstr ""
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:101
 #: src/reference/cli/build.md:41 src/reference/cli/check.md:39
-#: src/reference/cli/destroy.md:57 src/reference/cli/plan.md:89
+#: src/reference/cli/destroy.md:59 src/reference/cli/plan.md:89
 #: src/reference/cli/status.md:81 src/reference/cli/state-list.md:32
-#: src/reference/cli/state-diff.md:52 src/reference/cli/state-drift.md:100
+#: src/reference/cli/state-diff.md:60 src/reference/cli/state-drift.md:105
 #: src/reference/cli/secret-to-genesissecret.md:61 src/reference/cli/tags.md:43
 msgid "関連"
 msgstr "Related"
@@ -4207,20 +4208,23 @@ msgid "`tazuna destroy` 自体は次の順で動きます。"
 msgstr "`tazuna destroy` itself runs in the following order."
 
 #: src/operations/destroy-runbook.md:55
+msgid ""
+"`TAZUNA_DESTROY_EXECUTABLE=true` でなければ、エラー（終了コード `1`）で終了。"
+msgstr ""
+"If `TAZUNA_DESTROY_EXECUTABLE=true` is not set, exit with an error (exit "
+"code `1`)."
+
+#: src/operations/destroy-runbook.md:56
 msgid "`tazuna.yaml` をロード・バリデーションする。"
 msgstr "Load and validate `tazuna.yaml`."
 
-#: src/operations/destroy-runbook.md:56
+#: src/operations/destroy-runbook.md:57
 msgid "`context_matches` を評価する。不一致なら即終了。"
 msgstr "Evaluate `context_matches`. Abort immediately on mismatch."
 
-#: src/operations/destroy-runbook.md:57
+#: src/operations/destroy-runbook.md:58
 msgid "`--force` が無ければ Y/N のプロンプトを出す。"
 msgstr "If `--force` is not set, prompt for Y/N."
-
-#: src/operations/destroy-runbook.md:58
-msgid "`TAZUNA_DESTROY_EXECUTABLE=true` でなければ、ログだけ出して終了。"
-msgstr "If `TAZUNA_DESTROY_EXECUTABLE=true` is not set, only log and exit."
 
 #: src/operations/destroy-runbook.md:59
 msgid "すべて満たしていれば、Manager の Destroy を順に呼び出す。"
@@ -4246,8 +4250,8 @@ msgstr ""
 "If you want to remove only a specific group rather than the entire cluster, "
 "narrow it down with `--tags`."
 
-#: src/operations/destroy-runbook.md:69 src/reference/cli/destroy.md:52
-#: src/reference/cli/destroy.md:53 src/reference/cli/destroy.md:54
+#: src/operations/destroy-runbook.md:69 src/reference/cli/destroy.md:54
+#: src/reference/cli/destroy.md:55 src/reference/cli/destroy.md:56
 msgid "true"
 msgstr "true"
 
@@ -4297,9 +4301,9 @@ msgid "current-context を staging のつもりが production になっていた
 msgstr "Current-context was production when you thought it was staging"
 
 #: src/operations/destroy-runbook.md:85
-msgid "`context_matches` を書いていれば 2 で停止する。書いていないと進む。"
+msgid "`context_matches` を書いていれば 3 で停止する。書いていないと進む。"
 msgstr ""
-"If `context_matches` is written, it stops at step 2. Without it, execution "
+"If `context_matches` is written, it stops at step 3. Without it, execution "
 "proceeds."
 
 #: src/operations/destroy-runbook.md:85
@@ -4316,11 +4320,12 @@ msgstr "Wiring destroy into CI and triggering it accidentally on `main`"
 
 #: src/operations/destroy-runbook.md:86
 msgid ""
-"環境変数を付けていないなら 4 で止まる。`TAZUNA_DESTROY_EXECUTABLE=true` を "
-"CI 全体に常設していると進んでしまう。"
+"環境変数を付けていないなら 1 でエラー終了し、CI ジョブも失敗する。"
+"`TAZUNA_DESTROY_EXECUTABLE=true` を CI 全体に常設していると進んでしまう。"
 msgstr ""
-"Without the env var, it stops at step 4. If `TAZUNA_DESTROY_EXECUTABLE=true` "
-"is permanently set across CI, execution proceeds."
+"Without the env var, it exits with an error at step 1 and the CI job fails. "
+"If `TAZUNA_DESTROY_EXECUTABLE=true` is permanently set across CI, execution "
+"proceeds."
 
 #: src/operations/destroy-runbook.md:86
 msgid ""
@@ -4622,21 +4627,19 @@ msgstr ""
 
 #: src/operations/drift-monitoring.md:59
 msgid ""
-"「drift なし」の判定は **この 1 行で判断するのが現状もっとも素朴** です （出"
-"力に `No changes detected.` を含むかどうかでフィルタする）。 `tazuna state "
-"diff` 自体は差分の有無で終了コードは変えません。 差分があってもエラーにはなら"
-"ない、という点に注意してください。"
+"「drift なし」の判定には `--exit-code` を使います。 差分なしは `0`、エラーは "
+"`1`、差分ありは `2` で終わります。 `--exit-code` を付けないと、差分があっても"
+"終了コードは `0` のままです。"
 msgstr ""
-"**The most straightforward way to judge \"no drift\" today is by this one "
-"line** (filter on whether the output contains `No changes detected.`). "
-"`tazuna state diff` itself does not change its exit code based on whether "
-"differences exist. Note that having differences is not an error."
+"Use `--exit-code` to decide whether there is drift. The command exits with "
+"`0` for no changes, `1` for an error, and `2` when differences are found. "
+"Without `--exit-code`, the exit code stays `0` even when differences exist."
 
-#: src/operations/drift-monitoring.md:64
+#: src/operations/drift-monitoring.md:63
 msgid "監視のかたち"
 msgstr "Shapes of Monitoring"
 
-#: src/operations/drift-monitoring.md:66
+#: src/operations/drift-monitoring.md:65
 msgid ""
 "実運用での「drift モニタリング」は次のいずれか（または組み合わせ）になりま"
 "す。"
@@ -4644,11 +4647,11 @@ msgstr ""
 "In practice, \"drift monitoring\" is one of (or a combination of) the "
 "following."
 
-#: src/operations/drift-monitoring.md:68
+#: src/operations/drift-monitoring.md:67
 msgid "a. CI ジョブを定期実行する"
 msgstr "a. Run a CI Job Periodically"
 
-#: src/operations/drift-monitoring.md:70
+#: src/operations/drift-monitoring.md:69
 msgid ""
 "GitHub Actions の `schedule` で 1 日に数回 `tazuna state diff` を回し、出力を"
 "保存します。"
@@ -4656,7 +4659,7 @@ msgstr ""
 "Run `tazuna state diff` a few times a day with GitHub Actions' `schedule` "
 "and save the output."
 
-#: src/operations/drift-monitoring.md:72
+#: src/operations/drift-monitoring.md:71
 msgid ""
 "**メリット**: 既存の CI 認証を再利用できる。差分が出たら Slack 等に投げやす"
 "い。"
@@ -4664,7 +4667,7 @@ msgstr ""
 "**Pro**: Reuses existing CI credentials. Easy to post to Slack or similar "
 "when differences appear."
 
-#: src/operations/drift-monitoring.md:73
+#: src/operations/drift-monitoring.md:72
 msgid ""
 "**デメリット**: クラスタ接続情報を CI に持ち込む必要がある。短い周期には向か"
 "ない。"
@@ -4672,11 +4675,11 @@ msgstr ""
 "**Con**: Cluster connection info must be brought into CI. Not suitable for "
 "short intervals."
 
-#: src/operations/drift-monitoring.md:75 src/operations/ci-pipeline.md:83
+#: src/operations/drift-monitoring.md:74 src/operations/ci-pipeline.md:83
 msgid "ポイント:"
 msgstr "Points to note:"
 
-#: src/operations/drift-monitoring.md:77
+#: src/operations/drift-monitoring.md:76
 msgid ""
 "ジョブには **クラスタへの read 権限だけ** あれば足ります（`tazuna state "
 "diff` は クラスタを変更しません）。"
@@ -4684,21 +4687,21 @@ msgstr ""
 "The job only needs **read access** to the cluster (`tazuna state diff` does "
 "not modify the cluster)."
 
-#: src/operations/drift-monitoring.md:79
+#: src/operations/drift-monitoring.md:78
 msgid ""
-"出力を `tazuna state diff -f path/to/tazuna.yaml > diff.txt` のようにファイル"
-"に落とし、 `No changes detected.` を含まない場合だけ通知を投げると、無風時の"
-"ノイズが消えます。"
+"出力を `tazuna state diff -f path/to/tazuna.yaml --exit-code > diff.txt` のよ"
+"うにファイルに落とし、 終了コードが `2` のときだけ通知を投げると、無風時のノ"
+"イズが消えます。"
 msgstr ""
-"Dump the output to a file with `tazuna state diff -f path/to/tazuna.yaml > "
-"diff.txt` and only send a notification when it does not contain `No changes "
-"detected.`, which eliminates noise during quiet periods."
+"Dump the output to a file with `tazuna state diff -f path/to/tazuna.yaml --"
+"exit-code > diff.txt` and only send a notification when the exit code is "
+"`2`, which eliminates noise during quiet periods."
 
-#: src/operations/drift-monitoring.md:82
+#: src/operations/drift-monitoring.md:81
 msgid "b. クラスタ内 Job として走らせる"
 msgstr "b. Run as an In-cluster Job"
 
-#: src/operations/drift-monitoring.md:84
+#: src/operations/drift-monitoring.md:83
 msgid ""
 "`tazuna` バイナリを含むコンテナイメージを用意し、CronJob として定期実行する方"
 "法です。"
@@ -4706,13 +4709,13 @@ msgstr ""
 "Build a container image including the `tazuna` binary and run it "
 "periodically as a CronJob."
 
-#: src/operations/drift-monitoring.md:86
+#: src/operations/drift-monitoring.md:85
 msgid "**メリット**: 認証は ServiceAccount に閉じる。短い周期にしやすい。"
 msgstr ""
 "**Pro**: Authentication is confined to a ServiceAccount. Easy to use short "
 "intervals."
 
-#: src/operations/drift-monitoring.md:87
+#: src/operations/drift-monitoring.md:86
 msgid ""
 "**デメリット**: イメージのビルド・配布が必要。CI と同じ `tazuna.yaml` リポジ"
 "トリへの アクセスを Job 側にも持たせる必要がある。"
@@ -4720,7 +4723,7 @@ msgstr ""
 "**Con**: You need to build and distribute the image. The job side also needs "
 "access to the same `tazuna.yaml` repository as CI."
 
-#: src/operations/drift-monitoring.md:90
+#: src/operations/drift-monitoring.md:89
 msgid ""
 "`type: oras` を使って `tazuna.yaml` 一式を OCI artifact として配布しておく"
 "と、Job 側で リポジトリの clone を持たずに済みます（[`tazuna apply --"
@@ -4732,27 +4735,27 @@ msgstr ""
 "[`tazuna apply --offline`](../reference/cli/index.md#環境変数), the registry "
 "also becomes unnecessary."
 
-#: src/operations/drift-monitoring.md:94
+#: src/operations/drift-monitoring.md:93
 msgid "通知の組み立て"
 msgstr "Wiring Up Notifications"
 
-#: src/operations/drift-monitoring.md:96
+#: src/operations/drift-monitoring.md:95
 msgid "通知側で読みたい情報は次の 3 つです。"
 msgstr "The notification side wants the following three pieces of information."
 
-#: src/operations/drift-monitoring.md:98
+#: src/operations/drift-monitoring.md:97
 msgid "どの **Manifest** に差分があるか"
 msgstr "Which **Manifest** has differences"
 
-#: src/operations/drift-monitoring.md:99
+#: src/operations/drift-monitoring.md:98
 msgid "どの **Diff type** か（特に `removed` は注意）"
 msgstr "Which **Diff type** it is (`removed` deserves special attention)"
 
-#: src/operations/drift-monitoring.md:100
+#: src/operations/drift-monitoring.md:99
 msgid "どの **リソース** か（State key の形式で）"
 msgstr "Which **resource** it is (in State key form)"
 
-#: src/operations/drift-monitoring.md:102
+#: src/operations/drift-monitoring.md:101
 msgid ""
 "State key の形式は `manifest/group/version/kind/namespace/name`（cluster-"
 "scoped は `namespace` 抜き）で固定なので、grep ベースの後段処理に十分なりま"
@@ -4764,24 +4767,55 @@ msgstr ""
 "processing is sufficient. See [Internal Structure of State - State key](../"
 "reference/state.md#state-key) for details."
 
-#: src/operations/drift-monitoring.md:106
+#: src/operations/drift-monitoring.md:105
 msgid "通知の最小プロトタイプ:"
 msgstr "Minimal notification prototype:"
 
+#: src/operations/drift-monitoring.md:108
+#: src/operations/drift-monitoring.md:149
+msgid "0"
+msgstr "0"
+
 #: src/operations/drift-monitoring.md:109
-msgid "\"No changes detected.\""
-msgstr "\"No changes detected.\""
+#: src/operations/drift-monitoring.md:150
+msgid "$?"
+msgstr "$?"
 
 #: src/operations/drift-monitoring.md:110
-#: src/operations/drift-monitoring.md:144
+#: src/operations/drift-monitoring.md:113
+#: src/operations/drift-monitoring.md:151
+#: src/operations/drift-monitoring.md:154
+msgid "\"$rc\""
+msgstr "\"$rc\""
+
+#: src/operations/drift-monitoring.md:111
+msgid "# 差分なし\n"
+msgstr "# no changes\n"
+
+#: src/operations/drift-monitoring.md:112
+#: src/operations/drift-monitoring.md:153
 msgid "\"$SLACK_WEBHOOK_URL\""
 msgstr "\"$SLACK_WEBHOOK_URL\""
 
-#: src/operations/drift-monitoring.md:110
+#: src/operations/drift-monitoring.md:112
 msgid "\"$(jq -Rs '{text: .}' < diff.txt)\""
 msgstr "\"$(jq -Rs '{text: .}' < diff.txt)\""
 
-#: src/operations/drift-monitoring.md:114
+#: src/operations/drift-monitoring.md:113
+msgid "# tazuna 自体のエラー。ジョブを失敗させる\n"
+msgstr "# tazuna itself failed; fail the job\n"
+
+#: src/operations/drift-monitoring.md:117
+msgid ""
+"`grep -q \"No changes detected.\"` で判定すると、tazuna 自体がエラーで止まっ"
+"たときも 「差分あり」として通知されてしまいます。終了コードで分けると、エラー"
+"と差分を区別できます。"
+msgstr ""
+"If you check with `grep -q \"No changes detected.\"`, a run where tazuna "
+"itself fails with an error is also notified as \"differences found\". "
+"Branching on the exit code lets you tell errors and differences apart."
+
+#: src/operations/drift-monitoring.md:120
 msgid ""
 "`jq -Rs '{text: .}'` は、`diff.txt` の中身を **生文字列のまま** Slack の "
 "Incoming Webhook が 期待する `{\"text\": \"...\"}` 形式 JSON に包み直すための"
@@ -4792,15 +4826,15 @@ msgstr ""
 "expected by Slack's Incoming Webhook (`-R` reads raw input, `-s` slurps all "
 "lines into a single string)."
 
-#: src/operations/drift-monitoring.md:118
+#: src/operations/drift-monitoring.md:124
 msgid "検知後の対応"
 msgstr "Responding to Detection"
 
-#: src/operations/drift-monitoring.md:120
+#: src/operations/drift-monitoring.md:126
 msgid "drift が出たときの選択肢は次のいずれかです。"
 msgstr "When drift appears, your options are one of the following."
 
-#: src/operations/drift-monitoring.md:122
+#: src/operations/drift-monitoring.md:128
 msgid ""
 "**意図した変更だった**: `tazuna apply`（`--sync` を付けると差分のみ反映）で "
 "State を クラスタに追従させる。"
@@ -4808,11 +4842,11 @@ msgstr ""
 "**The change was intentional**: catch State up to the cluster with `tazuna "
 "apply` (add `--sync` to apply only the diff)."
 
-#: src/operations/drift-monitoring.md:124
+#: src/operations/drift-monitoring.md:130
 msgid "**意図しない変更だった**:"
 msgstr "**The change was unintentional**:"
 
-#: src/operations/drift-monitoring.md:125
+#: src/operations/drift-monitoring.md:131
 msgid ""
 "**`modified`**: 誰がいつ変えたかを git log / クラスタの監査ログ等で追い、 変"
 "更を巻き戻すか `tazuna.yaml` 側に取り込むかを判断する。"
@@ -4820,7 +4854,7 @@ msgstr ""
 "**`modified`**: track who changed it when via git log / cluster audit log, "
 "then decide whether to roll back or absorb the change into `tazuna.yaml`."
 
-#: src/operations/drift-monitoring.md:127
+#: src/operations/drift-monitoring.md:133
 msgid ""
 "**`added`**: `tazuna.yaml` 側に Manifest を増やしたが反映していない、という"
 "ケースが多い。 意図に合わせて apply するか、`tazuna.yaml` 側を元に戻す。"
@@ -4828,7 +4862,7 @@ msgstr ""
 "**`added`**: most often this is a Manifest added to `tazuna.yaml` but not "
 "yet applied. Either apply, or revert `tazuna.yaml`, depending on intent."
 
-#: src/operations/drift-monitoring.md:129
+#: src/operations/drift-monitoring.md:135
 msgid ""
 "**`removed`**: Tazuna から Manifest を外したが、リソースはクラスタに残ってい"
 "る。 [`tazuna destroy`](../reference/cli/destroy.md) の `--tags` 絞り込み"
@@ -4838,7 +4872,7 @@ msgstr ""
 "exists in the cluster. Clean it up with [`tazuna destroy`](../reference/cli/"
 "destroy.md) narrowed by `--tags`, or with `tazuna apply --sync --prune`."
 
-#: src/operations/drift-monitoring.md:132
+#: src/operations/drift-monitoring.md:138
 msgid ""
 "**GenesisSecret の `always-sync`**: drift ではないので通知から除外して構いま"
 "せん。"
@@ -4846,11 +4880,11 @@ msgstr ""
 "**GenesisSecret's `always-sync`**: this is not drift, so it is fine to "
 "exclude it from notifications."
 
-#: src/operations/drift-monitoring.md:134
+#: src/operations/drift-monitoring.md:140
 msgid "ライブ drift の検知"
 msgstr "Detecting live drift"
 
-#: src/operations/drift-monitoring.md:136
+#: src/operations/drift-monitoring.md:142
 msgid ""
 "`tazuna state diff` が「Build 結果 vs State」だけを見るのに対し、 [`tazuna "
 "state drift`](../reference/cli/state-drift.md) は「State vs ライブクラスタ」"
@@ -4863,19 +4897,19 @@ msgstr ""
 "detect resources rewritten by hand with `kubectl apply` or removed with "
 "`kubectl delete`."
 
-#: src/operations/drift-monitoring.md:142
+#: src/operations/drift-monitoring.md:148
 msgid "# 30 分ごとに live drift をチェックして Slack に投げる例\n"
 msgstr "# Example: check live drift every 30 minutes and post to Slack\n"
 
-#: src/operations/drift-monitoring.md:143
-msgid "\"No drift detected.\""
-msgstr "\"No drift detected.\""
+#: src/operations/drift-monitoring.md:152
+msgid "# drift なし\n"
+msgstr "# no drift\n"
 
-#: src/operations/drift-monitoring.md:144
+#: src/operations/drift-monitoring.md:153
 msgid "\"$(jq -Rs '{text: .}' < drift.txt)\""
 msgstr "\"$(jq -Rs '{text: .}' < drift.txt)\""
 
-#: src/operations/drift-monitoring.md:148
+#: src/operations/drift-monitoring.md:158
 msgid ""
 "出力分類は `live-drifted`（ハッシュ不一致）と `live-missing`（クラスタから消"
 "えている）の 2 種類です。"
@@ -4883,7 +4917,7 @@ msgstr ""
 "There are two output categories: `live-drifted` (hash mismatch) and `live-"
 "missing` (gone from the cluster)."
 
-#: src/operations/drift-monitoring.md:151
+#: src/operations/drift-monitoring.md:161
 msgid ""
 "ライブ drift と宣言 drift を **両方** モニタリングするのが推奨構成です。前者"
 "は クラスタ運用者のオペレーションミスを、後者は GitOps パイプラインの reach "
@@ -4893,7 +4927,7 @@ msgstr ""
 "The former surfaces operational mistakes by cluster operators, while the "
 "latter surfaces reach problems in the GitOps pipeline - each separately."
 
-#: src/operations/drift-monitoring.md:157
+#: src/operations/drift-monitoring.md:167
 msgid ""
 "コマンド仕様: [`tazuna state diff`](../reference/cli/state-diff.md) / "
 "[`tazuna state drift`](../reference/cli/state-drift.md) / [`tazuna apply`]"
@@ -4903,13 +4937,13 @@ msgstr ""
 "[`tazuna state drift`](../reference/cli/state-drift.md) / [`tazuna apply`]"
 "(../reference/cli/apply.md)"
 
-#: src/operations/drift-monitoring.md:160
+#: src/operations/drift-monitoring.md:170
 msgid "State の内部構造: [State の内部構造](../reference/state.md)"
 msgstr ""
 "Internal structure of State: [Internal Structure of State](../reference/"
 "state.md)"
 
-#: src/operations/drift-monitoring.md:161
+#: src/operations/drift-monitoring.md:171
 msgid ""
 "用語: [Diff type](../concepts/glossary.md#diff-type) / [always-sync](../"
 "concepts/glossary.md#always-sync)"
@@ -5434,11 +5468,12 @@ msgstr "The following global flags have been added to the root command."
 #: src/reference/cli/apply.md:38 src/reference/cli/apply.md:47
 #: src/reference/cli/apply.md:51 src/reference/cli/build.md:21
 #: src/reference/cli/build.md:25 src/reference/cli/check.md:21
-#: src/reference/cli/check.md:25 src/reference/cli/destroy.md:30
-#: src/reference/cli/destroy.md:34 src/reference/cli/plan.md:72
+#: src/reference/cli/check.md:25 src/reference/cli/destroy.md:32
+#: src/reference/cli/destroy.md:36 src/reference/cli/plan.md:72
 #: src/reference/cli/plan.md:76 src/reference/cli/status.md:69
 #: src/reference/cli/state-list.md:21 src/reference/cli/state-diff.md:41
-#: src/reference/cli/state-drift.md:69
+#: src/reference/cli/state-diff.md:45 src/reference/cli/state-drift.md:69
+#: src/reference/cli/state-drift.md:73
 #: src/reference/cli/secret-to-genesissecret.md:30
 #: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:27
 #: src/reference/cli/tags.md:31 src/reference/cli/version.md:28
@@ -5470,7 +5505,8 @@ msgstr "Flag"
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
 #: src/reference/cli/init.md:60 src/reference/cli/apply.md:51
 #: src/reference/cli/build.md:25 src/reference/cli/check.md:25
-#: src/reference/cli/destroy.md:34 src/reference/cli/plan.md:76
+#: src/reference/cli/destroy.md:36 src/reference/cli/plan.md:76
+#: src/reference/cli/state-diff.md:45 src/reference/cli/state-drift.md:73
 #: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:31
 msgid "型"
 msgstr "Type"
@@ -5491,7 +5527,8 @@ msgstr "Type"
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
 #: src/reference/cli/init.md:60 src/reference/cli/apply.md:51
 #: src/reference/cli/build.md:25 src/reference/cli/check.md:25
-#: src/reference/cli/destroy.md:34 src/reference/cli/plan.md:76
+#: src/reference/cli/destroy.md:36 src/reference/cli/plan.md:76
+#: src/reference/cli/state-diff.md:45 src/reference/cli/state-drift.md:73
 #: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:31
 msgid "デフォルト"
 msgstr "Default"
@@ -5595,14 +5632,15 @@ msgstr "`--otlp-insecure`"
 #: src/reference/cli/apply.md:55 src/reference/cli/apply.md:56
 #: src/reference/cli/apply.md:57 src/reference/cli/apply.md:58
 #: src/reference/cli/build.md:28 src/reference/cli/build.md:29
-#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:36
-#: src/reference/cli/destroy.md:38 src/reference/cli/destroy.md:39
+#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:38
+#: src/reference/cli/destroy.md:40 src/reference/cli/destroy.md:41
+#: src/reference/cli/state-diff.md:47 src/reference/cli/state-drift.md:75
 #: src/reference/cli/secret-to-genesissecret.md:43
 msgid "bool"
 msgstr "bool"
 
 #: src/operations/observability.md:17 src/reference/cli/index.md:35
-#: src/reference/cli/index.md:88 src/reference/cli/destroy.md:47
+#: src/reference/cli/index.md:93 src/reference/cli/destroy.md:49
 msgid "`true`"
 msgstr "`true`"
 
@@ -6126,8 +6164,9 @@ msgstr "`apiVersion`"
 #: src/reference/cli/apply.md:55 src/reference/cli/apply.md:56
 #: src/reference/cli/apply.md:57 src/reference/cli/apply.md:58
 #: src/reference/cli/build.md:28 src/reference/cli/build.md:29
-#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:36
-#: src/reference/cli/destroy.md:38 src/reference/cli/destroy.md:39
+#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:38
+#: src/reference/cli/destroy.md:40 src/reference/cli/destroy.md:41
+#: src/reference/cli/state-diff.md:47 src/reference/cli/state-drift.md:75
 #: src/reference/cli/secret-to-genesissecret.md:36
 #: src/reference/cli/secret-to-genesissecret.md:37
 #: src/reference/cli/secret-to-genesissecret.md:38
@@ -6275,7 +6314,7 @@ msgstr "\\[string\\]"
 #: src/reference/tazuna-yaml.md:228 src/reference/tazuna-hint-yaml.md:26
 #: src/reference/tazuna-hint-yaml.md:57 src/reference/tazuna-hint-yaml.md:58
 #: src/reference/manifest-types/helmfile.md:97 src/reference/cli/apply.md:53
-#: src/reference/cli/build.md:27 src/reference/cli/destroy.md:37
+#: src/reference/cli/build.md:27 src/reference/cli/destroy.md:39
 #: src/reference/cli/plan.md:78 src/reference/cli/tags.md:33
 msgid "`[]`"
 msgstr "`[]`"
@@ -7662,8 +7701,9 @@ msgstr "`required`"
 #: src/reference/cli/apply.md:56 src/reference/cli/apply.md:57
 #: src/reference/cli/apply.md:58 src/reference/cli/build.md:28
 #: src/reference/cli/build.md:29 src/reference/cli/check.md:27
-#: src/reference/cli/destroy.md:36 src/reference/cli/destroy.md:38
-#: src/reference/cli/destroy.md:39
+#: src/reference/cli/destroy.md:38 src/reference/cli/destroy.md:40
+#: src/reference/cli/destroy.md:41 src/reference/cli/state-diff.md:47
+#: src/reference/cli/state-drift.md:75
 #: src/reference/cli/secret-to-genesissecret.md:43
 msgid "`false`"
 msgstr "`false`"
@@ -7784,8 +7824,8 @@ msgstr ""
 "skipped**. Validation runs only when a non-empty string is present."
 
 #: src/reference/tazuna-hint-yaml.md:79 src/reference/state.md:16
-#: src/reference/manifest-types/oras.md:84 src/reference/cli/index.md:86
-#: src/reference/cli/destroy.md:45 src/contributing/testing.md:50
+#: src/reference/manifest-types/oras.md:84 src/reference/cli/index.md:91
+#: src/reference/cli/destroy.md:47 src/contributing/testing.md:50
 #: src/contributing/releases.md:23
 msgid "値"
 msgstr "Value"
@@ -8696,10 +8736,10 @@ msgstr ""
 #: src/reference/manifest-types/helmfile.md:178
 #: src/reference/manifest-types/oras.md:131 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:62 src/reference/cli/build.md:33
-#: src/reference/cli/check.md:31 src/reference/cli/destroy.md:49
+#: src/reference/cli/check.md:31 src/reference/cli/destroy.md:51
 #: src/reference/cli/plan.md:80 src/reference/cli/status.md:73
-#: src/reference/cli/state-list.md:25 src/reference/cli/state-diff.md:45
-#: src/reference/cli/state-drift.md:73
+#: src/reference/cli/state-list.md:25 src/reference/cli/state-diff.md:52
+#: src/reference/cli/state-drift.md:77
 #: src/reference/cli/secret-to-genesissecret.md:45 src/reference/cli/tags.md:35
 #: src/reference/cli/version.md:32
 msgid "例"
@@ -10258,7 +10298,7 @@ msgstr "`minConsecutiveSuccessCount`"
 msgid "int"
 msgstr "int"
 
-#: src/reference/test-plugin.md:30
+#: src/reference/test-plugin.md:30 src/reference/cli/index.md:77
 msgid "`1`"
 msgstr "`1`"
 
@@ -10800,7 +10840,7 @@ msgstr "absent (= 1)"
 msgid "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}`（旧形式）"
 msgstr "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}` (legacy)"
 
-#: src/reference/state.md:65
+#: src/reference/state.md:65 src/reference/cli/index.md:78
 msgid "`2`"
 msgstr "`2`"
 
@@ -13035,8 +13075,9 @@ msgstr "Persistent flags inherited by every subcommand."
 
 #: src/reference/cli/index.md:30 src/reference/cli/init.md:60
 #: src/reference/cli/apply.md:51 src/reference/cli/build.md:25
-#: src/reference/cli/check.md:25 src/reference/cli/destroy.md:34
-#: src/reference/cli/plan.md:76 src/reference/cli/tags.md:31
+#: src/reference/cli/check.md:25 src/reference/cli/destroy.md:36
+#: src/reference/cli/plan.md:76 src/reference/cli/state-diff.md:45
+#: src/reference/cli/state-drift.md:73 src/reference/cli/tags.md:31
 msgid "エイリアス"
 msgstr "Alias"
 
@@ -13186,49 +13227,66 @@ msgid "成功"
 msgstr "Success"
 
 #: src/reference/cli/index.md:77
-msgid "非ゼロ"
-msgstr "Non-zero"
-
-#: src/reference/cli/index.md:77
 msgid "失敗。標準エラーに `error: ...` 形式でエラーが出力されます。"
 msgstr "Failure. An error in the form `error: ...` is printed to stderr."
 
-#: src/reference/cli/index.md:79
+#: src/reference/cli/index.md:78
 msgid ""
-"非ゼロ終了は CI でそのまま失敗扱いにできます。 コマンドごとに異なる終了コード"
-"を返すような区別は現状ありません。"
+"`--exit-code` を付けた [`state diff`](./state-diff.md) / [`state drift`](./"
+"state-drift.md) で、差分または drift が見つかった。エラーではないので標準エ"
+"ラーには何も出ません。"
 msgstr ""
-"Non-zero exit can be treated as failure as-is by CI. There is currently no "
-"distinction in exit code per command."
+"[`state diff`](./state-diff.md) / [`state drift`](./state-drift.md) with `--"
+"exit-code` found differences or drift. This is not an error, so nothing is "
+"written to standard error."
 
-#: src/reference/cli/index.md:82 src/reference/cli/index.md:86
-#: src/reference/cli/destroy.md:43 src/reference/cli/destroy.md:45
+#: src/reference/cli/index.md:80
+msgid ""
+"`1` は CI でそのまま失敗扱いにできます。 `2` を返すのは `--exit-code` を付け"
+"た `state diff` / `state drift` だけです。 フラグを付けなければ、差分があって"
+"も `0` で終わります。"
+msgstr ""
+"CI can treat `1` as a failure as-is. Only `state diff` / `state drift` with "
+"`--exit-code` return `2`. Without the flag, they exit with `0` even when "
+"differences exist."
+
+#: src/reference/cli/index.md:84
+msgid ""
+"`destroy` は、環境変数 `TAZUNA_DESTROY_EXECUTABLE=true` が無いと `1` で終わり"
+"ます （[`tazuna destroy`](./destroy.md#振る舞い)）。"
+msgstr ""
+"`destroy` exits with `1` unless the environment variable "
+"`TAZUNA_DESTROY_EXECUTABLE=true` is set (see [`tazuna destroy`](./destroy.md#"
+"振る舞い))."
+
+#: src/reference/cli/index.md:87 src/reference/cli/index.md:91
+#: src/reference/cli/destroy.md:45 src/reference/cli/destroy.md:47
 msgid "環境変数"
 msgstr "Environment Variables"
 
-#: src/reference/cli/index.md:84
+#: src/reference/cli/index.md:89
 msgid "CLI フラグに加えて、Tazuna が参照する環境変数を一覧にしておきます。"
 msgstr ""
 "In addition to CLI flags, here is the list of environment variables Tazuna "
 "consults."
 
-#: src/reference/cli/index.md:86
+#: src/reference/cli/index.md:91
 msgid "影響するコマンド"
 msgstr "Affected commands"
 
-#: src/reference/cli/index.md:86
+#: src/reference/cli/index.md:91
 msgid "効果"
 msgstr "Effect"
 
-#: src/reference/cli/index.md:88 src/reference/cli/destroy.md:47
+#: src/reference/cli/index.md:93 src/reference/cli/destroy.md:49
 msgid "`TAZUNA_DESTROY_EXECUTABLE`"
 msgstr "`TAZUNA_DESTROY_EXECUTABLE`"
 
-#: src/reference/cli/index.md:88
+#: src/reference/cli/index.md:93
 msgid "`destroy`"
 msgstr "`destroy`"
 
-#: src/reference/cli/index.md:88
+#: src/reference/cli/index.md:93
 msgid ""
 "これが `true` に設定されていない限り、`destroy` は実体の削除を行いません。プ"
 "ロンプトで Yes と答えても、この環境変数が無ければ何も起こりません。"
@@ -13237,23 +13295,23 @@ msgstr ""
 "Even if you say Yes at the prompt, nothing happens without this environment "
 "variable."
 
-#: src/reference/cli/index.md:89
+#: src/reference/cli/index.md:94
 msgid "`KUBECONFIG`"
 msgstr "`KUBECONFIG`"
 
-#: src/reference/cli/index.md:89 src/contributing/development.md:59
+#: src/reference/cli/index.md:94 src/contributing/development.md:59
 msgid "パス"
 msgstr "Path"
 
-#: src/reference/cli/index.md:89
+#: src/reference/cli/index.md:94
 msgid "クラスタを触る全コマンド"
 msgstr "All cluster-touching commands"
 
-#: src/reference/cli/index.md:89
+#: src/reference/cli/index.md:94
 msgid "通常の kubectl と同じ kubeconfig 解決ルールに従います。"
 msgstr "Follows the same kubeconfig resolution rules as ordinary kubectl."
 
-#: src/reference/cli/index.md:91
+#: src/reference/cli/index.md:96
 msgid ""
 "旧 `TAZUNA_STATE_SYNC_DELETE` 環境変数は、`tazuna state sync` の削除に伴って"
 "廃止されています。 `removed` 分類のリソースを削除したい場合は [`tazuna apply "
@@ -13390,7 +13448,8 @@ msgstr ""
 
 #: src/reference/cli/init.md:58 src/reference/cli/apply.md:49
 #: src/reference/cli/build.md:23 src/reference/cli/check.md:23
-#: src/reference/cli/destroy.md:32 src/reference/cli/plan.md:74
+#: src/reference/cli/destroy.md:34 src/reference/cli/plan.md:74
+#: src/reference/cli/state-diff.md:43 src/reference/cli/state-drift.md:71
 #: src/reference/cli/secret-to-genesissecret.md:32 src/reference/cli/tags.md:29
 msgid ""
 "[グローバルフラグ](./index.md#グローバルフラグ) に加えて次を受け付けます。"
@@ -13398,7 +13457,7 @@ msgstr ""
 "In addition to [global flags](./index.md#グローバルフラグ), the following "
 "are accepted."
 
-#: src/reference/cli/init.md:62 src/reference/cli/destroy.md:36
+#: src/reference/cli/init.md:62 src/reference/cli/destroy.md:38
 msgid "`--force`"
 msgstr "`--force`"
 
@@ -13437,11 +13496,11 @@ msgstr ""
 "The execution order is as follows. Cluster access happens from step 5 onward."
 
 #: src/reference/cli/apply.md:15 src/reference/cli/build.md:12
-#: src/reference/cli/destroy.md:13 src/reference/cli/tags.md:12
+#: src/reference/cli/destroy.md:16 src/reference/cli/tags.md:12
 msgid "`tazuna.yaml` をロードしてバリデーションする。"
 msgstr "Load and validate `tazuna.yaml`."
 
-#: src/reference/cli/apply.md:16 src/reference/cli/destroy.md:14
+#: src/reference/cli/apply.md:16 src/reference/cli/destroy.md:17
 msgid ""
 "`spec.context_matches` が設定されていれば、current-context と照合する。 合致"
 "しなければ即終了する。"
@@ -13529,8 +13588,8 @@ msgid ""
 "す（後で `--sync --prune` を流すと削除される）。"
 msgstr ""
 "Apply every Manifest **unconditionally** via the Manager's `Apply()`, then "
-"save state. Resources removed from a Manifest are not deleted and their state "
-"entries are kept (a later `--sync --prune` deletes them)."
+"save state. Resources removed from a Manifest are not deleted and their "
+"state entries are kept (a later `--sync --prune` deletes them)."
 
 #: src/reference/cli/apply.md:41 src/reference/cli/apply.md:56
 msgid "`--sync`"
@@ -13578,19 +13637,19 @@ msgstr ""
 "Specifying `--prune` / `--atomic` without `--sync` is a validation error."
 
 #: src/reference/cli/apply.md:53 src/reference/cli/build.md:27
-#: src/reference/cli/destroy.md:37 src/reference/cli/plan.md:78
+#: src/reference/cli/destroy.md:39 src/reference/cli/plan.md:78
 #: src/reference/cli/tags.md:33
 msgid "`--tags`"
 msgstr "`--tags`"
 
 #: src/reference/cli/apply.md:53 src/reference/cli/build.md:27
-#: src/reference/cli/destroy.md:37 src/reference/cli/plan.md:78
+#: src/reference/cli/destroy.md:39 src/reference/cli/plan.md:78
 #: src/reference/cli/tags.md:33
 msgid "`-t`"
 msgstr "`-t`"
 
 #: src/reference/cli/apply.md:53 src/reference/cli/build.md:27
-#: src/reference/cli/destroy.md:37 src/reference/cli/plan.md:78
+#: src/reference/cli/destroy.md:39 src/reference/cli/plan.md:78
 #: src/reference/cli/tags.md:33
 msgid "\\[\\]string"
 msgstr "\\[\\]string"
@@ -13604,12 +13663,12 @@ msgstr ""
 "tags (OR evaluation)."
 
 #: src/reference/cli/apply.md:54 src/reference/cli/build.md:28
-#: src/reference/cli/destroy.md:38
+#: src/reference/cli/destroy.md:40
 msgid "`--no-cache`"
 msgstr "`--no-cache`"
 
 #: src/reference/cli/apply.md:54 src/reference/cli/build.md:28
-#: src/reference/cli/destroy.md:38
+#: src/reference/cli/destroy.md:40
 msgid ""
 "`type: oras` の Manifest で、キャッシュを使わずに常に registry から再取得しま"
 "す。"
@@ -13618,7 +13677,7 @@ msgstr ""
 "the cache."
 
 #: src/reference/cli/apply.md:55 src/reference/cli/build.md:29
-#: src/reference/cli/destroy.md:39
+#: src/reference/cli/destroy.md:41
 msgid "`--offline`"
 msgstr "`--offline`"
 
@@ -13658,7 +13717,7 @@ msgstr ""
 "a mid-run error. Requires `--sync`."
 
 #: src/reference/cli/apply.md:60 src/reference/cli/build.md:31
-#: src/reference/cli/destroy.md:41
+#: src/reference/cli/destroy.md:43
 msgid "`--no-cache` と `--offline` は同時に指定できません。"
 msgstr "`--no-cache` and `--offline` cannot be specified together."
 
@@ -13738,7 +13797,7 @@ msgstr ""
 "`apply` makes `state list` / `state diff` / `state drift` / `plan` / "
 "`status` always return meaningful results."
 
-#: src/reference/cli/apply.md:103 src/reference/cli/destroy.md:59
+#: src/reference/cli/apply.md:103 src/reference/cli/destroy.md:61
 msgid "評価される [`context_matches`](../tazuna-yaml.md#context_matches)"
 msgstr "Evaluated [`context_matches`](../tazuna-yaml.md#context_matches)"
 
@@ -13887,21 +13946,25 @@ msgstr ""
 "Deletes Tazuna-managed resources from the cluster. To prevent accidents, **a "
 "two-stage guard** is in place."
 
-#: src/reference/cli/destroy.md:16
-msgid "`--force` が無ければ、次のプロンプトを出して Y/N の確認を取る。"
+#: src/reference/cli/destroy.md:13
+msgid ""
+"環境変数 `TAZUNA_DESTROY_EXECUTABLE` が `true` でなければ、 クラスタには **触"
+"れず** に終了コード `1` で終了する。 `tazuna.yaml` の読み込みやプロンプトより"
+"前に判定する。"
+msgstr ""
+"Unless the environment variable `TAZUNA_DESTROY_EXECUTABLE` is `true`, exit "
+"with exit code `1` without **touching the cluster**. This check runs before "
+"`tazuna.yaml` is loaded and before the prompt."
+
+#: src/reference/cli/destroy.md:19
+msgid ""
+"`--force` が無ければ、次のプロンプトを出して Y/N の確認を取る。 No と答えた場"
+"合は何もせず終了コード `0` で終了する。"
 msgstr ""
 "If `--force` is not set, display the following prompt and require Y/N "
-"confirmation."
+"confirmation. Answering No exits with exit code `0` without doing anything."
 
-#: src/reference/cli/destroy.md:22
-msgid ""
-"環境変数 `TAZUNA_DESTROY_EXECUTABLE` が `true` でなければ、 ログだけ出してク"
-"ラスタには **触れず** に終了する。"
-msgstr ""
-"Unless the environment variable `TAZUNA_DESTROY_EXECUTABLE` is `true`, only "
-"log output happens and the command exits without **touching the cluster**."
-
-#: src/reference/cli/destroy.md:24
+#: src/reference/cli/destroy.md:26
 msgid ""
 "ガードを通過した場合のみ、`--tags` フィルタを適用したうえで Manager の "
 "Destroy を順に呼び出し、対応リソースをクラスタから削除する。"
@@ -13910,7 +13973,7 @@ msgstr ""
 "Manager's Destroy in order to delete the corresponding resources from the "
 "cluster."
 
-#: src/reference/cli/destroy.md:27
+#: src/reference/cli/destroy.md:29
 msgid ""
 "つまり「プロンプトで Yes」「`TAZUNA_DESTROY_EXECUTABLE=true`」の **両方** を"
 "満たさない限り、 リソースは消えません。"
@@ -13918,7 +13981,7 @@ msgstr ""
 "In other words, resources are not deleted unless **both** \"Yes at the "
 "prompt\" and \"`TAZUNA_DESTROY_EXECUTABLE=true`\" are satisfied."
 
-#: src/reference/cli/destroy.md:36
+#: src/reference/cli/destroy.md:38
 msgid ""
 "削除前の確認プロンプトをスキップします。**環境変数のガードはスキップしませ"
 "ん。**"
@@ -13926,7 +13989,7 @@ msgstr ""
 "Skips the pre-deletion confirmation prompt. **It does not skip the "
 "environment-variable guard.**"
 
-#: src/reference/cli/destroy.md:37
+#: src/reference/cli/destroy.md:39
 msgid ""
 "指定したタグのいずれかが付いている Manifest だけを削除対象にします（OR 評"
 "価）。"
@@ -13934,11 +13997,11 @@ msgstr ""
 "Targets only Manifests with at least one of the specified tags for deletion "
 "(OR evaluation)."
 
-#: src/reference/cli/destroy.md:39
+#: src/reference/cli/destroy.md:41
 msgid "`type: oras` の Manifest で、registry へのアクセスを禁止します。"
 msgstr "For `type: oras` Manifests, forbid access to the registry."
 
-#: src/reference/cli/destroy.md:47
+#: src/reference/cli/destroy.md:49
 msgid ""
 "これが設定されていない限り、`destroy` は何も削除しません。CI で誤って "
 "destroy が走るのを防ぐためのキルスイッチです。"
@@ -13946,7 +14009,7 @@ msgstr ""
 "Unless this is set, `destroy` does not delete anything. It is a kill switch "
 "to prevent destroy from accidentally running in CI."
 
-#: src/reference/cli/destroy.md:60
+#: src/reference/cli/destroy.md:62
 msgid "反映側は [`tazuna apply`](./apply.md)"
 msgstr "The applying side: [`tazuna apply`](./apply.md)"
 
@@ -14278,7 +14341,6 @@ msgstr ""
 "shown as `(no state)`."
 
 #: src/reference/cli/status.md:71 src/reference/cli/state-list.md:23
-#: src/reference/cli/state-diff.md:43 src/reference/cli/state-drift.md:71
 msgid ""
 "[グローバルフラグ](./index.md#グローバルフラグ) 以外に固有フラグはありませ"
 "ん。"
@@ -14286,7 +14348,7 @@ msgstr ""
 "No specific flags besides the [global flags](./index.md#グローバルフラグ)."
 
 #: src/reference/cli/status.md:83 src/reference/cli/state-list.md:34
-#: src/reference/cli/state-drift.md:102
+#: src/reference/cli/state-drift.md:107
 msgid "宣言 vs State の差分は [`tazuna state diff`](./state-diff.md)"
 msgstr ""
 "For the declared-vs-State diff, see [`tazuna state diff`](./state-diff.md)"
@@ -14472,7 +14534,29 @@ msgstr ""
 "update on the `tazuna.yaml` side not yet applied\" or \"the cluster side "
 "touched directly,\" you can build low-noise monitoring."
 
-#: src/reference/cli/state-diff.md:54
+#: src/reference/cli/state-diff.md:47 src/reference/cli/state-drift.md:75
+msgid "`--exit-code`"
+msgstr "`--exit-code`"
+
+#: src/reference/cli/state-diff.md:47
+msgid ""
+"差分の有無を終了コードで返します。差分なしは `0`、エラーは `1`、差分ありは "
+"`2` です。"
+msgstr ""
+"Report whether differences exist through the exit code: `0` for no changes, "
+"`1` for an error, and `2` for differences."
+
+#: src/reference/cli/state-diff.md:49
+msgid ""
+"`--exit-code` を付けなければ、差分があっても終了コードは `0` です。 `always-"
+"sync` も差分として数えるので、GenesisSecret を含む `tazuna.yaml` では常に "
+"`2` になります。"
+msgstr ""
+"Without `--exit-code`, the exit code is `0` even when differences exist. "
+"`always-sync` also counts as a difference, so a `tazuna.yaml` that contains "
+"a GenesisSecret always returns `2`."
+
+#: src/reference/cli/state-diff.md:62
 msgid ""
 "反映は [`tazuna apply --sync`](./apply.md#state-連携---sync----prune----"
 "atomic)"
@@ -14480,17 +14564,17 @@ msgstr ""
 "To apply, see [`tazuna apply --sync`](./apply.md#state-連携---sync----"
 "prune----atomic)"
 
-#: src/reference/cli/state-diff.md:55
+#: src/reference/cli/state-diff.md:63
 msgid "ライブクラスタとの差分検知は [`tazuna state drift`](./state-drift.md)"
 msgstr ""
 "For detecting diffs against the live cluster, see [`tazuna state drift`](./"
 "state-drift.md)"
 
-#: src/reference/cli/state-diff.md:56
+#: src/reference/cli/state-diff.md:64
 msgid "全件レンダリング結果が欲しいときは [`tazuna build`](./build.md)"
 msgstr "For the full rendering result, see [`tazuna build`](./build.md)"
 
-#: src/reference/cli/state-diff.md:57
+#: src/reference/cli/state-diff.md:65
 msgid ""
 "用語: [Diff type](../../concepts/glossary.md#diff-type) / [ContentHash]"
 "(../../concepts/glossary.md#contenthash)"
@@ -14624,13 +14708,13 @@ msgstr "If there is no drift, only the following single line is emitted."
 
 #: src/reference/cli/state-drift.md:57
 msgid ""
-"`state drift` 自体は drift の有無で **終了コードを変えません**。CI で「drift "
-"あり」 を失敗扱いにしたい場合は、出力に `No drift detected.` を含まないかどう"
-"かでフィルタします。"
+"デフォルトでは drift の有無で終了コードは変わりません。CI で「drift あり」を "
+"検知したい場合は `--exit-code` を付けます。drift があれば終了コード `2` で終"
+"わります。"
 msgstr ""
-"`state drift` itself **does not change its exit code** based on whether "
-"drift exists. If you want CI to treat \"drift present\" as a failure, filter "
-"on whether the output does not contain `No drift detected.`"
+"By default, the exit code does not depend on whether drift exists. To detect "
+"\"drift present\" in CI, add `--exit-code`. The command then exits with code "
+"`2` when drift is found."
 
 #: src/reference/cli/state-drift.md:62
 msgid "次の Manifest は drift 検知対象外として **スキップ** されます。"
@@ -14658,31 +14742,39 @@ msgid ""
 msgstr ""
 "Manifests whose State ConfigMap is empty or absent (never applied / synced)"
 
-#: src/reference/cli/state-drift.md:81
+#: src/reference/cli/state-drift.md:75
+msgid ""
+"drift の有無を終了コードで返します。drift なしは `0`、エラーは `1`、drift あ"
+"りは `2` です。"
+msgstr ""
+"Report whether drift exists through the exit code: `0` for no drift, `1` for "
+"an error, and `2` for drift."
+
+#: src/reference/cli/state-drift.md:86
 msgid "KinD での再現手順"
 msgstr "Reproduction steps with KinD"
 
-#: src/reference/cli/state-drift.md:83
+#: src/reference/cli/state-drift.md:88
 msgid "手元で `live-drifted` を再現するには次の手順がもっとも簡単です。"
 msgstr ""
 "The easiest way to reproduce `live-drifted` locally is the following "
 "procedure."
 
-#: src/reference/cli/state-drift.md:86
+#: src/reference/cli/state-drift.md:91
 msgid "# 1. 普通に適用して state を作る\n"
 msgstr "# 1. Apply normally to create state\n"
 
-#: src/reference/cli/state-drift.md:88
+#: src/reference/cli/state-drift.md:93
 msgid "# 2. クラスタ側のリソースを手で変更する\n"
 msgstr "# 2. Change a resource on the cluster side by hand\n"
 
-#: src/reference/cli/state-drift.md:98
+#: src/reference/cli/state-drift.md:103
 msgid "`live-missing` は手で `kubectl delete` すると同様に再現できます。"
 msgstr ""
 "`live-missing` can be reproduced similarly by running `kubectl delete` by "
 "hand."
 
-#: src/reference/cli/state-drift.md:103
+#: src/reference/cli/state-drift.md:108
 msgid ""
 "drift モニタリングの組み立て方は [Drift モニタリング](../../operations/drift-"
 "monitoring.md)"
@@ -14690,7 +14782,7 @@ msgstr ""
 "For how to set up drift monitoring, see [Drift Monitoring](../../operations/"
 "drift-monitoring.md)"
 
-#: src/reference/cli/state-drift.md:104
+#: src/reference/cli/state-drift.md:109
 msgid ""
 "用語: [State](../../concepts/glossary.md#state) / [ContentHash](../../"
 "concepts/glossary.md#contenthash)"

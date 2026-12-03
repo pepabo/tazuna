@@ -10,17 +10,19 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy [-f tazuna.yaml] \
 
 ## 振る舞い
 
-1. `tazuna.yaml` をロードしてバリデーションする。
-2. `spec.context_matches` が設定されていれば、current-context と照合する。
+1. 環境変数 `TAZUNA_DESTROY_EXECUTABLE` が `true` でなければ、
+   クラスタには **触れず** に終了コード `1` で終了する。
+   `tazuna.yaml` の読み込みやプロンプトより前に判定する。
+2. `tazuna.yaml` をロードしてバリデーションする。
+3. `spec.context_matches` が設定されていれば、current-context と照合する。
    合致しなければ即終了する。
-3. `--force` が無ければ、次のプロンプトを出して Y/N の確認を取る。
+4. `--force` が無ければ、次のプロンプトを出して Y/N の確認を取る。
+   No と答えた場合は何もせず終了コード `0` で終了する。
 
    ```text
    !!! All resources managed by Tazuna will be deleted !!!
    Are you sure you want to delete them?
    ```
-4. 環境変数 `TAZUNA_DESTROY_EXECUTABLE` が `true` でなければ、
-   ログだけ出してクラスタには **触れず** に終了する。
 5. ガードを通過した場合のみ、`--tags` フィルタを適用したうえで Manager の
    Destroy を順に呼び出し、対応リソースをクラスタから削除する。
 

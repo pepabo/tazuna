@@ -56,10 +56,9 @@ Manifest: cloud-credentials
 No changes detected.
 ```
 
-「drift なし」の判定は **この 1 行で判断するのが現状もっとも素朴** です
-（出力に `No changes detected.` を含むかどうかでフィルタする）。
-`tazuna state diff` 自体は差分の有無で終了コードは変えません。
-差分があってもエラーにはならない、という点に注意してください。
+「drift なし」の判定には `--exit-code` を使います。
+差分なしは `0`、エラーは `1`、差分ありは `2` で終わります。
+`--exit-code` を付けないと、差分があっても終了コードは `0` のままです。
 
 ## 監視のかたち
 
@@ -76,8 +75,8 @@ GitHub Actions の `schedule` で 1 日に数回 `tazuna state diff` を回し�
 
 - ジョブには **クラスタへの read 権限だけ** あれば足ります（`tazuna state diff` は
   クラスタを変更しません）。
-- 出力を `tazuna state diff -f path/to/tazuna.yaml > diff.txt` のようにファイルに落とし、
-  `No changes detected.` を含まない場合だけ通知を投げると、無風時のノイズが消えます。
+- 出力を `tazuna state diff -f path/to/tazuna.yaml --exit-code > diff.txt` のようにファイルに落とし、
+  終了コードが `2` のときだけ通知を投げると、無風時のノイズが消えます。
 
 ### b. クラスタ内 Job として走らせる
 
@@ -106,10 +105,17 @@ State key の形式は `manifest/group/version/kind/namespace/name`（cluster-sc
 通知の最小プロトタイプ:
 
 ```bash
-if ! tazuna state diff -f tazuna.yaml | tee diff.txt | grep -q "No changes detected."; then
-  curl -X POST "$SLACK_WEBHOOK_URL" --data "$(jq -Rs '{text: .}' < diff.txt)"
-fi
+rc=0
+tazuna state diff -f tazuna.yaml --exit-code > diff.txt || rc=$?
+case "$rc" in
+  0) ;;  # 差分なし
+  2) curl -X POST "$SLACK_WEBHOOK_URL" --data "$(jq -Rs '{text: .}' < diff.txt)" ;;
+  *) exit "$rc" ;;  # tazuna 自体のエラー。ジョブを失敗させる
+esac
 ```
+
+`grep -q "No changes detected."` で判定すると、tazuna 自体がエラーで止まったときも
+「差分あり」として通知されてしまいます。終了コードで分けると、エラーと差分を区別できます。
 
 `jq -Rs '{text: .}'` は、`diff.txt` の中身を **生文字列のまま** Slack の Incoming Webhook が
 期待する `{"text": "..."}` 形式 JSON に包み直すための定型です（`-R` で raw 入力、`-s` で
@@ -140,9 +146,13 @@ drift が出たときの選択肢は次のいずれかです。
 
 ```bash
 # 30 分ごとに live drift をチェックして Slack に投げる例
-if ! tazuna state drift -f tazuna.yaml | tee drift.txt | grep -q "No drift detected."; then
-  curl -X POST "$SLACK_WEBHOOK_URL" --data "$(jq -Rs '{text: .}' < drift.txt)"
-fi
+rc=0
+tazuna state drift -f tazuna.yaml --exit-code > drift.txt || rc=$?
+case "$rc" in
+  0) ;;  # drift なし
+  2) curl -X POST "$SLACK_WEBHOOK_URL" --data "$(jq -Rs '{text: .}' < drift.txt)" ;;
+  *) exit "$rc" ;;
+esac
 ```
 
 出力分類は `live-drifted`（ハッシュ不一致）と `live-missing`（クラスタから消えている）の
