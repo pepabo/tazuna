@@ -14,6 +14,7 @@ import (
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/client-go/util/retry"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -136,14 +137,28 @@ func (s *ConfigMapStateStore) Get(ctx context.Context, manifestName string) (*St
 // ConfigMapが存在しない場合は新規作成、存在する場合は更新する。
 // state ConfigMap は tazuna namespace 配下に作成されるため、書き込み前に
 // namespace の存在を保証する (呼び出し側での ensure 忘れを防ぐ)。
+//
+// Get → Update の間に他者が書き込んで Conflict になった場合は読み直して再試行する。
+// 同じ manifest への同時 apply による後勝ちは Locker で防ぐ前提で、ここでの再試行は
+// 一過性の競合 (同一 ConfigMap への他の書き込み) を吸収するためのもの。
 func (s *ConfigMapStateStore) Save(ctx context.Context, manifestName string, data *StateData) error {
-	if err := s.ensureNamespaceOnce(ctx); err != nil {
-		return errors.Wrapf(err, "failed to ensure %s namespace before saving state", TazunaNamespace)
+	// ロックを失って cancel された context で state を書かないよう、先に確かめる
+	if ctx.Err() != nil {
+		return errors.Wrapf(context.Cause(ctx), "refusing to save state for manifest %q", manifestName)
 	}
 
 	cmData, err := buildConfigMapData(data)
 	if err != nil {
 		return err
+	}
+	if size := configMapDataSize(cmData); size > maxConfigMapDataBytes {
+		return errors.Newf(
+			"state for manifest %q is too large to store in a ConfigMap: %d bytes for %d entries (limit %d bytes); split the manifest into smaller ones",
+			manifestName, size, len(data.Entries), maxConfigMapDataBytes)
+	}
+
+	if err := s.ensureNamespaceOnce(ctx); err != nil {
+		return errors.Wrapf(err, "failed to ensure %s namespace before saving state", TazunaNamespace)
 	}
 
 	cmName := ConfigMapName(manifestName)
@@ -152,31 +167,48 @@ func (s *ConfigMapStateStore) Save(ctx context.Context, manifestName string, dat
 		Name:      cmName,
 	}
 
-	existing := &corev1.ConfigMap{}
-	err = s.client.Get(ctx, key, existing)
-	if err == nil {
-		existing.Data = cmData
-		if err := s.client.Update(ctx, existing); err != nil {
-			return errors.Wrapf(err, "failed to update state ConfigMap %s", cmName)
+	return retry.OnError(retry.DefaultRetry, func(err error) bool {
+		return apierrors.IsConflict(err) || apierrors.IsAlreadyExists(err)
+	}, func() error {
+		existing := &corev1.ConfigMap{}
+		err := s.client.Get(ctx, key, existing)
+		if err == nil {
+			existing.Data = cmData
+			if err := s.client.Update(ctx, existing); err != nil {
+				return errors.Wrapf(err, "failed to update state ConfigMap %s", cmName)
+			}
+			return nil
 		}
-		return nil
-	}
 
-	if apierrors.IsNotFound(err) {
-		cm := &corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      cmName,
-				Namespace: TazunaNamespace,
-			},
-			Data: cmData,
+		if apierrors.IsNotFound(err) {
+			cm := &corev1.ConfigMap{
+				ObjectMeta: metav1.ObjectMeta{
+					Name:      cmName,
+					Namespace: TazunaNamespace,
+				},
+				Data: cmData,
+			}
+			if err := s.client.Create(ctx, cm); err != nil {
+				return errors.Wrapf(err, "failed to create state ConfigMap %s", cmName)
+			}
+			return nil
 		}
-		if err := s.client.Create(ctx, cm); err != nil {
-			return errors.Wrapf(err, "failed to create state ConfigMap %s", cmName)
-		}
-		return nil
-	}
 
-	return errors.Wrapf(err, "failed to get state ConfigMap %s for save", cmName)
+		return errors.Wrapf(err, "failed to get state ConfigMap %s for save", cmName)
+	})
+}
+
+// maxConfigMapDataBytes は ConfigMap の data に入れられる合計バイト数の上限
+// (API サーバの ConfigMap validation と同じ 1MiB)。
+const maxConfigMapDataBytes = 1 << 20
+
+// configMapDataSize は API サーバの validation と同じく key と value の長さの合計を返す
+func configMapDataSize(data map[string]string) int {
+	total := 0
+	for k, v := range data {
+		total += len(k) + len(v)
+	}
+	return total
 }
 
 // ensureNamespaceOnce は同一store内でnamespaceのensureを成功するまで1回に抑える。
