@@ -89,6 +89,18 @@ func TestSubcommandFlags(t *testing.T) {
 			},
 		},
 		{
+			cmd: stateDiffCmd,
+			flags: []flagSpec{
+				{name: "exit-code", defaultVal: "false"},
+			},
+		},
+		{
+			cmd: stateDriftCmd,
+			flags: []flagSpec{
+				{name: "exit-code", defaultVal: "false"},
+			},
+		},
+		{
 			cmd: checkCmd,
 			flags: []flagSpec{
 				{name: "fix", defaultVal: "false"},

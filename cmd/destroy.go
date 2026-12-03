@@ -22,8 +22,9 @@ var destroyCmd = &cobra.Command{
 	Long: `Delete the resources managed by tazuna.yaml from the cluster.
 
 Two safety guards are in place:
-  1. A confirmation prompt is shown before execution (skip with --force)
-  2. The command runs only when the environment variable TAZUNA_DESTROY_EXECUTABLE=true is set
+  1. The command runs only when the environment variable TAZUNA_DESTROY_EXECUTABLE=true is set.
+     Otherwise it exits with a non-zero status before touching the cluster.
+  2. A confirmation prompt is shown before execution (skip with --force)
 
 Use the --tags flag to target only manifests with the specified tags.
 
@@ -32,6 +33,13 @@ Examples:
   TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy -f tazuna.yaml --force
   TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy -f tazuna.yaml --otlp-endpoint=localhost:4317`,
 	RunE: func(cmd *cobra.Command, args []string) error {
+		// 実行ガード: 環境変数が無ければ何も削除しないので、kubeconfig の読み込みや
+		// 確認プロンプトより前に判定してエラー終了する。exit 0 で終わると、CI で
+		// 「削除できた」のか「ガードで止まった」のかを区別できない。
+		if err := checkDestroyExecutable(); err != nil {
+			return err
+		}
+
 		ctx := cmd.Context()
 		_, shutdownTracer, err := cliutil.SetupTracerFromCmd(ctx, cmd)
 		if err != nil {
@@ -97,16 +105,31 @@ Examples:
 			}
 		}
 
-		if v, err := strconv.ParseBool(os.Getenv("TAZUNA_DESTROY_EXECUTABLE")); err != nil || !v {
-			logger.Error("TAZUNA_DESTROY_EXECUTABLE is false, skipping destroy")
-			return nil
-		}
-
 		if err := r.Destroy(ctx, *tazuna, path); err != nil {
 			return errors.WithStack(err)
 		}
 		return nil
 	},
+}
+
+// destroyExecutableEnv は destroy の実行を許可する環境変数。
+const destroyExecutableEnv = "TAZUNA_DESTROY_EXECUTABLE"
+
+// checkDestroyExecutable は TAZUNA_DESTROY_EXECUTABLE が true のときだけ nil を返す。
+// 未設定・false・解釈できない値はすべて拒否する (fail-closed)。
+func checkDestroyExecutable() error {
+	raw := os.Getenv(destroyExecutableEnv)
+	if raw == "" {
+		return errors.Newf("%s is not set; set %s=true to run destroy", destroyExecutableEnv, destroyExecutableEnv)
+	}
+	v, err := strconv.ParseBool(raw)
+	if err != nil {
+		return errors.Newf("%s=%q is not a boolean; set %s=true to run destroy", destroyExecutableEnv, raw, destroyExecutableEnv)
+	}
+	if !v {
+		return errors.Newf("%s is false; set %s=true to run destroy", destroyExecutableEnv, destroyExecutableEnv)
+	}
+	return nil
 }
 
 func init() {

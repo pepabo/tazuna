@@ -23,7 +23,7 @@ func (t *TazunaRunner) StateDiff(
 	tazuna v1.Tazuna,
 	tazunaYAMLPath string,
 	w io.Writer,
-) (retErr error) {
+) (hasDiff bool, retErr error) {
 	ctx, span := otel.Tracer(runnerTracerName).Start(ctx, "tazuna.StateDiff",
 		trace.WithAttributes(
 			attribute.String("tazuna.yaml.path", tazunaYAMLPath),
@@ -35,7 +35,7 @@ func (t *TazunaRunner) StateDiff(
 	}()
 
 	if err := t.expandIncludes(ctx, &tazuna, tazunaYAMLPath); err != nil {
-		return errors.WithStack(err)
+		return false, errors.WithStack(err)
 	}
 
 	baseDir := filepath.Dir(tazunaYAMLPath)
@@ -44,11 +44,10 @@ func (t *TazunaRunner) StateDiff(
 
 	managers, err := setupManagers(t.k8sClient, t.opClient, t.orasPullOpts, tazuna.Spec.Providers, t.providersBaseDir, t.environment, t.restConfig, t.allowCapabilitiesFallback, t.tfstateResolver)
 	if err != nil {
-		return errors.Wrap(err, "failed to setup managers")
+		return false, errors.Wrap(err, "failed to setup managers")
 	}
 	store := state.NewConfigMapStateStore(t.k8sClient)
 
-	hasDiff := false
 	for i, m := range tazuna.Spec.Manifests {
 		if m.Name == "" {
 			t.logger.WarnContext(ctx, "manifest has no name, skipping state diff", slog.Int("index", i), slog.String("type", string(m.Type)))
@@ -57,20 +56,20 @@ func (t *TazunaRunner) StateDiff(
 
 		mgr, ok := managers[string(m.Type)]
 		if !ok {
-			return fmt.Errorf("manager %s not found", m.Type)
+			return false, fmt.Errorf("manager %s not found", m.Type)
 		}
 
 		// Build()で現在のマニフェストを生成
 		out, err := mgr.Build(ctx, t.logger, m)
 		if err != nil {
-			return errors.Wrapf(err, "failed to build manifest %q", m.Name)
+			return false, errors.Wrapf(err, "failed to build manifest %q", m.Name)
 		}
 
 		// YAMLをunstructuredオブジェクトに変換
 		defaultNs := getDefaultNamespace(m)
 		objects, err := manifest.ConvertManifestsToObjects([]byte(out), defaultNs)
 		if err != nil {
-			return errors.Wrapf(err, "failed to convert manifests to objects for %q", m.Name)
+			return false, errors.Wrapf(err, "failed to convert manifests to objects for %q", m.Name)
 		}
 
 		// 現在のエントリを構築
@@ -79,7 +78,7 @@ func (t *TazunaRunner) StateDiff(
 		for _, obj := range objects {
 			key, err := scoper.stateKeyFor(ctx, m.Name, obj)
 			if err != nil {
-				return errors.Wrapf(err, "failed to build state key for manifest %q", m.Name)
+				return false, errors.Wrapf(err, "failed to build state key for manifest %q", m.Name)
 			}
 			uns, ok := obj.(*unstructured.Unstructured)
 			if !ok {
@@ -87,7 +86,7 @@ func (t *TazunaRunner) StateDiff(
 			}
 			hash, err := state.ComputeContentHash(uns)
 			if err != nil {
-				return errors.Wrapf(err, "failed to compute content hash for %s", key.String())
+				return false, errors.Wrapf(err, "failed to compute content hash for %s", key.String())
 			}
 			currentEntries[key.String()] = state.StateEntry{ContentHash: hash}
 		}
@@ -95,10 +94,10 @@ func (t *TazunaRunner) StateDiff(
 		// 既存ステートを取得
 		stateData, err := store.Get(ctx, m.Name)
 		if err != nil {
-			return errors.Wrapf(err, "failed to get state for manifest %q", m.Name)
+			return false, errors.Wrapf(err, "failed to get state for manifest %q", m.Name)
 		}
 		if err := scoper.normalizeStoredEntries(stateData); err != nil {
-			return errors.Wrapf(err, "failed to normalize state keys for manifest %q", m.Name)
+			return false, errors.Wrapf(err, "failed to normalize state keys for manifest %q", m.Name)
 		}
 
 		// GenesisSecretの場合、全キーをalways-syncとして扱う
@@ -118,31 +117,31 @@ func (t *TazunaRunner) StateDiff(
 
 		hasDiff = true
 		if _, err := fmt.Fprintf(w, "Manifest: %s\n", m.Name); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 		if _, err := fmt.Fprintf(w, "  %-14s %-60s %s\n", "STATUS", "RESOURCE", "HASH"); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 
 		for _, entry := range diffEntries {
 			resource := formatDiffResourceKey(entry.Key)
 			hashDisplay := formatDiffHash(entry)
 			if _, err := fmt.Fprintf(w, "  %-14s %-60s %s\n", entry.DiffType, resource, hashDisplay); err != nil {
-				return errors.WithStack(err)
+				return false, errors.WithStack(err)
 			}
 		}
 		if _, err := fmt.Fprintln(w); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 	}
 
 	if !hasDiff {
 		if _, err := fmt.Fprintln(w, "No changes detected."); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 	}
 
-	return nil
+	return hasDiff, nil
 }
 
 // getDefaultNamespace はmanifestタイプに応じたdefaultNamespaceを返す。

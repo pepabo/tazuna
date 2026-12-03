@@ -43,7 +43,7 @@ func (t *TazunaRunner) StateDrift(
 	tazuna v1.Tazuna,
 	tazunaYAMLPath string,
 	w io.Writer,
-) (retErr error) {
+) (hasDrift bool, retErr error) {
 	ctx, span := otel.Tracer(runnerTracerName).Start(ctx, "tazuna.StateDrift",
 		trace.WithAttributes(
 			attribute.String("tazuna.yaml.path", tazunaYAMLPath),
@@ -55,7 +55,7 @@ func (t *TazunaRunner) StateDrift(
 	}()
 
 	if err := t.expandIncludes(ctx, &tazuna, tazunaYAMLPath); err != nil {
-		return errors.WithStack(err)
+		return false, errors.WithStack(err)
 	}
 
 	baseDir := filepath.Dir(tazunaYAMLPath)
@@ -63,7 +63,6 @@ func (t *TazunaRunner) StateDrift(
 
 	store := state.NewConfigMapStateStore(t.k8sClient)
 
-	hasDrift := false
 	for i, m := range tazuna.Spec.Manifests {
 		if m.Name == "" {
 			t.logger.WarnContext(ctx, "manifest has no name, skipping state drift", slog.Int("index", i), slog.String("type", string(m.Type)))
@@ -78,7 +77,7 @@ func (t *TazunaRunner) StateDrift(
 
 		stateData, err := store.Get(ctx, m.Name)
 		if err != nil {
-			return errors.Wrapf(err, "failed to get state for manifest %q", m.Name)
+			return false, errors.Wrapf(err, "failed to get state for manifest %q", m.Name)
 		}
 
 		// 保存ステートが空の manifest は apply / sync されていないため drift 検知対象外
@@ -88,7 +87,7 @@ func (t *TazunaRunner) StateDrift(
 
 		driftEntries, err := t.detectDriftForManifest(ctx, m.Name, stateData)
 		if err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 
 		if len(driftEntries) == 0 {
@@ -97,31 +96,31 @@ func (t *TazunaRunner) StateDrift(
 
 		hasDrift = true
 		if _, err := fmt.Fprintf(w, "Manifest: %s\n", m.Name); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 		if _, err := fmt.Fprintf(w, "  %-14s %-60s %s\n", "STATUS", "RESOURCE", "HASH"); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 
 		for _, entry := range driftEntries {
 			resource := formatDiffResourceKey(entry.Key)
 			hashDisplay := formatDriftHash(entry)
 			if _, err := fmt.Fprintf(w, "  %-14s %-60s %s\n", entry.DriftType, resource, hashDisplay); err != nil {
-				return errors.WithStack(err)
+				return false, errors.WithStack(err)
 			}
 		}
 		if _, err := fmt.Fprintln(w); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 	}
 
 	if !hasDrift {
 		if _, err := fmt.Fprintln(w, "No drift detected."); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 	}
 
-	return nil
+	return hasDrift, nil
 }
 
 // detectDriftForManifest は保存ステートの各エントリについてライブクラスタを取得し、

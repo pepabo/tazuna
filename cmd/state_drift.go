@@ -29,9 +29,16 @@ Manifests with no saved state (never applied / synced) and GenesisSecret manifes
 (which are always-sync and have no meaningful drift) are skipped. Parallel
 manifests are also skipped since their children are not state-tracked.
 
+By default the exit status does not depend on whether drift was found.
+With --exit-code, the command exits with:
+  0  no drift detected
+  1  an error occurred
+  2  drift was detected
+
 Examples:
   tazuna state drift
   tazuna state drift -f tazuna.yaml
+  tazuna state drift -f tazuna.yaml --exit-code
   tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
@@ -42,6 +49,10 @@ Examples:
 		defer cliutil.ShutdownTracerWithWarn(shutdownTracer)
 
 		path, err := cmd.Flags().GetString("file-path")
+		if err != nil {
+			return errors.WithStack(err)
+		}
+		exitCode, err := cmd.Flags().GetBool("exit-code")
 		if err != nil {
 			return errors.WithStack(err)
 		}
@@ -61,13 +72,18 @@ Examples:
 		}
 		r := runner.NewTazunaRunner(logger, k8sClient, nil, runner.WithEnvironment(cliutil.Environment(cmd)), runner.WithTFStateResolver(tfstates))
 
-		if err := r.StateDrift(ctx, *tazuna, path, os.Stdout); err != nil {
+		hasDrift, err := r.StateDrift(ctx, *tazuna, path, os.Stdout)
+		if err != nil {
 			return errors.WithStack(err)
+		}
+		if exitCode && hasDrift {
+			return &exitCodeError{code: exitCodeChangesDetected}
 		}
 		return nil
 	},
 }
 
 func init() {
+	stateDriftCmd.Flags().Bool("exit-code", false, "Exit with status 2 when drift is detected (0 = no drift, 1 = error, 2 = drift)")
 	stateCmd.AddCommand(stateDriftCmd)
 }
