@@ -23,7 +23,9 @@ tazuna plan [-f tazuna.yaml] [--tags ...]
    `tazuna.pepabo.com/applied-content-hash` アノテーションで作り直しの要否を判定する。
    作り直す場合は `-/+` で出力する。
 
-`context_matches` の評価は行いません。
+ライブクラスタへ問い合わせる前に、`apply` と同じく
+[`context_matches` / `server_matches` / `cluster_uid`](./index.md#接続先の検証)
+で接続先を検証します。合致しなければクラスタには触れずに終了します。
 
 ## server-side dry-run で比較する理由
 

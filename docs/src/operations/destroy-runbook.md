@@ -30,6 +30,10 @@ spec:
 クラスタには一切触れずに失敗します。手元の context 設定ミスに対する、もっとも安価な
 保険です。詳細は [`tazuna.yaml` - context_matches](../reference/tazuna-yaml.md#context_matches) を参照。
 
+context 名は手元の kubeconfig で付けた別名なので、同じ名前で別のクラスタを指していると
+防げません。本番系では [`cluster_uid`](../reference/tazuna-yaml.md#cluster_uid)
+（`kube-system` Namespace の UID）も入れて、クラスタそのものを固定しておくと確実です。
+
 ## 標準フロー
 
 以下の 1〜3 は **`tazuna destroy` の内部処理ではなく、運用上の事前確認手順** です。
@@ -54,7 +58,7 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 
 1. `TAZUNA_DESTROY_EXECUTABLE=true` でなければ、エラー（終了コード `1`）で終了。
 2. `tazuna.yaml` をロード・バリデーションする。
-3. `context_matches` を評価する。不一致なら即終了。
+3. `context_matches` / `server_matches` / `cluster_uid` を評価する。不一致なら即終了。
 4. `--force` が無ければ Y/N のプロンプトを出す。
 5. すべて満たしていれば、Manager の Destroy を順に呼び出す。
 

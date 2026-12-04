@@ -109,6 +109,14 @@ apply する。層単位の境界では待ち合わせが入るため、層を�
 ### `context_match_mode`
 `context_matches` の評価方式。`or`（デフォルト）または `and`。
 
+### `server_matches`
+`tazuna.yaml` の `spec.server_matches`。
+接続先の API サーバ URL がマッチすべき正規表現の配列。
+
+### `cluster_uid`
+`tazuna.yaml` の `spec.cluster_uid`。
+接続先クラスタの `kube-system` Namespace の UID で、クラスタそのものを固定するためのガード。
+
 ### includes
 `manifests[]` のエントリで、別ファイルの `tazuna.yaml` を読み込み、
 その `manifests[]` を展開するための仕組み。ネストは不可。

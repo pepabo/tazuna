@@ -40,8 +40,10 @@ spec:
 |------------------------|-----------------------------|------|------------|------|
 | `minimumSupportedTazunaVersion` | string             | -    | `""`       | この `tazuna.yaml` を処理するのに必要な tazuna バイナリの最小バージョン（semver）。詳細は [`minimumSupportedTazunaVersion`](#minimumsupportedtazunaversion) 参照。 |
 | `manifests`            | [[Manifest](#manifest)]    | ◯    | -          | Tazuna が処理する Manifest の配列。空配列は許容されません。`dependsOn` が使われていれば依存グラフから導出した層順、未使用なら宣言順で実行されます。 |
-| `context_matches`      | [string]                    | -    | `[]`       | 現在の kubeconfig context 名がマッチすべき正規表現の配列。空でなければ `apply` / `destroy` 前に評価されます。 |
+| `context_matches`      | [string]                    | -    | `[]`       | 現在の kubeconfig context 名がマッチすべき正規表現の配列。空でなければ `plan` / `apply` / `destroy` 前に評価されます。 |
 | `context_match_mode`   | string                      | -    | `or`       | `context_matches` の評価モード。`or`（いずれかに一致）または `and`（すべてに一致）。 |
+| `server_matches`       | [string]                    | -    | `[]`       | 接続先の API サーバ URL がマッチすべき正規表現の配列（いずれかに一致すれば OK）。詳細は [`server_matches`](#server_matches) 参照。 |
+| `cluster_uid`          | string                      | -    | `""`       | 接続先クラスタの `kube-system` Namespace の UID。詳細は [`cluster_uid`](#cluster_uid) 参照。 |
 | `environments`         | map[string][EnvironmentSpec](#environments) | - | `{}` | 環境名をキーとする環境ごとの設定マップ。`-e/--environment <name>` で選択します。詳細は [`environments`](#environments) 参照。 |
 | `tests`                | [[TestPluginSpec](#tests-フィールド)] | - | `[]` | すべての Manifest 適用後に実行される Test plugin の配列。 |
 | `providers`            | [[ProviderConfig](#providers)] | - | `[]`      | GenesisSecret から参照される Secret provider の宣言リスト。組み込みの `default-op` 以外を使う場合に書きます。 |
@@ -75,8 +77,17 @@ spec:
   マッチすることはありません。部分一致にしたい場合は `.*prod.*` のように
   明示的に書いてください。
 - 空配列または未設定の場合、context のチェックは行われません。
-- 設定されている場合、`tazuna apply` / `tazuna destroy` はクラスタに触る前に
-  current-context を検証します。マッチしないと処理を中断します。
+- 設定されている場合、`tazuna plan` / `tazuna apply` / `tazuna destroy` はクラスタに
+  触る前に current-context を検証します。マッチしないと処理を中断します。
+- 照合する context 名は、クラスタへ接続するクライアントを作ったのと **同じ kubeconfig の
+  読み込み** から取ります。検証した context と実際の接続先がずれることはありません。
+- `KUBECONFIG` が未設定の Pod 内で動かすと、tazuna は in-cluster config（ServiceAccount）で
+  接続します（[kubeconfig](./cli/index.md#kubeconfig) 参照）。in-cluster config には context 名が
+  無いので、`context_matches` を設定しているとエラーになります。Pod 内で使う場合は
+  [`server_matches`](#server_matches) か [`cluster_uid`](#cluster_uid) で接続先を固定してください。
+- context 名は手元の kubeconfig で付けた **別名** なので、同じ名前の別クラスタを
+  区別できません。接続先を確実に固定したい場合は `server_matches` / `cluster_uid` を
+  併用してください。
 
 ### `context_match_mode`
 
@@ -95,11 +106,52 @@ spec:
   manifests: []
 ```
 
+### `server_matches`
+
+- 接続先の API サーバ URL（kubeconfig の `clusters[].cluster.server`。in-cluster config では
+  `https://<KUBERNETES_SERVICE_HOST>:<KUBERNETES_SERVICE_PORT>`）がマッチすべき正規表現の配列です。
+- `context_matches` と同じく **完全一致** で評価し、いずれか 1 つにマッチすれば OK です
+  （`context_match_mode` の影響は受けません）。URL 中の `.` は `\.` とエスケープしてください。
+- 不正な正規表現は `tazuna check` の段階で弾かれます。
+- 設定されている場合、`tazuna plan` / `tazuna apply` / `tazuna destroy` はクラスタに
+  触る前に検証し、マッチしないと処理を中断します。エラーには実際の URL が出ます。
+
+### `cluster_uid`
+
+- 接続先クラスタの `kube-system` Namespace の `metadata.uid` を書きます。
+  クラスタを作り直さない限り変わらないので、kubeconfig の名前や URL に依らずクラスタそのものを固定できます。
+- 値は次のコマンドで確認できます。
+
+  ```console
+  $ kubectl get namespace kube-system -o jsonpath='{.metadata.uid}'
+  ```
+
+- 設定されている場合、`tazuna plan` / `tazuna apply` / `tazuna destroy` はクラスタに
+  触る前に `kube-system` Namespace を取得して UID を比べ、一致しなければ処理を中断します。
+  エラーには実際の UID が出ます。取得できない場合（権限不足など）もエラーです。
+- 実行主体には `kube-system` Namespace（cluster スコープの `namespaces`）への `get` 権限が必要です。
+- 空白だけの値や前後に空白を含む値はバリデーションエラーになります。
+
+`context_matches` → `server_matches` → `cluster_uid` の順に評価し、設定したものは **すべて**
+満たす必要があります。API サーバへの問い合わせが要る `cluster_uid` は最後に評価します。
+
+例:
+
+```yaml
+spec:
+  context_matches:
+    - ^prod-tokyo$
+  server_matches:
+    - https://prod-tokyo\.example\.com:6443
+  cluster_uid: 8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f
+  manifests: []
+```
+
 ### `environments`
 
 `environments` は **環境名をキーとするマップ** です。`-e/--environment <name>`
-フラグで環境を選択すると、ルート直下の `context_matches` / `context_match_mode`
-の代わりに、選択した環境のものが使われます。同じ `tazuna.yaml` を staging / production
+フラグで環境を選択すると、ルート直下の `context_matches` / `context_match_mode` /
+`server_matches` / `cluster_uid` の代わりに、選択した環境のものが使われます。同じ `tazuna.yaml` を staging / production
 など複数のクラスタに向けて安全に使い回すための仕組みです。
 
 各エントリ（`EnvironmentSpec`）は次のフィールドを持ちます。
@@ -108,17 +160,20 @@ spec:
 |----------------------|----------|------|------------|------|
 | `context_matches`    | [string] | -    | `[]`       | この環境で有効にする `context_matches` パターン。ルート直下の `context_matches` を **完全に置き換えます**（マージしません）。 |
 | `context_match_mode` | string   | -    | ルートの値 | この環境における評価モード。空ならルート直下の `context_match_mode` を継承し、それも空なら `or` になります。 |
+| `server_matches`     | [string] | -    | `[]`       | この環境で有効にする `server_matches` パターン。ルート直下の `server_matches` を **完全に置き換えます**（継承しません）。 |
+| `cluster_uid`        | string   | -    | `""`       | この環境で接続を許可するクラスタの `kube-system` Namespace の UID。ルート直下の `cluster_uid` を **完全に置き換えます**（空なら継承せず、UID の照合をしません）。 |
 
 解決ルール:
 
 - `-e` を **渡さない** 場合、`environments` は無視され、ルート直下の
-  `context_matches` / `context_match_mode` が使われます（従来どおりの挙動）。
+  `context_matches` / `context_match_mode` / `server_matches` / `cluster_uid` が使われます。
 - `-e <name>` を渡した場合、`environments.<name>` が使われます。ルート直下の
-  `context_matches` は参照されません。
+  `context_matches` / `server_matches` / `cluster_uid` は参照されません
+  （`context_match_mode` だけは環境側が空なら継承します）。
 - `-e <name>` に対応する環境が `environments` に **宣言されていない** 場合、
-  `apply` / `destroy` / `check` はエラーで終了します。
+  `plan` / `apply` / `destroy` / `check` はエラーで終了します。
 - `environments.<name>.context_matches` が空（または未設定）の場合、その環境では
-  context チェックは行われません。
+  context チェックは行われません。`server_matches` / `cluster_uid` も同様です。
 
 `-e` は同時に `{{ .Environment }}` テンプレート変数の値にもなります
 （[テンプレート変数](#テンプレート変数) 参照）。`environments` と組み合わせると、

@@ -5,8 +5,8 @@
 
 - **`{{ .Environment }}` テンプレート変数** — `tazuna.yaml` を Go template として
   描画し、`-e/--environment` で渡した環境名を値として埋め込みます。
-- **`spec.environments`** — 環境ごとに `context_matches` を宣言し、`-e` で選んだ
-  環境の値で「どのクラスタへの適用を許すか」を切り替えます。
+- **`spec.environments`** — 環境ごとに `context_matches` / `server_matches` / `cluster_uid` を
+  宣言し、`-e` で選んだ環境の値で「どのクラスタへの適用を許すか」を切り替えます。
 
 このガイドでは、この 2 つを組み合わせて「環境ごとにオーバーレイを切り替えつつ、
 誤ったクラスタへの適用を防ぐ」ところまでを通します。仕様の詳細は
@@ -71,7 +71,42 @@ spec:
   実行されます。
 
 `-e` に対応する環境が `environments` に宣言されていない場合、
-`apply` / `destroy` / `check` はエラーになります。タイプミスによる誤適用も防げます。
+`plan` / `apply` / `destroy` / `check` はエラーになります。タイプミスによる誤適用も防げます。
+
+### クラスタそのものを固定する
+
+context 名は手元の kubeconfig で付けた **別名** です。別のクラスタに同じ名前を付けて
+しまうと `context_matches` では防げません。本番系では、クラスタごとに変わらない値で
+接続先を固定しておくと確実です。
+
+- `server_matches` — API サーバ URL（kubeconfig の `clusters[].cluster.server`）の正規表現。
+- `cluster_uid` — `kube-system` Namespace の UID。クラスタを作り直さない限り変わりません。
+
+```console
+$ kubectl get namespace kube-system -o jsonpath='{.metadata.uid}'
+8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f
+```
+
+```yaml
+spec:
+  environments:
+    production:
+      context_matches:
+        - ^prod-tokyo$
+      server_matches:
+        - https://prod-tokyo\.example\.com:6443
+      cluster_uid: 8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f
+```
+
+設定したものはすべて満たす必要があります。`cluster_uid` を使う場合、実行主体には
+`kube-system` Namespace への `get` 権限が必要です。
+
+Pod 内（`KUBECONFIG` 未設定）で動かすと tazuna は in-cluster config で接続するため、
+context 名がありません。この場合 `context_matches` はエラーになるので、
+`server_matches` / `cluster_uid` を使ってください。
+
+環境の `server_matches` / `cluster_uid` も `context_matches` と同じく、ルート直下の値を
+**置き換え** ます（継承しません）。
 
 ## 3. `check` で事前検証する
 
@@ -112,4 +147,5 @@ spec:
 |------------------------------------|------------|
 | 環境名で値・パスを差し替える       | `{{ .Environment }}` |
 | 環境ごとに適用先クラスタを限定する | `spec.environments[].context_matches` |
+| 適用先クラスタそのものを固定する   | `spec.environments[].server_matches` / `cluster_uid` |
 | 適用前に環境設定を検証する         | `tazuna check -e <name>` |
