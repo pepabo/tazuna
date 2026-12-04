@@ -84,6 +84,42 @@ Manifest: migrate
 - `status`
 - `metadata.annotations."tazuna.pepabo.com/applied-content-hash"`
 
+### Secret の値のマスク
+
+`plan` の出力は CI のログや PR のコメントに残るため、Secret（`v1` の `Secret`）の値は
+diff に出しません。比較の前に、live と dry-run 結果の両方で次の値を placeholder に置き換えます。
+
+- `data` / `stringData` のすべての値
+- `metadata.annotations."kubectl.kubernetes.io/last-applied-configuration"`
+  （過去に client-side の `kubectl apply` で適用された Secret は、ここに `data` を丸ごと持っています）
+
+unified diff は変更行の前後も文脈行として出すので、変わっていないキーの値も伏せます。
+キーごとの置き換え方は次のとおりで、値そのものは出さずに、どのキーが変わるかだけが分かります。
+
+| live と dry-run 結果の関係 | live 側 | dry-run 結果側 |
+|----------------------------|---------|----------------|
+| 両方にあり、値が同じ       | `(sensitive value)` | `(sensitive value)`（差分に出ない） |
+| 両方にあり、値が違う       | `(sensitive value)` | `(sensitive value, changed)` |
+| 片方にだけある（追加 / 削除） | `(sensitive value)` | `(sensitive value)` |
+
+```text
+Manifest: db
+  ~ Secret/default/db-creds
+    @@ -2,7 +2,8 @@
+      "apiVersion": "v1",
+      "data": {
+       "host": "(sensitive value)",
+    -  "password": "(sensitive value)",
+    +  "password": "(sensitive value, changed)",
+    +  "port": "(sensitive value)",
+       "username": "(sensitive value)"
+      },
+      "kind": "Secret",
+```
+
+値の長さやハッシュの一部も出しません。低エントロピーな値は、ハッシュから総当たりで
+復元できてしまうためです。
+
 ## スキップされる Manifest
 
 - `name` が空の Manifest
