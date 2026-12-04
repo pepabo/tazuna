@@ -36,13 +36,25 @@ type TazunaSpec struct {
 	// 先頭の "v" は許容されます（"v1.4.0" も可）。
 	MinimumSupportedTazunaVersion string `json:"minimumSupportedTazunaVersion,omitempty"`
 	// ContextMatchesは現在のkubeconfigコンテキスト名がマッチすべき正規表現パターンのリストです
-	// 指定した場合、apply/destroy時にコンテキスト名がパターンにマッチしないとエラーになります
+	// 指定した場合、plan/apply/destroy時にコンテキスト名がパターンにマッチしないとエラーになります。
+	// コンテキスト名はクラスタへ接続するクライアントと同じ kubeconfig の読み込みから取ります。
+	// in-cluster config で接続する場合はコンテキスト名が無いため、指定するとエラーになります。
 	ContextMatches []string `json:"context_matches,omitempty"`
 	// ContextMatchModeはcontext_matchesの評価モードです（"or" または "and"、デフォルトは "or"）
 	ContextMatchMode ContextMatchMode `json:"context_match_mode,omitempty"`
+	// ServerMatches は接続先の API サーバ URL (kubeconfig の clusters[].cluster.server、
+	// in-cluster では https://<KUBERNETES_SERVICE_HOST>:<KUBERNETES_SERVICE_PORT>) が
+	// マッチすべき正規表現パターンのリストです。いずれかに完全一致すれば OK です。
+	// 指定した場合、plan/apply/destroy時に URL がどれにもマッチしないとエラーになります。
+	ServerMatches []string `json:"server_matches,omitempty"`
+	// ClusterUID は接続先クラスタの kube-system Namespace の metadata.uid です。
+	// 指定した場合、plan/apply/destroy時に実際の UID と一致しないとエラーになります。
+	// kube-system Namespace の get 権限が必要です。
+	ClusterUID string `json:"cluster_uid,omitempty"`
 	// Environments は環境ごとの設定を宣言するマップです。キーが環境名になります。
 	// `-e/--environment <name>` が渡されたとき、ルート直下の context_matches /
-	// context_match_mode ではなく、ここで宣言した環境固有の値が使われます。
+	// context_match_mode / server_matches / cluster_uid ではなく、ここで宣言した
+	// 環境固有の値が使われます。
 	// 未指定または `-e` が渡されない場合はルート直下の設定がそのまま使われます。
 	Environments map[string]EnvironmentSpec `json:"environments,omitempty"`
 	Manifests    []Manifest                 `json:"manifests"`
@@ -68,6 +80,12 @@ type EnvironmentSpec struct {
 	// ContextMatchMode はこの環境における context_matches の評価モードです。
 	// 空の場合はルート直下の context_match_mode を継承し、それも空なら "or" になります。
 	ContextMatchMode ContextMatchMode `json:"context_match_mode,omitempty"`
+	// ServerMatches はこの環境で有効にする server_matches パターンのリストです。
+	// ルート直下の server_matches を完全に置き換えます (マージも継承もしません)。
+	ServerMatches []string `json:"server_matches,omitempty"`
+	// ClusterUID はこの環境で接続を許可するクラスタの kube-system Namespace の UID です。
+	// ルート直下の cluster_uid を完全に置き換えます (空なら継承せず、UID の照合をしません)。
+	ClusterUID string `json:"cluster_uid,omitempty"`
 }
 
 // IncludeFile はincludeするファイルを定義します

@@ -5,11 +5,18 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/cmd/internal/cliutil"
+	"github.com/pepabo/tazuna/pkg/kubecontext"
+	corev1 "k8s.io/api/core/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/types"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 func TestParseLogLevel(t *testing.T) {
@@ -93,19 +100,24 @@ spec:
 	}
 }
 
-func TestResolveContextMatches(t *testing.T) {
+func TestResolveClusterGuard(t *testing.T) {
 	t.Parallel()
 
 	spec := v1.TazunaSpec{
 		ContextMatches:   []string{"^root-.*$"},
 		ContextMatchMode: v1.ContextMatchModeAND,
+		ServerMatches:    []string{"https://root\\.example\\.com"},
+		ClusterUID:       "root-uid",
 		Environments: map[string]v1.EnvironmentSpec{
 			"prod": {
 				ContextMatches:   []string{"^prod-.*$"},
 				ContextMatchMode: v1.ContextMatchModeOR,
+				ServerMatches:    []string{"https://prod\\.example\\.com"},
+				ClusterUID:       "prod-uid",
 			},
 			"staging": {
-				// context_match_mode を省略 → root の mode を継承する
+				// context_match_mode を省略 → root の mode を継承する。
+				// server_matches / cluster_uid を省略 → 継承せず空になる。
 				ContextMatches: []string{"^staging-.*$"},
 			},
 		},
@@ -114,27 +126,36 @@ func TestResolveContextMatches(t *testing.T) {
 	tests := []struct {
 		name        string
 		environment string
-		wantMatches []string
-		wantMode    v1.ContextMatchMode
+		want        kubecontext.Guard
 		expectErr   bool
 	}{
 		{
 			name:        "empty environment uses root",
 			environment: "",
-			wantMatches: []string{"^root-.*$"},
-			wantMode:    v1.ContextMatchModeAND,
+			want: kubecontext.Guard{
+				ContextMatches:   []string{"^root-.*$"},
+				ContextMatchMode: v1.ContextMatchModeAND,
+				ServerMatches:    []string{"https://root\\.example\\.com"},
+				ClusterUID:       "root-uid",
+			},
 		},
 		{
 			name:        "named environment overrides root",
 			environment: "prod",
-			wantMatches: []string{"^prod-.*$"},
-			wantMode:    v1.ContextMatchModeOR,
+			want: kubecontext.Guard{
+				ContextMatches:   []string{"^prod-.*$"},
+				ContextMatchMode: v1.ContextMatchModeOR,
+				ServerMatches:    []string{"https://prod\\.example\\.com"},
+				ClusterUID:       "prod-uid",
+			},
 		},
 		{
-			name:        "environment inherits root mode when empty",
+			name:        "environment inherits only root mode when empty",
 			environment: "staging",
-			wantMatches: []string{"^staging-.*$"},
-			wantMode:    v1.ContextMatchModeAND,
+			want: kubecontext.Guard{
+				ContextMatches:   []string{"^staging-.*$"},
+				ContextMatchMode: v1.ContextMatchModeAND,
+			},
 		},
 		{
 			name:        "unknown environment is an error",
@@ -146,7 +167,7 @@ func TestResolveContextMatches(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
-			matches, mode, err := cliutil.ResolveContextMatches(spec, tt.environment)
+			got, err := cliutil.ResolveClusterGuard(spec, tt.environment)
 			if tt.expectErr {
 				if err == nil {
 					t.Fatal("expected error but got nil")
@@ -156,16 +177,52 @@ func TestResolveContextMatches(t *testing.T) {
 			if err != nil {
 				t.Fatalf("unexpected error: %v", err)
 			}
-			if mode != tt.wantMode {
-				t.Errorf("mode = %q, want %q", mode, tt.wantMode)
+			if !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("guard = %+v, want %+v", got, tt.want)
 			}
-			if len(matches) != len(tt.wantMatches) {
-				t.Fatalf("matches = %v, want %v", matches, tt.wantMatches)
-			}
-			for i := range matches {
-				if matches[i] != tt.wantMatches[i] {
-					t.Errorf("matches[%d] = %q, want %q", i, matches[i], tt.wantMatches[i])
+		})
+	}
+}
+
+func TestGuardCluster(t *testing.T) {
+	t.Parallel()
+
+	reader := fake.NewClientBuilder().WithObjects(&corev1.Namespace{
+		ObjectMeta: metav1.ObjectMeta{Name: "kube-system", UID: types.UID("prod-uid")},
+	}).Build()
+	target := kubecontext.Target{ContextName: "prod-cluster", Server: "https://prod.example.com"}
+
+	spec := v1.TazunaSpec{
+		Environments: map[string]v1.EnvironmentSpec{
+			"prod":    {ContextMatches: []string{"^prod-.*$"}, ServerMatches: []string{"https://prod\\.example\\.com"}, ClusterUID: "prod-uid"},
+			"staging": {ClusterUID: "staging-uid"},
+		},
+	}
+
+	tests := []struct {
+		name        string
+		spec        v1.TazunaSpec
+		environment string
+		reader      client.Reader
+		errContains string
+	}{
+		{name: "no guard does nothing even without a client", spec: v1.TazunaSpec{}},
+		{name: "all guards satisfied", spec: spec, environment: "prod", reader: reader},
+		{name: "cluster uid mismatch", spec: spec, environment: "staging", reader: reader, errContains: "does not match cluster_uid"},
+		{name: "unknown environment", spec: spec, environment: "dev", reader: reader, errContains: "is not declared"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			err := cliutil.GuardCluster(context.Background(), tt.spec, tt.environment, target, tt.reader)
+			if tt.errContains == "" {
+				if err != nil {
+					t.Fatalf("unexpected error: %v", err)
 				}
+				return
+			}
+			if err == nil || !strings.Contains(err.Error(), tt.errContains) {
+				t.Fatalf("error = %v, want containing %q", err, tt.errContains)
 			}
 		})
 	}

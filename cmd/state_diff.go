@@ -50,7 +50,7 @@ Examples:
 			return err
 		}
 
-		k8sClient, restConfig, err := cliutil.NewK8sClientAndConfig()
+		k8sClient, restConfig, _, err := cliutil.NewK8sClientAndConfig()
 		if err != nil {
 			return err
 		}

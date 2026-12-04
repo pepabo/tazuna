@@ -12,8 +12,6 @@ import (
 	"github.com/pepabo/tazuna/pkg/runner"
 	"github.com/spf13/cobra"
 	corev1 "k8s.io/api/core/v1"
-	ctrl "sigs.k8s.io/controller-runtime"
-	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
 // secretToGenesisSecretCmd represents the secret-to-genesissecret command
@@ -117,11 +115,7 @@ func init() {
 		panic(err)
 	}
 	namespaceCompletionFn := func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
-		kubeConfig, err := ctrl.GetConfig()
-		if err != nil {
-			return nil, cobra.ShellCompDirectiveError
-		}
-		k8sClient, err := client.New(kubeConfig, client.Options{})
+		k8sClient, err := cliutil.NewK8sClient()
 		if err != nil {
 			return nil, cobra.ShellCompDirectiveError
 		}

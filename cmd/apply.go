@@ -5,7 +5,6 @@ import (
 
 	"github.com/cockroachdb/errors"
 	"github.com/pepabo/tazuna/cmd/internal/cliutil"
-	"github.com/pepabo/tazuna/pkg/kubecontext"
 	"github.com/pepabo/tazuna/pkg/op"
 	"github.com/pepabo/tazuna/pkg/runner"
 	"github.com/pepabo/tazuna/pkg/validator"
@@ -69,7 +68,7 @@ Examples:
 
 		tags := getTags(cmd)
 
-		k8sClient, restConfig, err := cliutil.NewK8sClientAndConfig()
+		k8sClient, restConfig, target, err := cliutil.NewK8sClientAndConfig()
 		if err != nil {
 			return err
 		}
@@ -137,14 +136,8 @@ Examples:
 			return errors.Wrapf(err, "validation failed for tazuna.yaml at %s", path)
 		}
 
-		contextMatches, contextMatchMode, err := cliutil.ResolveContextMatches(tazuna.Spec, environment)
-		if err != nil {
+		if err := cliutil.GuardCluster(ctx, tazuna.Spec, environment, target, k8sClient); err != nil {
 			return err
-		}
-		if len(contextMatches) > 0 {
-			if err := kubecontext.ValidateCurrentContext(contextMatches, contextMatchMode); err != nil {
-				return err
-			}
 		}
 
 		if err := r.Apply(ctx, *tazuna, path); err != nil {
