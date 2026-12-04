@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-03T14:30:14+09:00\n"
+"POT-Creation-Date: 2026-12-04T09:43:48+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -1537,7 +1537,7 @@ msgstr "spec"
 #: src/reference/secret-providers.md:58 src/reference/tfstate.md:32
 #: src/reference/tfstate.md:201 src/reference/tfstate.md:243
 #: src/reference/manifest-types/kustomize.md:35
-#: src/reference/manifest-types/helmfile.md:181
+#: src/reference/manifest-types/helmfile.md:186
 #: src/reference/manifest-types/oras.md:136
 #: src/reference/manifest-types/oras.md:152
 #: src/reference/manifest-types/genesissecret.md:17
@@ -1581,7 +1581,7 @@ msgstr "manifests"
 #: src/reference/manifest-types/kustomize.md:42
 #: src/reference/manifest-types/helmfile.md:37
 #: src/reference/manifest-types/helmfile.md:44
-#: src/reference/manifest-types/helmfile.md:182
+#: src/reference/manifest-types/helmfile.md:187
 #: src/reference/manifest-types/oras.md:137
 #: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/genesissecret.md:18
@@ -1625,7 +1625,7 @@ msgstr "cni"
 #: src/reference/test-plugin.md:129 src/reference/test-plugin.md:139
 #: src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
-#: src/reference/manifest-types/helmfile.md:183
+#: src/reference/manifest-types/helmfile.md:188
 #: src/reference/manifest-types/oras.md:138
 #: src/reference/manifest-types/oras.md:143
 #: src/reference/manifest-types/oras.md:154
@@ -1668,7 +1668,7 @@ msgstr "kustomize"
 #: src/reference/tfstate.md:35 src/reference/tfstate.md:204
 #: src/reference/tfstate.md:246 src/reference/manifest-types/kustomize.md:38
 #: src/reference/manifest-types/kustomize.md:44
-#: src/reference/manifest-types/helmfile.md:184
+#: src/reference/manifest-types/helmfile.md:189
 #: src/reference/manifest-types/genesissecret.md:20
 #: src/reference/manifest-types/genesissecret.md:34
 msgid "path"
@@ -1691,8 +1691,8 @@ msgstr "ingress"
 #: src/reference/tazuna-yaml.md:302 src/reference/tazuna-yaml.md:306
 #: src/reference/tfstate.md:34 src/reference/tfstate.md:36
 #: src/reference/tfstate.md:203 src/reference/tfstate.md:205
-#: src/reference/manifest-types/helmfile.md:183
-#: src/reference/manifest-types/helmfile.md:185
+#: src/reference/manifest-types/helmfile.md:188
+#: src/reference/manifest-types/helmfile.md:190
 #: src/reference/manifest-types/oras.md:143
 #: src/reference/manifest-types/oras.md:144
 msgid "helmfile"
@@ -1735,7 +1735,7 @@ msgstr ""
 
 #: src/concepts/depends-on.md:38 src/concepts/depends-on.md:49
 #: src/reference/tazuna-yaml.md:301 src/reference/tazuna-yaml.md:312
-#: src/reference/manifest-types/helmfile.md:182
+#: src/reference/manifest-types/helmfile.md:187
 #: src/reference/manifest-types/oras.md:137
 msgid "cert-manager"
 msgstr "cert-manager"
@@ -1979,13 +1979,13 @@ msgstr ""
 #: src/reference/genesis-secret.md:260 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:242 src/reference/manifest-types/kustomize.md:49
-#: src/reference/manifest-types/helmfile.md:212
+#: src/reference/manifest-types/helmfile.md:217
 #: src/reference/manifest-types/oras.md:167
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:104
 #: src/reference/cli/build.md:41 src/reference/cli/check.md:39
 #: src/reference/cli/destroy.md:59 src/reference/cli/plan.md:89
-#: src/reference/cli/status.md:81 src/reference/cli/state-list.md:32
+#: src/reference/cli/status.md:88 src/reference/cli/state-list.md:32
 #: src/reference/cli/state-diff.md:60 src/reference/cli/state-drift.md:105
 #: src/reference/cli/secret-to-genesissecret.md:61 src/reference/cli/tags.md:43
 msgid "関連"
@@ -3615,7 +3615,7 @@ msgstr "example-tfstate"
 #: src/guides/terraform-values.md:175 src/reference/tazuna-yaml.md:357
 #: src/reference/secret-providers.md:135 src/reference/tfstate.md:22
 #: src/reference/tfstate.md:111 src/reference/tfstate.md:140
-#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:196
+#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:201
 msgid "key"
 msgstr "key"
 
@@ -3684,7 +3684,7 @@ msgstr "./helmfile/aws-load-balancer-controller"
 
 #: src/guides/terraform-values.md:75 src/reference/tazuna-hint-yaml.md:36
 #: src/reference/tazuna-hint-yaml.md:110 src/reference/tfstate.md:37
-#: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:189
+#: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:194
 msgid "vars"
 msgstr "vars"
 
@@ -3696,10 +3696,10 @@ msgstr "vpcId"
 #: src/guides/terraform-values.md:77 src/guides/terraform-values.md:82
 #: src/reference/tfstate.md:40 src/reference/tfstate.md:208
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:218
-#: src/reference/manifest-types/helmfile.md:191
-#: src/reference/manifest-types/helmfile.md:194
-#: src/reference/manifest-types/helmfile.md:201
+#: src/reference/manifest-types/helmfile.md:196
+#: src/reference/manifest-types/helmfile.md:199
 #: src/reference/manifest-types/helmfile.md:206
+#: src/reference/manifest-types/helmfile.md:211
 msgid "from"
 msgstr "from"
 
@@ -3713,8 +3713,8 @@ msgstr "from"
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:214
 #: src/reference/tfstate.md:218 src/reference/tfstate.md:219
 #: src/reference/tfstate.md:276 src/reference/tfstate.md:277
-#: src/reference/manifest-types/helmfile.md:206
-#: src/reference/manifest-types/helmfile.md:207
+#: src/reference/manifest-types/helmfile.md:211
+#: src/reference/manifest-types/helmfile.md:212
 msgid "tfstate"
 msgstr "tfstate"
 
@@ -3723,7 +3723,7 @@ msgstr "tfstate"
 #: src/reference/tfstate.md:30 src/reference/tfstate.md:42
 #: src/reference/tfstate.md:210 src/reference/tfstate.md:215
 #: src/reference/tfstate.md:220 src/reference/tfstate.md:278
-#: src/reference/manifest-types/helmfile.md:208
+#: src/reference/manifest-types/helmfile.md:213
 msgid "source"
 msgstr "source"
 
@@ -4585,7 +4585,7 @@ msgstr ""
 "are not detected here. They are ignored as outside Tazuna's management."
 
 #: src/operations/drift-monitoring.md:39 src/reference/cli/plan.md:37
-#: src/reference/cli/status.md:48 src/reference/cli/state-drift.md:40
+#: src/reference/cli/status.md:55 src/reference/cli/state-drift.md:40
 msgid "出力フォーマット"
 msgstr "Output Format"
 
@@ -5474,7 +5474,7 @@ msgstr "The following global flags have been added to the root command."
 #: src/reference/cli/build.md:25 src/reference/cli/check.md:21
 #: src/reference/cli/check.md:25 src/reference/cli/destroy.md:32
 #: src/reference/cli/destroy.md:36 src/reference/cli/plan.md:72
-#: src/reference/cli/plan.md:76 src/reference/cli/status.md:69
+#: src/reference/cli/plan.md:76 src/reference/cli/status.md:76
 #: src/reference/cli/state-list.md:21 src/reference/cli/state-diff.md:41
 #: src/reference/cli/state-diff.md:45 src/reference/cli/state-drift.md:69
 #: src/reference/cli/state-drift.md:73
@@ -5832,8 +5832,8 @@ msgid "tazuna apply (with tracing)"
 msgstr "tazuna apply (with tracing)"
 
 #: src/operations/observability.md:72
-#: src/reference/manifest-types/helmfile.md:191
-#: src/reference/manifest-types/helmfile.md:192
+#: src/reference/manifest-types/helmfile.md:196
+#: src/reference/manifest-types/helmfile.md:197
 msgid "env"
 msgstr "env"
 
@@ -8459,7 +8459,7 @@ msgid "sshPrivateKey"
 msgstr "sshPrivateKey"
 
 #: src/reference/genesis-secret.md:123
-#: src/reference/manifest-types/helmfile.md:201
+#: src/reference/manifest-types/helmfile.md:206
 msgid "static"
 msgstr "static"
 
@@ -8737,11 +8737,11 @@ msgstr ""
 
 #: src/reference/genesis-secret.md:215 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
-#: src/reference/manifest-types/helmfile.md:178
+#: src/reference/manifest-types/helmfile.md:183
 #: src/reference/manifest-types/oras.md:131 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:65 src/reference/cli/build.md:33
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:51
-#: src/reference/cli/plan.md:80 src/reference/cli/status.md:73
+#: src/reference/cli/plan.md:80 src/reference/cli/status.md:80
 #: src/reference/cli/state-list.md:25 src/reference/cli/state-diff.md:52
 #: src/reference/cli/state-drift.md:77
 #: src/reference/cli/secret-to-genesissecret.md:45 src/reference/cli/tags.md:35
@@ -8789,12 +8789,12 @@ msgid "kubernetes.io/tls"
 msgstr "kubernetes.io/tls"
 
 #: src/reference/genesis-secret.md:257
-#: src/reference/manifest-types/helmfile.md:203
+#: src/reference/manifest-types/helmfile.md:208
 msgid "managed-by"
 msgstr "managed-by"
 
 #: src/reference/genesis-secret.md:257 src/reference/state.md:65
-#: src/reference/manifest-types/helmfile.md:203
+#: src/reference/manifest-types/helmfile.md:208
 msgid "tazuna"
 msgstr "tazuna"
 
@@ -10428,7 +10428,7 @@ msgstr "WaitUntil"
 
 #: src/reference/test-plugin.md:55 src/reference/test-plugin.md:97
 #: src/reference/test-plugin.md:140
-#: src/reference/manifest-types/helmfile.md:188
+#: src/reference/manifest-types/helmfile.md:193
 msgid "timeoutSeconds"
 msgstr "timeoutSeconds"
 
@@ -11640,7 +11640,7 @@ msgstr ""
 "default `default` if absent) is used."
 
 #: src/reference/manifest-types/kustomize.md:21
-#: src/reference/manifest-types/helmfile.md:167
+#: src/reference/manifest-types/helmfile.md:172
 #: src/reference/manifest-types/oras.md:47
 #: src/reference/manifest-types/genesissecret.md:38
 #: src/reference/cli/init.md:10 src/reference/cli/apply.md:11
@@ -11655,21 +11655,21 @@ msgid "振る舞い"
 msgstr "Behavior"
 
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:169
+#: src/reference/manifest-types/helmfile.md:174
 #: src/reference/manifest-types/oras.md:49
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "操作"
 msgstr "Operation"
 
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:169
+#: src/reference/manifest-types/helmfile.md:174
 #: src/reference/manifest-types/oras.md:49
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "内部処理"
 msgstr "Internal processing"
 
 #: src/reference/manifest-types/kustomize.md:25
-#: src/reference/manifest-types/helmfile.md:171
+#: src/reference/manifest-types/helmfile.md:176
 #: src/reference/manifest-types/oras.md:51
 #: src/reference/manifest-types/genesissecret.md:42
 msgid "`Build`"
@@ -11684,7 +11684,7 @@ msgstr ""
 "to stdout."
 
 #: src/reference/manifest-types/kustomize.md:26
-#: src/reference/manifest-types/helmfile.md:172
+#: src/reference/manifest-types/helmfile.md:177
 #: src/reference/manifest-types/oras.md:52
 #: src/reference/manifest-types/genesissecret.md:43
 msgid "`Apply`"
@@ -11704,7 +11704,7 @@ msgstr ""
 "check))."
 
 #: src/reference/manifest-types/kustomize.md:27
-#: src/reference/manifest-types/helmfile.md:173
+#: src/reference/manifest-types/helmfile.md:178
 #: src/reference/manifest-types/oras.md:53
 #: src/reference/manifest-types/genesissecret.md:44
 msgid "`Destroy`"
@@ -12247,10 +12247,14 @@ msgstr ""
 "`timeoutSeconds` (300 by default) is an error."
 
 #: src/reference/manifest-types/helmfile.md:154
-msgid "各 Kind の Ready 判定:"
-msgstr "Ready judgment per Kind:"
+msgid ""
+"各 Kind の Ready 判定は [`tazuna status`](../cli/status.md#kind-ごとの-ready-"
+"判定) と同じです。"
+msgstr ""
+"The Ready check for each Kind is the same as [`tazuna status`](../cli/"
+"status.md#kind-ごとの-ready-判定)."
 
-#: src/reference/manifest-types/helmfile.md:156 src/reference/cli/status.md:36
+#: src/reference/manifest-types/helmfile.md:156 src/reference/cli/status.md:41
 msgid "Kind"
 msgstr "Kind"
 
@@ -12258,77 +12262,110 @@ msgstr "Kind"
 msgid "Ready 条件"
 msgstr "Ready condition"
 
-#: src/reference/manifest-types/helmfile.md:158 src/reference/cli/status.md:38
+#: src/reference/manifest-types/helmfile.md:158 src/reference/cli/status.md:43
 msgid "`Deployment`"
 msgstr "`Deployment`"
 
 #: src/reference/manifest-types/helmfile.md:158
 msgid ""
-"`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
-"status.replicas` かつ `status.availableReplicas == status.replicas` かつ "
-"`status.replicas > 0`"
+"最新世代を観測済みで、`spec.replicas`（未指定なら 1）の全 replica が更新済"
+"み・Ready・available。旧 Pod が残っていない"
 msgstr ""
-"Immediately Ready if `spec.replicas == 0`. Otherwise: `status.readyReplicas "
-"== status.replicas` AND `status.availableReplicas == status.replicas` AND "
-"`status.replicas > 0`"
+"The latest generation has been observed, and all replicas of `spec.replicas` "
+"(1 if unset) are updated, Ready and available. No old Pods remain"
 
-#: src/reference/manifest-types/helmfile.md:159 src/reference/cli/status.md:39
+#: src/reference/manifest-types/helmfile.md:159 src/reference/cli/status.md:44
 msgid "`StatefulSet`"
 msgstr "`StatefulSet`"
 
 #: src/reference/manifest-types/helmfile.md:159
 msgid ""
-"`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
-"status.replicas` かつ `status.replicas > 0`"
+"最新世代を観測済みで、全 replica が Ready。RollingUpdate なら更新も完了してい"
+"る（`partition` を考慮。`OnDelete` なら更新は待たない）"
 msgstr ""
-"Immediately Ready if `spec.replicas == 0`. Otherwise: `status.readyReplicas "
-"== status.replicas` AND `status.replicas > 0`"
+"The latest generation has been observed and all replicas are Ready. For "
+"RollingUpdate, the update has also completed (`partition` is taken into "
+"account; with `OnDelete` the update is not waited for)"
 
-#: src/reference/manifest-types/helmfile.md:160 src/reference/cli/status.md:40
+#: src/reference/manifest-types/helmfile.md:160 src/reference/cli/status.md:45
 msgid "`DaemonSet`"
 msgstr "`DaemonSet`"
 
 #: src/reference/manifest-types/helmfile.md:160
 msgid ""
-"`status.numberReady == status.desiredNumberScheduled` かつ "
-"`status.desiredNumberScheduled > 0`"
+"最新世代を観測済みで、スケジュール対象の全ノードの Pod が Ready・available・"
+"更新済み（`OnDelete` なら更新は待たない）。対象ノードが 0 なら即 Ready"
 msgstr ""
-"`status.numberReady == status.desiredNumberScheduled` AND "
-"`status.desiredNumberScheduled > 0`"
+"The latest generation has been observed, and the Pods on all scheduled nodes "
+"are Ready, available and updated (with `OnDelete` the update is not waited "
+"for). Immediately Ready if there are no target nodes"
 
-#: src/reference/manifest-types/helmfile.md:161 src/reference/cli/status.md:41
+#: src/reference/manifest-types/helmfile.md:161 src/reference/cli/status.md:46
 msgid "`Pod`"
 msgstr "`Pod`"
 
-#: src/reference/manifest-types/helmfile.md:161 src/reference/cli/status.md:41
+#: src/reference/manifest-types/helmfile.md:161 src/reference/cli/status.md:46
 msgid "`status.phase == \"Running\"` かつ `Ready` condition が `True`"
 msgstr "`status.phase == \"Running\"` AND `Ready` condition is `True`"
 
-#: src/reference/manifest-types/helmfile.md:162 src/reference/cli/status.md:42
+#: src/reference/manifest-types/helmfile.md:162 src/reference/cli/status.md:47
+msgid "`Job`"
+msgstr "`Job`"
+
+#: src/reference/manifest-types/helmfile.md:162
+msgid ""
+"`Complete` condition が `True`。`Failed` condition が `True` になった時点で、"
+"タイムアウトを待たずにエラー"
+msgstr ""
+"`Complete` condition is `True`. Fails immediately, without waiting for the "
+"timeout, once the `Failed` condition becomes `True`"
+
+#: src/reference/manifest-types/helmfile.md:163 src/reference/cli/status.md:48
+msgid "`CustomResourceDefinition`"
+msgstr "`CustomResourceDefinition`"
+
+#: src/reference/manifest-types/helmfile.md:163 src/reference/cli/status.md:48
+msgid "`Established` condition が `True`"
+msgstr "`Established` condition is `True`"
+
+#: src/reference/manifest-types/helmfile.md:164 src/reference/cli/status.md:49
 msgid "その他"
 msgstr "Others"
 
-#: src/reference/manifest-types/helmfile.md:162
-msgid "取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` など）"
-msgstr ""
-"Treated as Ready as soon as retrievable (`ConfigMap` / `Secret` / `Service`, "
-"etc.)"
-
 #: src/reference/manifest-types/helmfile.md:164
 msgid ""
-"`wait` で待ちきれないリソース固有の条件（CRD の status など）を表現したい場合"
-"は、 [Test plugin](../test-plugin.md) の `WaitUntil`（CEL 式）を使うほうが柔"
-"軟です。"
+"取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` / Custom "
+"Resource など）"
+msgstr ""
+"Treated as Ready as soon as retrievable (`ConfigMap` / `Secret` / "
+"`Service` / Custom Resource, etc.)"
+
+#: src/reference/manifest-types/helmfile.md:166
+msgid ""
+"Job は完了まで待つため、時間のかかる Job があるとその分 `Apply` も長くなりま"
+"す。 `ttlSecondsAfterFinished` によって完了後に削除され、待機中に Job が見つ"
+"からなくなった場合は、完了したものとみなします。"
+msgstr ""
+"Because Jobs are waited for until completion, a long-running Job makes "
+"`Apply` take correspondingly longer. If a Job disappears while waiting "
+"because it was deleted after completion by `ttlSecondsAfterFinished`, it is "
+"treated as completed."
+
+#: src/reference/manifest-types/helmfile.md:169
+msgid ""
+"`wait` で待ちきれないリソース固有の条件（Custom Resource の status など）を表"
+"現したい場合は、 [Test plugin](../test-plugin.md) の `WaitUntil`（CEL 式）を"
+"使うほうが柔軟です。"
 msgstr ""
 "When you want to express resource-specific conditions that `wait` cannot "
-"handle (such as a CRD's status), using [Test plugin](../test-plugin.md)'s "
-"`WaitUntil` (CEL expression) is more flexible."
+"handle (such as a Custom Resource's status), using [Test plugin](../test-"
+"plugin.md)'s `WaitUntil` (CEL expression) is more flexible."
 
-#: src/reference/manifest-types/helmfile.md:171
+#: src/reference/manifest-types/helmfile.md:176
 msgid "helm の in-memory render の結果 YAML を返す。"
 msgstr "Returns the YAML result of helm's in-memory render."
 
-#: src/reference/manifest-types/helmfile.md:172
+#: src/reference/manifest-types/helmfile.md:177
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-"
 "Side Apply。Job / Pod は内容に変更があるときだけ Delete → Create（[Job / Pod "
@@ -12341,7 +12378,7 @@ msgstr ""
 "Pod recreation check](../state.md#job--pod-recreation-check)). If `wait` is "
 "`true`, wait for Ready."
 
-#: src/reference/manifest-types/helmfile.md:173
+#: src/reference/manifest-types/helmfile.md:178
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に削除。"
 "`wait` は適用されません。"
@@ -12349,7 +12386,7 @@ msgstr ""
 "Convert the render result to unstructured form, supplement "
 "`defaultNamespace`, and delete in order. `wait` is not applied."
 
-#: src/reference/manifest-types/helmfile.md:175
+#: src/reference/manifest-types/helmfile.md:180
 msgid ""
 "`Apply` / `Destroy` / `Build` のいずれも render の段階で `vars` を解決しま"
 "す。 解決に失敗した場合（環境変数未設定、1Password の Item にフィールドが無い"
@@ -12359,86 +12396,86 @@ msgstr ""
 "resolution fails (environment variable unset, field missing in the 1Password "
 "item, etc.), it fails without touching the cluster."
 
-#: src/reference/manifest-types/helmfile.md:184
+#: src/reference/manifest-types/helmfile.md:189
 msgid "./helmfile/cert-manager"
 msgstr "./helmfile/cert-manager"
 
-#: src/reference/manifest-types/helmfile.md:186
+#: src/reference/manifest-types/helmfile.md:191
 #: src/reference/manifest-types/oras.md:145
 msgid "includeCRDs"
 msgstr "includeCRDs"
 
-#: src/reference/manifest-types/helmfile.md:187
+#: src/reference/manifest-types/helmfile.md:192
 #: src/reference/manifest-types/oras.md:146
 msgid "wait"
 msgstr "wait"
 
-#: src/reference/manifest-types/helmfile.md:190
+#: src/reference/manifest-types/helmfile.md:195
 msgid "clusterIssuerEmail"
 msgstr "clusterIssuerEmail"
 
-#: src/reference/manifest-types/helmfile.md:192
+#: src/reference/manifest-types/helmfile.md:197
 msgid "CLUSTER_ISSUER_EMAIL"
 msgstr "CLUSTER_ISSUER_EMAIL"
 
-#: src/reference/manifest-types/helmfile.md:193
+#: src/reference/manifest-types/helmfile.md:198
 msgid "dnsProviderApiToken"
 msgstr "dnsProviderApiToken"
 
-#: src/reference/manifest-types/helmfile.md:194
-#: src/reference/manifest-types/helmfile.md:195
+#: src/reference/manifest-types/helmfile.md:199
+#: src/reference/manifest-types/helmfile.md:200
 msgid "op"
 msgstr "op"
 
-#: src/reference/manifest-types/helmfile.md:196
+#: src/reference/manifest-types/helmfile.md:201
 msgid "label"
 msgstr "label"
 
-#: src/reference/manifest-types/helmfile.md:197
+#: src/reference/manifest-types/helmfile.md:202
 msgid "vault"
 msgstr "vault"
 
-#: src/reference/manifest-types/helmfile.md:197
+#: src/reference/manifest-types/helmfile.md:202
 msgid "example-vault"
 msgstr "example-vault"
 
-#: src/reference/manifest-types/helmfile.md:198
+#: src/reference/manifest-types/helmfile.md:203
 msgid "item"
 msgstr "item"
 
-#: src/reference/manifest-types/helmfile.md:198
+#: src/reference/manifest-types/helmfile.md:203
 msgid "dns-provider"
 msgstr "dns-provider"
 
-#: src/reference/manifest-types/helmfile.md:199
+#: src/reference/manifest-types/helmfile.md:204
 msgid "field"
 msgstr "field"
 
-#: src/reference/manifest-types/helmfile.md:199
+#: src/reference/manifest-types/helmfile.md:204
 msgid "dns-provider-api-token"
 msgstr "dns-provider-api-token"
 
-#: src/reference/manifest-types/helmfile.md:200
+#: src/reference/manifest-types/helmfile.md:205
 msgid "extraLabels"
 msgstr "extraLabels"
 
-#: src/reference/manifest-types/helmfile.md:202
+#: src/reference/manifest-types/helmfile.md:207
 msgid "staticMap"
 msgstr "staticMap"
 
-#: src/reference/manifest-types/helmfile.md:204
+#: src/reference/manifest-types/helmfile.md:209
 msgid "tier"
 msgstr "tier"
 
-#: src/reference/manifest-types/helmfile.md:204
+#: src/reference/manifest-types/helmfile.md:209
 msgid "platform"
 msgstr "platform"
 
-#: src/reference/manifest-types/helmfile.md:205
+#: src/reference/manifest-types/helmfile.md:210
 msgid "hostedZoneId"
 msgstr "hostedZoneId"
 
-#: src/reference/manifest-types/helmfile.md:208
+#: src/reference/manifest-types/helmfile.md:213
 msgid ""
 "dns            # spec.tfstates[].name\n"
 "            address"
@@ -12446,22 +12483,22 @@ msgstr ""
 "dns            # spec.tfstates[].name\n"
 "            address"
 
-#: src/reference/manifest-types/helmfile.md:209
+#: src/reference/manifest-types/helmfile.md:214
 msgid "output.hosted_zone_id"
 msgstr "output.hosted_zone_id"
 
-#: src/reference/manifest-types/helmfile.md:214
+#: src/reference/manifest-types/helmfile.md:219
 msgid ""
 "helmfile.vars の制約: [`tazuna.hint.yaml` スキーマ](../tazuna-hint-yaml.md)"
 msgstr ""
 "helmfile.vars constraints: [`tazuna.hint.yaml` schema](../tazuna-hint-"
 "yaml.md)"
 
-#: src/reference/manifest-types/helmfile.md:215
+#: src/reference/manifest-types/helmfile.md:220
 msgid "`from: tfstate`: [tfstate 参照](../tfstate.md)"
 msgstr "`from: tfstate`: [tfstate References](../tfstate.md)"
 
-#: src/reference/manifest-types/helmfile.md:216
+#: src/reference/manifest-types/helmfile.md:221
 msgid ""
 "用語: [helmfile](../../concepts/glossary.md#helmfile) / [Helm](../../"
 "concepts/glossary.md#helm) / [1Password](../../concepts/"
@@ -14387,7 +14424,7 @@ msgstr "To actually apply, see [`tazuna apply`](./apply.md)"
 msgid "State 起点の差分は [`tazuna state diff`](./state-diff.md)"
 msgstr "For State-based diffs, see [`tazuna state diff`](./state-diff.md)"
 
-#: src/reference/cli/plan.md:93 src/reference/cli/status.md:84
+#: src/reference/cli/plan.md:93 src/reference/cli/status.md:91
 msgid "手動変更の検知は [`tazuna state drift`](./state-drift.md)"
 msgstr ""
 "For detecting manual changes, see [`tazuna state drift`](./state-drift.md)"
@@ -14468,62 +14505,99 @@ msgstr "Ready check per Kind"
 
 #: src/reference/cli/status.md:32
 msgid ""
-"Ready 判定は Kind に応じて分岐します。**Deployment / StatefulSet / "
-"DaemonSet / Pod 以外の Kind は、取得できた時点で即 `Ready` 扱い** になります"
-"（ConfigMap / Secret / Service / Ingress / CRD など、readiness の概念を持たな"
-"いリソースを画一的に扱うため）。"
+"Ready 判定は Kind（group を含む）に応じて分岐します。**Deployment / "
+"StatefulSet / DaemonSet / Pod / Job / CustomResourceDefinition 以外の Kind "
+"は、取得できた時点で即 `Ready` 扱い** になります（ConfigMap / Secret / "
+"Service / Ingress / Custom Resource など、readiness の概念を持たないリソース"
+"を画一的に扱うため）。 別の group にある同名 Kind の Custom Resource（例: "
+"`example.com/v1` の `Deployment`）も「その他」として扱います。"
 msgstr ""
-"The Ready check branches by Kind. **Kinds other than Deployment / "
-"StatefulSet / DaemonSet / Pod are treated as `Ready` as soon as they can be "
-"fetched** (so that resources with no concept of readiness, such as "
-"ConfigMap / Secret / Service / Ingress / CRD, are handled uniformly)."
+"The Ready check branches by Kind (including its group). **Kinds other than "
+"Deployment / StatefulSet / DaemonSet / Pod / Job / CustomResourceDefinition "
+"are treated as `Ready` as soon as they can be fetched** (so that resources "
+"with no concept of readiness, such as ConfigMap / Secret / Service / "
+"Ingress / Custom Resource, are handled uniformly). A Custom Resource with "
+"the same Kind name in another group (e.g. `Deployment` in `example.com/v1`) "
+"is also treated as \"Others\"."
 
-#: src/reference/cli/status.md:36
+#: src/reference/cli/status.md:37
+msgid ""
+"`metadata.generation` を持つ Deployment / StatefulSet / DaemonSet は、どれも "
+"`status.observedGeneration >= metadata.generation`（コントローラが最新の "
+"spec を観測済み）であることが前提です。 更新直後の古い status のままでは "
+"`Ready` になりません。"
+msgstr ""
+"For Deployment / StatefulSet / DaemonSet objects that have "
+"`metadata.generation`, `status.observedGeneration >= metadata.generation` "
+"(the controller has observed the latest spec) is a prerequisite. They do not "
+"become `Ready` while the status is still stale right after an update."
+
+#: src/reference/cli/status.md:41
 msgid "Ready の条件"
 msgstr "Ready condition"
 
-#: src/reference/cli/status.md:38
+#: src/reference/cli/status.md:43
 msgid ""
-"`spec.replicas == 0` で即 Ready。それ以外は `status.readyReplicas == "
-"status.replicas == status.availableReplicas` かつ `replicas > 0`"
+"`spec.replicas`（未指定なら 1）を `desired` として、"
+"`status.updatedReplicas` / `status.replicas` / `status.readyReplicas` / "
+"`status.availableReplicas` がすべて `desired` と等しい。旧 Pod が残っている間"
+"は `Ready` にならない（`replicas: 0` でも同じ）"
 msgstr ""
-"Immediately Ready if `spec.replicas == 0`. Otherwise `status.readyReplicas "
-"== status.replicas == status.availableReplicas` and `replicas > 0`"
-
-#: src/reference/cli/status.md:39
-msgid ""
-"`spec.replicas == 0` で即 Ready。それ以外は `status.readyReplicas == "
-"status.replicas` かつ `replicas > 0`"
-msgstr ""
-"Immediately Ready if `spec.replicas == 0`. Otherwise `status.readyReplicas "
-"== status.replicas` and `replicas > 0`"
-
-#: src/reference/cli/status.md:40
-msgid ""
-"`status.numberReady == status.desiredNumberScheduled` かつ "
-"`desiredNumberScheduled > 0`"
-msgstr ""
-"`status.numberReady == status.desiredNumberScheduled` and "
-"`desiredNumberScheduled > 0`"
-
-#: src/reference/cli/status.md:42
-msgid "取得できた時点で `Ready`"
-msgstr "`Ready` as soon as it can be fetched"
+"With `spec.replicas` (1 if unset) as `desired`, `status.updatedReplicas` / "
+"`status.replicas` / `status.readyReplicas` / `status.availableReplicas` are "
+"all equal to `desired`. Not `Ready` while old Pods remain (the same applies "
+"to `replicas: 0`)"
 
 #: src/reference/cli/status.md:44
 msgid ""
+"`status.replicas` と `status.readyReplicas` が `spec.replicas`（未指定なら "
+"1）と等しい。`updateStrategy.type: OnDelete` ならこれだけで `Ready`。"
+"`rollingUpdate.partition` が 1 以上なら `status.updatedReplicas >= replicas "
+"- partition`。それ以外は `status.updatedReplicas == replicas` かつ "
+"`status.currentRevision == status.updateRevision`"
+msgstr ""
+"`status.replicas` and `status.readyReplicas` equal `spec.replicas` (1 if "
+"unset). With `updateStrategy.type: OnDelete` this alone is `Ready`. If "
+"`rollingUpdate.partition` is 1 or more, `status.updatedReplicas >= replicas "
+"- partition`. Otherwise `status.updatedReplicas == replicas` AND "
+"`status.currentRevision == status.updateRevision`"
+
+#: src/reference/cli/status.md:45
+msgid ""
+"`status.numberReady` と `status.numberAvailable` が "
+"`status.desiredNumberScheduled` と等しい。`OnDelete` 以外では "
+"`status.updatedNumberScheduled` も等しい。対象ノードが 0"
+"（`desiredNumberScheduled == 0`）なら `Ready`"
+msgstr ""
+"`status.numberReady` and `status.numberAvailable` equal "
+"`status.desiredNumberScheduled`. Unless `OnDelete`, "
+"`status.updatedNumberScheduled` must also be equal. `Ready` if there are no "
+"target nodes (`desiredNumberScheduled == 0`)"
+
+#: src/reference/cli/status.md:47
+msgid ""
+"`Complete` condition が `True`。`Failed` condition が `True` の場合は `Error`"
+msgstr ""
+"`Complete` condition is `True`. `Error` if the `Failed` condition is `True`"
+
+#: src/reference/cli/status.md:49
+msgid "取得できた時点で `Ready`"
+msgstr "`Ready` as soon as it can be fetched"
+
+#: src/reference/cli/status.md:51
+msgid ""
 "readiness 概念を本来持たない Service / ConfigMap 等を `NotReady` で塗りつぶし"
-"てしまわない ための設計です。Ingress / CRD / Custom Resource 等で固有の "
-"readiness を見たい場合は、 別途 [Test plugin](../test-plugin.md) の "
-"`WaitUntil` を CEL で書くのが筋となります。"
+"てしまわない ための設計です。Ingress / Custom Resource 等で固有の readiness "
+"を見たい場合は、 別途 [Test plugin](../test-plugin.md) の `WaitUntil` を CEL "
+"で書くのが筋となります。"
 msgstr ""
 "This design avoids painting Service / ConfigMap and the like - which "
 "inherently have no concept of readiness - as `NotReady`. If you want to "
-"check readiness specific to Ingress / CRD / Custom Resource and so on, the "
-"proper approach is to write a `WaitUntil` in CEL with the separate [Test "
-"plugin](../test-plugin.md)."
+"check readiness specific to Ingress / Custom Resource and so on, the proper "
+"approach is to write a `WaitUntil` in CEL with the separate [Test plugin](../"
+"test-plugin.md)."
 
-#: src/reference/cli/status.md:50
+#: src/reference/cli/status.md:57
 msgid ""
 "3 カラム（STATUS / KIND / NAMESPACE/NAME）で出します。cluster-scoped リソース"
 "は NAMESPACE/NAME 列に namespace が付かず NAME のみが出ます。"
@@ -14532,7 +14606,7 @@ msgstr ""
 "scoped resources, the NAMESPACE/NAME column has no namespace and shows only "
 "NAME."
 
-#: src/reference/cli/status.md:66
+#: src/reference/cli/status.md:73
 msgid ""
 "State がまだ作られていない（一度も apply / sync されていない）Manifest は "
 "`(no state)` と表示されます。"
@@ -14540,24 +14614,24 @@ msgstr ""
 "A Manifest whose State has not been created yet (never applied / synced) is "
 "shown as `(no state)`."
 
-#: src/reference/cli/status.md:71 src/reference/cli/state-list.md:23
+#: src/reference/cli/status.md:78 src/reference/cli/state-list.md:23
 msgid ""
 "[グローバルフラグ](./index.md#グローバルフラグ) 以外に固有フラグはありませ"
 "ん。"
 msgstr ""
 "No specific flags besides the [global flags](./index.md#グローバルフラグ)."
 
-#: src/reference/cli/status.md:83 src/reference/cli/state-list.md:34
+#: src/reference/cli/status.md:90 src/reference/cli/state-list.md:34
 #: src/reference/cli/state-drift.md:107
 msgid "宣言 vs State の差分は [`tazuna state diff`](./state-diff.md)"
 msgstr ""
 "For the declared-vs-State diff, see [`tazuna state diff`](./state-diff.md)"
 
-#: src/reference/cli/status.md:85
+#: src/reference/cli/status.md:92
 msgid "適用は [`tazuna apply`](./apply.md)"
 msgstr "To apply, see [`tazuna apply`](./apply.md)"
 
-#: src/reference/cli/status.md:86
+#: src/reference/cli/status.md:93
 msgid "用語: [State](../../concepts/glossary.md#state)"
 msgstr "Terminology: [State](../../concepts/glossary.md#state)"
 
@@ -16512,3 +16586,51 @@ msgstr ""
 "The documentation site is published by a separate workflow ([`docs.yaml`]"
 "(https://github.com/pepabo/tazuna/blob/main/.github/workflows/docs.yaml)), "
 "triggered by pushes to `main`. It is independent of release cutting."
+
+#~ msgid "各 Kind の Ready 判定:"
+#~ msgstr "Ready judgment per Kind:"
+
+#~ msgid ""
+#~ "`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
+#~ "status.replicas` かつ `status.availableReplicas == status.replicas` かつ "
+#~ "`status.replicas > 0`"
+#~ msgstr ""
+#~ "Immediately Ready if `spec.replicas == 0`. Otherwise: "
+#~ "`status.readyReplicas == status.replicas` AND `status.availableReplicas "
+#~ "== status.replicas` AND `status.replicas > 0`"
+
+#~ msgid ""
+#~ "`spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == "
+#~ "status.replicas` かつ `status.replicas > 0`"
+#~ msgstr ""
+#~ "Immediately Ready if `spec.replicas == 0`. Otherwise: "
+#~ "`status.readyReplicas == status.replicas` AND `status.replicas > 0`"
+
+#~ msgid ""
+#~ "`status.numberReady == status.desiredNumberScheduled` かつ "
+#~ "`status.desiredNumberScheduled > 0`"
+#~ msgstr ""
+#~ "`status.numberReady == status.desiredNumberScheduled` AND "
+#~ "`status.desiredNumberScheduled > 0`"
+
+#~ msgid ""
+#~ "`spec.replicas == 0` で即 Ready。それ以外は `status.readyReplicas == "
+#~ "status.replicas == status.availableReplicas` かつ `replicas > 0`"
+#~ msgstr ""
+#~ "Immediately Ready if `spec.replicas == 0`. Otherwise "
+#~ "`status.readyReplicas == status.replicas == status.availableReplicas` and "
+#~ "`replicas > 0`"
+
+#~ msgid ""
+#~ "`spec.replicas == 0` で即 Ready。それ以外は `status.readyReplicas == "
+#~ "status.replicas` かつ `replicas > 0`"
+#~ msgstr ""
+#~ "Immediately Ready if `spec.replicas == 0`. Otherwise "
+#~ "`status.readyReplicas == status.replicas` and `replicas > 0`"
+
+#~ msgid ""
+#~ "`status.numberReady == status.desiredNumberScheduled` かつ "
+#~ "`desiredNumberScheduled > 0`"
+#~ msgstr ""
+#~ "`status.numberReady == status.desiredNumberScheduled` and "
+#~ "`desiredNumberScheduled > 0`"
