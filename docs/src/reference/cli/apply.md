@@ -30,6 +30,7 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 8. apply とテストが成功した Manifest について **state ConfigMap** に
    content hash と、適用後のライブから取った [liveHash](../state.md#livehash) を書き戻す
    （以降の `state diff` / `state drift` / `plan` の起点）。
+   Secret のハッシュは [ハッシュ鍵](../state.md#ハッシュ鍵) で計算する。鍵の Secret が無ければ作る。
 9. すべての Manifest 適用後、`spec.tests`（全体 Tests）を実行する。
 
 `dependsOn` の挙動は [`dependsOn` による DAG 実行](../../concepts/depends-on.md) を参照してください。

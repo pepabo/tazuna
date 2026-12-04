@@ -24,6 +24,11 @@ tazuna state diff [-f tazuna.yaml] [--exit-code]
 `context_matches` の評価は行いません。
 クラスタへの read アクセスのみを行い、何も変更しません。
 
+Secret のハッシュは State に [ハッシュ鍵](../state.md#ハッシュ鍵) 付きで保存されているので、
+`tazuna` namespace の Secret `tazuna-state-hash-key` も読みます。
+鍵を入れる前の tazuna が保存した State（または鍵の Secret が無いとき）では、
+Secret は内容が同じでも一度だけ `modified` として出ます。次の `apply` で解消します。
+
 ## `state drift` との違い
 
 `state diff` と [`state drift`](./state-drift.md) はどちらも「差分」を表示しますが、

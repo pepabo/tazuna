@@ -47,6 +47,8 @@ State の各エントリが持つ SHA-256 ハッシュ値。
 リソース YAML から `metadata.resourceVersion` / `uid` / `creationTimestamp` /
 `generation` / `managedFields` / `selfLink` と `status` を除いて計算する。
 このハッシュの一致／不一致が `state diff` の判定基準。
+Secret では、値を総当たりで当てられないよう、`tazuna` namespace の Secret に置いた鍵による HMAC-SHA256 になる
+（[ハッシュ鍵](../reference/state.md#ハッシュ鍵)）。
 
 ### liveHash
 State の各エントリが持つ、もう 1 つの SHA-256 ハッシュ値。

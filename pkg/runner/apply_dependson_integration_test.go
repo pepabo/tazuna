@@ -143,8 +143,9 @@ func TestApply_DependsOn_ParallelInLayer(t *testing.T) {
 	elapsed := time.Since(start)
 
 	// 直列実行なら 3 * 200ms = 600ms 以上だが、a の後で b, c が並列なら
-	// 概ね 400ms 強で完了する。timeout は緩めに 550ms とする。
-	assert.Less(t, elapsed, 550*time.Millisecond,
+	// 概ね 400ms 強で完了する。直列では下回れない 600ms を上限にする
+	// (-race でパッケージ全体を流すと 550ms では揺れるため)。
+	assert.Less(t, elapsed, 3*sleepPerApply,
 		"layer 1 (b, c) must run in parallel; observed elapsed %v", elapsed)
 
 	bStart, ok := startTimes.Load("b")

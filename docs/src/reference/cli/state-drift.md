@@ -53,6 +53,9 @@ drift ではない行は、いずれも `apply` し直しても元に戻らな�
 `no baseline recorded for live drift detection; re-run apply to enable it` という警告ログを出します
 （`live-missing` は判定し、HASH 列に `(no baseline)` と出します）。一度 `apply` すると `liveHash` が記録されます。
 
+Secret の `liveHash` が今の [ハッシュ鍵](../state.md#ハッシュ鍵) で作られていない場合も同じ扱いです
+（鍵を入れる前の tazuna が保存した State や、鍵の Secret を消した後など）。
+
 ## `state diff` との違い
 
 | 観点                | `state diff`                       | `state drift`                      |

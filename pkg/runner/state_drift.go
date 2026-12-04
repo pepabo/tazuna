@@ -189,7 +189,12 @@ func (t *TazunaRunner) detectDriftForEntry(
 		return nil, nil
 	}
 
-	liveHash, found, err := t.fetchLiveHash(ctx, keyStr)
+	// state drift はクラスタを変更しないので、鍵の Secret が無くても作らない。
+	hasher, err := t.stateHasher(ctx, false)
+	if err != nil {
+		return nil, err
+	}
+	liveHash, found, err := t.fetchLiveHash(ctx, hasher, keyStr)
 	if err != nil {
 		return nil, err
 	}
@@ -204,7 +209,11 @@ func (t *TazunaRunner) detectDriftForEntry(
 	// LiveHash はこの判定方法を入れた後の apply で記録される。それより前の state には
 	// 比べる基準が無いので、drift とは判定しない (描画結果のハッシュ ContentHash は
 	// サーバが入れるデフォルト値を含まないので、ライブとは比べられない)。
-	if stored.LiveHash == "" {
+	//
+	// Secret の LiveHash は鍵付きなので、今の鍵で作っていないもの (鍵を入れる前の tazuna が
+	// 保存した無塩のハッシュや、鍵の Secret を作り直す前のハッシュ) とは比べられない。
+	// これも基準なしとして扱い、drift と誤検知しない。
+	if stored.LiveHash == "" || (state.IsSecretStateKey(keyStr) && !hasher.IsCurrent(stored.LiveHash)) {
 		t.logger.WarnContext(ctx, "no baseline recorded for live drift detection; re-run apply to enable it",
 			slog.String("manifest", manifestName),
 			slog.String("resource", formatDiffResourceKey(keyStr)))
@@ -224,12 +233,12 @@ func (t *TazunaRunner) detectDriftForEntry(
 }
 
 // fetchLiveHash は state key が指すライブオブジェクトを取得し、tazuna が所有する
-// フィールドのハッシュ (state.ComputeManagedFieldsHash) を返す。
+// フィールドのハッシュ (state.Hasher.ManagedFieldsHash。Secret は鍵付き) を返す。
 // オブジェクトが無い (種類ごとクラスタに無い場合を含む) ときは found = false を返す。
 //
 // apply 直後の基準の記録 (recordLiveHashes) と state drift の両方がこれを使う。
 // 同じ version で取得して同じ関数でハッシュを取るので、両者を比べられる。
-func (t *TazunaRunner) fetchLiveHash(ctx context.Context, keyStr string) (hash string, found bool, err error) {
+func (t *TazunaRunner) fetchLiveHash(ctx context.Context, hasher *state.Hasher, keyStr string) (hash string, found bool, err error) {
 	obj, err := resolveObjectFromStateKey(t.restMapper(), keyStr)
 	if errors.Is(err, errResourceTypeGone) {
 		// 種類自体がクラスタに無い = オブジェクトも存在しない
@@ -246,7 +255,7 @@ func (t *TazunaRunner) fetchLiveHash(ctx context.Context, keyStr string) (hash s
 		return "", false, errors.Wrapf(err, "failed to get live resource for %s", keyStr)
 	}
 
-	hash, err = state.ComputeManagedFieldsHash(obj, resource.FieldManager)
+	hash, err = hasher.ManagedFieldsHash(obj, resource.FieldManager)
 	if err != nil {
 		return "", false, errors.Wrapf(err, "failed to compute live hash for %s", keyStr)
 	}
@@ -257,12 +266,16 @@ func (t *TazunaRunner) fetchLiveHash(ctx context.Context, keyStr string) (hash s
 // fetchLiveHash を entries の LiveHash に記録する。state drift はこれを基準に比べる。
 // keys に含まれない entry は変更しない。オブジェクトが見つからなければ LiveHash を空にする。
 func (t *TazunaRunner) recordLiveHashes(ctx context.Context, manifestName string, entries map[string]state.StateEntry, keys []string) error {
+	hasher, err := t.stateHasher(ctx, true)
+	if err != nil {
+		return err
+	}
 	hashes := make([]string, len(keys))
 	g, gctx := errgroup.WithContext(ctx)
 	g.SetLimit(liveGetConcurrency)
 	for i, key := range keys {
 		g.Go(func() error {
-			hash, found, err := t.fetchLiveHash(gctx, key)
+			hash, found, err := t.fetchLiveHash(gctx, hasher, key)
 			if err != nil {
 				return err
 			}

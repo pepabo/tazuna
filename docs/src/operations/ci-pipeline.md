@@ -34,6 +34,8 @@
 PR で `build` 結果をアーティファクトに残しておくと、レビュー時に「最終的に何が apply されるか」を
 レンダリング結果ベースで確認できます。`type: oras` を使っているなら `--offline` を
 付けて先取り cache を使う構成も検討できます（[`tazuna build`](../reference/cli/build.md)）。
+`build` は Secret の値を伏せて出力するので、そのままアーティファクトに残せます。
+CI では `--show-secrets` を付けないでください（Secret の値がログやアーティファクトに平文で残ります）。
 
 クラスタへの権限を CI に渡せる場合は、`tazuna plan` を PR で回しておくと
 「実際に何のフィールドが変わるか」を unified diff で PR コメントに貼れます。

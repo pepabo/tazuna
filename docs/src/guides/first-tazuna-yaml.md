@@ -198,6 +198,10 @@ tazuna build
 **意図したものが本当に入ろうとしているか** をレビューしたい場面や、
 レンダリング結果を別のツールに食わせたい場面で使います。
 
+Secret の値は伏せて出力されます。伏せた出力は `kubectl` に渡せないので、
+`kubectl diff` などに食わせるときは `--show-secrets` を付けてください
+（[`tazuna build` - Secret の値のマスク](../reference/cli/build.md#secret-の値のマスク)）。
+
 ## 5. apply でクラスタに反映する
 
 ここまで来れば、本番作業はあと 1 コマンドです。
