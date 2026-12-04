@@ -508,6 +508,100 @@ data:
 	assert.NotContains(t, out, "Manifest: kustomize")
 }
 
+// liveSecretForPlan は、過去に kubectl apply (client-side) された Secret。
+// last-applied-configuration アノテーションにも data が丸ごと入っている。
+const liveSecretForPlan = `apiVersion: v1
+kind: Secret
+metadata:
+  name: db-creds
+  namespace: default
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: '{"apiVersion":"v1","data":{"password":"b2xkLXBhc3N3b3Jk"},"kind":"Secret"}'
+type: Opaque
+data:
+  host: ZGIuaW50ZXJuYWw=
+  password: b2xkLXBhc3N3b3Jk
+  username: YWRtaW4=
+`
+
+// TestPlan_SecretValuesAreMasked は、plan の diff に Secret の値が出ないことを縛る。
+// 変わったキーだけでなく、unified diff の文脈行に出る変わっていないキーや
+// last-applied-configuration アノテーションの値も伏せる。キーの変更・追加は placeholder で分かる。
+func TestPlan_SecretValuesAreMasked(t *testing.T) {
+	t.Parallel()
+
+	c := newPlanFakeClient(t, nil)
+	seedUnstructured(t, c, liveSecretForPlan)
+
+	desiredYAML := `apiVersion: v1
+kind: Secret
+metadata:
+  name: db-creds
+  namespace: default
+type: Opaque
+data:
+  host: ZGIuaW50ZXJuYWw=
+  password: bmV3LXBhc3N3b3Jk
+  port: NTQzMg==
+  username: YWRtaW4=
+`
+	managers := map[string]manager.Manager{
+		string(v1.ManifestTypeKustomize): &planBuildManager{buildOut: desiredYAML},
+	}
+	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
+
+	var buf bytes.Buffer
+	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+
+	out := buf.String()
+	assert.Contains(t, out, "~ Secret/default/db-creds")
+	for _, secret := range []string{
+		// base64 のまま
+		"ZGIuaW50ZXJuYWw=", "b2xkLXBhc3N3b3Jk", "bmV3LXBhc3N3b3Jk", "NTQzMg==", "YWRtaW4=",
+		// デコード後
+		"db.internal", "old-password", "new-password", "5432", "admin",
+	} {
+		assert.NotContains(t, out, secret, "plan output must not contain secret values")
+	}
+	assert.ElementsMatch(t, []string{
+		`-  "password": "(sensitive value)",`,
+		`+  "password": "(sensitive value, changed)",`,
+		`+  "port": "(sensitive value)",`,
+	}, changedDiffLines(out))
+	assert.Contains(t, out, `"host": "(sensitive value)"`, "unchanged keys appear as context lines, masked")
+}
+
+// TestPlan_UnchangedSecretHasNoChanges は、マスクしても値が同じ Secret は差分なしのままであることを縛る。
+func TestPlan_UnchangedSecretHasNoChanges(t *testing.T) {
+	t.Parallel()
+
+	c := newPlanFakeClient(t, nil)
+	seedUnstructured(t, c, liveSecretForPlan)
+
+	desiredYAML := `apiVersion: v1
+kind: Secret
+metadata:
+  name: db-creds
+  namespace: default
+type: Opaque
+data:
+  host: ZGIuaW50ZXJuYWw=
+  password: b2xkLXBhc3N3b3Jk
+  username: YWRtaW4=
+`
+	managers := map[string]manager.Manager{
+		string(v1.ManifestTypeKustomize): &planBuildManager{buildOut: desiredYAML},
+	}
+	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
+
+	var buf bytes.Buffer
+	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+
+	assert.Equal(t, "No changes detected.\n", buf.String())
+}
+
 // TestPlan_SkipGenesisSecret は GenesisSecret manifest がスキップされ、
 // plan の対象外であることを縛る。GenesisSecret は always-sync 扱いのため
 // 「事前にフィールド差分を見る」という plan の概念に当てはまらない。
