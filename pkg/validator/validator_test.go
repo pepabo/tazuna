@@ -622,6 +622,69 @@ func TestValidateTazunaSpec_Environments(t *testing.T) {
 	}
 }
 
+func TestValidateTazunaSpec_ClusterPin(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name   string
+		spec   *v1.TazunaSpec
+		errMsg string
+	}{
+		{
+			name: "valid root and environment pins",
+			spec: &v1.TazunaSpec{
+				ServerMatches: []string{`https://prod\.example\.com:6443`},
+				ClusterUID:    "8f2b5c1e-0000-4000-8000-000000000001",
+				Environments: map[string]v1.EnvironmentSpec{
+					"prod": {ServerMatches: []string{`https://prod\.example\.com:6443`}, ClusterUID: "8f2b5c1e-0000-4000-8000-000000000001"},
+				},
+			},
+		},
+		{
+			name:   "root server_matches with invalid regex",
+			spec:   &v1.TazunaSpec{ServerMatches: []string{"ok", "[invalid"}},
+			errMsg: "server_matches[1] is not a valid regex",
+		},
+		{
+			name: "environment server_matches with invalid regex",
+			spec: &v1.TazunaSpec{Environments: map[string]v1.EnvironmentSpec{
+				"prod": {ServerMatches: []string{"[invalid"}},
+			}},
+			errMsg: `environments["prod"].server_matches[0] is not a valid regex`,
+		},
+		{
+			name:   "root cluster_uid that is blank",
+			spec:   &v1.TazunaSpec{ClusterUID: "  "},
+			errMsg: "cluster_uid must not be blank or have leading/trailing spaces",
+		},
+		{
+			name: "environment cluster_uid with trailing space",
+			spec: &v1.TazunaSpec{Environments: map[string]v1.EnvironmentSpec{
+				"prod": {ClusterUID: "uid "},
+			}},
+			errMsg: `environments["prod"].cluster_uid must not be blank or have leading/trailing spaces`,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			err := ValidateTazunaSpec(tt.spec, "")
+			if tt.errMsg == "" {
+				if err != nil {
+					t.Errorf("expected no error but got: %v", err)
+				}
+				return
+			}
+			if err == nil {
+				t.Fatalf("expected error containing %q, got nil", tt.errMsg)
+			}
+			if !containsString(err.Error(), tt.errMsg) {
+				t.Errorf("expected error message to contain %q, but got: %s", tt.errMsg, err.Error())
+			}
+		})
+	}
+}
+
 func TestValidateTazunaTypeMeta(t *testing.T) {
 	t.Parallel()
 	tests := []struct {

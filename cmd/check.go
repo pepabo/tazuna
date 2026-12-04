@@ -73,7 +73,7 @@ Examples:
 
 		// -e が渡されている場合、その環境が spec.environments に宣言されているかを
 		// この時点で検証しておくことで、apply/destroy 前に設定ミスを検知できる。
-		if _, _, err := cliutil.ResolveContextMatches(tazuna.Spec, cliutil.Environment(cmd)); err != nil {
+		if _, err := cliutil.ResolveClusterGuard(tazuna.Spec, cliutil.Environment(cmd)); err != nil {
 			return err
 		}
 

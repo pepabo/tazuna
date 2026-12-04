@@ -13,8 +13,8 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 実行順序は次のとおりです。クラスタに触れるのは 5 以降です。
 
 1. `tazuna.yaml` をロードしてバリデーションする。
-2. `spec.context_matches` が設定されていれば、current-context と照合する。
-   合致しなければ即終了する。
+2. `spec.context_matches` / `spec.server_matches` / `spec.cluster_uid` が設定されていれば、
+   接続先の context 名 / API サーバ URL / `kube-system` の UID と照合する。合致しなければ即終了する。
 3. `--tags` でフィルタする。
    選ばれた Manifest の `dependsOn` にタグで除外された Manifest が含まれていれば、
    クラスタに触れずにエラー終了する（依存先のタグも `--tags` に含める）。
@@ -107,7 +107,8 @@ tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317
 
 ## 関連
 
-- 評価される [`context_matches`](../tazuna-yaml.md#context_matches)
+- 評価される [`context_matches`](../tazuna-yaml.md#context_matches) /
+  [`server_matches`](../tazuna-yaml.md#server_matches) / [`cluster_uid`](../tazuna-yaml.md#cluster_uid)
 - フィルタの仕様は [`manifests[].tags`](../tazuna-yaml.md#tags)
 - 反映前にレンダリングだけ確認したい場合は [`tazuna build`](./build.md)
 - フィールド単位の dry-run diff は [`tazuna plan`](./plan.md)

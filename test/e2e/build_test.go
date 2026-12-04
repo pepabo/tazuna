@@ -15,7 +15,7 @@ import (
 // kustomize で生成された Deployment manifest が含まれることを assert する。
 // クラスタを mutate しないため namespace 掃除や DumpClusterState は不要。
 //
-// build の RunE は ctrl.GetConfig() で kubeconfig を要求するが、
+// build の RunE は kubeconfig からクライアントを作るが、
 // e2e_suite_test.go の BeforeSuite で EnsureSafeKubeContext() により
 // current-context が kind-tazuna であることが保証されている。
 

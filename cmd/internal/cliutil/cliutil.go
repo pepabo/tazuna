@@ -13,11 +13,11 @@ import (
 	"github.com/Masterminds/semver/v3"
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/kubecontext"
 	"github.com/pepabo/tazuna/pkg/tfstate"
 	"github.com/pepabo/tazuna/pkg/tmpl"
 	"github.com/spf13/cobra"
 	"k8s.io/client-go/rest"
-	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/yaml"
 )
@@ -120,22 +120,27 @@ func LoadTazunaYAML(ctx context.Context, path, environment string, logger *slog.
 	return &tazuna, resolver, nil
 }
 
-// ResolveContextMatches は environment に応じて有効な context_matches パターンと
-// 評価モードを返します。
+// ResolveClusterGuard は environment に応じて有効な接続先の制限 (context_matches /
+// context_match_mode / server_matches / cluster_uid) を返します。
 //
-//   - environment が空文字列の場合、ルート直下の spec.context_matches /
-//     spec.context_match_mode をそのまま返します。
+//   - environment が空文字列の場合、ルート直下の値をそのまま返します。
 //   - environment が指定された場合、spec.environments[environment] の値を使います。
-//     該当する環境が宣言されていなければエラーになります。環境の context_match_mode が
-//     空なら、ルート直下の context_match_mode を継承します。
-func ResolveContextMatches(spec v1.TazunaSpec, environment string) ([]string, v1.ContextMatchMode, error) {
+//     該当する環境が宣言されていなければエラーになります。環境の値はルート直下の値を
+//     完全に置き換えます。ただし context_match_mode だけは、環境側が空ならルート直下の
+//     値を継承します。
+func ResolveClusterGuard(spec v1.TazunaSpec, environment string) (kubecontext.Guard, error) {
 	if environment == "" {
-		return spec.ContextMatches, spec.ContextMatchMode, nil
+		return kubecontext.Guard{
+			ContextMatches:   spec.ContextMatches,
+			ContextMatchMode: spec.ContextMatchMode,
+			ServerMatches:    spec.ServerMatches,
+			ClusterUID:       spec.ClusterUID,
+		}, nil
 	}
 
 	env, ok := spec.Environments[environment]
 	if !ok {
-		return nil, "", errors.Errorf(
+		return kubecontext.Guard{}, errors.Errorf(
 			"environment %q is not declared under spec.environments", environment)
 	}
 
@@ -143,7 +148,29 @@ func ResolveContextMatches(spec v1.TazunaSpec, environment string) ([]string, v1
 	if mode == "" {
 		mode = spec.ContextMatchMode
 	}
-	return env.ContextMatches, mode, nil
+	return kubecontext.Guard{
+		ContextMatches:   env.ContextMatches,
+		ContextMatchMode: mode,
+		ServerMatches:    env.ServerMatches,
+		ClusterUID:       env.ClusterUID,
+	}, nil
+}
+
+// GuardCluster は environment に応じた接続先の制限を解決し、target がそれを満たすかを
+// 検証します。制限が何も設定されていなければ何もしません。plan / apply / destroy の
+// ようにクラスタを読み書きするコマンドが、クラスタに触れる前に呼びます。
+//
+// target は reader (クラスタへのクライアント) を組み立てたのと同じ
+// NewK8sClientAndConfig の戻り値を渡してください。
+func GuardCluster(ctx context.Context, spec v1.TazunaSpec, environment string, target kubecontext.Target, reader client.Reader) error {
+	guard, err := ResolveClusterGuard(spec, environment)
+	if err != nil {
+		return err
+	}
+	if !guard.Enabled() {
+		return nil
+	}
+	return errors.WithStack(kubecontext.Validate(ctx, guard, target, reader))
 }
 
 // Environment は永続フラグ -e/--environment の値を読み取ります。フラグが未登録の
@@ -197,24 +224,27 @@ func CheckMinimumSupportedVersion(tazuna *v1.Tazuna, current string) error {
 
 // NewK8sClient builds a controller-runtime client from the ambient kubeconfig.
 func NewK8sClient() (client.Client, error) {
-	c, _, err := NewK8sClientAndConfig()
+	c, _, _, err := NewK8sClientAndConfig()
 	return c, err
 }
 
 // NewK8sClientAndConfig は controller-runtime client と、それを組み立てた
-// *rest.Config を同時に返します。helmfile manager が cluster から Capabilities
-// (KubeVersion / APIVersions) を discover するために rest.Config を要求するため、
-// plan/apply/destroy/build のように実 cluster を触るコマンドではこちらを使います。
-// discovery を必要としないコマンド (status/state_drift 等) は従来通り NewK8sClient
-// で構いません。
-func NewK8sClientAndConfig() (client.Client, *rest.Config, error) {
-	restConfig, err := ctrl.GetConfig()
+// *rest.Config、および接続先を表す kubecontext.Target を同時に返します。
+// helmfile manager が cluster から Capabilities (KubeVersion / APIVersions) を
+// discover するために rest.Config を要求し、context_matches などの検証
+// (GuardCluster) が接続先の情報を要求するため、plan/apply/destroy/build のように
+// 実 cluster を触るコマンドではこちらを使います。
+//
+// rest.Config と Target は kubecontext.LoadConfig で同じ読み込みから作るので、
+// 検証したコンテキストと実際の接続先はずれません。
+func NewK8sClientAndConfig() (client.Client, *rest.Config, kubecontext.Target, error) {
+	restConfig, target, err := kubecontext.LoadConfig()
 	if err != nil {
-		return nil, nil, errors.WithStack(err)
+		return nil, nil, kubecontext.Target{}, errors.WithStack(err)
 	}
 	c, err := client.New(restConfig, client.Options{})
 	if err != nil {
-		return nil, nil, errors.WithStack(err)
+		return nil, nil, kubecontext.Target{}, errors.WithStack(err)
 	}
-	return c, restConfig, nil
+	return c, restConfig, target, nil
 }

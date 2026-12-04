@@ -41,20 +41,27 @@
 
 クラスタアクセスを行うサブコマンドは、起動時に kubeconfig をロードし、
 **current-context が指すクラスタ** に対して動作します。
-`KUBECONFIG` 環境変数や `--kubeconfig` 相当のフラグは Tazuna 側では持たず、
-kubectl と同じ解決ルールに従います。
+`--kubeconfig` 相当のフラグは Tazuna 側では持たず、kubeconfig は次の順で決まります。
 
-### `context_matches` の評価
+1. `KUBECONFIG` 環境変数が未設定で、Pod 内で動いている（in-cluster config が使える）なら、
+   その Pod の ServiceAccount で in-cluster の API サーバに接続します。
+2. それ以外は kubectl と同じ解決ルール（`KUBECONFIG`、なければ `~/.kube/config`）で
+   kubeconfig を読み、その current-context に接続します。
 
-`tazuna.yaml` の `spec.context_matches` が設定されている場合、
-**クラスタに触る直前** に current-context 名と照合します。
+### 接続先の検証
 
-- 評価が走るコマンド: `apply` / `destroy`
-- 評価が走らないコマンド: `build` / `check` / `plan` / `status` / `state list` /
+`tazuna.yaml` に `spec.context_matches` / `spec.server_matches` / `spec.cluster_uid` の
+いずれかが設定されている場合、**クラスタに触る直前** に接続先を照合します。
+照合する context 名と API サーバ URL は、接続に使うクライアントと同じ kubeconfig の
+読み込みから取ります。
+
+- 評価が走るコマンド: `plan` / `apply` / `destroy`
+- 評価が走らないコマンド: `build` / `check` / `status` / `state list` /
   `state diff` / `state drift` / `tags` / `version` / `secret-to-genesissecret`
 
-評価モードは `spec.context_match_mode`（`or` / `and`、デフォルト `or`）に従います。
-詳細は [`tazuna.yaml` スキーマ - context_matches](../tazuna-yaml.md#context_matches) を参照。
+`context_matches` の評価モードは `spec.context_match_mode`（`or` / `and`、デフォルト `or`）に従います。
+詳細は [`tazuna.yaml` スキーマ - context_matches](../tazuna-yaml.md#context_matches) /
+[server_matches](../tazuna-yaml.md#server_matches) / [cluster_uid](../tazuna-yaml.md#cluster_uid) を参照。
 
 ### tazuna.yaml のバリデーション
 

@@ -62,7 +62,7 @@ Examples:
 		// cluster からの Capabilities discovery に失敗しても WithCapabilitiesFallback
 		// により警告を出して helm の DefaultCapabilities で render を続ける
 		// (plan/apply/destroy/state diff ではエラーになる)。
-		k8sClient, restConfig, err := cliutil.NewK8sClientAndConfig()
+		k8sClient, restConfig, _, err := cliutil.NewK8sClientAndConfig()
 		if err != nil {
 			logger.Warn("kubeconfig is not available; continuing without a cluster client (build does not touch the cluster)",
 				"error", err.Error())

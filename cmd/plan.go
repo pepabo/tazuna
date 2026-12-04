@@ -6,7 +6,6 @@ import (
 
 	"github.com/cockroachdb/errors"
 	"github.com/pepabo/tazuna/cmd/internal/cliutil"
-	"github.com/pepabo/tazuna/pkg/kubecontext"
 	"github.com/pepabo/tazuna/pkg/op"
 	"github.com/pepabo/tazuna/pkg/runner"
 	"github.com/pepabo/tazuna/pkg/validator"
@@ -66,7 +65,7 @@ Examples:
 			return errors.WithStack(err)
 		}
 
-		k8sClient, restConfig, err := cliutil.NewK8sClientAndConfig()
+		k8sClient, restConfig, target, err := cliutil.NewK8sClientAndConfig()
 		if err != nil {
 			return err
 		}
@@ -98,16 +97,10 @@ Examples:
 			return errors.Wrapf(err, "validation failed for tazuna.yaml at %s", path)
 		}
 
-		// plan はライブクラスタへ GET を行うため、apply / destroy と同様に
-		// context_matches で意図しないクラスタへの実行を防ぐ。
-		contextMatches, contextMatchMode, err := cliutil.ResolveContextMatches(tazuna.Spec, environment)
-		if err != nil {
+		// plan はライブクラスタへ GET / dry-run を行うため、apply / destroy と同様に
+		// context_matches / server_matches / cluster_uid で意図しないクラスタへの実行を防ぐ。
+		if err := cliutil.GuardCluster(ctx, tazuna.Spec, environment, target, k8sClient); err != nil {
 			return err
-		}
-		if len(contextMatches) > 0 {
-			if err := kubecontext.ValidateCurrentContext(contextMatches, contextMatchMode); err != nil {
-				return err
-			}
 		}
 
 		if err := r.Plan(ctx, *tazuna, path, os.Stdout); err != nil {

@@ -1,9 +1,11 @@
 package validator
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
@@ -74,6 +76,10 @@ func ValidateTazunaSpec(spec *v1.TazunaSpec, basePath string) error {
 		return errors.Errorf("context_match_mode must be 'or' or 'and', got: %s", spec.ContextMatchMode)
 	}
 
+	if err := validateClusterPin("", spec.ServerMatches, spec.ClusterUID); err != nil {
+		return err
+	}
+
 	for name, env := range spec.Environments {
 		if err := ValidateEnvironment(name, &env); err != nil {
 			return errors.WithStack(err)
@@ -102,8 +108,9 @@ func ValidateTazunaSpec(spec *v1.TazunaSpec, basePath string) error {
 }
 
 // ValidateEnvironment は spec.environments.<name> の 1 エントリをバリデーションします。
-// 環境名が空でないこと、context_matches が有効な正規表現であること、
-// context_match_mode が 'or' / 'and' のいずれかであることを検証します。
+// 環境名が空でないこと、context_matches / server_matches が有効な正規表現であること、
+// context_match_mode が 'or' / 'and' のいずれかであること、cluster_uid が空白だけで
+// ないことを検証します。
 func ValidateEnvironment(name string, env *v1.EnvironmentSpec) error {
 	if name == "" {
 		return errors.New("environment name must not be empty")
@@ -124,6 +131,25 @@ func ValidateEnvironment(name string, env *v1.EnvironmentSpec) error {
 		return errors.Errorf("environments[%q].context_match_mode must be 'or' or 'and', got: %s", name, env.ContextMatchMode)
 	}
 
+	if err := validateClusterPin(fmt.Sprintf("environments[%q].", name), env.ServerMatches, env.ClusterUID); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+// validateClusterPin は server_matches が有効な正規表現であることと、cluster_uid が
+// 指定されているなら空白だけでも前後に空白を含むものでもないことを検証します。
+// prefix はエラーメッセージ中のフィールド名の前に付けます (例: `environments["prod"].`)。
+func validateClusterPin(prefix string, serverMatches []string, clusterUID string) error {
+	for i, pattern := range serverMatches {
+		if _, err := regexp.Compile(pattern); err != nil {
+			return errors.Errorf("%sserver_matches[%d] is not a valid regex: %s", prefix, i, err)
+		}
+	}
+	if clusterUID != "" && strings.TrimSpace(clusterUID) != clusterUID {
+		return errors.Errorf("%scluster_uid must not be blank or have leading/trailing spaces, got: %q", prefix, clusterUID)
+	}
 	return nil
 }
 
