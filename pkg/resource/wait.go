@@ -49,7 +49,7 @@ func waitForResource(ctx context.Context, c client.Client, logger *slog.Logger, 
 		case <-ctx.Done():
 			return errors.Errorf("timeout waiting for %s %s/%s to be ready", gvk.Kind, obj.GetNamespace(), obj.GetName())
 		case <-ticker.C:
-			ready, err := isResourceReady(ctx, c, obj)
+			ready, err := isResourceReady(ctx, c, logger, obj)
 			if err != nil {
 				return errors.WithStack(err)
 			}
@@ -65,7 +65,7 @@ func waitForResource(ctx context.Context, c client.Client, logger *slog.Logger, 
 }
 
 // isResourceReady はリソースをライブ取得して Ready 状態かどうかを確認します。
-func isResourceReady(ctx context.Context, c client.Client, obj client.Object) (bool, error) {
+func isResourceReady(ctx context.Context, c client.Client, logger *slog.Logger, obj client.Object) (bool, error) {
 	gvk := obj.GetObjectKind().GroupVersionKind()
 	key := client.ObjectKey{
 		Namespace: obj.GetNamespace(),
@@ -76,6 +76,14 @@ func isResourceReady(ctx context.Context, c client.Client, obj client.Object) (b
 	current.SetGroupVersionKind(gvk)
 	if err := c.Get(ctx, key, current); err != nil {
 		if client.IgnoreNotFound(err) == nil {
+			// wait は apply の後に動くため、Job が NotFound になるのは
+			// ttlSecondsAfterFinished により完了後に削除されたケースとみなす。
+			if gvk.GroupKind() == jobGK {
+				logger.DebugContext(ctx, "job not found; assuming it was deleted after completion (ttlSecondsAfterFinished)",
+					slog.String("namespace", obj.GetNamespace()),
+					slog.String("name", obj.GetName()))
+				return true, nil
+			}
 			// リソースがまだ存在しない場合は ready ではない
 			return false, nil
 		}

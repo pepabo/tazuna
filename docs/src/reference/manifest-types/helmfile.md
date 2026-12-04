@@ -151,17 +151,22 @@ helmfile でレンダリングした結果を [`type: kustomize`](./kustomize.md
 `wait: true` のとき、`Apply` の終わりに対象リソース全部の Ready 待ちが走ります。
 2 秒間隔で polling し、`timeoutSeconds`（未指定なら 300 秒）を超えるとエラー。
 
-各 Kind の Ready 判定:
+各 Kind の Ready 判定は [`tazuna status`](../cli/status.md#kind-ごとの-ready-判定) と同じです。
 
 | Kind          | Ready 条件 |
 |---------------|------------|
-| `Deployment`  | `spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == status.replicas` かつ `status.availableReplicas == status.replicas` かつ `status.replicas > 0` |
-| `StatefulSet` | `spec.replicas == 0` なら即 Ready。それ以外は `status.readyReplicas == status.replicas` かつ `status.replicas > 0` |
-| `DaemonSet`   | `status.numberReady == status.desiredNumberScheduled` かつ `status.desiredNumberScheduled > 0` |
+| `Deployment`  | 最新世代を観測済みで、`spec.replicas`（未指定なら 1）の全 replica が更新済み・Ready・available。旧 Pod が残っていない |
+| `StatefulSet` | 最新世代を観測済みで、全 replica が Ready。RollingUpdate なら更新も完了している（`partition` を考慮。`OnDelete` なら更新は待たない） |
+| `DaemonSet`   | 最新世代を観測済みで、スケジュール対象の全ノードの Pod が Ready・available・更新済み（`OnDelete` なら更新は待たない）。対象ノードが 0 なら即 Ready |
 | `Pod`         | `status.phase == "Running"` かつ `Ready` condition が `True` |
-| その他        | 取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` など） |
+| `Job`         | `Complete` condition が `True`。`Failed` condition が `True` になった時点で、タイムアウトを待たずにエラー |
+| `CustomResourceDefinition` | `Established` condition が `True` |
+| その他        | 取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` / Custom Resource など） |
 
-`wait` で待ちきれないリソース固有の条件（CRD の status など）を表現したい場合は、
+Job は完了まで待つため、時間のかかる Job があるとその分 `Apply` も長くなります。
+`ttlSecondsAfterFinished` によって完了後に削除され、待機中に Job が見つからなくなった場合は、完了したものとみなします。
+
+`wait` で待ちきれないリソース固有の条件（Custom Resource の status など）を表現したい場合は、
 [Test plugin](../test-plugin.md) の `WaitUntil`（CEL 式）を使うほうが柔軟です。
 
 ## 振る舞い

@@ -29,20 +29,27 @@ tazuna status [-f tazuna.yaml]
 
 ### Kind ごとの Ready 判定
 
-Ready 判定は Kind に応じて分岐します。**Deployment / StatefulSet / DaemonSet / Pod
-以外の Kind は、取得できた時点で即 `Ready` 扱い** になります（ConfigMap / Secret /
-Service / Ingress / CRD など、readiness の概念を持たないリソースを画一的に扱うため）。
+Ready 判定は Kind（group を含む）に応じて分岐します。**Deployment / StatefulSet / DaemonSet / Pod /
+Job / CustomResourceDefinition 以外の Kind は、取得できた時点で即 `Ready` 扱い** になります（ConfigMap / Secret /
+Service / Ingress / Custom Resource など、readiness の概念を持たないリソースを画一的に扱うため）。
+別の group にある同名 Kind の Custom Resource（例: `example.com/v1` の `Deployment`）も「その他」として扱います。
+
+`metadata.generation` を持つ Deployment / StatefulSet / DaemonSet は、どれも
+`status.observedGeneration >= metadata.generation`（コントローラが最新の spec を観測済み）であることが前提です。
+更新直後の古い status のままでは `Ready` になりません。
 
 | Kind          | Ready の条件 |
 |---------------|--------------|
-| `Deployment`  | `spec.replicas == 0` で即 Ready。それ以外は `status.readyReplicas == status.replicas == status.availableReplicas` かつ `replicas > 0` |
-| `StatefulSet` | `spec.replicas == 0` で即 Ready。それ以外は `status.readyReplicas == status.replicas` かつ `replicas > 0` |
-| `DaemonSet`   | `status.numberReady == status.desiredNumberScheduled` かつ `desiredNumberScheduled > 0` |
+| `Deployment`  | `spec.replicas`（未指定なら 1）を `desired` として、`status.updatedReplicas` / `status.replicas` / `status.readyReplicas` / `status.availableReplicas` がすべて `desired` と等しい。旧 Pod が残っている間は `Ready` にならない（`replicas: 0` でも同じ） |
+| `StatefulSet` | `status.replicas` と `status.readyReplicas` が `spec.replicas`（未指定なら 1）と等しい。`updateStrategy.type: OnDelete` ならこれだけで `Ready`。`rollingUpdate.partition` が 1 以上なら `status.updatedReplicas >= replicas - partition`。それ以外は `status.updatedReplicas == replicas` かつ `status.currentRevision == status.updateRevision` |
+| `DaemonSet`   | `status.numberReady` と `status.numberAvailable` が `status.desiredNumberScheduled` と等しい。`OnDelete` 以外では `status.updatedNumberScheduled` も等しい。対象ノードが 0（`desiredNumberScheduled == 0`）なら `Ready` |
 | `Pod`         | `status.phase == "Running"` かつ `Ready` condition が `True` |
+| `Job`         | `Complete` condition が `True`。`Failed` condition が `True` の場合は `Error` |
+| `CustomResourceDefinition` | `Established` condition が `True` |
 | その他         | 取得できた時点で `Ready` |
 
 readiness 概念を本来持たない Service / ConfigMap 等を `NotReady` で塗りつぶしてしまわない
-ための設計です。Ingress / CRD / Custom Resource 等で固有の readiness を見たい場合は、
+ための設計です。Ingress / Custom Resource 等で固有の readiness を見たい場合は、
 別途 [Test plugin](../test-plugin.md) の `WaitUntil` を CEL で書くのが筋となります。
 
 ## 出力フォーマット
