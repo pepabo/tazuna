@@ -1,26 +1,42 @@
 package resource
 
 import (
+	"github.com/cockroachdb/errors"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+)
+
+var (
+	deploymentGK  = schema.GroupKind{Group: "apps", Kind: "Deployment"}
+	statefulSetGK = schema.GroupKind{Group: "apps", Kind: "StatefulSet"}
+	daemonSetGK   = schema.GroupKind{Group: "apps", Kind: "DaemonSet"}
+	podGK         = schema.GroupKind{Group: "", Kind: "Pod"}
+	jobGK         = schema.GroupKind{Group: "batch", Kind: "Job"}
+	crdGK         = schema.GroupKind{Group: "apiextensions.k8s.io", Kind: "CustomResourceDefinition"}
 )
 
 // IsReady は unstructured 化されたオブジェクトの Ready 状態を判定する。
-// 対応 Kind: Deployment, StatefulSet, DaemonSet, Pod。
+// 対応 Kind: Deployment, StatefulSet, DaemonSet, Pod, Job, CustomResourceDefinition。
+// 判定は Kind 名だけでなく group も見る (他 group の同名 Kind の CR を誤判定しないため)。
 // 上記以外は常に true を返す (ConfigMap, Secret, Service 等は即 Ready 扱い)。
+// Job が Failed の場合は、待っても Ready にならないためエラーを返す。
 func IsReady(obj *unstructured.Unstructured) (bool, error) {
 	if obj == nil {
 		return false, nil
 	}
-	kind := obj.GetKind()
-	switch kind {
-	case "Deployment":
+	switch obj.GroupVersionKind().GroupKind() {
+	case deploymentGK:
 		return IsDeploymentReady(obj)
-	case "StatefulSet":
+	case statefulSetGK:
 		return IsStatefulSetReady(obj)
-	case "DaemonSet":
+	case daemonSetGK:
 		return IsDaemonSetReady(obj)
-	case "Pod":
+	case podGK:
 		return IsPodReady(obj)
+	case jobGK:
+		return IsJobReady(obj)
+	case crdGK:
+		return IsCRDReady(obj)
 	default:
 		// その他のリソースタイプは即座に ready とみなす
 		// (ConfigMap, Secret, Service など)
@@ -28,43 +44,125 @@ func IsReady(obj *unstructured.Unstructured) (bool, error) {
 	}
 }
 
-// IsDeploymentReady は Deployment が Ready かどうかを確認します。
-func IsDeploymentReady(u *unstructured.Unstructured) (bool, error) {
-	// spec.replicas が明示的に 0 の場合は即座に ready とみなす。
-	// フィールド欠落 (デフォルト 1) を 0 と同一視しないよう found を確認する。
-	specReplicas, found, _ := unstructured.NestedInt64(u.Object, "spec", "replicas")
-	if found && specReplicas == 0 {
-		return true, nil
+// observedGenerationCurrent はコントローラが最新の spec を観測済みかどうかを返す。
+// metadata.generation が無い場合は判定できないため true を返す。
+func observedGenerationCurrent(u *unstructured.Unstructured) bool {
+	generation := u.GetGeneration()
+	if generation == 0 {
+		return true
 	}
+	observed, _, _ := unstructured.NestedInt64(u.Object, "status", "observedGeneration")
+	return observed >= generation
+}
 
+// desiredReplicas は spec.replicas を返す。欠落時は API のデフォルトである 1 を返す。
+func desiredReplicas(u *unstructured.Unstructured) int64 {
+	replicas, found, _ := unstructured.NestedInt64(u.Object, "spec", "replicas")
+	if !found {
+		return 1
+	}
+	return replicas
+}
+
+// findCondition は status.conditions から type が一致する condition を探す。
+func findCondition(u *unstructured.Unstructured, condType string) (status, reason, message string, found bool) {
+	conditions, _, _ := unstructured.NestedSlice(u.Object, "status", "conditions")
+	for _, c := range conditions {
+		condition, ok := c.(map[string]any)
+		if !ok {
+			continue
+		}
+		if condition["type"] != condType {
+			continue
+		}
+		status, _ = condition["status"].(string)
+		reason, _ = condition["reason"].(string)
+		message, _ = condition["message"].(string)
+		return status, reason, message, true
+	}
+	return "", "", "", false
+}
+
+// IsDeploymentReady は Deployment が Ready かどうかを確認します。
+// `kubectl rollout status` と同様に、最新世代を観測済みで、全 replica が更新済みかつ
+// available であり、旧 replica が残っていないことを条件にする。
+// spec.replicas: 0 の場合も、旧 Pod が消えるまでは Ready にしない。
+func IsDeploymentReady(u *unstructured.Unstructured) (bool, error) {
+	if !observedGenerationCurrent(u) {
+		return false, nil
+	}
+	desired := desiredReplicas(u)
+
+	replicas, _, _ := unstructured.NestedInt64(u.Object, "status", "replicas")
+	updatedReplicas, _, _ := unstructured.NestedInt64(u.Object, "status", "updatedReplicas")
 	readyReplicas, _, _ := unstructured.NestedInt64(u.Object, "status", "readyReplicas")
 	availableReplicas, _, _ := unstructured.NestedInt64(u.Object, "status", "availableReplicas")
-	replicas, _, _ := unstructured.NestedInt64(u.Object, "status", "replicas")
 
-	return readyReplicas == replicas && availableReplicas == replicas && replicas > 0, nil
+	return updatedReplicas == desired &&
+		replicas == desired &&
+		readyReplicas == desired &&
+		availableReplicas == desired, nil
 }
 
 // IsStatefulSetReady は StatefulSet が Ready かどうかを確認します。
+// 最新世代を観測済みで、全 replica が Ready であることに加え、
+// RollingUpdate の場合は更新が完了していることを条件にする。
+//   - updateStrategy.type == OnDelete: Pod の更新は手動なので更新完了は待たない
+//   - rollingUpdate.partition > 0: partition 以上の ordinal が更新されていれば完了
+//   - それ以外: 全 replica が更新済みで currentRevision == updateRevision
 func IsStatefulSetReady(u *unstructured.Unstructured) (bool, error) {
-	// spec.replicas が明示的に 0 の場合は即座に ready とみなす。
-	// フィールド欠落 (デフォルト 1) を 0 と同一視しないよう found を確認する。
-	specReplicas, found, _ := unstructured.NestedInt64(u.Object, "spec", "replicas")
-	if found && specReplicas == 0 {
+	if !observedGenerationCurrent(u) {
+		return false, nil
+	}
+	desired := desiredReplicas(u)
+
+	replicas, _, _ := unstructured.NestedInt64(u.Object, "status", "replicas")
+	readyReplicas, _, _ := unstructured.NestedInt64(u.Object, "status", "readyReplicas")
+	if replicas != desired || readyReplicas != desired {
+		return false, nil
+	}
+
+	strategy, _, _ := unstructured.NestedString(u.Object, "spec", "updateStrategy", "type")
+	if strategy == "OnDelete" {
 		return true, nil
 	}
 
-	readyReplicas, _, _ := unstructured.NestedInt64(u.Object, "status", "readyReplicas")
-	replicas, _, _ := unstructured.NestedInt64(u.Object, "status", "replicas")
+	updatedReplicas, _, _ := unstructured.NestedInt64(u.Object, "status", "updatedReplicas")
+	partition, _, _ := unstructured.NestedInt64(u.Object, "spec", "updateStrategy", "rollingUpdate", "partition")
+	if partition > 0 {
+		return updatedReplicas >= desired-partition, nil
+	}
+	if updatedReplicas != desired {
+		return false, nil
+	}
 
-	return readyReplicas == replicas && replicas > 0, nil
+	updateRevision, _, _ := unstructured.NestedString(u.Object, "status", "updateRevision")
+	currentRevision, _, _ := unstructured.NestedString(u.Object, "status", "currentRevision")
+	return updateRevision == "" || currentRevision == updateRevision, nil
 }
 
 // IsDaemonSetReady は DaemonSet が Ready かどうかを確認します。
+// 最新世代を観測済みで、スケジュール対象の全ノードで Pod が Ready かつ available であることを
+// 条件にする。OnDelete 以外では全ノードの Pod が更新済みであることも求める。
+// スケジュール対象ノードが 0 (desiredNumberScheduled == 0) の場合は待つものが無いので Ready。
 func IsDaemonSetReady(u *unstructured.Unstructured) (bool, error) {
-	numberReady, _, _ := unstructured.NestedInt64(u.Object, "status", "numberReady")
-	desiredNumberScheduled, _, _ := unstructured.NestedInt64(u.Object, "status", "desiredNumberScheduled")
+	if !observedGenerationCurrent(u) {
+		return false, nil
+	}
 
-	return numberReady == desiredNumberScheduled && desiredNumberScheduled > 0, nil
+	desired, _, _ := unstructured.NestedInt64(u.Object, "status", "desiredNumberScheduled")
+	numberReady, _, _ := unstructured.NestedInt64(u.Object, "status", "numberReady")
+	numberAvailable, _, _ := unstructured.NestedInt64(u.Object, "status", "numberAvailable")
+	if numberReady != desired || numberAvailable != desired {
+		return false, nil
+	}
+
+	strategy, _, _ := unstructured.NestedString(u.Object, "spec", "updateStrategy", "type")
+	if strategy == "OnDelete" {
+		return true, nil
+	}
+	updated, _, _ := unstructured.NestedInt64(u.Object, "status", "updatedNumberScheduled")
+	return updated == desired, nil
 }
 
 // IsPodReady は Pod が Ready かどうかを確認します。
@@ -74,16 +172,24 @@ func IsPodReady(u *unstructured.Unstructured) (bool, error) {
 		return false, nil
 	}
 
-	conditions, _, _ := unstructured.NestedSlice(u.Object, "status", "conditions")
-	for _, c := range conditions {
-		condition, ok := c.(map[string]interface{})
-		if !ok {
-			continue
-		}
-		if condition["type"] == "Ready" {
-			return condition["status"] == "True", nil
-		}
-	}
+	status, _, _, found := findCondition(u, "Ready")
+	return found && status == "True", nil
+}
 
-	return false, nil
+// IsJobReady は Job が完了したかどうかを確認します。
+// Complete condition が True なら Ready。Failed condition が True の場合は
+// 待っても完了しないため、reason / message を含めたエラーを返す。
+func IsJobReady(u *unstructured.Unstructured) (bool, error) {
+	if status, reason, message, found := findCondition(u, "Failed"); found && status == "True" {
+		return false, errors.Errorf("job %s/%s failed: reason=%s message=%s", u.GetNamespace(), u.GetName(), reason, message)
+	}
+	status, _, _, found := findCondition(u, "Complete")
+	return found && status == "True", nil
+}
+
+// IsCRDReady は CustomResourceDefinition が Established かどうかを確認します。
+// Established になる前に CR を適用すると失敗するため、CRD の後続を待たせるのに使う。
+func IsCRDReady(u *unstructured.Unstructured) (bool, error) {
+	status, _, _, found := findCondition(u, "Established")
+	return found && status == "True", nil
 }
