@@ -1,0 +1,6 @@
+# chart の helm hook の扱い (install/upgrade 系は通常リソースとして前後に並べ、
+# test / delete / rollback 系は警告して捨てる) を検証するための helmfile。
+releases:
+  - name: hooked
+    namespace: default
+    chart: charts/hooked

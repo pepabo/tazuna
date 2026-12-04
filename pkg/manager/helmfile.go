@@ -34,6 +34,7 @@ import (
 	"helm.sh/helm/v3/pkg/downloader"
 	"helm.sh/helm/v3/pkg/getter"
 	"helm.sh/helm/v3/pkg/registry"
+	"helm.sh/helm/v3/pkg/release"
 	"helm.sh/helm/v3/pkg/repo"
 	"k8s.io/client-go/discovery"
 	"k8s.io/client-go/rest"
@@ -104,7 +105,7 @@ func (h *Helmfile) Destroy(ctx context.Context, logger *slog.Logger, m v1.Manife
 	}()
 
 	h.warnDiscoveryProblems(logger)
-	objects, err := h.renderObjects(ctx, &m)
+	objects, err := h.renderObjects(ctx, logger, &m)
 	if err != nil {
 		return errors.WithStack(err)
 	}
@@ -137,7 +138,7 @@ func (h *Helmfile) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest
 	// m.Helmfile の nil デフォルト補完は renderObjects -> render に集約しているため
 	// ここでは行わない。renderObjects 呼び出し後は m.Helmfile が非 nil になる。
 	h.warnDiscoveryProblems(logger)
-	objects, err := h.renderObjects(ctx, &m)
+	objects, err := h.renderObjects(ctx, logger, &m)
 	if err != nil {
 		return nil, errors.WithStack(err)
 	}
@@ -421,14 +422,14 @@ func (h *Helmfile) Build(ctx context.Context, logger *slog.Logger, m v1.Manifest
 	h.warnDiscoveryProblems(logger)
 
 	// m.Helmfile の nil デフォルト補完は render に集約している。
-	return h.render(ctx, &m)
+	return h.render(ctx, logger, &m)
 }
 
 // renderObjects は helmfile をレンダリングして client.Object 群へ変換します。
 // Apply / Destroy が共通で利用します。
-func (h *Helmfile) renderObjects(ctx context.Context, m *v1.Manifest) ([]client.Object, error) {
+func (h *Helmfile) renderObjects(ctx context.Context, logger *slog.Logger, m *v1.Manifest) ([]client.Object, error) {
 	// m.Helmfile の nil デフォルト補完は render が行うため、render 後は非 nil。
-	out, err := h.render(ctx, m)
+	out, err := h.render(ctx, logger, m)
 	if err != nil {
 		return nil, errors.WithStack(err)
 	}
@@ -441,7 +442,9 @@ func (h *Helmfile) renderObjects(ctx context.Context, m *v1.Manifest) ([]client.
 
 // render は helmfile.yaml (サブセット) を解釈し、各 release を helm の in-memory
 // render に通して結合した manifest YAML 文字列を返します。os.Stdout には一切触れません。
-func (h *Helmfile) render(ctx context.Context, m *v1.Manifest) (string, error) {
+// chart の helm hook のうち tazuna が適用しないもの (renderRelease 参照) は、
+// logger が非 nil なら Warn ログに出します。
+func (h *Helmfile) render(ctx context.Context, logger *slog.Logger, m *v1.Manifest) (string, error) {
 	if m.Helmfile == nil {
 		m.Helmfile = v1.DefaultHelmfile()
 	}
@@ -512,7 +515,7 @@ func (h *Helmfile) render(ctx context.Context, m *v1.Manifest) (string, error) {
 	}
 
 	// release は互いに独立に render できるため errgroup で並列化する。
-	results := make([]string, len(spec.Releases))
+	results := make([]renderedRelease, len(spec.Releases))
 	g, _ := errgroup.WithContext(ctx)
 	g.SetLimit(releaseRenderConcurrency)
 	for i := range spec.Releases {
@@ -530,9 +533,28 @@ func (h *Helmfile) render(ctx context.Context, m *v1.Manifest) (string, error) {
 		return "", err
 	}
 
+	// ログは release の宣言順に出す (並列 render の完了順に依存させない)。
+	if logger != nil {
+		for i, r := range results {
+			relName := spec.Releases[i].Name
+			if r.appliedHooks > 0 {
+				logger.DebugContext(ctx, "rendering helm hooks as regular resources",
+					slog.String("release", relName), slog.Int("hooks", r.appliedHooks))
+			}
+			for _, hk := range r.skippedHooks {
+				logger.WarnContext(ctx, "skipping helm hook that tazuna does not run (only install/upgrade hooks are applied)",
+					slog.String("manifest", m.Path),
+					slog.String("release", relName),
+					slog.String("kind", hk.Kind),
+					slog.String("name", hk.Name),
+					slog.String("events", strings.Join(hk.Events, ",")))
+			}
+		}
+	}
+
 	var docs [][]byte
-	for _, out := range results {
-		if trimmed := bytes.TrimSpace([]byte(out)); len(trimmed) > 0 {
+	for _, r := range results {
+		if trimmed := bytes.TrimSpace([]byte(r.manifest)); len(trimmed) > 0 {
 			docs = append(docs, trimmed)
 		}
 	}
@@ -602,6 +624,23 @@ type helmfileRelease struct {
 	Values []any `json:"values"`
 }
 
+// renderedRelease は renderRelease の結果です。
+type renderedRelease struct {
+	// manifest は hook を含めて結合した manifest YAML です。
+	manifest string
+	// appliedHooks は manifest に含めた helm hook の件数です。
+	appliedHooks int
+	// skippedHooks は tazuna が適用しないため捨てた helm hook です。
+	skippedHooks []skippedHook
+}
+
+// skippedHook は捨てた helm hook の識別情報です (警告ログ用)。
+type skippedHook struct {
+	Kind   string
+	Name   string
+	Events []string
+}
+
 // renderRelease は 1 release を helm の ClientOnly + DryRun install で render します。
 // vars は values の .gotmpl render 時に .StateValues / .Values として注入され、
 // extraValues は release 間で共有される追加 values (読み込み済み)、repos は
@@ -609,9 +648,84 @@ type helmfileRelease struct {
 // (OCI chart がない場合は nil)。
 // artifactRoot が空でなければ、release の values ファイルとローカル chart の
 // パスをその配下に制限します (ORAS 経由の helmfile。resolveArtifactPath を参照)。
-func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRelease, cfg *v1.ManifestHelmfile, vars map[string]any, extraValues map[string]any, repos map[string]helmfileRepository, registryClient *registry.Client) (string, error) {
+//
+// chart の helm hook は install / upgrade 系のものだけ通常リソースとして manifest に
+// 含めます (splitHooks 参照)。test / delete / rollback 系の hook は捨て、
+// renderedRelease.skippedHooks で呼び出し側に返します。
+func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRelease, cfg *v1.ManifestHelmfile, vars map[string]any, extraValues map[string]any, repos map[string]helmfileRepository, registryClient *registry.Client) (renderedRelease, error) {
+	rr, err := h.renderReleaseManifest(artifactRoot, baseDir, rel, cfg, vars, extraValues, repos, registryClient)
+	if err != nil {
+		return renderedRelease{}, err
+	}
+	pre, post, skipped := splitHooks(rr.Hooks)
+
+	var docs []string
+	for _, hk := range pre {
+		docs = append(docs, hk.Manifest)
+	}
+	docs = append(docs, rr.Manifest)
+	for _, hk := range post {
+		docs = append(docs, hk.Manifest)
+	}
+	var nonEmpty []string
+	for _, d := range docs {
+		if t := strings.TrimSpace(d); t != "" {
+			nonEmpty = append(nonEmpty, t)
+		}
+	}
+	return renderedRelease{
+		manifest:     strings.Join(nonEmpty, "\n---\n"),
+		appliedHooks: len(pre) + len(post),
+		skippedHooks: skipped,
+	}, nil
+}
+
+// splitHooks は helm hook を、本体より前に適用するもの (pre-install / pre-upgrade)、
+// 本体より後に適用するもの (post-install / post-upgrade)、適用しないものに分けます。
+//
+// tazuna は helm release を作らず毎回 SSA で収束させるため、install と upgrade を
+// 区別せず、どちらかの pre 系 event を持つ hook を pre、それ以外で post 系 event を
+// 持つ hook を post とします。test / pre-delete / post-delete / pre-rollback /
+// post-rollback だけを持つ hook は、apply 時に作ると意味が変わる (削除時の後始末 Job が
+// 初回 apply で走る等) ため捨てます。
+//
+// helm (SortManifests) は hook を weight → Kind の InstallOrder → 名前の順に並べて
+// 返すので、各グループ内の順序はそのまま保ちます。
+func splitHooks(hooks []*release.Hook) (pre, post []*release.Hook, skipped []skippedHook) {
+	for _, hk := range hooks {
+		if hk == nil {
+			continue
+		}
+		var isPre, isPost bool
+		for _, ev := range hk.Events {
+			switch ev {
+			case release.HookPreInstall, release.HookPreUpgrade:
+				isPre = true
+			case release.HookPostInstall, release.HookPostUpgrade:
+				isPost = true
+			}
+		}
+		switch {
+		case isPre:
+			pre = append(pre, hk)
+		case isPost:
+			post = append(post, hk)
+		default:
+			events := make([]string, 0, len(hk.Events))
+			for _, ev := range hk.Events {
+				events = append(events, ev.String())
+			}
+			skipped = append(skipped, skippedHook{Kind: hk.Kind, Name: hk.Name, Events: events})
+		}
+	}
+	return pre, post, skipped
+}
+
+// renderReleaseManifest は helm で 1 release を render し、hook を分離する前の
+// release を返します。
+func (h *Helmfile) renderReleaseManifest(artifactRoot, baseDir string, rel *helmfileRelease, cfg *v1.ManifestHelmfile, vars map[string]any, extraValues map[string]any, repos map[string]helmfileRepository, registryClient *registry.Client) (*release.Release, error) {
 	if rel.Chart == "" {
-		return "", errors.Errorf("release %q has no chart", rel.Name)
+		return nil, errors.Errorf("release %q has no chart", rel.Name)
 	}
 
 	actionCfg := new(action.Configuration)
@@ -623,7 +737,7 @@ func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRele
 	// コピーする)。
 	if releaseNeedsOCI(rel, repos) {
 		if registryClient == nil {
-			return "", errors.Errorf("release %q references an OCI chart but no registry client is available", rel.Name)
+			return nil, errors.Errorf("release %q references an OCI chart but no registry client is available", rel.Name)
 		}
 		actionCfg.RegistryClient = registryClient
 	}
@@ -652,7 +766,7 @@ func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRele
 	//     allowCapabilitiesFallback (build 用) のときだけ DefaultCapabilities で続行する。
 	discoveredKubeVer, discoveredAPIs, discoveryErr := h.clusterCapabilities()
 	if discoveryErr != nil && !h.allowCapabilitiesFallback {
-		return "", errors.Wrapf(discoveryErr, "failed to discover cluster capabilities for release %q", rel.Name)
+		return nil, errors.Wrapf(discoveryErr, "failed to discover cluster capabilities for release %q", rel.Name)
 	}
 	if discoveryErr == nil && discoveredAPIs != nil {
 		inst.APIVersions = discoveredAPIs
@@ -660,7 +774,7 @@ func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRele
 	if cfg.KubeVersion != "" {
 		kv, err := chartutil.ParseKubeVersion(cfg.KubeVersion)
 		if err != nil {
-			return "", errors.Wrapf(err, "invalid kubeVersion %q", cfg.KubeVersion)
+			return nil, errors.Wrapf(err, "invalid kubeVersion %q", cfg.KubeVersion)
 		}
 		inst.KubeVersion = kv
 	} else if discoveryErr == nil && discoveredKubeVer != nil {
@@ -669,12 +783,12 @@ func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRele
 
 	chartPath, err := h.resolveChartPath(inst, artifactRoot, baseDir, rel.Chart, repos, registryClient)
 	if err != nil {
-		return "", errors.WithStack(err)
+		return nil, errors.WithStack(err)
 	}
 
 	chrt, err := loader.Load(chartPath)
 	if err != nil {
-		return "", errors.Wrapf(err, "failed to load chart %s", chartPath)
+		return nil, errors.Wrapf(err, "failed to load chart %s", chartPath)
 	}
 
 	// release の values (ファイル + インライン) を順にマージし、最後に
@@ -684,18 +798,18 @@ func (h *Helmfile) renderRelease(artifactRoot, baseDir string, rel *helmfileRele
 	for _, v := range rel.Values {
 		merged, err := loadValueEntry(artifactRoot, baseDir, v, vars, h.environment)
 		if err != nil {
-			return "", errors.Wrapf(err, "failed to load values for release %q", rel.Name)
+			return nil, errors.Wrapf(err, "failed to load values for release %q", rel.Name)
 		}
 		values = mergeMaps(values, merged)
 	}
 	values = mergeMaps(values, extraValues)
 
-	release, err := inst.Run(chrt, values)
+	rls, err := inst.Run(chrt, values)
 	if err != nil {
-		return "", errors.WithStack(err)
+		return nil, errors.WithStack(err)
 	}
 
-	return release.Manifest, nil
+	return rls, nil
 }
 
 // resolveChartPath は chart 参照をローカルの chart パス (ディレクトリ or .tgz) に解決します。

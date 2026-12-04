@@ -80,10 +80,41 @@ releases:
   ([セキュリティ上の注意](./oras.md#セキュリティ上の注意) を参照)。
 
 helmfile 本体の以下の機能は **未対応** です: environments /
-`bases` / release 間の `needs` / `hooks` / `--selector` 等。これらが必要な場合は
+`bases` / release 間の `needs` / helmfile の `hooks:` (release の前後でコマンドを実行する機能) /
+`--selector` 等。これらが必要な場合は
 helmfile でレンダリングした結果を [`type: kustomize`](./kustomize.md) などで取り込んでください。
 ただしテンプレート内の `{{ .Environment.Name }}` は参照でき、tazuna の
 `-e/--environment` フラグの値が注入されます (未指定時は `"default"`)。
+chart 側の helm hook (`helm.sh/hook` アノテーション) の扱いは
+[chart の helm hook](#chart-の-helm-hook) を参照してください。
+
+## chart の helm hook
+
+Tazuna は helm release を作らず、render した結果を Server-Side Apply します。
+そのため chart の helm hook (`helm.sh/hook` アノテーション付きのリソース) は、
+helm のように「install / upgrade の前後で一度だけ実行する」ことはできません。
+代わりに、hook の event に応じて次のように扱います。
+
+| hook の event | 扱い |
+|---------------|------|
+| `pre-install` / `pre-upgrade` のどちらかを含む | 通常リソースとして、release 本体の **前** に並べて適用する |
+| 上記を含まず、`post-install` / `post-upgrade` のどちらかを含む | 通常リソースとして、release 本体の **後** に並べて適用する |
+| 上記のどちらも含まない (`test` / `pre-delete` / `post-delete` / `pre-rollback` / `post-rollback` のみ) | 適用せず、hook ごとに警告ログを出す |
+
+- hook 同士の順序は helm と同じで、`helm.sh/hook-weight` の昇順、同じ weight なら
+  Kind の install 順、名前の順です。
+- 適用する hook は `build` / `plan` の出力、state、`destroy` の削除対象にも含まれます。
+  `helm.sh/hook*` アノテーションは付いたまま適用されます。
+- 適用の **順序** は前後しますが、pre 系 hook (Job など) の **完了** は待ちません。
+  すべてのリソースを適用したあとに、`wait: true` なら hook の Job も含めて
+  [Ready 待ち](#wait-の挙動) が走ります。
+- `helm.sh/hook-delete-policy` は解釈しません。hook のリソースは成功後も削除されずに残ります。
+- hook の Job は、ほかの Job と同じく **内容に変更があるときだけ** 作り直されて再実行されます
+  ([Job / Pod の再作成判定](../state.md#job--pod-の再作成判定))。
+  `ttlSecondsAfterFinished` で完了後に消える Job は、次の `apply` でもう一度作られて実行されます。
+
+例えば ingress-nginx の admission webhook 用の証明書を作る Job (`pre-install,pre-upgrade`) と、
+webhook 設定に CA を書き込む Job (`post-install,post-upgrade`) は、どちらも適用されます。
 
 ## 固有フィールド
 
