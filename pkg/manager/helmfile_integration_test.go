@@ -18,6 +18,9 @@ import (
 	"log/slog"
 
 	appsv1 "k8s.io/api/apps/v1"
+	batchv1 "k8s.io/api/batch/v1"
+	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 )
 
 func TestHelmfile_Apply(t *testing.T) {
@@ -397,4 +400,31 @@ func TestHelmfile_Build_OCIRepoChart(t *testing.T) {
 
 func stringPtr(s string) *string {
 	return &s
+}
+
+// TestHelmfile_Apply_HelmHooks は install / upgrade 系の helm hook が通常リソースとして
+// 適用され、test / delete / rollback 系の hook は適用されないことを確認する。
+func TestHelmfile_Apply_HelmHooks(t *testing.T) {
+	c := fake.NewFakeClient()
+	m := manager.NewHelmfile(c, nil)
+
+	manifest := v1.Manifest{
+		Path: "testdata/helmfile-hooks/helmfile.yaml",
+	}
+
+	objects, err := m.Apply(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), manifest)
+	assert.NoError(t, err)
+	assert.Len(t, objects, 4)
+
+	key := func(name string) types.NamespacedName {
+		return types.NamespacedName{Namespace: "default", Name: name}
+	}
+	assert.NoError(t, c.Get(context.Background(), key("hooked-pre-sa"), &corev1.ServiceAccount{}))
+	assert.NoError(t, c.Get(context.Background(), key("hooked-pre-job"), &batchv1.Job{}))
+	assert.NoError(t, c.Get(context.Background(), key("hooked-main"), &appsv1.Deployment{}))
+	assert.NoError(t, c.Get(context.Background(), key("hooked-post-cm"), &corev1.ConfigMap{}))
+
+	assert.True(t, apierrors.IsNotFound(c.Get(context.Background(), key("hooked-test-pod"), &corev1.Pod{})))
+	assert.True(t, apierrors.IsNotFound(c.Get(context.Background(), key("hooked-pre-delete-job"), &batchv1.Job{})))
+	assert.True(t, apierrors.IsNotFound(c.Get(context.Background(), key("hooked-pre-rollback-cm"), &corev1.ConfigMap{})))
 }

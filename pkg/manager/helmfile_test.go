@@ -1,15 +1,18 @@
 package manager_test
 
 import (
+	"bytes"
 	"context"
 	"io"
 	"log/slog"
+	"strings"
 	"testing"
 
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/manager"
 	"github.com/pepabo/tazuna/pkg/op"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
@@ -184,4 +187,57 @@ func TestHelmfile_ConstructHelmfileVars_OpFieldLookup(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Equal(t, "", vars["myVar"])
 	})
+}
+
+// TestHelmfile_Build_HelmHooks は chart の helm hook の扱いを確認する。
+//   - install / upgrade 系の hook は通常リソースとして出力される。
+//     pre 系は本体より前に weight 順で、post 系は本体より後に並ぶ。
+//   - test / delete / rollback 系の hook は出力されず、hook ごとに Warn ログが出る。
+func TestHelmfile_Build_HelmHooks(t *testing.T) {
+	client := fake.NewFakeClient()
+	m := manager.NewHelmfile(client, nil)
+
+	var logBuf bytes.Buffer
+	logger := slog.New(slog.NewTextHandler(&logBuf, nil))
+
+	manifest := v1.Manifest{
+		Path: "testdata/helmfile-hooks/helmfile.yaml",
+	}
+
+	out, err := m.Build(context.Background(), logger, manifest)
+	require.NoError(t, err)
+
+	// install / upgrade 系の hook と本体の出現位置
+	positions := map[string]int{}
+	for _, name := range []string{
+		"name: hooked-pre-sa",
+		"name: hooked-pre-job",
+		"name: hooked-main",
+		"name: hooked-post-cm",
+	} {
+		idx := strings.Index(out, name)
+		require.GreaterOrEqualf(t, idx, 0, "%q should be rendered", name)
+		positions[name] = idx
+	}
+	// weight -10 の ServiceAccount → weight -5 の Job → 本体 → post-install の順
+	assert.Less(t, positions["name: hooked-pre-sa"], positions["name: hooked-pre-job"])
+	assert.Less(t, positions["name: hooked-pre-job"], positions["name: hooked-main"])
+	assert.Less(t, positions["name: hooked-main"], positions["name: hooked-post-cm"])
+
+	// test / delete / rollback 系の hook は出力しない
+	for _, name := range []string{"hooked-test-pod", "hooked-pre-delete-job", "hooked-pre-rollback-cm"} {
+		assert.NotContainsf(t, out, name, "%q should not be rendered", name)
+	}
+
+	// 捨てた hook ごとに Warn が出る
+	logs := logBuf.String()
+	for _, want := range []string{
+		"name=hooked-test-pod events=test",
+		"name=hooked-pre-delete-job events=pre-delete",
+		"name=hooked-pre-rollback-cm events=pre-rollback",
+	} {
+		assert.Contains(t, logs, want)
+	}
+	assert.Equal(t, 3, strings.Count(logs, "level=WARN"), logs)
+	assert.NotContains(t, logs, "hooked-pre-job events=", "applied hooks must not be warned")
 }

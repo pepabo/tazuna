@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-post-cm
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    helm.sh/hook: post-install
+data:
+  done: "true"
