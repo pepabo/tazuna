@@ -27,7 +27,8 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 6. 各層内のマニフェストを **並列に** 対応 Manager に渡し、クラスタへ反映する。
 7. 各 Manifest の apply 成功後、`tests` を実行する。
 8. apply とテストが成功した Manifest について **state ConfigMap** に
-   content hash を書き戻す（以降の `state diff` / `state drift` / `plan` の起点）。
+   content hash と、適用後のライブから取った [liveHash](../state.md#livehash) を書き戻す
+   （以降の `state diff` / `state drift` / `plan` の起点）。
 9. すべての Manifest 適用後、`spec.tests`（全体 Tests）を実行する。
 
 `dependsOn` の挙動は [`dependsOn` による DAG 実行](../../concepts/depends-on.md) を参照してください。

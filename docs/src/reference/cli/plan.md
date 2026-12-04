@@ -2,7 +2,7 @@
 
 `tazuna.yaml` で宣言された Manifest を Build した結果と、**ライブクラスタの状態** を
 比較し、apply したらどう変わるかをフィールド単位で出力します。
-クラスタへの read アクセスのみを行い、何も変更しません。
+既存のリソースは server-side dry-run で比較します。クラスタは何も変更しません。
 
 ```text
 tazuna plan [-f tazuna.yaml] [--tags ...]
@@ -16,23 +16,34 @@ tazuna plan [-f tazuna.yaml] [--tags ...]
 4. レンダリング結果を `client.Object` 群に変換する。
 5. 各オブジェクトを GVK / namespace / name で **クラスタから取得** する。
 6. 取得できなかった（NotFound）オブジェクトは `+ to be created` 扱いで出力する。
-7. 取得できたオブジェクトは desired と live を unified diff にして `~` で出力する。
+7. 取得できたオブジェクトは、`apply` と同じ Server-Side Apply（field manager `tazuna`、
+   `--force-conflicts` 相当）を **dry-run** で送る。API サーバが返す「適用後の姿」と
+   live を unified diff にして、差分があれば `~` で出力する。
+8. Job / Pod は dry-run を送らず、`apply` と同じく
+   `tazuna.pepabo.com/applied-content-hash` アノテーションで作り直しの要否を判定する。
+   作り直す場合は `-/+` で出力する。
 
 `context_matches` の評価は行いません。
 
-## なぜ client-side diff なのか
+## server-side dry-run で比較する理由
 
-Tazuna の `plan` は「server-side dry-run」というスローガンの下で実装されていますが、
-実装は **client-side diff** です。これは次のトレードオフの結果です。
+Build 結果をそのまま live と比べると、API サーバが入れたデフォルト値
+（Deployment の `strategy` や `progressDeadlineSeconds`、Service の `clusterIP` や
+`sessionAffinity` など）や、コントローラが足したフィールドがすべて差分に出てしまいます。
+dry-run の結果は、デフォルト値、admission webhook による書き換え、他の field manager が
+所有するフィールドを含んだ「apply した後の姿」なので、apply で実際に変わる箇所だけが差分に出ます。
 
-| 方式                  | メリット                              | デメリット                         |
-|-----------------------|---------------------------------------|------------------------------------|
-| server-side dry-run   | admission webhook / defaulting 反映   | controller-runtime の fake client が dry-run apply を完全サポートしない |
-| client-side diff (採用) | integration test で再現可能           | webhook / defaulting の結果は見えない |
+dry-run は API サーバの認可を通るので、`plan` の実行主体には次の権限が必要です。
 
-正確性を多少犠牲にしてでも「テストできる plan」を取った、と理解してください。
-admission webhook で書き換えられるフィールド（mutation）や server-side defaulting は
-plan の出力には反映されません。
+- 対象リソースの `get`
+- 既存の対象リソースへの `patch`（dry-run でも patch として認可されます）
+
+dry-run が失敗した場合（admission webhook に拒否された、immutable なフィールドを
+変えようとしている、など）、`plan` はそのリソース名を含むエラーで終了します。
+`apply` でも同じ理由で失敗するので、apply の前に気付けます。
+
+まだ存在しないリソースには dry-run を送りません。作成先の namespace が同じ apply で
+作られる場合などに、dry-run が失敗するのを避けるためです。
 
 ## 出力フォーマット
 
@@ -46,22 +57,32 @@ Manifest: nginx
 
 Manifest: cert-manager
   + Issuer/cert-manager/letsencrypt-prod (to be created)
+
+Manifest: migrate
+  -/+ Job/default/db-migrate (to be recreated)
+        ...
 ```
 
 - `+ <Kind/ns/name> (to be created)` — ライブクラスタにまだ存在しないリソース
-- `~ <Kind/ns/name>` — 存在するがフィールド差分があるリソース。直下に
-  `k8s.io/apimachinery/pkg/util/diff.Diff` の unified diff がインデント付きで続く
+- `~ <Kind/ns/name>` — 存在し、apply するとフィールドが変わるリソース。直下に
+  live と dry-run 結果の unified diff（`k8s.io/apimachinery/pkg/util/diff.Diff`）が
+  インデント付きで続く
+- `-/+ <Kind/ns/name> (to be recreated)` — apply で削除してから作り直す Job / Pod。
+  直下に live と Build 結果の unified diff が続く。こちらは dry-run ではないので、
+  live を Build 結果に書かれたフィールドの範囲に絞ってから比べる（デフォルト値や
+  コントローラが付けたラベルは出ない）
 
 差分が無い場合は `No changes detected.` の 1 行だけが出ます。
 
 ### 差分計算時に除外されるフィールド
 
-ノイズを避けるため、live と desired の比較前に次のフィールドは取り除かれます。
+ノイズを避けるため、live と dry-run 結果の比較前に次のフィールドは取り除かれます。
 
 - `metadata.resourceVersion` / `uid` / `generation`
 - `metadata.managedFields`
 - `metadata.creationTimestamp` / `selfLink`
 - `status`
+- `metadata.annotations."tazuna.pepabo.com/applied-content-hash"`
 
 ## スキップされる Manifest
 

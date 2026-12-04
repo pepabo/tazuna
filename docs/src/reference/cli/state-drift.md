@@ -15,8 +15,8 @@ tazuna state drift [-f tazuna.yaml]
 2. 各 Manifest について、対応する State ConfigMap（`tazuna` namespace の
    `tazuna-state-<manifest-name>`）を読む。
 3. State に記録された各リソースを GVK / namespace / name で **クラスタから取得** する。
-4. 取得できたリソースについて [ContentHash](../../concepts/glossary.md#contenthash) を
-   再計算し、State に保存されたハッシュと突き合わせる。
+4. 取得できたリソースから、**tazuna が所有しているフィールドだけ** を取り出してハッシュを取る。
+   State に記録された、apply 直後の同じハッシュ（`liveHash`）と突き合わせる。
 5. 一致しないものを `live-drifted`、取得自体に失敗（NotFound）したものを
    `live-missing` として出力する。
 
@@ -24,13 +24,42 @@ tazuna state drift [-f tazuna.yaml]
 `tazuna state diff` と異なり、**Build 結果は使いません**。State に記録された
 ハッシュとライブの実体を比較するだけです。
 
+## 何を drift とみなすか
+
+tazuna は Server-Side Apply（field manager `tazuna`）で適用するので、tazuna が書いた
+フィールドはライブオブジェクトの `metadata.managedFields` に tazuna の所有として記録されます。
+`state drift` が見るのは、この **tazuna が所有しているフィールド** だけです。
+
+| ライブで起きたこと                                                  | 判定            |
+|---------------------------------------------------------------------|-----------------|
+| tazuna が書いたフィールドを `kubectl edit` / `patch` / `scale` などで別の値にした | `live-drifted`  |
+| tazuna が書いたフィールドを消した                                    | `live-drifted`  |
+| 別の field manager が `--force-conflicts` 付きの apply で、tazuna のフィールドを別の値に書き換えた | `live-drifted`  |
+| API サーバがデフォルト値を入れた、コントローラがアノテーションや `status` を足した | drift ではない  |
+| tazuna が書いていないフィールドを手で足した                          | drift ではない  |
+| リソース自体を消した                                                | `live-missing`  |
+
+drift ではない行は、いずれも `apply` し直しても元に戻らない変更です。
+`state drift` は「`apply` し直すと戻る変更」を検知する、と考えると分かりやすくなります。
+
+基準の `liveHash` は、`apply` が適用直後のライブから記録します。`apply --sync` では、
+今回適用したリソースの `liveHash` だけを記録し直します。適用しなかったリソースは
+前回の値を引き継ぐので、手で変えた内容が基準に吸収されることはありません。
+
+### `liveHash` が無い State
+
+`liveHash` を記録しない古い tazuna が保存した State では、比べる基準がありません。
+その場合 `live-drifted` は出さず、リソースごとに
+`no baseline recorded for live drift detection; re-run apply to enable it` という警告ログを出します
+（`live-missing` は判定し、HASH 列に `(no baseline)` と出します）。一度 `apply` すると `liveHash` が記録されます。
+
 ## `state diff` との違い
 
 | 観点                | `state diff`                       | `state drift`                      |
 |---------------------|------------------------------------|------------------------------------|
 | 比較対象            | Build 結果 vs State                | State vs ライブクラスタ            |
 | クラスタ read       | State ConfigMap のみ               | State + 各リソース実体             |
-| 検出できるもの      | `tazuna.yaml` 側の変更             | 手動 `kubectl apply` / 手動削除    |
+| 検出できるもの      | `tazuna.yaml` 側の変更             | tazuna が書いたフィールドの手動変更 / 手動削除 |
 | GenesisSecret       | 常に `always-sync`                 | スキップ                           |
 
 `state diff` は「`tazuna.yaml` を更新したのにまだ反映していない」を検知し、
@@ -66,6 +95,8 @@ No drift detected.
   毎回 Provider から再取得するためそもそも drift という概念を持たない）
 - State ConfigMap が空または存在しない Manifest（一度も apply / sync されていない）
 
+GenesisSecret の Manifest は、`apply` でも `liveHash` を記録しません。
+
 ## フラグ
 
 [グローバルフラグ](./index.md#グローバルフラグ) に加えて次を受け付けます。
@@ -91,9 +122,10 @@ tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317
 # 1. 普通に適用して state を作る
 tazuna apply -f tazuna.yaml
 
-# 2. クラスタ側のリソースを手で変更する
+# 2. tazuna が書いたフィールドを、手で別の値に変更する
+#    (manifest と同じ値を書いても所有権は移らないので drift にはならない)
 kubectl -n default patch deployment nginx --type=merge \
-  -p '{"spec":{"replicas":3}}'
+  -p '{"spec":{"replicas":5}}'
 
 # 3. drift を検知する
 tazuna state drift -f tazuna.yaml
@@ -106,5 +138,6 @@ tazuna state drift -f tazuna.yaml
 
 - 宣言 vs State の差分は [`tazuna state diff`](./state-diff.md)
 - drift モニタリングの組み立て方は [Drift モニタリング](../../operations/drift-monitoring.md)
+- State に記録される `liveHash`: [State の内部構造](../state.md)
 - 用語: [State](../../concepts/glossary.md#state) /
   [ContentHash](../../concepts/glossary.md#contenthash)

@@ -48,6 +48,12 @@ State の各エントリが持つ SHA-256 ハッシュ値。
 `generation` / `managedFields` / `selfLink` と `status` を除いて計算する。
 このハッシュの一致／不一致が `state diff` の判定基準。
 
+### liveHash
+State の各エントリが持つ、もう 1 つの SHA-256 ハッシュ値。
+apply 直後のライブオブジェクトから、`metadata.managedFields` で tazuna が所有している
+フィールドだけを取り出して計算する。`state drift` はライブから同じ手順で取ったハッシュと比べる。
+詳細は [State の内部構造 - liveHash](../reference/state.md#livehash) を参照。
+
 ### Diff type
 `tazuna state diff` がリソースごとに付ける分類。
 `added` / `modified` / `removed` / `always-sync` の 4 種類。
@@ -89,9 +95,9 @@ Runner は DAG モードに切り替わり、同じ依存深度の Manifest を�
 apply する。層単位の境界では待ち合わせが入るため、層をまたいだ順序保証は崩れない。
 
 ### `live-drifted` / `live-missing`
-`tazuna state drift` が出力する drift 分類。`live-drifted` は State の hash と
-ライブクラスタの hash が一致しないリソース、`live-missing` は State に記録は
-あるがライブクラスタから NotFound のリソース。
+`tazuna state drift` が出力する drift 分類。`live-drifted` は State の liveHash と
+ライブクラスタから取った同じハッシュが一致しない（tazuna が所有するフィールドが変わった）リソース、
+`live-missing` は State に記録はあるがライブクラスタから NotFound のリソース。
 
 ### `context_matches`
 `tazuna.yaml` の `spec.context_matches`。

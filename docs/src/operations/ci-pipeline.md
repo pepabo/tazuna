@@ -10,7 +10,7 @@
 
 | ステージ | 目的 | 走らせるコマンド | クラスタアクセス |
 |----------|------|------------------|------------------|
-| **検証** | `tazuna.yaml` が壊れていないことの保証 | `tazuna check`、`tazuna build`、`tazuna plan` | `plan` のみあり（read-only） |
+| **検証** | `tazuna.yaml` が壊れていないことの保証 | `tazuna check`、`tazuna build`、`tazuna plan` | `plan` のみあり（クラスタは変更しない。dry-run のため patch 権限が要る） |
 | **反映** | `main` の内容をクラスタに反映する | `tazuna apply`（必要に応じて `--sync` / `--prune`） | あり |
 | **取り外し** | Tazuna 管理リソースを削除する | `tazuna destroy` | あり |
 
@@ -35,7 +35,7 @@ PR で `build` 結果をアーティファクトに残しておくと、レビ�
 レンダリング結果ベースで確認できます。`type: oras` を使っているなら `--offline` を
 付けて先取り cache を使う構成も検討できます（[`tazuna build`](../reference/cli/build.md)）。
 
-クラスタへの read 権限を CI に渡せる場合は、`tazuna plan` を PR で回しておくと
+クラスタへの権限を CI に渡せる場合は、`tazuna plan` を PR で回しておくと
 「実際に何のフィールドが変わるか」を unified diff で PR コメントに貼れます。
 
 ```yaml
@@ -48,7 +48,10 @@ PR で `build` 結果をアーティファクトに残しておくと、レビ�
     gh pr comment "$PR_NUMBER" --body-file <(printf '```\n%s\n```\n' "$(cat plan.txt)")
 ```
 
-`tazuna plan` は読み取り専用なので、PR の権限境界に乗せやすいのが利点です。
+`tazuna plan` はクラスタを変更しないので、PR の権限境界に乗せやすいのが利点です。
+ただし、既存リソースとの比較に server-side dry-run を使うので、対象リソースへの `get` に加えて
+`patch` 権限が必要です（dry-run の patch も認可の対象になるため。
+[`tazuna plan` - server-side dry-run で比較する理由](../reference/cli/plan.md#server-side-dry-run-で比較する理由) 参照）。
 
 ## 反映ステージ
 

@@ -27,7 +27,7 @@ ConfigMap 名は衝突しません。
 
 ConfigMap の `data` は key と value の合計で **1MiB** までです。
 State がこれを超える場合、`apply` は ConfigMap を書き込む前に、サイズとエントリ数を添えてエラー終了します。
-1 エントリはおおむね 100〜200 byte なので、数千リソースを 1 つの Manifest にまとめると上限に近づきます。
+1 エントリはおおむね 150〜250 byte なので、数千リソースを 1 つの Manifest にまとめると上限に近づきます。
 その場合は Manifest を分割してください。
 
 ## ロック
@@ -46,7 +46,8 @@ State がこれを超える場合、`apply` は ConfigMap を書き込む前に�
 
 - 対象は `apply`（`--sync` / `--prune` / `--atomic` の有無を問わない）です。
   `--tags` で除外した Manifest と、`name` の無い Manifest はロックしません。
-- `plan` / `state list` / `state diff` / `state drift` / `status` / `destroy` は State を書かないので、ロックしません。
+- `plan` / `state list` / `state diff` / `state drift` / `status` / `destroy` は State を書かないので、ロックしません
+  （`plan` は server-side dry-run の patch を送りますが、クラスタも State も変更しません）。
 - 適用対象の Manifest のロックを最初にすべて取り、`spec.tests` まで終わってから解放します。
   1 つでも別の `apply` が保持していれば、どの Manifest も適用せずに終了コード 1 で終わります。
   エラーメッセージには保持者と有効期限が出ます。待ち合わせはしないので、必要なら CI 側で直列化するか再実行してください。
@@ -145,12 +146,13 @@ Kubernetes の DNS-1123 名（manifest 名 / group / namespace / name）に `_` 
 各エントリは ConfigMap 上 1 つの value として、次の JSON 形で書き込まれます。
 
 ```json
-{"contentHash":"<hex sha256>"}
+{"contentHash":"<hex sha256>","liveHash":"<hex sha256>"}
 ```
 
 | フィールド    | 型     | 説明 |
 |---------------|--------|------|
-| `contentHash` | string | リソースの内容に対する SHA-256 ハッシュ。詳細は [ContentHash](#contenthash) 参照。 |
+| `contentHash` | string | Build 結果（apply した内容）に対する SHA-256 ハッシュ。`state diff` / `apply --sync` が使う。詳細は [ContentHash](#contenthash) 参照。 |
+| `liveHash`    | string | apply 直後のライブから、tazuna が所有するフィールドだけを取り出した SHA-256 ハッシュ。`state drift` が使う。詳細は [liveHash](#livehash) 参照。記録しない古い tazuna が保存した State では省略される。 |
 
 ## `_metadata` キー
 
@@ -217,6 +219,35 @@ Tazuna は Delete → Create で適用します。ただし作り直すのは **
 
 > アノテーションを付与しない旧バージョンの Tazuna で作成した Job / Pod は、
 > アップグレード後の初回 apply で 1 回だけ再作成されます。
+
+## liveHash
+
+liveHash は、`state drift` が「apply した後にライブが変わったか」を判定するための基準です。
+ContentHash は Build 結果のハッシュなので、API サーバが入れるデフォルト値や
+コントローラが足すフィールドを含むライブとは比べられません。
+
+計算手順:
+
+1. ライブオブジェクトの `metadata.managedFields` から、field manager が `tazuna` で
+   `subresource` が空のエントリを集める（Server-Side Apply の `Apply` と、
+   Job / Pod を作成したときの `Update` の両方）。
+2. それらのフィールド集合に含まれるフィールドごとに、ライブでの値を取り出す。
+   子フィールドを持つ要素（コンテナのようなリストの要素など）は、要素全体ではなく「存在するか」だけを記録する。
+   所有していない子フィールドがハッシュに入らないようにするためです。
+   所有しているのにライブに無いフィールドは「無い」と記録する。
+3. フィールドのパスで並べて JSON にし、SHA-256 を取り hex 文字列化する。
+
+記録するタイミング:
+
+| 操作 | liveHash |
+|------|----------|
+| `apply`（`--sync` なし） | Build したすべてのリソースについて、適用後（`spec.tests` まで終わった後）に取り直す |
+| `apply --sync` | 今回適用した（`added` / `modified` / `always-sync`）リソースだけ取り直す。適用しなかったリソースは前回の値を引き継ぐ |
+| Manifest から消えて State に残しているリソース | 前回の値を引き継ぐ |
+| `type: genesissecret` の Manifest | 記録しない（`state drift` の対象外） |
+
+`state drift` は、ライブの version を RESTMapper の preferred version で取得してから同じ手順でハッシュを取り、liveHash と比べます。
+記録時も同じ version で取得するので、manifest に書いた apiVersion に左右されません。
 
 ## Diff type
 
