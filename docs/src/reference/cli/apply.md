@@ -5,7 +5,7 @@ Tazuna の中心となるコマンドです。
 
 ```text
 tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
-             [--sync [--prune] [--atomic]]
+             [--sync [--prune] [--atomic]] [--parallelism N]
 ```
 
 ## 振る舞い
@@ -24,7 +24,8 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 5. 適用対象の Manifest すべての **state ロック**（`tazuna` namespace の Lease）を取る。
    別の `apply` が保持していれば、どの Manifest も適用せずにエラー終了する。
    ロックは 9 の後まで保持し、終了時に解放する（[State のロック](../state.md#ロック) 参照）。
-6. 各層内のマニフェストを **並列に** 対応 Manager に渡し、クラスタへ反映する。
+6. 各層内のマニフェストを **並列に**（最大 `--parallelism` 件）対応 Manager に渡し、クラスタへ反映する。
+   1 つでも失敗したら、その層の残りをキャンセルして終了する。
 7. 各 Manifest の apply 成功後、`tests` を実行する。
 8. apply とテストが成功した Manifest について **state ConfigMap** に
    content hash と、適用後のライブから取った [liveHash](../state.md#livehash) を書き戻す
@@ -60,6 +61,7 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 | `--sync`      | -          | bool     | `false`    | 差分モードを有効化。state と Build 結果の差分のみを反映する。 |
 | `--prune`     | -          | bool     | `false`    | state にあって Build 結果に無いリソースを削除する。`--sync` 必須。 |
 | `--atomic`    | -          | bool     | `false`    | 全 Manifest 成功後にまとめて state を保存する。途中エラーで state を変更しない。`--sync` 必須。 |
+| `--parallelism` | -        | int      | `10`       | `dependsOn` の同じ層で同時に apply する Manifest 数の上限。1 以上。 |
 
 `--no-cache` と `--offline` は同時に指定できません。
 

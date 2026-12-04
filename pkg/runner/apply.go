@@ -23,6 +23,7 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
+	"golang.org/x/sync/errgroup"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/yaml"
@@ -54,6 +55,7 @@ func (t *TazunaRunner) Apply(
 			attribute.Bool("apply.sync", t.applyOpts.Sync),
 			attribute.Bool("apply.prune", t.applyOpts.Prune),
 			attribute.Bool("apply.atomic", t.applyOpts.Atomic),
+			attribute.Int("apply.parallelism", t.applyOpts.parallelism()),
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
 		))
 	defer func() {
@@ -178,12 +180,20 @@ func (t *TazunaRunner) ApplyToCluster(
 	}()
 	ctx = lockCtx
 
+	parallelism := t.applyOpts.parallelism()
 	for layerIdx, layer := range layers {
-		// 各層内のマニフェストを並列実行する。1 マニフェストしか入っていない層
-		// (= dependsOn 未使用時の従来挙動) でも同じコードパスを通すことで挙動を
-		// シンプルに保つ。
-		errCh := make(chan error, len(layer))
-		var wg sync.WaitGroup
+		// 各層内のマニフェストを最大 parallelism 件ずつ並列実行する。1 マニフェストしか
+		// 入っていない層 (= dependsOn 未使用時の従来挙動) でも同じコードパスを通すことで
+		// 挙動をシンプルに保つ。
+		//
+		// 1 件でも失敗したら gctx を cancel し、同じ層の実行中・未着手のマニフェストを
+		// 打ち切る (helmfile の wait 等で長く待つものを待たずに終わらせるため)。
+		// 打ち切られたマニフェストは適用済みでも state が未保存になりうるが、次回の
+		// apply で取り直されて収束する (state ロック喪失時の cancel と同じ性質)。
+		// g.Wait() は最初に失敗したマニフェストのエラーを返すので、巻き添えで
+		// cancel された側の context canceled はエラーに混ざらない。
+		g, gctx := errgroup.WithContext(ctx)
+		g.SetLimit(parallelism)
 		for _, m := range layer {
 			// タグが指定されている場合は、tagsに含まれるもののみを適用する
 			if !matchesTags(m, t.tags) {
@@ -191,32 +201,20 @@ func (t *TazunaRunner) ApplyToCluster(
 				continue
 			}
 
-			wg.Add(1)
-			go func(m v1.Manifest) {
-				defer wg.Done()
-				if t.applyOpts.Sync {
-					if err := t.SyncManifest(ctx, m, managers, testPlugins, store, gitCommit, pendingSaves, &pendingSavesMu); err != nil {
-						errCh <- errors.WithStack(err)
-					}
-				} else {
-					if err := t.ApplyManifest(ctx, m, managers, testPlugins, store, gitCommit); err != nil {
-						errCh <- errors.WithStack(err)
-					}
+			g.Go(func() error {
+				// 上限待ちの間に別のマニフェストが失敗していたら着手しない。
+				if err := gctx.Err(); err != nil {
+					return err
 				}
-			}(m)
+				if t.applyOpts.Sync {
+					return errors.WithStack(t.SyncManifest(gctx, m, managers, testPlugins, store, gitCommit, pendingSaves, &pendingSavesMu))
+				}
+				return errors.WithStack(t.ApplyManifest(gctx, m, managers, testPlugins, store, gitCommit))
+			})
 		}
 
-		// 層内の全 goroutine が完了するのを待ってからエラーを集約する。
-		// 途中で goroutine を cancel するところまではしない (タスク要件)。
-		wg.Wait()
-		close(errCh)
-
-		var errs []error
-		for e := range errCh {
-			errs = append(errs, e)
-		}
-		if len(errs) > 0 {
-			return errors.Wrapf(errors.Join(errs...), "layer %d apply failed", layerIdx)
+		if err := g.Wait(); err != nil {
+			return errors.Wrapf(err, "layer %d apply failed", layerIdx)
 		}
 	}
 
