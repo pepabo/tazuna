@@ -6,6 +6,7 @@ import (
 	"io"
 	"log/slog"
 	"path/filepath"
+	"reflect"
 	"sort"
 	"strings"
 
@@ -59,6 +60,7 @@ type planChange struct {
 // 描画結果をそのままライブと比べると、サーバが入れたデフォルト値がすべて差分に出てしまうため。
 // dry-run には対象リソースへの patch 権限が要る。Job / Pod は apply と同じく
 // AppliedContentHashAnnotation で作り直しの要否を判定する (computePlanChangeForObject 参照)。
+// Secret の値は diff に出さない (maskSecretValuesForDiff 参照)。
 func (t *TazunaRunner) Plan(
 	ctx context.Context,
 	tazuna v1.Tazuna,
@@ -256,7 +258,7 @@ func (t *TazunaRunner) computePlanChangeForObject(
 		return &planChange{
 			kind:        planChangeReplace,
 			resourceKey: resourceKey,
-			diff:        utildiff.Diff(pruneToShape(sanitizeForDiff(live).Object, desiredUns.Object), sanitizeForDiff(desiredUns).Object),
+			diff:        planDiff(live, desiredUns, true),
 		}, nil
 	}
 
@@ -267,9 +269,7 @@ func (t *TazunaRunner) computePlanChangeForObject(
 		return nil, errors.Wrapf(err, "failed to dry-run apply %s", resourceKey)
 	}
 
-	// 比較に不要な server-managed フィールドを落として diff のノイズを減らす。
-	// resourceVersion / managedFields などは dry-run でも書き換わるため。
-	diff := utildiff.Diff(sanitizeForDiff(live).Object, sanitizeForDiff(applied).Object)
+	diff := planDiff(live, applied, false)
 	if strings.TrimSpace(diff) == "" {
 		return nil, nil
 	}
@@ -279,6 +279,102 @@ func (t *TazunaRunner) computePlanChangeForObject(
 		resourceKey: resourceKey,
 		diff:        diff,
 	}, nil
+}
+
+// planDiff は live (before) と適用後の姿 (after) の unified diff を返す。
+// 比較に不要な server-managed フィールドを落として diff のノイズを減らし
+// (resourceVersion / managedFields などは dry-run でも書き換わるため)、Secret の値をマスクする。
+// pruneLive が true のときは、live を after に書かれたフィールドの範囲に絞ってから比べる
+// (after が dry-run 結果ではなく描画結果のとき用)。
+func planDiff(live, after *unstructured.Unstructured, pruneLive bool) string {
+	before := sanitizeForDiff(live)
+	if pruneLive {
+		pruned, _ := pruneToShape(before.Object, after.Object).(map[string]any)
+		before = &unstructured.Unstructured{Object: pruned}
+	}
+	afterSanitized := sanitizeForDiff(after)
+	maskSecretValuesForDiff(before, afterSanitized)
+	return utildiff.Diff(before.Object, afterSanitized.Object)
+}
+
+const (
+	// sensitiveValuePlaceholder は plan の diff で Secret の値の代わりに出す文字列。
+	sensitiveValuePlaceholder = "(sensitive value)"
+	// changedSensitiveValuePlaceholder は値が変わる Secret のキーで、適用後の側に出す文字列。
+	// before 側の sensitiveValuePlaceholder と異なるので、diff に変更行として現れる。
+	changedSensitiveValuePlaceholder = "(sensitive value, changed)"
+	// lastAppliedConfigAnnotation は client-side の kubectl apply が付けるアノテーション。
+	// Secret では data を丸ごと含むので、値と同じく伏せる。
+	lastAppliedConfigAnnotation = "kubectl.kubernetes.io/last-applied-configuration"
+)
+
+// maskSecretValuesForDiff は、before / after が Secret のとき、diff に値が出ないよう
+// data / stringData の各値と last-applied-configuration アノテーションを placeholder に置き換える。
+// plan の出力は CI ログなどに残るため。unified diff は変更行の前後も文脈行として出すので、
+// 変わったキーだけでなくすべての値を伏せる。
+//
+// 値の同一性は placeholder に引き継ぐ。両側で同じ値は同じ placeholder になり diff に出ず、
+// 違う値は after 側を changedSensitiveValuePlaceholder にして変更行として出す。
+// 片側だけにあるキーは追加 / 削除として出る。このため置き換えの前後で差分の有無は変わらない。
+// 引数は sanitizeForDiff が返した写しを想定しており、破壊的に書き換える。
+func maskSecretValuesForDiff(before, after *unstructured.Unstructured) {
+	if !isSecret(before) && !isSecret(after) {
+		return
+	}
+	for _, field := range []string{"data", "stringData"} {
+		maskSensitiveValues(nestedMapNoCopy(before, field), nestedMapNoCopy(after, field), allKeys)
+	}
+	maskSensitiveValues(
+		nestedMapNoCopy(before, "metadata", "annotations"),
+		nestedMapNoCopy(after, "metadata", "annotations"),
+		func(k string) bool { return k == lastAppliedConfigAnnotation },
+	)
+}
+
+func isSecret(u *unstructured.Unstructured) bool {
+	gvk := u.GroupVersionKind()
+	return gvk.Group == "" && gvk.Kind == "Secret"
+}
+
+// nestedMapNoCopy は u の fields にある map を (コピーせずに) 返す。無ければ nil。
+func nestedMapNoCopy(u *unstructured.Unstructured, fields ...string) map[string]any {
+	v, found, err := unstructured.NestedFieldNoCopy(u.Object, fields...)
+	if !found || err != nil {
+		return nil
+	}
+	m, _ := v.(map[string]any)
+	return m
+}
+
+func allKeys(string) bool { return true }
+
+// maskSensitiveValues は before / after のうち target が true を返すキーの値を、
+// maskSecretValuesForDiff の規則で placeholder に置き換える。target が false のキーは触らない。
+// 置き換えるかどうかの判定は、両方を書き換える前に済ませる。
+func maskSensitiveValues(before, after map[string]any, target func(string) bool) {
+	masked := make(map[string]string)
+	for k, bv := range before {
+		if !target(k) {
+			continue
+		}
+		masked[k] = sensitiveValuePlaceholder
+		if av, ok := after[k]; ok && !reflect.DeepEqual(av, bv) {
+			masked[k] = changedSensitiveValuePlaceholder
+		}
+	}
+	for k := range after {
+		if !target(k) {
+			continue
+		}
+		if p, ok := masked[k]; ok {
+			after[k] = p
+		} else {
+			after[k] = sensitiveValuePlaceholder
+		}
+	}
+	for k := range masked {
+		before[k] = sensitiveValuePlaceholder
+	}
 }
 
 // sanitizeForDiff は diff の前にライブオブジェクトから server-side で付与される
