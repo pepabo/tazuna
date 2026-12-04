@@ -55,7 +55,8 @@ State がこれを超える場合、`apply` は ConfigMap を書き込む前に�
   保持者がもういないと分かっていれば、`kubectl -n tazuna delete lease tazuna-lock-<manifest-name>` で即座に解放できます。
 - 実行中にロックを失った場合（他者に奪われた・60 秒間更新できなかった）、`apply` はそれ以降のリソース適用と State 保存を止めてエラー終了します。
 
-`apply` を実行する主体には、`tazuna` namespace の ConfigMap に加えて Lease の権限が必要です
+`apply` を実行する主体には、`tazuna` namespace の ConfigMap に加えて Lease と
+[ハッシュ鍵](#ハッシュ鍵) の Secret の権限が必要です
 （`tazuna` namespace が無い場合に作成するため、cluster-scoped の `namespaces` の get / create も必要です）。
 
 ```yaml
@@ -71,7 +72,18 @@ rules:
 - apiGroups: ["coordination.k8s.io"]
   resources: ["leases"]
   verbs: ["get", "create", "update", "delete"]
+# ハッシュ鍵。create は resourceNames で絞れないので別のルールにする
+- apiGroups: [""]
+  resources: ["secrets"]
+  resourceNames: ["tazuna-state-hash-key"]
+  verbs: ["get"]
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["create"]
 ```
+
+`state diff` / `state drift` を実行する主体には、ConfigMap の get に加えて、
+ハッシュ鍵の Secret（`tazuna-state-hash-key`）の get が必要です。
 
 ## State key
 
@@ -149,10 +161,16 @@ Kubernetes の DNS-1123 名（manifest 名 / group / namespace / name）に `_` 
 {"contentHash":"<hex sha256>","liveHash":"<hex sha256>"}
 ```
 
+Secret（`v1` の `Secret`）のエントリだけは、[ハッシュ鍵](#ハッシュ鍵) による HMAC-SHA256 になります。
+
+```json
+{"contentHash":"hmac-sha256:<鍵 ID>:<hex>","liveHash":"hmac-sha256:<鍵 ID>:<hex>"}
+```
+
 | フィールド    | 型     | 説明 |
 |---------------|--------|------|
-| `contentHash` | string | Build 結果（apply した内容）に対する SHA-256 ハッシュ。`state diff` / `apply --sync` が使う。詳細は [ContentHash](#contenthash) 参照。 |
-| `liveHash`    | string | apply 直後のライブから、tazuna が所有するフィールドだけを取り出した SHA-256 ハッシュ。`state drift` が使う。詳細は [liveHash](#livehash) 参照。記録しない古い tazuna が保存した State では省略される。 |
+| `contentHash` | string | Build 結果（apply した内容）に対するハッシュ。`state diff` / `apply --sync` が使う。詳細は [ContentHash](#contenthash) 参照。 |
+| `liveHash`    | string | apply 直後のライブから、tazuna が所有するフィールドだけを取り出したハッシュ。`state drift` が使う。詳細は [liveHash](#livehash) 参照。記録しない古い tazuna が保存した State では省略される。 |
 
 ## `_metadata` キー
 
@@ -201,6 +219,8 @@ Tazuna は **server-side で付与される field** と **`status`** を除い�
 `status` を含めると Pod の再起動などで毎回ハッシュが変わってしまうので、
 **「`tazuna.yaml` から見て同じ状態か」** を判定できる粒度に絞っています。
 
+Secret では、手順 4 の SHA-256 の代わりに [ハッシュ鍵](#ハッシュ鍵) で HMAC-SHA256 を取ります。
+
 ### Job / Pod の再作成判定
 
 Job と Pod は spec の大半が immutable で Server-Side Apply では更新できないため、
@@ -235,7 +255,8 @@ ContentHash は Build 結果のハッシュなので、API サーバが入れる
    子フィールドを持つ要素（コンテナのようなリストの要素など）は、要素全体ではなく「存在するか」だけを記録する。
    所有していない子フィールドがハッシュに入らないようにするためです。
    所有しているのにライブに無いフィールドは「無い」と記録する。
-3. フィールドのパスで並べて JSON にし、SHA-256 を取り hex 文字列化する。
+3. フィールドのパスで並べて JSON にし、SHA-256 を取り hex 文字列化する
+   （Secret では [ハッシュ鍵](#ハッシュ鍵) で HMAC-SHA256 を取る）。
 
 記録するタイミング:
 
@@ -248,6 +269,52 @@ ContentHash は Build 結果のハッシュなので、API サーバが入れる
 
 `state drift` は、ライブの version を RESTMapper の preferred version で取得してから同じ手順でハッシュを取り、liveHash と比べます。
 記録時も同じ version で取得するので、manifest に書いた apiVersion に左右されません。
+
+## ハッシュ鍵
+
+Secret の ContentHash / liveHash は値を含めて計算するので、ただの SHA-256 だと、
+State の ConfigMap を読める人が短いパスワードやポート番号のような値を総当たりで当てられます
+（ConfigMap は Secret より広い範囲に読み取りを許していることが多いため）。
+ConfigMap に salt を一緒に置いても、salt が見えるので防げません。
+
+そこで Secret のエントリだけ、Secret に置いた鍵による HMAC-SHA256 にします。
+ConfigMap だけを読める人は鍵を知らないので、値を当てても照合できません。
+
+| 要素        | 値 |
+|-------------|----|
+| 種類        | `v1` の Secret |
+| Namespace   | `tazuna` |
+| Secret 名   | `tazuna-state-hash-key` |
+| 中身        | `data.key` に 32 バイトの乱数 |
+| 作成        | `apply` が State を保存するとき、無ければ作る。`state diff` / `state drift` は作らない |
+
+ハッシュは `hmac-sha256:<鍵 ID>:<hex>` の形式です。
+鍵 ID は鍵から導いた 16 文字の識別子で、どの鍵で作ったハッシュかを見分けるのに使います（鍵そのものは分かりません）。
+Secret 以外のエントリは、これまでどおり鍵なしの SHA-256 です。
+Job / Pod に付ける `tazuna.pepabo.com/applied-content-hash` アノテーションも鍵なしのままです。
+
+### 今の鍵で作っていない Secret のハッシュ
+
+鍵を入れる前の tazuna が保存した Secret のハッシュ（鍵なしの SHA-256）と、
+鍵の Secret を消して作り直す前のハッシュは、今の鍵では照合できません。次のように扱います。
+
+| 操作 | 挙動 |
+|------|------|
+| `state diff` | `modified` として出る |
+| `apply --sync` | `modified` として一度だけ再適用し、今の鍵で書き直す |
+| `apply`（`--sync` なし） | 今の鍵で書き直す |
+| `state drift` | 基準なしとして扱い、`live-drifted` を出さない（[`liveHash` が無い State](./cli/state-drift.md#livehash-が無い-state) と同じ） |
+| State の保存 | Manifest から消えて State に残しているエントリも含め、今の鍵で作っていないハッシュは空にする |
+
+このため、アップグレード後（または鍵の Secret を消した後）の最初の `apply` で、
+鍵なしのハッシュは State から消えます。
+
+`state diff` / `state drift` の実行時に鍵の Secret が無い場合は、その実行の間だけ使う一時鍵で計算し、
+`state hash key Secret is not found` という警告ログを出します。
+一時鍵のハッシュは State のどれとも一致しないので、上の表と同じ扱いになります。
+
+鍵の Secret を消すと、次の `apply` で新しい鍵が作られ、Secret のエントリは上の表の扱いを一度通ります。
+鍵の漏えいが疑われるときは、Secret を消してから `apply --sync` を実行してください。
 
 ## Diff type
 
@@ -281,5 +348,6 @@ ContentHash は Build 結果のハッシュなので、API サーバが入れる
 - 用語: [State](../concepts/glossary.md#state) /
   [State key](../concepts/glossary.md#state-key) /
   [ContentHash](../concepts/glossary.md#contenthash) /
+  [ハッシュ鍵](#ハッシュ鍵) /
   [Diff type](../concepts/glossary.md#diff-type) /
   [always-sync](../concepts/glossary.md#always-sync)

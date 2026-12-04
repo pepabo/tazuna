@@ -203,6 +203,8 @@ Secret の書き込み先は、Tazuna 全体で使う current-context のクラ�
 
 `tazuna build` 時は、出力対象が `outputs[0].kubernetesSecret` 1 件分の Secret YAML として
 標準出力に書き出されます（複数 `outputs` を書いていても、build では先頭 1 件のみが対象）。
+Secret の値はデフォルトで伏せて出力し、`--show-secrets` を付けたときだけ平文で出力します
+（[`tazuna build` - Secret の値のマスク](./cli/build.md#secret-の値のマスク)）。
 
 ## State と always-sync
 

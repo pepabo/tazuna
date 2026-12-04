@@ -74,7 +74,8 @@ GitHub Actions の `schedule` で 1 日に数回 `tazuna state diff` を回し�
 ポイント:
 
 - ジョブには **クラスタへの read 権限だけ** あれば足ります（`tazuna state diff` は
-  クラスタを変更しません）。
+  クラスタを変更しません）。`tazuna` namespace の State（ConfigMap）に加えて、
+  [ハッシュ鍵](../reference/state.md#ハッシュ鍵) の Secret `tazuna-state-hash-key` の get が要ります。
 - 出力を `tazuna state diff -f path/to/tazuna.yaml --exit-code > diff.txt` のようにファイルに落とし、
   終了コードが `2` のときだけ通知を投げると、無風時のノイズが消えます。
 

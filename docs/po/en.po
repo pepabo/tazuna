@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-04T12:28:44+09:00\n"
+"POT-Creation-Date: 2026-12-04T15:22:04+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -143,7 +143,7 @@ msgstr "CLI"
 msgid "`tazuna init`"
 msgstr "`tazuna init`"
 
-#: src/SUMMARY.md:34 src/operations/ci-pipeline.md:103
+#: src/SUMMARY.md:34 src/operations/ci-pipeline.md:105
 #: src/reference/cli/apply.md:1
 msgid "`tazuna apply`"
 msgstr "`tazuna apply`"
@@ -531,8 +531,8 @@ msgstr "Required?"
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
 #: src/reference/tfstate.md:121 src/reference/tfstate.md:224
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
-#: src/reference/test-plugin.md:112 src/reference/state.md:152
-#: src/reference/state.md:166 src/reference/manifest-types/kustomize.md:17
+#: src/reference/test-plugin.md:112 src/reference/state.md:170
+#: src/reference/state.md:184 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:123
 #: src/reference/manifest-types/helmfile.md:148
 #: src/reference/manifest-types/helmfile.md:163
@@ -540,11 +540,11 @@ msgstr "Required?"
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
-#: src/reference/cli/init.md:60 src/reference/cli/apply.md:56
-#: src/reference/cli/build.md:25 src/reference/cli/check.md:25
+#: src/reference/cli/init.md:60 src/reference/cli/apply.md:57
+#: src/reference/cli/build.md:81 src/reference/cli/check.md:25
 #: src/reference/cli/destroy.md:36 src/reference/cli/destroy.md:47
-#: src/reference/cli/plan.md:133 src/reference/cli/state-diff.md:45
-#: src/reference/cli/state-drift.md:104
+#: src/reference/cli/plan.md:133 src/reference/cli/state-diff.md:50
+#: src/reference/cli/state-drift.md:107
 #: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:31
 msgid "説明"
 msgstr "Description"
@@ -1517,7 +1517,7 @@ msgstr ""
 #: src/reference/tazuna-yaml.md:131 src/reference/tazuna-yaml.md:296
 #: src/reference/tazuna-yaml.md:322 src/reference/tazuna-yaml.md:350
 #: src/reference/tazuna-yaml.md:385 src/reference/genesis-secret.md:115
-#: src/reference/genesis-secret.md:221 src/reference/genesis-secret.md:241
+#: src/reference/genesis-secret.md:223 src/reference/genesis-secret.md:243
 #: src/reference/secret-providers.md:29 src/reference/secret-providers.md:82
 #: src/reference/secret-providers.md:100 src/reference/secret-providers.md:128
 #: src/reference/secret-providers.md:151 src/reference/tfstate.md:14
@@ -1557,16 +1557,16 @@ msgstr "manifests"
 #: src/guides/terraform-values.md:116 src/guides/terraform-values.md:136
 #: src/guides/terraform-values.md:170 src/guides/terraform-values.md:186
 #: src/operations/ci-pipeline.md:27 src/operations/ci-pipeline.md:30
-#: src/operations/ci-pipeline.md:42 src/operations/ci-pipeline.md:45
-#: src/operations/ci-pipeline.md:73 src/operations/observability.md:71
+#: src/operations/ci-pipeline.md:44 src/operations/ci-pipeline.md:47
+#: src/operations/ci-pipeline.md:75 src/operations/observability.md:71
 #: src/reference/tazuna-yaml.md:26 src/reference/tazuna-yaml.md:146
 #: src/reference/tazuna-yaml.md:298 src/reference/tazuna-yaml.md:301
 #: src/reference/tazuna-yaml.md:305 src/reference/tazuna-yaml.md:309
 #: src/reference/tazuna-yaml.md:324 src/reference/tazuna-yaml.md:327
 #: src/reference/tazuna-yaml.md:352 src/reference/tazuna-yaml.md:359
 #: src/reference/tazuna-yaml.md:387 src/reference/genesis-secret.md:15
-#: src/reference/genesis-secret.md:129 src/reference/genesis-secret.md:234
-#: src/reference/genesis-secret.md:254 src/reference/secret-providers.md:40
+#: src/reference/genesis-secret.md:129 src/reference/genesis-secret.md:236
+#: src/reference/genesis-secret.md:256 src/reference/secret-providers.md:40
 #: src/reference/secret-providers.md:51 src/reference/secret-providers.md:54
 #: src/reference/secret-providers.md:59 src/reference/secret-providers.md:84
 #: src/reference/secret-providers.md:102 src/reference/secret-providers.md:130
@@ -1577,7 +1577,7 @@ msgstr "manifests"
 #: src/reference/tfstate.md:267 src/reference/tfstate.md:275
 #: src/reference/tfstate.md:298 src/reference/test-plugin.md:104
 #: src/reference/test-plugin.md:135 src/reference/test-plugin.md:147
-#: src/reference/state.md:65 src/reference/manifest-types/kustomize.md:36
+#: src/reference/state.md:66 src/reference/manifest-types/kustomize.md:36
 #: src/reference/manifest-types/kustomize.md:42
 #: src/reference/manifest-types/helmfile.md:37
 #: src/reference/manifest-types/helmfile.md:44
@@ -1586,6 +1586,7 @@ msgstr "manifests"
 #: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/genesissecret.md:18
 #: src/reference/manifest-types/genesissecret.md:32
+#: src/reference/cli/build.md:42
 msgid "name"
 msgstr "name"
 
@@ -1612,7 +1613,7 @@ msgstr "cni"
 #: src/reference/tazuna-yaml.md:354 src/reference/tazuna-yaml.md:361
 #: src/reference/tazuna-hint-yaml.md:39 src/reference/tazuna-hint-yaml.md:42
 #: src/reference/tazuna-hint-yaml.md:109 src/reference/genesis-secret.md:16
-#: src/reference/genesis-secret.md:125 src/reference/genesis-secret.md:255
+#: src/reference/genesis-secret.md:125 src/reference/genesis-secret.md:257
 #: src/reference/secret-providers.md:52 src/reference/secret-providers.md:55
 #: src/reference/secret-providers.md:60 src/reference/secret-providers.md:85
 #: src/reference/secret-providers.md:103 src/reference/secret-providers.md:132
@@ -1632,12 +1633,13 @@ msgstr "cni"
 #: src/reference/manifest-types/oras.md:162
 #: src/reference/manifest-types/genesissecret.md:19
 #: src/reference/manifest-types/genesissecret.md:33
+#: src/reference/cli/build.md:48
 msgid "type"
 msgstr "type"
 
 #: src/concepts/depends-on.md:17 src/concepts/depends-on.md:23
 #: src/concepts/depends-on.md:36 src/concepts/depends-on.md:47
-#: src/concepts/glossary.md:152 src/guides/first-tazuna-yaml.md:150
+#: src/concepts/glossary.md:154 src/guides/first-tazuna-yaml.md:150
 #: src/guides/environments.md:26 src/guides/environments.md:64
 #: src/guides/environments.md:105 src/guides/terraform-values.md:187
 #: src/guides/terraform-values.md:189 src/reference/tazuna-yaml.md:27
@@ -1686,7 +1688,7 @@ msgid "ingress"
 msgstr "ingress"
 
 #: src/concepts/depends-on.md:20 src/concepts/depends-on.md:39
-#: src/concepts/depends-on.md:43 src/concepts/glossary.md:156
+#: src/concepts/depends-on.md:43 src/concepts/glossary.md:158
 #: src/guides/terraform-values.md:72 src/guides/terraform-values.md:74
 #: src/reference/tazuna-yaml.md:302 src/reference/tazuna-yaml.md:306
 #: src/reference/tfstate.md:34 src/reference/tfstate.md:36
@@ -1981,19 +1983,19 @@ msgstr ""
 "-> app)."
 
 #: src/concepts/depends-on.md:119 src/operations/destroy-runbook.md:101
-#: src/operations/drift-monitoring.md:171 src/operations/ci-pipeline.md:153
+#: src/operations/drift-monitoring.md:172 src/operations/ci-pipeline.md:155
 #: src/operations/observability.md:80 src/reference/tazuna-hint-yaml.md:144
-#: src/reference/genesis-secret.md:260 src/reference/secret-providers.md:191
+#: src/reference/genesis-secret.md:262 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
-#: src/reference/state.md:273 src/reference/manifest-types/kustomize.md:49
+#: src/reference/state.md:340 src/reference/manifest-types/kustomize.md:49
 #: src/reference/manifest-types/helmfile.md:248
 #: src/reference/manifest-types/oras.md:167
 #: src/reference/manifest-types/genesissecret.md:65
-#: src/reference/cli/init.md:74 src/reference/cli/apply.md:107
-#: src/reference/cli/build.md:41 src/reference/cli/check.md:39
+#: src/reference/cli/init.md:74 src/reference/cli/apply.md:108
+#: src/reference/cli/build.md:98 src/reference/cli/check.md:39
 #: src/reference/cli/destroy.md:59 src/reference/cli/plan.md:146
 #: src/reference/cli/status.md:88 src/reference/cli/state-list.md:32
-#: src/reference/cli/state-diff.md:60 src/reference/cli/state-drift.md:137
+#: src/reference/cli/state-diff.md:65 src/reference/cli/state-drift.md:140
 #: src/reference/cli/secret-to-genesissecret.md:61 src/reference/cli/tags.md:43
 msgid "関連"
 msgstr "Related"
@@ -2109,7 +2111,7 @@ msgstr ""
 "stored in ConfigMaps under the in-cluster `tazuna` namespace (`tazuna-state-"
 "<manifest-name>`)."
 
-#: src/concepts/glossary.md:40 src/reference/state.md:76
+#: src/concepts/glossary.md:40 src/reference/state.md:88
 msgid "State key"
 msgstr "State key"
 
@@ -2123,7 +2125,7 @@ msgstr ""
 "resources it is `{manifest}/{group}/{kind}/{namespace}/{name}`; for cluster-"
 "scoped resources, `{manifest}/{group}/{kind}/{name}`."
 
-#: src/concepts/glossary.md:45 src/reference/state.md:176
+#: src/concepts/glossary.md:45 src/reference/state.md:194
 msgid "ContentHash"
 msgstr "ContentHash"
 
@@ -2132,19 +2134,24 @@ msgid ""
 "State の各エントリが持つ SHA-256 ハッシュ値。 リソース YAML から "
 "`metadata.resourceVersion` / `uid` / `creationTimestamp` / `generation` / "
 "`managedFields` / `selfLink` と `status` を除いて計算する。 このハッシュの一"
-"致／不一致が `state diff` の判定基準。"
+"致／不一致が `state diff` の判定基準。 Secret では、値を総当たりで当てられな"
+"いよう、`tazuna` namespace の Secret に置いた鍵による HMAC-SHA256 になる "
+"（[ハッシュ鍵](../reference/state.md#ハッシュ鍵)）。"
 msgstr ""
 "The SHA-256 hash value carried by each State entry. It is computed over the "
 "resource YAML with `metadata.resourceVersion`, `uid`, `creationTimestamp`, "
 "`generation`, `managedFields`, `selfLink`, and `status` excluded. Whether "
-"this hash matches or not is the decision criterion for `state diff`."
+"this hash matches or not is the decision criterion for `state diff`. For "
+"Secrets, it is HMAC-SHA256 with a key stored in a Secret in the `tazuna` "
+"namespace, so that values cannot be brute-forced (see [State hash key](../"
+"reference/state.md#state-hash-key))."
 
-#: src/concepts/glossary.md:51 src/reference/state.md:223
-#: src/reference/state.md:242
+#: src/concepts/glossary.md:53 src/reference/state.md:243
+#: src/reference/state.md:263
 msgid "liveHash"
 msgstr "liveHash"
 
-#: src/concepts/glossary.md:52
+#: src/concepts/glossary.md:54
 msgid ""
 "State の各エントリが持つ、もう 1 つの SHA-256 ハッシュ値。 apply 直後のライブ"
 "オブジェクトから、`metadata.managedFields` で tazuna が所有している フィール"
@@ -2158,13 +2165,13 @@ msgstr ""
 "hash taken from the live object in the same way. See [Internal Structure of "
 "State - liveHash](../reference/state.md#livehash) for details."
 
-#: src/concepts/glossary.md:57 src/operations/drift-monitoring.md:28
-#: src/reference/state.md:252 src/reference/state.md:257
+#: src/concepts/glossary.md:59 src/operations/drift-monitoring.md:28
+#: src/reference/state.md:319 src/reference/state.md:324
 #: src/reference/cli/state-diff.md:17
 msgid "Diff type"
 msgstr "Diff type"
 
-#: src/concepts/glossary.md:58
+#: src/concepts/glossary.md:60
 msgid ""
 "`tazuna state diff` がリソースごとに付ける分類。 `added` / `modified` / "
 "`removed` / `always-sync` の 4 種類。"
@@ -2172,11 +2179,11 @@ msgstr ""
 "The classification `tazuna state diff` assigns to each resource. There are "
 "four types: `added`, `modified`, `removed`, and `always-sync`."
 
-#: src/concepts/glossary.md:61
+#: src/concepts/glossary.md:63
 msgid "always-sync"
 msgstr "always-sync"
 
-#: src/concepts/glossary.md:62
+#: src/concepts/glossary.md:64
 msgid ""
 "GenesisSecret 由来 Secret のように、差分計算をスキップして毎回同期する扱いの "
 "Diff type。 ContentHash で変化を判定できない / させない対象に使う。 "
@@ -2196,14 +2203,14 @@ msgstr ""
 "(../operations/drift-monitoring.md) for usage examples and operational "
 "treatment."
 
-#: src/concepts/glossary.md:70 src/guides/terraform-values.md:126
-#: src/reference/genesis-secret.md:115 src/reference/genesis-secret.md:221
-#: src/reference/genesis-secret.md:241 src/reference/secret-providers.md:29
-#: src/reference/tfstate.md:284 src/reference/cli/state-drift.md:63
+#: src/concepts/glossary.md:72 src/guides/terraform-values.md:126
+#: src/reference/genesis-secret.md:115 src/reference/genesis-secret.md:223
+#: src/reference/genesis-secret.md:243 src/reference/secret-providers.md:29
+#: src/reference/tfstate.md:284 src/reference/cli/state-drift.md:66
 msgid "GenesisSecret"
 msgstr "GenesisSecret"
 
-#: src/concepts/glossary.md:71
+#: src/concepts/glossary.md:73
 msgid ""
 "1Password に保管された秘密情報から、Kubernetes Secret を **生成** するための"
 "宣言。 Kubernetes CRD ではなく、Tazuna が読む YAML スキーマ。 `type: "
@@ -2214,11 +2221,11 @@ msgstr ""
 "Tazuna reads. It is referenced from `tazuna.yaml` as a manifest with `type: "
 "genesissecret`."
 
-#: src/concepts/glossary.md:75
+#: src/concepts/glossary.md:77
 msgid "Provider (SecretProvider)"
 msgstr "Provider (SecretProvider)"
 
-#: src/concepts/glossary.md:76
+#: src/concepts/glossary.md:78
 msgid ""
 "GenesisSecret が秘匿情報を取り出す元を抽象化したインターフェース。 組み込み"
 "で 1Password (`onepassword`) と envfile (`envfile`) の 2 種類が利用でき、 "
@@ -2233,11 +2240,11 @@ msgstr ""
 "the GenesisSecret side. See [Secret provider](../reference/secret-"
 "providers.md) for details."
 
-#: src/concepts/glossary.md:81
+#: src/concepts/glossary.md:83
 msgid "`default-op`"
 msgstr "`default-op`"
 
-#: src/concepts/glossary.md:82
+#: src/concepts/glossary.md:84
 msgid ""
 "組み込みの 1Password provider に予約された名前。 GenesisSecret の "
 "`spec.provider` が空文字のときに後方互換のためフォールバックされる。 "
@@ -2247,12 +2254,12 @@ msgstr ""
 "backward-compatibility fallback when a GenesisSecret's `spec.provider` is an "
 "empty string. This name cannot be re-declared in `spec.providers[]`."
 
-#: src/concepts/glossary.md:86 src/reference/tazuna-yaml.md:222
+#: src/concepts/glossary.md:88 src/reference/tazuna-yaml.md:222
 #: src/reference/tazuna-yaml.md:280
 msgid "`dependsOn`"
 msgstr "`dependsOn`"
 
-#: src/concepts/glossary.md:87
+#: src/concepts/glossary.md:89
 msgid ""
 "`manifests[]` のエントリで、その Manifest を apply する前に完了している必要が"
 "ある Manifest 名のリスト。`tazuna.yaml` 内に 1 つでも `dependsOn` が書かれて"
@@ -2265,11 +2272,11 @@ msgstr ""
 "same dependency depth in parallel. See [DAG Execution via `dependsOn`](./"
 "depends-on.md) for details."
 
-#: src/concepts/glossary.md:92
+#: src/concepts/glossary.md:94
 msgid "Layer (DAG 層)"
 msgstr "Layer (DAG layer)"
 
-#: src/concepts/glossary.md:93
+#: src/concepts/glossary.md:95
 msgid ""
 "`dependsOn` を解決した結果として導出される、**並列に実行可能な Manifest の集"
 "合**。 同一層に属する Manifest は互いに依存しておらず、Runner が goroutine で"
@@ -2282,11 +2289,11 @@ msgstr ""
 "barrier is inserted at each layer boundary, ordering guarantees across "
 "layers are not broken."
 
-#: src/concepts/glossary.md:97 src/reference/cli/state-diff.md:36
+#: src/concepts/glossary.md:99 src/reference/cli/state-diff.md:41
 msgid "`live-drifted` / `live-missing`"
 msgstr "`live-drifted` / `live-missing`"
 
-#: src/concepts/glossary.md:98
+#: src/concepts/glossary.md:100
 msgid ""
 "`tazuna state drift` が出力する drift 分類。`live-drifted` は State の "
 "liveHash と ライブクラスタから取った同じハッシュが一致しない（tazuna が所有す"
@@ -2298,12 +2305,12 @@ msgstr ""
 "live cluster (a field owned by tazuna has changed); `live-missing` is a "
 "resource recorded in State but NotFound on the live cluster."
 
-#: src/concepts/glossary.md:102 src/reference/tazuna-yaml.md:43
+#: src/concepts/glossary.md:104 src/reference/tazuna-yaml.md:43
 #: src/reference/tazuna-yaml.md:69 src/reference/tazuna-yaml.md:109
 msgid "`context_matches`"
 msgstr "`context_matches`"
 
-#: src/concepts/glossary.md:103
+#: src/concepts/glossary.md:105
 msgid ""
 "`tazuna.yaml` の `spec.context_matches`。 現在の kubeconfig context 名がマッ"
 "チすべき正規表現の配列で、 誤クラスタへの apply を防ぐためのガード。"
@@ -2312,21 +2319,21 @@ msgstr ""
 "current kubeconfig context name must match — a guard against applying to the "
 "wrong cluster."
 
-#: src/concepts/glossary.md:107 src/reference/tazuna-yaml.md:44
+#: src/concepts/glossary.md:109 src/reference/tazuna-yaml.md:44
 #: src/reference/tazuna-yaml.md:81 src/reference/tazuna-yaml.md:110
 msgid "`context_match_mode`"
 msgstr "`context_match_mode`"
 
-#: src/concepts/glossary.md:108
+#: src/concepts/glossary.md:110
 msgid "`context_matches` の評価方式。`or`（デフォルト）または `and`。"
 msgstr ""
 "The evaluation mode for `context_matches`: `or` (the default) or `and`."
 
-#: src/concepts/glossary.md:110 src/reference/tazuna-yaml.md:388
+#: src/concepts/glossary.md:112 src/reference/tazuna-yaml.md:388
 msgid "includes"
 msgstr "includes"
 
-#: src/concepts/glossary.md:111
+#: src/concepts/glossary.md:113
 msgid ""
 "`manifests[]` のエントリで、別ファイルの `tazuna.yaml` を読み込み、 その "
 "`manifests[]` を展開するための仕組み。ネストは不可。"
@@ -2334,11 +2341,11 @@ msgstr ""
 "A `manifests[]` entry that loads another `tazuna.yaml` file and expands its "
 "`manifests[]` inline. Nesting is not allowed."
 
-#: src/concepts/glossary.md:114
+#: src/concepts/glossary.md:116
 msgid "Tag (manifest tag)"
 msgstr "Tag (manifest tag)"
 
-#: src/concepts/glossary.md:115
+#: src/concepts/glossary.md:117
 msgid ""
 "`manifests[].tags` に書く文字列。`tazuna apply --tags foo,bar` のように 適用"
 "対象を絞り込むときに使う。複数タグは **OR** で評価される。"
@@ -2347,11 +2354,11 @@ msgstr ""
 "applied, e.g. `tazuna apply --tags foo,bar`. Multiple tags are evaluated as "
 "an **OR**."
 
-#: src/concepts/glossary.md:118
+#: src/concepts/glossary.md:120
 msgid "Manifest path"
 msgstr "Manifest path"
 
-#: src/concepts/glossary.md:119
+#: src/concepts/glossary.md:121
 msgid ""
 "`manifests[].path`。`tazuna.yaml` 自身の置かれているディレクトリ起点の相対パ"
 "スとして書く。 Tazuna は実行時に cwd 起点へ変換する。"
@@ -2360,11 +2367,11 @@ msgstr ""
 "`tazuna.yaml` itself. Tazuna converts it into a path relative to the current "
 "working directory at runtime."
 
-#: src/concepts/glossary.md:122
+#: src/concepts/glossary.md:124
 msgid "`tazuna.hint.yaml`"
 msgstr "`tazuna.hint.yaml`"
 
-#: src/concepts/glossary.md:123
+#: src/concepts/glossary.md:125
 msgid ""
 "helmfile の `vars` が取りうる値の型・フォーマット制約を宣言するヒントファイ"
 "ル。 `pkg/hint/` で読まれる。"
@@ -2372,22 +2379,22 @@ msgstr ""
 "A hint file that declares the type and format constraints on values that "
 "helmfile's `vars` may take. It is read by `pkg/hint/`."
 
-#: src/concepts/glossary.md:126
+#: src/concepts/glossary.md:128
 msgid "Kubernetes 側の用語（補足）"
 msgstr "Kubernetes terms (supplementary)"
 
-#: src/concepts/glossary.md:128
+#: src/concepts/glossary.md:130
 msgid ""
 "ここに挙げるのは Tazuna 内で頻出する Kubernetes 標準用語の短い定義です。"
 msgstr ""
 "Below are short definitions of standard Kubernetes terms that come up "
 "frequently within Tazuna."
 
-#: src/concepts/glossary.md:130 src/reference/cli/index.md:40
+#: src/concepts/glossary.md:132 src/reference/cli/index.md:40
 msgid "kubeconfig"
 msgstr "kubeconfig"
 
-#: src/concepts/glossary.md:131
+#: src/concepts/glossary.md:133
 msgid ""
 "クラスタ接続情報（cluster / user / context）をまとめた YAML。 Tazuna はここか"
 "ら `current-context` を読み、そのクラスタへ操作を行う。"
@@ -2396,11 +2403,11 @@ msgstr ""
 "context). Tazuna reads `current-context` from it and operates against the "
 "corresponding cluster."
 
-#: src/concepts/glossary.md:134
+#: src/concepts/glossary.md:136
 msgid "context (kubeconfig context)"
 msgstr "context (kubeconfig context)"
 
-#: src/concepts/glossary.md:135
+#: src/concepts/glossary.md:137
 msgid ""
 "「どの cluster にどの user で繋ぐか」を 1 名前にまとめた kubeconfig の要素。 "
 "`context_matches` が正規表現でチェックするのはこの context 名。"
@@ -2409,11 +2416,11 @@ msgstr ""
 "under a single name. The context name is what `context_matches` checks with "
 "its regular expressions."
 
-#: src/concepts/glossary.md:138
+#: src/concepts/glossary.md:140
 msgid "GVK (Group/Version/Kind)"
 msgstr "GVK (Group/Version/Kind)"
 
-#: src/concepts/glossary.md:139
+#: src/concepts/glossary.md:141
 msgid ""
 "Kubernetes リソースの種別を一意に特定する 3 つ組。 Tazuna の State key も "
 "GVK を含む。"
@@ -2421,11 +2428,11 @@ msgstr ""
 "The three-tuple that uniquely identifies a Kubernetes resource kind. "
 "Tazuna's State key also includes the GVK."
 
-#: src/concepts/glossary.md:142
+#: src/concepts/glossary.md:144
 msgid "namespaced / cluster-scoped"
 msgstr "namespaced / cluster-scoped"
 
-#: src/concepts/glossary.md:143
+#: src/concepts/glossary.md:145
 msgid ""
 "リソースが namespace に属するか属さないか。 State key の長さ（5 パートか 6 "
 "パート）に反映される。"
@@ -2433,11 +2440,11 @@ msgstr ""
 "Whether a resource belongs to a namespace or not. This is reflected in the "
 "length of the State key (5 parts or 6 parts)."
 
-#: src/concepts/glossary.md:146
+#: src/concepts/glossary.md:148
 msgid "ConfigMap"
 msgstr "ConfigMap"
 
-#: src/concepts/glossary.md:147
+#: src/concepts/glossary.md:149
 msgid ""
 "任意の key-value をクラスタに保存するための組み込みリソース。 Tazuna の "
 "State の保存先として使われる。"
@@ -2445,11 +2452,11 @@ msgstr ""
 "A built-in resource for storing arbitrary key-value data in the cluster. "
 "Used as the storage location for Tazuna's State."
 
-#: src/concepts/glossary.md:150
+#: src/concepts/glossary.md:152
 msgid "外部ツール"
 msgstr "External tools"
 
-#: src/concepts/glossary.md:153
+#: src/concepts/glossary.md:155
 msgid ""
 "Kubernetes manifest の overlay / patch 機構。 `type: kustomize` の Manager か"
 "ら呼び出される。"
@@ -2457,7 +2464,7 @@ msgstr ""
 "An overlay/patch mechanism for Kubernetes manifests. Invoked from the `type: "
 "kustomize` Manager."
 
-#: src/concepts/glossary.md:157
+#: src/concepts/glossary.md:159
 msgid ""
 "複数の Helm release を 1 YAML から束ねるツール。 `type: helmfile` の Manager "
 "から呼び出される。"
@@ -2465,19 +2472,19 @@ msgstr ""
 "A tool that bundles multiple Helm releases from a single YAML. Invoked from "
 "the `type: helmfile` Manager."
 
-#: src/concepts/glossary.md:160
+#: src/concepts/glossary.md:162
 msgid "Helm"
 msgstr "Helm"
 
-#: src/concepts/glossary.md:161
+#: src/concepts/glossary.md:163
 msgid "Helm chart を扱うパッケージマネージャ。helmfile から内部的に使われる。"
 msgstr "The package manager for Helm charts. Used internally by helmfile."
 
-#: src/concepts/glossary.md:163
+#: src/concepts/glossary.md:165
 msgid "ORAS / OCI artifact"
 msgstr "ORAS / OCI artifact"
 
-#: src/concepts/glossary.md:164
+#: src/concepts/glossary.md:166
 msgid ""
 "OCI registry に Kubernetes manifest のようなコンテナ以外の成果物を置く規格。 "
 "`type: oras` で pull し、`delegate` に指定した helmfile / kustomize に処理を"
@@ -2487,11 +2494,11 @@ msgstr ""
 "manifests — in an OCI registry. `type: oras` pulls them, then delegates "
 "processing to the helmfile or kustomize specified in `delegate`."
 
-#: src/concepts/glossary.md:167
+#: src/concepts/glossary.md:169
 msgid "1Password"
 msgstr "1Password"
 
-#: src/concepts/glossary.md:168
+#: src/concepts/glossary.md:170
 msgid ""
 "Tazuna が `GenesisSecret` や `helmfile.vars.op` で参照する Secret の格納先。 "
 "取得は `op` コマンド経由。"
@@ -2760,8 +2767,9 @@ msgstr ""
 msgid "`my-cluster/kustomize/nginx/kustomization.yaml`:"
 msgstr "`my-cluster/kustomize/nginx/kustomization.yaml`:"
 
-#: src/guides/first-tazuna-yaml.md:76 src/reference/state.md:69
-#: src/reference/state.md:72
+#: src/guides/first-tazuna-yaml.md:76 src/reference/state.md:70
+#: src/reference/state.md:73 src/reference/state.md:77
+#: src/reference/state.md:81
 msgid "resources"
 msgstr "resources"
 
@@ -2777,10 +2785,11 @@ msgstr "`my-cluster/kustomize/nginx/deployment.yaml`:"
 #: src/guides/first-tazuna-yaml.md:144 src/guides/environments.md:21
 #: src/guides/environments.md:49 src/guides/terraform-values.md:41
 #: src/reference/tazuna-yaml.md:22 src/reference/tazuna-hint-yaml.md:35
-#: src/reference/genesis-secret.md:114 src/reference/genesis-secret.md:220
-#: src/reference/genesis-secret.md:240 src/reference/test-plugin.md:101
+#: src/reference/genesis-secret.md:114 src/reference/genesis-secret.md:222
+#: src/reference/genesis-secret.md:242 src/reference/test-plugin.md:101
 #: src/reference/test-plugin.md:132 src/reference/test-plugin.md:144
-#: src/reference/state.md:62 src/reference/cli/init.md:25
+#: src/reference/state.md:63 src/reference/cli/init.md:25
+#: src/reference/cli/build.md:39
 msgid "apiVersion"
 msgstr "apiVersion"
 
@@ -2794,11 +2803,11 @@ msgstr "apps/v1"
 #: src/guides/environments.md:49 src/guides/terraform-values.md:41
 #: src/guides/terraform-values.md:125 src/reference/tazuna-yaml.md:22
 #: src/reference/tazuna-hint-yaml.md:35 src/reference/genesis-secret.md:114
-#: src/reference/genesis-secret.md:220 src/reference/genesis-secret.md:240
+#: src/reference/genesis-secret.md:222 src/reference/genesis-secret.md:242
 #: src/reference/secret-providers.md:28 src/reference/tfstate.md:283
 #: src/reference/test-plugin.md:102 src/reference/test-plugin.md:133
-#: src/reference/test-plugin.md:145 src/reference/state.md:62
-#: src/reference/cli/init.md:25
+#: src/reference/test-plugin.md:145 src/reference/state.md:63
+#: src/reference/cli/init.md:25 src/reference/cli/build.md:39
 msgid "kind"
 msgstr "kind"
 
@@ -2808,7 +2817,7 @@ msgid "Deployment"
 msgstr "Deployment"
 
 #: src/guides/first-tazuna-yaml.md:84 src/guides/first-tazuna-yaml.md:96
-#: src/reference/state.md:63
+#: src/reference/state.md:64 src/reference/cli/build.md:40
 msgid "metadata"
 msgstr "metadata"
 
@@ -2821,21 +2830,21 @@ msgstr "nginx"
 
 #: src/guides/first-tazuna-yaml.md:87 src/guides/terraform-values.md:95
 #: src/guides/terraform-values.md:135 src/reference/genesis-secret.md:128
-#: src/reference/genesis-secret.md:233 src/reference/genesis-secret.md:253
+#: src/reference/genesis-secret.md:235 src/reference/genesis-secret.md:255
 #: src/reference/secret-providers.md:39 src/reference/tfstate.md:297
 #: src/reference/test-plugin.md:103 src/reference/test-plugin.md:134
-#: src/reference/test-plugin.md:146 src/reference/state.md:66
-#: src/reference/manifest-types/helmfile.md:45
+#: src/reference/test-plugin.md:146 src/reference/state.md:67
+#: src/reference/manifest-types/helmfile.md:45 src/reference/cli/build.md:43
 msgid "namespace"
 msgstr "namespace"
 
 #: src/guides/first-tazuna-yaml.md:87 src/reference/tazuna-hint-yaml.md:43
-#: src/reference/genesis-secret.md:233 src/reference/secret-providers.md:39
+#: src/reference/genesis-secret.md:235 src/reference/secret-providers.md:39
 msgid "default"
 msgstr "default"
 
 #: src/guides/first-tazuna-yaml.md:88 src/guides/first-tazuna-yaml.md:97
-#: src/reference/genesis-secret.md:130 src/reference/genesis-secret.md:256
+#: src/reference/genesis-secret.md:130 src/reference/genesis-secret.md:258
 msgid "labels"
 msgstr "labels"
 
@@ -2915,8 +2924,8 @@ msgstr ""
 #: src/guides/environments.md:21 src/guides/environments.md:49
 #: src/guides/terraform-values.md:41 src/guides/terraform-values.md:125
 #: src/reference/tazuna-yaml.md:22 src/reference/tazuna-hint-yaml.md:35
-#: src/reference/genesis-secret.md:114 src/reference/genesis-secret.md:220
-#: src/reference/genesis-secret.md:240 src/reference/secret-providers.md:28
+#: src/reference/genesis-secret.md:114 src/reference/genesis-secret.md:222
+#: src/reference/genesis-secret.md:242 src/reference/secret-providers.md:28
 #: src/reference/tfstate.md:283 src/reference/cli/init.md:25
 msgid "tazuna.pepabo.com/v1"
 msgstr "tazuna.pepabo.com/v1"
@@ -3080,10 +3089,22 @@ msgstr ""
 "intended**, or to feed the rendering result into other tools."
 
 #: src/guides/first-tazuna-yaml.md:201
+msgid ""
+"Secret の値は伏せて出力されます。伏せた出力は `kubectl` に渡せないので、 "
+"`kubectl diff` などに食わせるときは `--show-secrets` を付けてください "
+"（[`tazuna build` - Secret の値のマスク](../reference/cli/build.md#secret-の"
+"値のマスク)）。"
+msgstr ""
+"Secret values are masked in the output. Masked output cannot be passed to "
+"`kubectl`, so add `--show-secrets` when you feed it to tools such as "
+"`kubectl diff` (see [`tazuna build` - Masking Secret values](../reference/"
+"cli/build.md#masking-secret-values))."
+
+#: src/guides/first-tazuna-yaml.md:205
 msgid "5. apply でクラスタに反映する"
 msgstr "5. Reflect Into the Cluster With apply"
 
-#: src/guides/first-tazuna-yaml.md:203
+#: src/guides/first-tazuna-yaml.md:207
 msgid ""
 "ここまで来れば、本番作業はあと 1 コマンドです。 current-context が入れたいク"
 "ラスタを指していることをもう一度確認してから、 `tazuna apply` を実行します。"
@@ -3092,23 +3113,23 @@ msgstr ""
 "action. Confirm once more that current-context points to the target cluster, "
 "then run `tazuna apply`."
 
-#: src/guides/first-tazuna-yaml.md:208
+#: src/guides/first-tazuna-yaml.md:212
 msgid "# 入れたいクラスタを指していること\n"
 msgstr "# It must point to the target cluster\n"
 
-#: src/guides/first-tazuna-yaml.md:212
+#: src/guides/first-tazuna-yaml.md:216
 msgid "Tazuna は次のことを順に行います。"
 msgstr "Tazuna performs the following steps in order."
 
-#: src/guides/first-tazuna-yaml.md:214
+#: src/guides/first-tazuna-yaml.md:218
 msgid "`tazuna.yaml` をロードして検証する"
 msgstr "Loads and validates `tazuna.yaml`"
 
-#: src/guides/first-tazuna-yaml.md:215
+#: src/guides/first-tazuna-yaml.md:219
 msgid "`manifests[]` を宣言順に走査する"
 msgstr "Walks `manifests[]` in declaration order"
 
-#: src/guides/first-tazuna-yaml.md:216
+#: src/guides/first-tazuna-yaml.md:220
 msgid ""
 "各 Manifest を対応する [Manager](../concepts/glossary.md#manager)（ここでは "
 "kustomize Manager）に渡す"
@@ -3116,12 +3137,12 @@ msgstr ""
 "Hands each Manifest to its corresponding [Manager](../concepts/"
 "glossary.md#manager) (here, the kustomize Manager)"
 
-#: src/guides/first-tazuna-yaml.md:217
+#: src/guides/first-tazuna-yaml.md:221
 msgid "kustomize Manager が `path` をレンダリングし、結果をクラスタに反映する"
 msgstr ""
 "The kustomize Manager renders `path` and reflects the result into the cluster"
 
-#: src/guides/first-tazuna-yaml.md:218
+#: src/guides/first-tazuna-yaml.md:222
 msgid ""
 "反映した結果を [State](../concepts/glossary.md#state) としてクラスタ内に記録"
 "する"
@@ -3129,7 +3150,7 @@ msgstr ""
 "Records the reflected result inside the cluster as [State](../concepts/"
 "glossary.md#state)"
 
-#: src/guides/first-tazuna-yaml.md:220
+#: src/guides/first-tazuna-yaml.md:224
 msgid ""
 "State はクラスタ内 `tazuna` namespace の ConfigMap (`tazuna-state-<manifest-"
 "name>`) に置かれます。`tazuna` namespace が無ければ自動的に作られるので、 事"
@@ -3140,17 +3161,17 @@ msgstr ""
 "automatically if it does not exist, so you do not need to create it "
 "beforehand."
 
-#: src/guides/first-tazuna-yaml.md:224
+#: src/guides/first-tazuna-yaml.md:228
 msgid "反映されたことを確認する"
 msgstr "Verify That the Apply Took Effect"
 
-#: src/guides/first-tazuna-yaml.md:226
+#: src/guides/first-tazuna-yaml.md:230
 msgid "普段どおり `kubectl` で見ても良いですし、Tazuna 側からも確認できます。"
 msgstr ""
 "You can use `kubectl` as you normally would, and you can also verify from "
 "the Tazuna side."
 
-#: src/guides/first-tazuna-yaml.md:233
+#: src/guides/first-tazuna-yaml.md:237
 msgid ""
 "`tazuna state list` には、いま Tazuna が「自分が入れたもの」として記録してい"
 "る リソースが一覧で出ます。今回のガイドでは `Deployment/nginx` 1 件が出ている"
@@ -3162,16 +3183,16 @@ msgstr ""
 "nginx` entry. The resources listed here are also what `tazuna destroy` can "
 "later safely remove."
 
-#: src/guides/first-tazuna-yaml.md:237
+#: src/guides/first-tazuna-yaml.md:241
 msgid "よくある落とし穴"
 msgstr "Common Pitfalls"
 
-#: src/guides/first-tazuna-yaml.md:239
+#: src/guides/first-tazuna-yaml.md:243
 msgid "最初の 1 枚を書くときによく踏むものを並べておきます。"
 msgstr ""
 "Here are some common things people stumble over when writing their first one."
 
-#: src/guides/first-tazuna-yaml.md:241
+#: src/guides/first-tazuna-yaml.md:245
 msgid ""
 "**`path` の起点を勘違いする** — `tazuna.yaml` 自身のディレクトリ起点です。 "
 "`cd` した場所からの相対パスのつもりで書くと、CI とローカルで挙動が食い違う原"
@@ -3181,7 +3202,7 @@ msgstr ""
 "containing `tazuna.yaml` itself. Writing it as a path relative to your "
 "`cd`'d location is a common cause of CI / local behavior diverging."
 
-#: src/guides/first-tazuna-yaml.md:243
+#: src/guides/first-tazuna-yaml.md:247
 msgid ""
 "**クラスタを取り違える** — `kubectl config current-context` の確認を apply の"
 "直前に必ず入れる運用にします。`context_matches` を導入すれば仕組みで防げます"
@@ -3191,7 +3212,7 @@ msgstr ""
 "current-context` immediately before `apply`. `context_matches` lets you "
 "prevent this structurally, but start by making visual confirmation a habit."
 
-#: src/guides/first-tazuna-yaml.md:246
+#: src/guides/first-tazuna-yaml.md:250
 msgid ""
 "**kustomize 側のエラーを Tazuna のエラーだと思う** — `tazuna build` が失敗す"
 "るときは、 ほとんどの場合 kustomize 側のエラーがそのまま伝播してきています。 "
@@ -3202,7 +3223,7 @@ msgstr ""
 "is. Running `kustomize build ./path` directly to isolate is the fastest way "
 "to triage."
 
-#: src/guides/first-tazuna-yaml.md:249
+#: src/guides/first-tazuna-yaml.md:253
 msgid ""
 "**手で `kubectl apply` したものを混ぜる** — 同じクラスタに対して Tazuna 経由"
 "と 手作業を混在させると、State と実体がずれていきます。混ぜる場合は、 あとか"
@@ -3213,11 +3234,11 @@ msgstr ""
 "reality will drift apart. If you do mix, just remember that `tazuna state "
 "diff` can later show the differences."
 
-#: src/guides/first-tazuna-yaml.md:253
+#: src/guides/first-tazuna-yaml.md:257
 msgid "次に進む"
 msgstr "Next Steps"
 
-#: src/guides/first-tazuna-yaml.md:255
+#: src/guides/first-tazuna-yaml.md:259
 msgid ""
 "次のガイドでは、ここで作った `tazuna.yaml` に Manifest を増やし、 **複数のア"
 "ドオンを順序付きでクラスタに入れる** ところを扱う予定です。 そこから先で `--"
@@ -3878,14 +3899,14 @@ msgid "provider"
 msgstr "provider"
 
 #: src/guides/terraform-values.md:129 src/reference/genesis-secret.md:117
-#: src/reference/genesis-secret.md:223 src/reference/genesis-secret.md:243
+#: src/reference/genesis-secret.md:225 src/reference/genesis-secret.md:245
 #: src/reference/secret-providers.md:153 src/reference/tfstate.md:287
 msgid "secrets"
 msgstr "secrets"
 
 #: src/guides/terraform-values.md:130 src/reference/genesis-secret.md:90
-#: src/reference/genesis-secret.md:120 src/reference/genesis-secret.md:226
-#: src/reference/genesis-secret.md:246 src/reference/secret-providers.md:34
+#: src/reference/genesis-secret.md:120 src/reference/genesis-secret.md:228
+#: src/reference/genesis-secret.md:248 src/reference/secret-providers.md:34
 #: src/reference/secret-providers.md:154 src/reference/tfstate.md:288
 msgid "items"
 msgstr "items"
@@ -3897,8 +3918,8 @@ msgstr "output.master_password"
 
 #: src/guides/terraform-values.md:132 src/reference/genesis-secret.md:92
 #: src/reference/genesis-secret.md:94 src/reference/genesis-secret.md:122
-#: src/reference/genesis-secret.md:228 src/reference/genesis-secret.md:230
-#: src/reference/genesis-secret.md:248 src/reference/genesis-secret.md:250
+#: src/reference/genesis-secret.md:230 src/reference/genesis-secret.md:232
+#: src/reference/genesis-secret.md:250 src/reference/genesis-secret.md:252
 #: src/reference/secret-providers.md:36 src/reference/secret-providers.md:156
 #: src/reference/secret-providers.md:158 src/reference/tfstate.md:290
 #: src/reference/tfstate.md:292 src/reference/tfstate.md:294
@@ -3911,13 +3932,13 @@ msgid "DB_PASSWORD"
 msgstr "DB_PASSWORD"
 
 #: src/guides/terraform-values.md:133 src/reference/genesis-secret.md:126
-#: src/reference/genesis-secret.md:157 src/reference/genesis-secret.md:231
-#: src/reference/genesis-secret.md:251 src/reference/secret-providers.md:37
+#: src/reference/genesis-secret.md:157 src/reference/genesis-secret.md:233
+#: src/reference/genesis-secret.md:253 src/reference/secret-providers.md:37
 msgid "outputs"
 msgstr "outputs"
 
 #: src/guides/terraform-values.md:134 src/reference/genesis-secret.md:127
-#: src/reference/genesis-secret.md:232 src/reference/genesis-secret.md:252
+#: src/reference/genesis-secret.md:234 src/reference/genesis-secret.md:254
 #: src/reference/secret-providers.md:38 src/reference/tfstate.md:296
 msgid "kubernetesSecret"
 msgstr "kubernetesSecret"
@@ -4543,12 +4564,12 @@ msgstr "Cases Detected"
 msgid "drift の典型例"
 msgstr "Typical example of drift"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:259
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:326
 #: src/reference/cli/state-diff.md:19
 msgid "`added`"
 msgstr "`added`"
 
-#: src/operations/drift-monitoring.md:30 src/reference/state.md:259
+#: src/operations/drift-monitoring.md:30 src/reference/state.md:326
 msgid "Build 結果に存在し、State に無い"
 msgstr "Present in the Build result, absent from State"
 
@@ -4557,7 +4578,7 @@ msgid "`tazuna.yaml` を更新して Manifest を増やしたが、まだ反映�
 msgstr ""
 "Updated `tazuna.yaml` to add a Manifest, but it has not yet been applied"
 
-#: src/operations/drift-monitoring.md:31 src/reference/state.md:260
+#: src/operations/drift-monitoring.md:31 src/reference/state.md:327
 #: src/reference/cli/state-diff.md:20
 msgid "`modified`"
 msgstr "`modified`"
@@ -4572,7 +4593,7 @@ msgstr ""
 "Helm values change, kustomize overlay change, image tag update not yet "
 "reflected"
 
-#: src/operations/drift-monitoring.md:32 src/reference/state.md:261
+#: src/operations/drift-monitoring.md:32 src/reference/state.md:328
 #: src/reference/cli/state-diff.md:21
 msgid "`removed`"
 msgstr "`removed`"
@@ -4587,7 +4608,7 @@ msgstr ""
 "Removed a Manifest from `tazuna.yaml`, but the resource is still in the "
 "cluster"
 
-#: src/operations/drift-monitoring.md:33 src/reference/state.md:262
+#: src/operations/drift-monitoring.md:33 src/reference/state.md:329
 #: src/reference/cli/state-diff.md:22
 msgid "`always-sync`"
 msgstr "`always-sync`"
@@ -4613,7 +4634,7 @@ msgstr ""
 "are not detected here. They are ignored as outside Tazuna's management."
 
 #: src/operations/drift-monitoring.md:39 src/reference/cli/plan.md:48
-#: src/reference/cli/status.md:55 src/reference/cli/state-drift.md:69
+#: src/reference/cli/status.md:55 src/reference/cli/state-drift.md:72
 msgid "出力フォーマット"
 msgstr "Output Format"
 
@@ -4707,19 +4728,23 @@ msgstr ""
 "**Con**: Cluster connection info must be brought into CI. Not suitable for "
 "short intervals."
 
-#: src/operations/drift-monitoring.md:74 src/operations/ci-pipeline.md:86
+#: src/operations/drift-monitoring.md:74 src/operations/ci-pipeline.md:88
 msgid "ポイント:"
 msgstr "Points to note:"
 
 #: src/operations/drift-monitoring.md:76
 msgid ""
 "ジョブには **クラスタへの read 権限だけ** あれば足ります（`tazuna state "
-"diff` は クラスタを変更しません）。"
+"diff` は クラスタを変更しません）。`tazuna` namespace の State（ConfigMap）に"
+"加えて、 [ハッシュ鍵](../reference/state.md#ハッシュ鍵) の Secret `tazuna-"
+"state-hash-key` の get が要ります。"
 msgstr ""
 "The job only needs **read access** to the cluster (`tazuna state diff` does "
-"not modify the cluster)."
+"not modify the cluster). In addition to the State (ConfigMaps) in the "
+"`tazuna` namespace, it needs get on the [state hash key](../reference/"
+"state.md#state-hash-key) Secret `tazuna-state-hash-key`."
 
-#: src/operations/drift-monitoring.md:78
+#: src/operations/drift-monitoring.md:79
 msgid ""
 "出力を `tazuna state diff -f path/to/tazuna.yaml --exit-code > diff.txt` のよ"
 "うにファイルに落とし、 終了コードが `2` のときだけ通知を投げると、無風時のノ"
@@ -4729,11 +4754,11 @@ msgstr ""
 "exit-code > diff.txt` and only send a notification when the exit code is "
 "`2`, which eliminates noise during quiet periods."
 
-#: src/operations/drift-monitoring.md:81
+#: src/operations/drift-monitoring.md:82
 msgid "b. クラスタ内 Job として走らせる"
 msgstr "b. Run as an In-cluster Job"
 
-#: src/operations/drift-monitoring.md:83
+#: src/operations/drift-monitoring.md:84
 msgid ""
 "`tazuna` バイナリを含むコンテナイメージを用意し、CronJob として定期実行する方"
 "法です。"
@@ -4741,13 +4766,13 @@ msgstr ""
 "Build a container image including the `tazuna` binary and run it "
 "periodically as a CronJob."
 
-#: src/operations/drift-monitoring.md:85
+#: src/operations/drift-monitoring.md:86
 msgid "**メリット**: 認証は ServiceAccount に閉じる。短い周期にしやすい。"
 msgstr ""
 "**Pro**: Authentication is confined to a ServiceAccount. Easy to use short "
 "intervals."
 
-#: src/operations/drift-monitoring.md:86
+#: src/operations/drift-monitoring.md:87
 msgid ""
 "**デメリット**: イメージのビルド・配布が必要。CI と同じ `tazuna.yaml` リポジ"
 "トリへの アクセスを Job 側にも持たせる必要がある。"
@@ -4755,7 +4780,7 @@ msgstr ""
 "**Con**: You need to build and distribute the image. The job side also needs "
 "access to the same `tazuna.yaml` repository as CI."
 
-#: src/operations/drift-monitoring.md:89
+#: src/operations/drift-monitoring.md:90
 msgid ""
 "`type: oras` を使って `tazuna.yaml` 一式を OCI artifact として配布しておく"
 "と、Job 側で リポジトリの clone を持たずに済みます（[`tazuna apply --"
@@ -4767,27 +4792,27 @@ msgstr ""
 "[`tazuna apply --offline`](../reference/cli/index.md#環境変数), the registry "
 "also becomes unnecessary."
 
-#: src/operations/drift-monitoring.md:93
+#: src/operations/drift-monitoring.md:94
 msgid "通知の組み立て"
 msgstr "Wiring Up Notifications"
 
-#: src/operations/drift-monitoring.md:95
+#: src/operations/drift-monitoring.md:96
 msgid "通知側で読みたい情報は次の 3 つです。"
 msgstr "The notification side wants the following three pieces of information."
 
-#: src/operations/drift-monitoring.md:97
+#: src/operations/drift-monitoring.md:98
 msgid "どの **Manifest** に差分があるか"
 msgstr "Which **Manifest** has differences"
 
-#: src/operations/drift-monitoring.md:98
+#: src/operations/drift-monitoring.md:99
 msgid "どの **Diff type** か（特に `removed` は注意）"
 msgstr "Which **Diff type** it is (`removed` deserves special attention)"
 
-#: src/operations/drift-monitoring.md:99
+#: src/operations/drift-monitoring.md:100
 msgid "どの **リソース** か（State key の形式で）"
 msgstr "Which **resource** it is (in State key form)"
 
-#: src/operations/drift-monitoring.md:101
+#: src/operations/drift-monitoring.md:102
 msgid ""
 "State key の形式は `manifest/group/version/kind/namespace/name`（cluster-"
 "scoped は `namespace` 抜き）で固定なので、grep ベースの後段処理に十分なりま"
@@ -4799,45 +4824,45 @@ msgstr ""
 "processing is sufficient. See [Internal Structure of State - State key](../"
 "reference/state.md#state-key) for details."
 
-#: src/operations/drift-monitoring.md:105
+#: src/operations/drift-monitoring.md:106
 msgid "通知の最小プロトタイプ:"
 msgstr "Minimal notification prototype:"
 
-#: src/operations/drift-monitoring.md:108
-#: src/operations/drift-monitoring.md:152
+#: src/operations/drift-monitoring.md:109
+#: src/operations/drift-monitoring.md:153
 msgid "0"
 msgstr "0"
 
-#: src/operations/drift-monitoring.md:109
-#: src/operations/drift-monitoring.md:153
+#: src/operations/drift-monitoring.md:110
+#: src/operations/drift-monitoring.md:154
 msgid "$?"
 msgstr "$?"
 
-#: src/operations/drift-monitoring.md:110
-#: src/operations/drift-monitoring.md:113
-#: src/operations/drift-monitoring.md:154
-#: src/operations/drift-monitoring.md:157
+#: src/operations/drift-monitoring.md:111
+#: src/operations/drift-monitoring.md:114
+#: src/operations/drift-monitoring.md:155
+#: src/operations/drift-monitoring.md:158
 msgid "\"$rc\""
 msgstr "\"$rc\""
 
-#: src/operations/drift-monitoring.md:111
+#: src/operations/drift-monitoring.md:112
 msgid "# 差分なし\n"
 msgstr "# no changes\n"
 
-#: src/operations/drift-monitoring.md:112
-#: src/operations/drift-monitoring.md:156
+#: src/operations/drift-monitoring.md:113
+#: src/operations/drift-monitoring.md:157
 msgid "\"$SLACK_WEBHOOK_URL\""
 msgstr "\"$SLACK_WEBHOOK_URL\""
 
-#: src/operations/drift-monitoring.md:112
+#: src/operations/drift-monitoring.md:113
 msgid "\"$(jq -Rs '{text: .}' < diff.txt)\""
 msgstr "\"$(jq -Rs '{text: .}' < diff.txt)\""
 
-#: src/operations/drift-monitoring.md:113
+#: src/operations/drift-monitoring.md:114
 msgid "# tazuna 自体のエラー。ジョブを失敗させる\n"
 msgstr "# tazuna itself failed; fail the job\n"
 
-#: src/operations/drift-monitoring.md:117
+#: src/operations/drift-monitoring.md:118
 msgid ""
 "`grep -q \"No changes detected.\"` で判定すると、tazuna 自体がエラーで止まっ"
 "たときも 「差分あり」として通知されてしまいます。終了コードで分けると、エラー"
@@ -4847,7 +4872,7 @@ msgstr ""
 "itself fails with an error is also notified as \"differences found\". "
 "Branching on the exit code lets you tell errors and differences apart."
 
-#: src/operations/drift-monitoring.md:120
+#: src/operations/drift-monitoring.md:121
 msgid ""
 "`jq -Rs '{text: .}'` は、`diff.txt` の中身を **生文字列のまま** Slack の "
 "Incoming Webhook が 期待する `{\"text\": \"...\"}` 形式 JSON に包み直すための"
@@ -4858,15 +4883,15 @@ msgstr ""
 "expected by Slack's Incoming Webhook (`-R` reads raw input, `-s` slurps all "
 "lines into a single string)."
 
-#: src/operations/drift-monitoring.md:124
+#: src/operations/drift-monitoring.md:125
 msgid "検知後の対応"
 msgstr "Responding to Detection"
 
-#: src/operations/drift-monitoring.md:126
+#: src/operations/drift-monitoring.md:127
 msgid "drift が出たときの選択肢は次のいずれかです。"
 msgstr "When drift appears, your options are one of the following."
 
-#: src/operations/drift-monitoring.md:128
+#: src/operations/drift-monitoring.md:129
 msgid ""
 "**意図した変更だった**: `tazuna apply`（`--sync` を付けると差分のみ反映）で "
 "State を クラスタに追従させる。"
@@ -4874,11 +4899,11 @@ msgstr ""
 "**The change was intentional**: catch State up to the cluster with `tazuna "
 "apply` (add `--sync` to apply only the diff)."
 
-#: src/operations/drift-monitoring.md:130
+#: src/operations/drift-monitoring.md:131
 msgid "**意図しない変更だった**:"
 msgstr "**The change was unintentional**:"
 
-#: src/operations/drift-monitoring.md:131
+#: src/operations/drift-monitoring.md:132
 msgid ""
 "**`modified`**: 誰がいつ変えたかを git log / クラスタの監査ログ等で追い、 変"
 "更を巻き戻すか `tazuna.yaml` 側に取り込むかを判断する。"
@@ -4886,7 +4911,7 @@ msgstr ""
 "**`modified`**: track who changed it when via git log / cluster audit log, "
 "then decide whether to roll back or absorb the change into `tazuna.yaml`."
 
-#: src/operations/drift-monitoring.md:133
+#: src/operations/drift-monitoring.md:134
 msgid ""
 "**`added`**: `tazuna.yaml` 側に Manifest を増やしたが反映していない、という"
 "ケースが多い。 意図に合わせて apply するか、`tazuna.yaml` 側を元に戻す。"
@@ -4894,7 +4919,7 @@ msgstr ""
 "**`added`**: most often this is a Manifest added to `tazuna.yaml` but not "
 "yet applied. Either apply, or revert `tazuna.yaml`, depending on intent."
 
-#: src/operations/drift-monitoring.md:135
+#: src/operations/drift-monitoring.md:136
 msgid ""
 "**`removed`**: Tazuna から Manifest を外したが、リソースはクラスタに残ってい"
 "る。 [`tazuna destroy`](../reference/cli/destroy.md) の `--tags` 絞り込み"
@@ -4904,7 +4929,7 @@ msgstr ""
 "exists in the cluster. Clean it up with [`tazuna destroy`](../reference/cli/"
 "destroy.md) narrowed by `--tags`, or with `tazuna apply --sync --prune`."
 
-#: src/operations/drift-monitoring.md:138
+#: src/operations/drift-monitoring.md:139
 msgid ""
 "**GenesisSecret の `always-sync`**: drift ではないので通知から除外して構いま"
 "せん。"
@@ -4912,11 +4937,11 @@ msgstr ""
 "**GenesisSecret's `always-sync`**: this is not drift, so it is fine to "
 "exclude it from notifications."
 
-#: src/operations/drift-monitoring.md:140
+#: src/operations/drift-monitoring.md:141
 msgid "ライブ drift の検知"
 msgstr "Detecting live drift"
 
-#: src/operations/drift-monitoring.md:142
+#: src/operations/drift-monitoring.md:143
 msgid ""
 "`tazuna state diff` が「Build 結果 vs State」だけを見るのに対し、 [`tazuna "
 "state drift`](../reference/cli/state-drift.md) は「State vs ライブクラスタ」"
@@ -4936,19 +4961,19 @@ msgstr ""
 "controllers are not drift. See [`tazuna state drift` - What counts as drift]"
 "(../reference/cli/state-drift.md#what-counts-as-drift) for the details."
 
-#: src/operations/drift-monitoring.md:151
+#: src/operations/drift-monitoring.md:152
 msgid "# 30 分ごとに live drift をチェックして Slack に投げる例\n"
 msgstr "# Example: check live drift every 30 minutes and post to Slack\n"
 
-#: src/operations/drift-monitoring.md:155
+#: src/operations/drift-monitoring.md:156
 msgid "# drift なし\n"
 msgstr "# no drift\n"
 
-#: src/operations/drift-monitoring.md:156
+#: src/operations/drift-monitoring.md:157
 msgid "\"$(jq -Rs '{text: .}' < drift.txt)\""
 msgstr "\"$(jq -Rs '{text: .}' < drift.txt)\""
 
-#: src/operations/drift-monitoring.md:161
+#: src/operations/drift-monitoring.md:162
 msgid ""
 "出力分類は `live-drifted`（tazuna が書いたフィールドが変わった）と `live-"
 "missing`（クラスタから消えている）の 2 種類です。"
@@ -4956,7 +4981,7 @@ msgstr ""
 "There are two output categories: `live-drifted` (a field written by tazuna "
 "has changed) and `live-missing` (gone from the cluster)."
 
-#: src/operations/drift-monitoring.md:164
+#: src/operations/drift-monitoring.md:165
 msgid ""
 "`live-drifted` の基準は `apply` のたびに State へ記録されます（[liveHash](../"
 "reference/state.md#livehash)）。 基準を記録しない古い tazuna で apply した "
@@ -4967,7 +4992,7 @@ msgstr ""
 "tazuna that does not record the baseline, `live-drifted` is not reported "
 "until you `apply` again."
 
-#: src/operations/drift-monitoring.md:167
+#: src/operations/drift-monitoring.md:168
 msgid ""
 "ライブ drift と宣言 drift を **両方** モニタリングするのが推奨構成です。前者"
 "は クラスタ運用者のオペレーションミスを、後者は GitOps パイプラインの reach "
@@ -4977,7 +5002,7 @@ msgstr ""
 "The former surfaces operational mistakes by cluster operators, while the "
 "latter surfaces reach problems in the GitOps pipeline - each separately."
 
-#: src/operations/drift-monitoring.md:173
+#: src/operations/drift-monitoring.md:174
 msgid ""
 "コマンド仕様: [`tazuna state diff`](../reference/cli/state-diff.md) / "
 "[`tazuna state drift`](../reference/cli/state-drift.md) / [`tazuna apply`]"
@@ -4987,13 +5012,13 @@ msgstr ""
 "[`tazuna state drift`](../reference/cli/state-drift.md) / [`tazuna apply`]"
 "(../reference/cli/apply.md)"
 
-#: src/operations/drift-monitoring.md:176
+#: src/operations/drift-monitoring.md:177
 msgid "State の内部構造: [State の内部構造](../reference/state.md)"
 msgstr ""
 "Internal structure of State: [Internal Structure of State](../reference/"
 "state.md)"
 
-#: src/operations/drift-monitoring.md:177
+#: src/operations/drift-monitoring.md:178
 msgid ""
 "用語: [Diff type](../concepts/glossary.md#diff-type) / [always-sync](../"
 "concepts/glossary.md#always-sync)"
@@ -5110,8 +5135,8 @@ msgid "tazuna check"
 msgstr "tazuna check"
 
 #: src/operations/ci-pipeline.md:28 src/operations/ci-pipeline.md:31
-#: src/operations/ci-pipeline.md:44 src/operations/ci-pipeline.md:47
-#: src/operations/ci-pipeline.md:74 src/operations/observability.md:74
+#: src/operations/ci-pipeline.md:46 src/operations/ci-pipeline.md:49
+#: src/operations/ci-pipeline.md:76 src/operations/observability.md:74
 msgid "run"
 msgstr "run"
 
@@ -5132,14 +5157,20 @@ msgid ""
 "PR で `build` 結果をアーティファクトに残しておくと、レビュー時に「最終的に何"
 "が apply されるか」を レンダリング結果ベースで確認できます。`type: oras` を"
 "使っているなら `--offline` を 付けて先取り cache を使う構成も検討できます"
-"（[`tazuna build`](../reference/cli/build.md)）。"
+"（[`tazuna build`](../reference/cli/build.md)）。 `build` は Secret の値を伏"
+"せて出力するので、そのままアーティファクトに残せます。 CI では `--show-"
+"secrets` を付けないでください（Secret の値がログやアーティファクトに平文で残"
+"ります）。"
 msgstr ""
 "Keeping `build` output as an artifact on PRs lets reviewers verify \"what "
 "will ultimately be applied\" from the rendered result. If you use `type: "
 "oras`, you can also consider running with `--offline` to leverage a pre-"
-"warmed cache (see [`tazuna build`](../reference/cli/build.md))."
+"warmed cache (see [`tazuna build`](../reference/cli/build.md)). Since "
+"`build` masks Secret values, its output can be kept as an artifact as is. Do "
+"not add `--show-secrets` in CI (Secret values would be left in plain text in "
+"logs and artifacts)."
 
-#: src/operations/ci-pipeline.md:38
+#: src/operations/ci-pipeline.md:40
 msgid ""
 "クラスタへの権限を CI に渡せる場合は、`tazuna plan` を PR で回しておくと 「実"
 "際に何のフィールドが変わるか」を unified diff で PR コメントに貼れます。"
@@ -5148,27 +5179,27 @@ msgstr ""
 "you paste \"which fields actually change\" into a PR comment as a unified "
 "diff."
 
-#: src/operations/ci-pipeline.md:42
+#: src/operations/ci-pipeline.md:44
 msgid "tazuna plan"
 msgstr "tazuna plan"
 
-#: src/operations/ci-pipeline.md:43 src/operations/ci-pipeline.md:46
+#: src/operations/ci-pipeline.md:45 src/operations/ci-pipeline.md:48
 msgid "if"
 msgstr "if"
 
-#: src/operations/ci-pipeline.md:43 src/operations/ci-pipeline.md:46
+#: src/operations/ci-pipeline.md:45 src/operations/ci-pipeline.md:48
 msgid "github.event_name == 'pull_request'"
 msgstr "github.event_name == 'pull_request'"
 
-#: src/operations/ci-pipeline.md:44
+#: src/operations/ci-pipeline.md:46
 msgid "tazuna plan -f tazuna.yaml > plan.txt"
 msgstr "tazuna plan -f tazuna.yaml > plan.txt"
 
-#: src/operations/ci-pipeline.md:45
+#: src/operations/ci-pipeline.md:47
 msgid "post plan to PR"
 msgstr "post plan to PR"
 
-#: src/operations/ci-pipeline.md:51
+#: src/operations/ci-pipeline.md:53
 msgid ""
 "`tazuna plan` はクラスタを変更しないので、PR の権限境界に乗せやすいのが利点で"
 "す。 ただし、既存リソースとの比較に server-side dry-run を使うので、対象リ"
@@ -5183,59 +5214,59 @@ msgstr ""
 "authorization; see [`tazuna plan` - Why compare using server-side dry-run]"
 "(../reference/cli/plan.md#why-compare-using-server-side-dry-run))."
 
-#: src/operations/ci-pipeline.md:56
+#: src/operations/ci-pipeline.md:58
 msgid "反映ステージ"
 msgstr "Apply Stage"
 
-#: src/operations/ci-pipeline.md:58
+#: src/operations/ci-pipeline.md:60
 msgid "`main` への push をトリガに `tazuna apply` を走らせる構成が基本です。"
 msgstr "The basic setup runs `tazuna apply` triggered by pushes to `main`."
 
-#: src/operations/ci-pipeline.md:62
+#: src/operations/ci-pipeline.md:64
 msgid "push"
 msgstr "push"
 
-#: src/operations/ci-pipeline.md:63
+#: src/operations/ci-pipeline.md:65
 msgid "branches"
 msgstr "branches"
 
-#: src/operations/ci-pipeline.md:63
+#: src/operations/ci-pipeline.md:65
 msgid "\"main\""
 msgstr "\"main\""
 
-#: src/operations/ci-pipeline.md:64
+#: src/operations/ci-pipeline.md:66
 msgid "jobs"
 msgstr "jobs"
 
-#: src/operations/ci-pipeline.md:66
+#: src/operations/ci-pipeline.md:68
 msgid "apply"
 msgstr "apply"
 
-#: src/operations/ci-pipeline.md:67
+#: src/operations/ci-pipeline.md:69
 msgid "runs-on"
 msgstr "runs-on"
 
-#: src/operations/ci-pipeline.md:67
+#: src/operations/ci-pipeline.md:69
 msgid "ubuntu-latest"
 msgstr "ubuntu-latest"
 
-#: src/operations/ci-pipeline.md:68
+#: src/operations/ci-pipeline.md:70
 msgid "permissions"
 msgstr "permissions"
 
-#: src/operations/ci-pipeline.md:69
+#: src/operations/ci-pipeline.md:71
 msgid "contents"
 msgstr "contents"
 
-#: src/operations/ci-pipeline.md:69
+#: src/operations/ci-pipeline.md:71
 msgid "read"
 msgstr "read"
 
-#: src/operations/ci-pipeline.md:70
+#: src/operations/ci-pipeline.md:72
 msgid "id-token"
 msgstr "id-token"
 
-#: src/operations/ci-pipeline.md:70
+#: src/operations/ci-pipeline.md:72
 msgid ""
 "write   # OIDC でクラスタに繋ぐ場合\n"
 "    steps"
@@ -5243,19 +5274,19 @@ msgstr ""
 "write   # if you connect to the cluster via OIDC\n"
 "    steps"
 
-#: src/operations/ci-pipeline.md:72
+#: src/operations/ci-pipeline.md:74
 msgid "uses"
 msgstr "uses"
 
-#: src/operations/ci-pipeline.md:72
+#: src/operations/ci-pipeline.md:74
 msgid "actions/checkout@v6"
 msgstr "actions/checkout@v6"
 
-#: src/operations/ci-pipeline.md:73
+#: src/operations/ci-pipeline.md:75
 msgid "install tazuna"
 msgstr "install tazuna"
 
-#: src/operations/ci-pipeline.md:79
+#: src/operations/ci-pipeline.md:81
 msgid ""
 "# クラスタ側の都合に応じて、aws-iam-authenticator / gke-gcloud-auth-plugin\n"
 "          # / kubeconfig secret 等で current-context を設定する\n"
@@ -5263,7 +5294,7 @@ msgstr ""
 "# Set current-context using aws-iam-authenticator / gke-gcloud-auth-plugin\n"
 "          # / kubeconfig secret etc., depending on cluster-side specifics\n"
 
-#: src/operations/ci-pipeline.md:88
+#: src/operations/ci-pipeline.md:90
 msgid ""
 "`tazuna apply` の current-context は kubeconfig の current-context そのもので"
 "す。 CI で current-context を切り替えるステップを必ず明示します。"
@@ -5272,7 +5303,7 @@ msgstr ""
 "context. In CI, always explicitly include a step that sets the current-"
 "context."
 
-#: src/operations/ci-pipeline.md:90
+#: src/operations/ci-pipeline.md:92
 msgid ""
 "`tazuna.yaml` に [`spec.context_matches`](../reference/tazuna-"
 "yaml.md#context_matches) を 入れておけば、誤って違うクラスタを向いた "
@@ -5284,7 +5315,7 @@ msgstr ""
 "would `apply` against a kubeconfig pointing to the wrong cluster. It is a "
 "useful safety net in CI as well."
 
-#: src/operations/ci-pipeline.md:93
+#: src/operations/ci-pipeline.md:95
 msgid ""
 "Tazuna は失敗時に非ゼロ終了するので、CI 側で特別なエラーハンドリングは不要で"
 "す （[CLI - 終了コード](../reference/cli/index.md#終了コード)）。"
@@ -5292,11 +5323,11 @@ msgstr ""
 "Tazuna exits non-zero on failure, so no special error handling is needed on "
 "the CI side (see [CLI - Exit Codes](../reference/cli/index.md#終了コード))."
 
-#: src/operations/ci-pipeline.md:96
+#: src/operations/ci-pipeline.md:98
 msgid "`apply` の動作モード"
 msgstr "`apply` operating modes"
 
-#: src/operations/ci-pipeline.md:98
+#: src/operations/ci-pipeline.md:100
 msgid ""
 "`tazuna apply` には 3 つの動作モードがあります（詳細は [`tazuna apply`](../"
 "reference/cli/apply.md#state-連携---sync----prune----atomic) を参照）。"
@@ -5304,32 +5335,32 @@ msgstr ""
 "`tazuna apply` has three operating modes (see [`tazuna apply`](../reference/"
 "cli/apply.md#state-連携---sync----prune----atomic) for details)."
 
-#: src/operations/ci-pipeline.md:101
+#: src/operations/ci-pipeline.md:103
 msgid "モード"
 msgstr "Mode"
 
-#: src/operations/ci-pipeline.md:101
+#: src/operations/ci-pipeline.md:103
 msgid "いつ何が走るか"
 msgstr "When what runs"
 
-#: src/operations/ci-pipeline.md:101
+#: src/operations/ci-pipeline.md:103
 msgid "drift 検知"
 msgstr "Drift detection"
 
-#: src/operations/ci-pipeline.md:103
+#: src/operations/ci-pipeline.md:105
 msgid "`tazuna.yaml` の全 Manifest を Manager に通し、state を保存"
 msgstr ""
 "Runs every Manifest in `tazuna.yaml` through its Manager and saves state"
 
-#: src/operations/ci-pipeline.md:103
+#: src/operations/ci-pipeline.md:105
 msgid "しない（毎回上書き）"
 msgstr "No (always overwrites)"
 
-#: src/operations/ci-pipeline.md:104 src/reference/cli/apply.md:98
+#: src/operations/ci-pipeline.md:106 src/reference/cli/apply.md:99
 msgid "`tazuna apply --sync`"
 msgstr "`tazuna apply --sync`"
 
-#: src/operations/ci-pipeline.md:104
+#: src/operations/ci-pipeline.md:106
 msgid ""
 "Build 結果と State を比較し、差分（`added` / `modified` / `always-sync`）だけ"
 "反映"
@@ -5337,25 +5368,25 @@ msgstr ""
 "Compares the Build result with State, and only reflects the differences "
 "(`added` / `modified` / `always-sync`)"
 
-#: src/operations/ci-pipeline.md:104 src/operations/ci-pipeline.md:105
+#: src/operations/ci-pipeline.md:106 src/operations/ci-pipeline.md:107
 msgid "する"
 msgstr "Yes"
 
-#: src/operations/ci-pipeline.md:105 src/reference/cli/apply.md:99
+#: src/operations/ci-pipeline.md:107 src/reference/cli/apply.md:100
 msgid "`tazuna apply --sync --prune`"
 msgstr "`tazuna apply --sync --prune`"
 
-#: src/operations/ci-pipeline.md:105
+#: src/operations/ci-pipeline.md:107
 msgid "上記に加え、State にあって Build 結果に無いリソースを削除"
 msgstr ""
 "In addition to the above, deletes resources present in State but absent from "
 "the Build result"
 
-#: src/operations/ci-pipeline.md:107
+#: src/operations/ci-pipeline.md:109
 msgid "おおまかな指針:"
 msgstr "Rough guidance:"
 
-#: src/operations/ci-pipeline.md:109
+#: src/operations/ci-pipeline.md:111
 msgid ""
 "ブートストラップ初期 / Manifest 数が少ない: `tazuna apply` が単純で予測しやす"
 "い。"
@@ -5363,24 +5394,24 @@ msgstr ""
 "Bootstrap phase / small number of Manifests: `tazuna apply` is simple and "
 "predictable."
 
-#: src/operations/ci-pipeline.md:110
+#: src/operations/ci-pipeline.md:112
 msgid ""
 "Manifest 数が増えて 1 回の `apply` が重くなった: `--sync` で差分のみに絞る。"
 msgstr ""
 "Manifest count grows and a single `apply` becomes heavy: narrow to the diff "
 "only with `--sync`."
 
-#: src/operations/ci-pipeline.md:111
+#: src/operations/ci-pipeline.md:113
 msgid "`removed` の自動削除が欲しい: `--sync --prune`。誤削除のリスクと相談。"
 msgstr ""
 "You want automatic `removed` deletion: `--sync --prune`. Weigh it against "
 "the risk of accidental deletion."
 
-#: src/operations/ci-pipeline.md:113
+#: src/operations/ci-pipeline.md:115
 msgid "`--atomic` を使うか"
 msgstr "Whether to Use `--atomic`"
 
-#: src/operations/ci-pipeline.md:115
+#: src/operations/ci-pipeline.md:117
 msgid ""
 "`tazuna apply --sync --atomic` を付けると、いずれかのリソースでエラーが出たと"
 "きに State を更新せず終了します。**反映自体は途中まで進む** ため、CI で「全部"
@@ -5394,15 +5425,15 @@ msgstr ""
 "did,\" but State-level consistency is preserved. See [`tazuna apply`](../"
 "reference/cli/apply.md#state-連携---sync----prune----atomic) for details."
 
-#: src/operations/ci-pipeline.md:120
+#: src/operations/ci-pipeline.md:122
 msgid "取り外しステージ"
 msgstr "Removal Stage"
 
-#: src/operations/ci-pipeline.md:122
+#: src/operations/ci-pipeline.md:124
 msgid "CI から `tazuna destroy` を回す運用は推奨しません。"
 msgstr "We do not recommend running `tazuna destroy` from CI."
 
-#: src/operations/ci-pipeline.md:124
+#: src/operations/ci-pipeline.md:126
 msgid ""
 "環境変数 `TAZUNA_DESTROY_EXECUTABLE=true` を CI に常設すると、誤発火時のガー"
 "ドが プロンプトしか残らなくなる（しかも CI ではプロンプトに答えられないので、"
@@ -5413,7 +5444,7 @@ msgstr ""
 "firing (and since CI cannot respond to prompts, combined with `--force` it "
 "would delete unconditionally)."
 
-#: src/operations/ci-pipeline.md:127
+#: src/operations/ci-pipeline.md:129
 msgid ""
 "どうしても CI から消す必要がある場合は、**手動トリガの専用 workflow** を作"
 "り、 その job に限って環境変数を渡す構成にします。"
@@ -5421,16 +5452,16 @@ msgstr ""
 "If you absolutely need to delete from CI, create a **dedicated manually-"
 "triggered workflow** and pass the env var only for that job."
 
-#: src/operations/ci-pipeline.md:130
+#: src/operations/ci-pipeline.md:132
 msgid ""
 "詳細は [`tazuna destroy` の運用](./destroy-runbook.md) を参照してください。"
 msgstr "See [Operating `tazuna destroy`](./destroy-runbook.md) for details."
 
-#: src/operations/ci-pipeline.md:132
+#: src/operations/ci-pipeline.md:134
 msgid "Tag を使った段階的反映"
 msgstr "Phased Apply With Tags"
 
-#: src/operations/ci-pipeline.md:134
+#: src/operations/ci-pipeline.md:136
 msgid ""
 "`tazuna apply --tags` で、CI で反映する Manifest を絞り込めます。 たとえば"
 "「インフラレイヤと application レイヤを分けて回す」「実験 add-on を独立した "
@@ -5441,15 +5472,15 @@ msgstr ""
 "application layer in separate CI passes\" or \"run experimental add-ons in a "
 "separate job.\""
 
-#: src/operations/ci-pipeline.md:139
+#: src/operations/ci-pipeline.md:141
 msgid "# 先に基盤を入れる\n"
 msgstr "# Install the foundation first\n"
 
-#: src/operations/ci-pipeline.md:140
+#: src/operations/ci-pipeline.md:142
 msgid "# 次にアプリ側\n"
 msgstr "# Then the application side\n"
 
-#: src/operations/ci-pipeline.md:143
+#: src/operations/ci-pipeline.md:145
 msgid ""
 "タグの設計は `tazuna.yaml` 側の [`manifests[].tags`](../reference/tazuna-"
 "yaml.md#tags) で 行います。"
@@ -5457,11 +5488,11 @@ msgstr ""
 "Tag design happens on the `tazuna.yaml` side via [`manifests[].tags`](../"
 "reference/tazuna-yaml.md#tags)."
 
-#: src/operations/ci-pipeline.md:146
+#: src/operations/ci-pipeline.md:148
 msgid "監視・通知との接続"
 msgstr "Wiring Up Monitoring and Notifications"
 
-#: src/operations/ci-pipeline.md:148
+#: src/operations/ci-pipeline.md:150
 msgid ""
 "CI とは別系で、`tazuna state diff` の定期実行を回しておくのが推奨構成です。 "
 "詳細は [Drift モニタリング](./drift-monitoring.md) を参照してください。 CI "
@@ -5473,7 +5504,7 @@ msgstr ""
 "you only watch the success/failure of CI `apply`, you will miss cases where "
 "drift occurs without any `tazuna.yaml` update."
 
-#: src/operations/ci-pipeline.md:155
+#: src/operations/ci-pipeline.md:157
 msgid ""
 "仕様: [`tazuna apply`](../reference/cli/apply.md) / [`tazuna build`](../"
 "reference/cli/build.md) / [`tazuna check`](../reference/cli/check.md) / "
@@ -5483,16 +5514,16 @@ msgstr ""
 "reference/cli/build.md) / [`tazuna check`](../reference/cli/check.md) / "
 "[`tazuna plan`](../reference/cli/plan.md)"
 
-#: src/operations/ci-pipeline.md:159
+#: src/operations/ci-pipeline.md:161
 msgid "事故防止: [`tazuna destroy` の運用](./destroy-runbook.md)"
 msgstr ""
 "Incident prevention: [Operating `tazuna destroy`](./destroy-runbook.md)"
 
-#: src/operations/ci-pipeline.md:160
+#: src/operations/ci-pipeline.md:162
 msgid "drift 検知: [Drift モニタリング](./drift-monitoring.md)"
 msgstr "Drift detection: [Drift Monitoring](./drift-monitoring.md)"
 
-#: src/operations/ci-pipeline.md:161
+#: src/operations/ci-pipeline.md:163
 msgid "tracing: [オブザーバビリティ](./observability.md)"
 msgstr "tracing: [Observability](./observability.md)"
 
@@ -5524,15 +5555,15 @@ msgstr "The following global flags have been added to the root command."
 
 #: src/operations/observability.md:14 src/reference/cli/index.md:30
 #: src/reference/cli/init.md:56 src/reference/cli/init.md:60
-#: src/reference/cli/apply.md:43 src/reference/cli/apply.md:52
-#: src/reference/cli/apply.md:56 src/reference/cli/build.md:21
-#: src/reference/cli/build.md:25 src/reference/cli/check.md:21
+#: src/reference/cli/apply.md:44 src/reference/cli/apply.md:53
+#: src/reference/cli/apply.md:57 src/reference/cli/build.md:77
+#: src/reference/cli/build.md:81 src/reference/cli/check.md:21
 #: src/reference/cli/check.md:25 src/reference/cli/destroy.md:32
 #: src/reference/cli/destroy.md:36 src/reference/cli/plan.md:129
 #: src/reference/cli/plan.md:133 src/reference/cli/status.md:76
-#: src/reference/cli/state-list.md:21 src/reference/cli/state-diff.md:41
-#: src/reference/cli/state-diff.md:45 src/reference/cli/state-drift.md:100
-#: src/reference/cli/state-drift.md:104
+#: src/reference/cli/state-list.md:21 src/reference/cli/state-diff.md:46
+#: src/reference/cli/state-diff.md:50 src/reference/cli/state-drift.md:103
+#: src/reference/cli/state-drift.md:107
 #: src/reference/cli/secret-to-genesissecret.md:30
 #: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:27
 #: src/reference/cli/tags.md:31 src/reference/cli/version.md:28
@@ -5553,8 +5584,8 @@ msgstr "Flag"
 #: src/reference/tfstate.md:65 src/reference/tfstate.md:79
 #: src/reference/tfstate.md:121 src/reference/tfstate.md:224
 #: src/reference/test-plugin.md:25 src/reference/test-plugin.md:66
-#: src/reference/test-plugin.md:112 src/reference/state.md:152
-#: src/reference/state.md:166 src/reference/manifest-types/kustomize.md:17
+#: src/reference/test-plugin.md:112 src/reference/state.md:170
+#: src/reference/state.md:184 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:123
 #: src/reference/manifest-types/helmfile.md:148
 #: src/reference/manifest-types/helmfile.md:163
@@ -5562,10 +5593,10 @@ msgstr "Flag"
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:32
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
-#: src/reference/cli/init.md:60 src/reference/cli/apply.md:56
-#: src/reference/cli/build.md:25 src/reference/cli/check.md:25
+#: src/reference/cli/init.md:60 src/reference/cli/apply.md:57
+#: src/reference/cli/build.md:81 src/reference/cli/check.md:25
 #: src/reference/cli/destroy.md:36 src/reference/cli/plan.md:133
-#: src/reference/cli/state-diff.md:45 src/reference/cli/state-drift.md:104
+#: src/reference/cli/state-diff.md:50 src/reference/cli/state-drift.md:107
 #: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:31
 msgid "型"
 msgstr "Type"
@@ -5584,10 +5615,10 @@ msgstr "Type"
 #: src/reference/manifest-types/helmfile.md:123
 #: src/reference/manifest-types/oras.md:21
 #: src/reference/manifest-types/oras.md:41 src/reference/cli/index.md:30
-#: src/reference/cli/init.md:60 src/reference/cli/apply.md:56
-#: src/reference/cli/build.md:25 src/reference/cli/check.md:25
+#: src/reference/cli/init.md:60 src/reference/cli/apply.md:57
+#: src/reference/cli/build.md:81 src/reference/cli/check.md:25
 #: src/reference/cli/destroy.md:36 src/reference/cli/plan.md:133
-#: src/reference/cli/state-diff.md:45 src/reference/cli/state-drift.md:104
+#: src/reference/cli/state-diff.md:50 src/reference/cli/state-drift.md:107
 #: src/reference/cli/secret-to-genesissecret.md:34 src/reference/cli/tags.md:31
 msgid "デフォルト"
 msgstr "Default"
@@ -5625,8 +5656,8 @@ msgstr "`--otlp-endpoint`"
 #: src/reference/test-plugin.md:71 src/reference/test-plugin.md:72
 #: src/reference/test-plugin.md:114 src/reference/test-plugin.md:115
 #: src/reference/test-plugin.md:116 src/reference/test-plugin.md:117
-#: src/reference/state.md:154 src/reference/state.md:155
-#: src/reference/state.md:168 src/reference/state.md:169
+#: src/reference/state.md:172 src/reference/state.md:173
+#: src/reference/state.md:186 src/reference/state.md:187
 #: src/reference/manifest-types/kustomize.md:19
 #: src/reference/manifest-types/helmfile.md:127
 #: src/reference/manifest-types/helmfile.md:131
@@ -5689,13 +5720,14 @@ msgstr "`--otlp-insecure`"
 #: src/reference/manifest-types/helmfile.md:129
 #: src/reference/manifest-types/oras.md:25
 #: src/reference/manifest-types/oras.md:26 src/reference/cli/index.md:35
-#: src/reference/cli/init.md:62 src/reference/cli/apply.md:59
-#: src/reference/cli/apply.md:60 src/reference/cli/apply.md:61
-#: src/reference/cli/apply.md:62 src/reference/cli/apply.md:63
-#: src/reference/cli/build.md:28 src/reference/cli/build.md:29
-#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:38
-#: src/reference/cli/destroy.md:40 src/reference/cli/destroy.md:41
-#: src/reference/cli/state-diff.md:47 src/reference/cli/state-drift.md:106
+#: src/reference/cli/init.md:62 src/reference/cli/apply.md:60
+#: src/reference/cli/apply.md:61 src/reference/cli/apply.md:62
+#: src/reference/cli/apply.md:63 src/reference/cli/apply.md:64
+#: src/reference/cli/build.md:84 src/reference/cli/build.md:85
+#: src/reference/cli/build.md:86 src/reference/cli/check.md:27
+#: src/reference/cli/destroy.md:38 src/reference/cli/destroy.md:40
+#: src/reference/cli/destroy.md:41 src/reference/cli/state-diff.md:52
+#: src/reference/cli/state-drift.md:109
 #: src/reference/cli/secret-to-genesissecret.md:43
 msgid "bool"
 msgstr "bool"
@@ -6120,8 +6152,8 @@ msgstr ""
 #: src/reference/tfstate.md:79 src/reference/tfstate.md:121
 #: src/reference/tfstate.md:224 src/reference/test-plugin.md:25
 #: src/reference/test-plugin.md:66 src/reference/test-plugin.md:112
-#: src/reference/state.md:152 src/reference/state.md:166
-#: src/reference/state.md:183 src/reference/manifest-types/kustomize.md:17
+#: src/reference/state.md:170 src/reference/state.md:184
+#: src/reference/state.md:201 src/reference/manifest-types/kustomize.md:17
 #: src/reference/manifest-types/helmfile.md:123
 #: src/reference/manifest-types/helmfile.md:148
 #: src/reference/manifest-types/helmfile.md:163
@@ -6221,14 +6253,14 @@ msgstr "`apiVersion`"
 #: src/reference/manifest-types/oras.md:44
 #: src/reference/manifest-types/oras.md:45 src/reference/cli/index.md:34
 #: src/reference/cli/index.md:35 src/reference/cli/index.md:36
-#: src/reference/cli/init.md:62 src/reference/cli/apply.md:59
-#: src/reference/cli/apply.md:60 src/reference/cli/apply.md:61
-#: src/reference/cli/apply.md:62 src/reference/cli/apply.md:63
-#: src/reference/cli/apply.md:64 src/reference/cli/build.md:28
-#: src/reference/cli/build.md:29 src/reference/cli/check.md:27
-#: src/reference/cli/destroy.md:38 src/reference/cli/destroy.md:40
-#: src/reference/cli/destroy.md:41 src/reference/cli/state-diff.md:47
-#: src/reference/cli/state-drift.md:106
+#: src/reference/cli/init.md:62 src/reference/cli/apply.md:60
+#: src/reference/cli/apply.md:61 src/reference/cli/apply.md:62
+#: src/reference/cli/apply.md:63 src/reference/cli/apply.md:64
+#: src/reference/cli/apply.md:65 src/reference/cli/build.md:84
+#: src/reference/cli/build.md:85 src/reference/cli/build.md:86
+#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:38
+#: src/reference/cli/destroy.md:40 src/reference/cli/destroy.md:41
+#: src/reference/cli/state-diff.md:52 src/reference/cli/state-drift.md:109
 #: src/reference/cli/secret-to-genesissecret.md:36
 #: src/reference/cli/secret-to-genesissecret.md:37
 #: src/reference/cli/secret-to-genesissecret.md:38
@@ -6304,7 +6336,7 @@ msgid "Tazuna の振る舞いを定義する本体。"
 msgstr "The body that defines Tazuna's behavior."
 
 #: src/reference/tazuna-yaml.md:19 src/reference/tazuna-hint-yaml.md:32
-#: src/reference/genesis-secret.md:217
+#: src/reference/genesis-secret.md:219
 msgid "最小例:"
 msgstr "Minimal example:"
 
@@ -6375,8 +6407,8 @@ msgstr "\\[string\\]"
 #: src/reference/tazuna-yaml.md:222 src/reference/tazuna-yaml.md:223
 #: src/reference/tazuna-yaml.md:228 src/reference/tazuna-hint-yaml.md:26
 #: src/reference/tazuna-hint-yaml.md:57 src/reference/tazuna-hint-yaml.md:58
-#: src/reference/manifest-types/helmfile.md:128 src/reference/cli/apply.md:58
-#: src/reference/cli/build.md:27 src/reference/cli/destroy.md:39
+#: src/reference/manifest-types/helmfile.md:128 src/reference/cli/apply.md:59
+#: src/reference/cli/build.md:83 src/reference/cli/destroy.md:39
 #: src/reference/cli/plan.md:135 src/reference/cli/tags.md:33
 msgid "`[]`"
 msgstr "`[]`"
@@ -7759,13 +7791,13 @@ msgstr "`required`"
 #: src/reference/manifest-types/helmfile.md:129
 #: src/reference/manifest-types/oras.md:25
 #: src/reference/manifest-types/oras.md:26 src/reference/cli/init.md:62
-#: src/reference/cli/apply.md:59 src/reference/cli/apply.md:60
-#: src/reference/cli/apply.md:61 src/reference/cli/apply.md:62
-#: src/reference/cli/apply.md:63 src/reference/cli/build.md:28
-#: src/reference/cli/build.md:29 src/reference/cli/check.md:27
-#: src/reference/cli/destroy.md:38 src/reference/cli/destroy.md:40
-#: src/reference/cli/destroy.md:41 src/reference/cli/state-diff.md:47
-#: src/reference/cli/state-drift.md:106
+#: src/reference/cli/apply.md:60 src/reference/cli/apply.md:61
+#: src/reference/cli/apply.md:62 src/reference/cli/apply.md:63
+#: src/reference/cli/apply.md:64 src/reference/cli/build.md:84
+#: src/reference/cli/build.md:85 src/reference/cli/build.md:86
+#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:38
+#: src/reference/cli/destroy.md:40 src/reference/cli/destroy.md:41
+#: src/reference/cli/state-diff.md:52 src/reference/cli/state-drift.md:109
 #: src/reference/cli/secret-to-genesissecret.md:43
 msgid "`false`"
 msgstr "`false`"
@@ -7886,9 +7918,10 @@ msgstr ""
 "skipped**. Validation runs only when a non-empty string is present."
 
 #: src/reference/tazuna-hint-yaml.md:79 src/reference/state.md:16
-#: src/reference/state.md:39 src/reference/manifest-types/oras.md:84
-#: src/reference/cli/index.md:91 src/reference/cli/destroy.md:47
-#: src/contributing/testing.md:50 src/contributing/releases.md:23
+#: src/reference/state.md:39 src/reference/state.md:283
+#: src/reference/manifest-types/oras.md:84 src/reference/cli/index.md:91
+#: src/reference/cli/destroy.md:47 src/contributing/testing.md:50
+#: src/contributing/releases.md:23
 msgid "値"
 msgstr "Value"
 
@@ -8017,7 +8050,7 @@ msgstr ""
 "A rule that errors **unless at least one of the vars listed in `vars` is "
 "provided by the user**."
 
-#: src/reference/tazuna-hint-yaml.md:108 src/reference/state.md:66
+#: src/reference/tazuna-hint-yaml.md:108 src/reference/state.md:67
 msgid "rules"
 msgstr "rules"
 
@@ -8193,7 +8226,7 @@ msgstr ""
 "# tazuna.yaml\n"
 "spec"
 
-#: src/reference/genesis-secret.md:15 src/reference/genesis-secret.md:234
+#: src/reference/genesis-secret.md:15 src/reference/genesis-secret.md:236
 #: src/reference/manifest-types/genesissecret.md:18
 #: src/reference/manifest-types/genesissecret.md:32
 msgid "cloud-credentials"
@@ -8401,12 +8434,12 @@ msgstr ""
 "```"
 
 #: src/reference/genesis-secret.md:73 src/reference/genesis-secret.md:118
-#: src/reference/genesis-secret.md:224 src/reference/genesis-secret.md:244
+#: src/reference/genesis-secret.md:226 src/reference/genesis-secret.md:246
 #: src/reference/secret-providers.md:33
 msgid "uri"
 msgstr "uri"
 
-#: src/reference/genesis-secret.md:73 src/reference/genesis-secret.md:224
+#: src/reference/genesis-secret.md:73 src/reference/genesis-secret.md:226
 msgid "op://example.1password.com/example-vault/cloud-credentials"
 msgstr "op://example.1password.com/example-vault/cloud-credentials"
 
@@ -8444,19 +8477,19 @@ msgstr ""
 "The `data` key name in the output Kubernetes Secret. The value retrieved "
 "from the Provider is stored under this key in the Secret."
 
-#: src/reference/genesis-secret.md:91 src/reference/genesis-secret.md:227
+#: src/reference/genesis-secret.md:91 src/reference/genesis-secret.md:229
 msgid "accessKeyID"
 msgstr "accessKeyID"
 
-#: src/reference/genesis-secret.md:92 src/reference/genesis-secret.md:228
+#: src/reference/genesis-secret.md:92 src/reference/genesis-secret.md:230
 msgid "AWS_ACCESS_KEY_ID"
 msgstr "AWS_ACCESS_KEY_ID"
 
-#: src/reference/genesis-secret.md:93 src/reference/genesis-secret.md:229
+#: src/reference/genesis-secret.md:93 src/reference/genesis-secret.md:231
 msgid "secretAccessKey"
 msgstr "secretAccessKey"
 
-#: src/reference/genesis-secret.md:94 src/reference/genesis-secret.md:230
+#: src/reference/genesis-secret.md:94 src/reference/genesis-secret.md:232
 msgid "AWS_SECRET_ACCESS_KEY"
 msgstr "AWS_SECRET_ACCESS_KEY"
 
@@ -8503,8 +8536,8 @@ msgstr ""
 msgid "op://example.1password.com/example-vault/deploy-key"
 msgstr "op://example.1password.com/example-vault/deploy-key"
 
-#: src/reference/genesis-secret.md:119 src/reference/genesis-secret.md:225
-#: src/reference/genesis-secret.md:245
+#: src/reference/genesis-secret.md:119 src/reference/genesis-secret.md:227
+#: src/reference/genesis-secret.md:247
 msgid "preferLabel"
 msgstr "preferLabel"
 
@@ -8769,17 +8802,22 @@ msgstr ""
 msgid ""
 "`tazuna build` 時は、出力対象が `outputs[0].kubernetesSecret` 1 件分の "
 "Secret YAML として 標準出力に書き出されます（複数 `outputs` を書いていても、"
-"build では先頭 1 件のみが対象）。"
+"build では先頭 1 件のみが対象）。 Secret の値はデフォルトで伏せて出力し、`--"
+"show-secrets` を付けたときだけ平文で出力します （[`tazuna build` - Secret の"
+"値のマスク](./cli/build.md#secret-の値のマスク)）。"
 msgstr ""
 "On `tazuna build`, only one Secret YAML (corresponding to "
 "`outputs[0].kubernetesSecret`) is written to stdout (even if multiple "
-"`outputs` are declared, only the first is targeted by build)."
+"`outputs` are declared, only the first is targeted by build). Secret values "
+"are masked by default and printed in plain text only with `--show-secrets` "
+"(see [`tazuna build` - Masking Secret values](./cli/build.md#masking-secret-"
+"values))."
 
-#: src/reference/genesis-secret.md:207
+#: src/reference/genesis-secret.md:209
 msgid "State と always-sync"
 msgstr "State and always-sync"
 
-#: src/reference/genesis-secret.md:209
+#: src/reference/genesis-secret.md:211
 msgid ""
 "GenesisSecret から生成される Secret は、`tazuna state diff` 上で常に `always-"
 "sync` 分類になります。 ContentHash で差分判定できる対象ではなく、Provider 側"
@@ -8793,70 +8831,70 @@ msgstr ""
 "time. See [Diff type](../concepts/glossary.md#diff-type) / [always-sync](../"
 "concepts/glossary.md#always-sync) for details."
 
-#: src/reference/genesis-secret.md:215 src/reference/tfstate.md:161
+#: src/reference/genesis-secret.md:217 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
 #: src/reference/manifest-types/helmfile.md:214
 #: src/reference/manifest-types/oras.md:131 src/reference/cli/init.md:66
-#: src/reference/cli/apply.md:68 src/reference/cli/build.md:33
+#: src/reference/cli/apply.md:69 src/reference/cli/build.md:90
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:51
 #: src/reference/cli/plan.md:137 src/reference/cli/status.md:80
-#: src/reference/cli/state-list.md:25 src/reference/cli/state-diff.md:52
-#: src/reference/cli/state-drift.md:108
+#: src/reference/cli/state-list.md:25 src/reference/cli/state-diff.md:57
+#: src/reference/cli/state-drift.md:111
 #: src/reference/cli/secret-to-genesissecret.md:45 src/reference/cli/tags.md:35
 #: src/reference/cli/version.md:32
 msgid "例"
 msgstr "Examples"
 
-#: src/reference/genesis-secret.md:237
+#: src/reference/genesis-secret.md:239
 msgid "`type: kubernetes.io/tls` を出力する例:"
 msgstr "Example outputting `type: kubernetes.io/tls`:"
 
-#: src/reference/genesis-secret.md:244
+#: src/reference/genesis-secret.md:246
 msgid "op://example.1password.com/example-vault/tls-certificate"
 msgstr "op://example.1password.com/example-vault/tls-certificate"
 
-#: src/reference/genesis-secret.md:247
+#: src/reference/genesis-secret.md:249
 msgid "certificate"
 msgstr "certificate"
 
-#: src/reference/genesis-secret.md:248
+#: src/reference/genesis-secret.md:250
 msgid "tls.crt"
 msgstr "tls.crt"
 
-#: src/reference/genesis-secret.md:249
+#: src/reference/genesis-secret.md:251
 msgid "privateKey"
 msgstr "privateKey"
 
-#: src/reference/genesis-secret.md:250
+#: src/reference/genesis-secret.md:252
 msgid "tls.key"
 msgstr "tls.key"
 
-#: src/reference/genesis-secret.md:253 src/reference/test-plugin.md:103
+#: src/reference/genesis-secret.md:255 src/reference/test-plugin.md:103
 #: src/reference/manifest-types/kustomize.md:36
 #: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/oras.md:164
 msgid "ingress-nginx"
 msgstr "ingress-nginx"
 
-#: src/reference/genesis-secret.md:254
+#: src/reference/genesis-secret.md:256
 msgid "example-tls"
 msgstr "example-tls"
 
-#: src/reference/genesis-secret.md:255
+#: src/reference/genesis-secret.md:257
 msgid "kubernetes.io/tls"
 msgstr "kubernetes.io/tls"
 
-#: src/reference/genesis-secret.md:257
+#: src/reference/genesis-secret.md:259
 #: src/reference/manifest-types/helmfile.md:239
 msgid "managed-by"
 msgstr "managed-by"
 
-#: src/reference/genesis-secret.md:257 src/reference/state.md:66
+#: src/reference/genesis-secret.md:259 src/reference/state.md:67
 #: src/reference/manifest-types/helmfile.md:239
 msgid "tazuna"
 msgstr "tazuna"
 
-#: src/reference/genesis-secret.md:262
+#: src/reference/genesis-secret.md:264
 msgid ""
 "`tazuna.yaml` 側からの参照: [`tazuna.yaml` Manifest type 別フィールド](./"
 "tazuna-yaml.md#manifest-type-別フィールド)"
@@ -8864,7 +8902,7 @@ msgstr ""
 "Reference from `tazuna.yaml`: [`tazuna.yaml` manifest-type-specific fields]"
 "(./tazuna-yaml.md#manifest-type-別フィールド)"
 
-#: src/reference/genesis-secret.md:263
+#: src/reference/genesis-secret.md:265
 msgid ""
 "Provider の語彙: [Provider (SecretProvider)](../concepts/"
 "glossary.md#provider-secretprovider)"
@@ -8872,7 +8910,7 @@ msgstr ""
 "Provider terminology: [Provider (SecretProvider)](../concepts/"
 "glossary.md#provider-secretprovider)"
 
-#: src/reference/genesis-secret.md:264
+#: src/reference/genesis-secret.md:266
 msgid ""
 "既存 Secret を 1Password と GenesisSecret に書き出す: [`tazuna secret-to-"
 "genesissecret`](./cli/secret-to-genesissecret.md)"
@@ -8880,7 +8918,7 @@ msgstr ""
 "Write an existing Secret out to 1Password and GenesisSecret: [`tazuna secret-"
 "to-genesissecret`](./cli/secret-to-genesissecret.md)"
 
-#: src/reference/genesis-secret.md:266
+#: src/reference/genesis-secret.md:268
 msgid "用語: [GenesisSecret](../concepts/glossary.md#genesissecret)"
 msgstr "Term: [GenesisSecret](../concepts/glossary.md#genesissecret)"
 
@@ -10356,8 +10394,8 @@ msgstr "`minConsecutiveSuccessCount`"
 
 #: src/reference/test-plugin.md:30 src/reference/test-plugin.md:31
 #: src/reference/test-plugin.md:32 src/reference/test-plugin.md:33
-#: src/reference/state.md:170 src/reference/manifest-types/helmfile.md:130
-#: src/reference/cli/apply.md:64
+#: src/reference/state.md:188 src/reference/manifest-types/helmfile.md:130
+#: src/reference/cli/apply.md:65
 msgid "int"
 msgstr "int"
 
@@ -10675,11 +10713,11 @@ msgstr "shouldExist"
 msgid "# 廃止したリソースが残っていないことの表明\n"
 msgstr "# Assert that a deprecated resource does not remain\n"
 
-#: src/reference/test-plugin.md:144
+#: src/reference/test-plugin.md:144 src/reference/cli/build.md:39
 msgid "v1"
 msgstr "v1"
 
-#: src/reference/test-plugin.md:145
+#: src/reference/test-plugin.md:145 src/reference/cli/build.md:40
 msgid "Secret"
 msgstr "Secret"
 
@@ -10745,10 +10783,12 @@ msgstr ""
 "remote storage."
 
 #: src/reference/state.md:16 src/reference/state.md:39
+#: src/reference/state.md:283
 msgid "要素"
 msgstr "Element"
 
 #: src/reference/state.md:18 src/reference/state.md:42
+#: src/reference/state.md:286
 msgid "Namespace"
 msgstr "Namespace"
 
@@ -10764,7 +10804,7 @@ msgstr "ConfigMap name"
 msgid "`tazuna-state-<manifest-name>`"
 msgstr "`tazuna-state-<manifest-name>`"
 
-#: src/reference/state.md:20 src/reference/state.md:82
+#: src/reference/state.md:20 src/reference/state.md:94
 msgid "形式"
 msgstr "Format"
 
@@ -10817,7 +10857,7 @@ msgstr ""
 "prevent this, `tazuna apply` takes a **per-Manifest lock** before reading "
 "the State."
 
-#: src/reference/state.md:41
+#: src/reference/state.md:41 src/reference/state.md:285
 msgid "種類"
 msgstr "Kind"
 
@@ -10825,7 +10865,8 @@ msgstr "Kind"
 msgid "`coordination.k8s.io/v1` の Lease"
 msgstr "A `coordination.k8s.io/v1` Lease"
 
-#: src/reference/state.md:42 src/contributing/testing.md:52
+#: src/reference/state.md:42 src/reference/state.md:286
+#: src/contributing/testing.md:52
 msgid "`tazuna`"
 msgstr "`tazuna`"
 
@@ -10908,67 +10949,100 @@ msgstr ""
 
 #: src/reference/state.md:58
 msgid ""
-"`apply` を実行する主体には、`tazuna` namespace の ConfigMap に加えて Lease の"
-"権限が必要です （`tazuna` namespace が無い場合に作成するため、cluster-scoped "
-"の `namespaces` の get / create も必要です）。"
+"`apply` を実行する主体には、`tazuna` namespace の ConfigMap に加えて Lease "
+"と [ハッシュ鍵](#ハッシュ鍵) の Secret の権限が必要です （`tazuna` namespace "
+"が無い場合に作成するため、cluster-scoped の `namespaces` の get / create も必"
+"要です）。"
 msgstr ""
-"The identity running `apply` needs permissions on Leases in addition to "
-"ConfigMaps in the `tazuna` namespace (it also needs get / create on cluster-"
-"scoped `namespaces`, because the `tazuna` namespace is created if missing)."
+"The identity running `apply` needs permissions on Leases and the [state hash "
+"key](#state-hash-key) Secret in addition to ConfigMaps in the `tazuna` "
+"namespace (it also needs get / create on cluster-scoped `namespaces`, "
+"because the `tazuna` namespace is created if missing)."
 
-#: src/reference/state.md:62
+#: src/reference/state.md:63
 msgid "rbac.authorization.k8s.io/v1"
 msgstr "rbac.authorization.k8s.io/v1"
 
-#: src/reference/state.md:63
+#: src/reference/state.md:64
 msgid "Role"
 msgstr "Role"
 
-#: src/reference/state.md:65
+#: src/reference/state.md:66
 msgid "tazuna-state"
 msgstr "tazuna-state"
 
-#: src/reference/state.md:68 src/reference/state.md:71
+#: src/reference/state.md:69 src/reference/state.md:72
+#: src/reference/state.md:76 src/reference/state.md:80
 msgid "apiGroups"
 msgstr "apiGroups"
 
-#: src/reference/state.md:68
+#: src/reference/state.md:69 src/reference/state.md:76
+#: src/reference/state.md:80
 msgid "\"\""
 msgstr "\"\""
 
-#: src/reference/state.md:69
+#: src/reference/state.md:70
 msgid "\"configmaps\""
 msgstr "\"configmaps\""
 
-#: src/reference/state.md:70 src/reference/state.md:73
+#: src/reference/state.md:71 src/reference/state.md:74
+#: src/reference/state.md:79 src/reference/state.md:82
 msgid "verbs"
 msgstr "verbs"
 
-#: src/reference/state.md:70 src/reference/state.md:73
+#: src/reference/state.md:71 src/reference/state.md:74
+#: src/reference/state.md:79
 msgid "\"get\""
 msgstr "\"get\""
 
-#: src/reference/state.md:70 src/reference/state.md:73
+#: src/reference/state.md:71 src/reference/state.md:74
+#: src/reference/state.md:82
 msgid "\"create\""
 msgstr "\"create\""
 
-#: src/reference/state.md:70 src/reference/state.md:73
+#: src/reference/state.md:71 src/reference/state.md:74
 msgid "\"update\""
 msgstr "\"update\""
 
-#: src/reference/state.md:71
+#: src/reference/state.md:72
 msgid "\"coordination.k8s.io\""
 msgstr "\"coordination.k8s.io\""
 
-#: src/reference/state.md:72
+#: src/reference/state.md:73
 msgid "\"leases\""
 msgstr "\"leases\""
 
-#: src/reference/state.md:73
+#: src/reference/state.md:74
 msgid "\"delete\""
 msgstr "\"delete\""
 
+#: src/reference/state.md:75
+msgid "ハッシュ鍵。create は resourceNames で絞れないので別のルールにする"
+msgstr ""
+"State hash key. create cannot be restricted by resourceNames, so it is a "
+"separate rule"
+
+#: src/reference/state.md:77 src/reference/state.md:81
+msgid "\"secrets\""
+msgstr "\"secrets\""
+
 #: src/reference/state.md:78
+msgid "resourceNames"
+msgstr "resourceNames"
+
+#: src/reference/state.md:78
+msgid "\"tazuna-state-hash-key\""
+msgstr "\"tazuna-state-hash-key\""
+
+#: src/reference/state.md:85
+msgid ""
+"`state diff` / `state drift` を実行する主体には、ConfigMap の get に加えて、 "
+"ハッシュ鍵の Secret（`tazuna-state-hash-key`）の get が必要です。"
+msgstr ""
+"The identity running `state diff` / `state drift` needs get on the hash key "
+"Secret (`tazuna-state-hash-key`) in addition to get on ConfigMaps."
+
+#: src/reference/state.md:90
 msgid ""
 "State key は、ConfigMap 内の 1 エントリを指す識別子です。 構造体としては "
 "`manifestName` / `group` / `kind` / `namespace` / `name` を持ち、 文字列化の"
@@ -10978,39 +11052,39 @@ msgstr ""
 "struct it carries `manifestName` / `group` / `kind` / `namespace` / `name`; "
 "its string format comes in two variants."
 
-#: src/reference/state.md:82
+#: src/reference/state.md:94
 msgid "リソースのスコープ"
 msgstr "Resource scope"
 
-#: src/reference/state.md:82
+#: src/reference/state.md:94
 msgid "パート数"
 msgstr "Number of parts"
 
-#: src/reference/state.md:84
+#: src/reference/state.md:96
 msgid "namespaced"
 msgstr "namespaced"
 
-#: src/reference/state.md:84
+#: src/reference/state.md:96
 msgid "`{manifest}/{group}/{kind}/{namespace}/{name}`"
 msgstr "`{manifest}/{group}/{kind}/{namespace}/{name}`"
 
-#: src/reference/state.md:84
+#: src/reference/state.md:96
 msgid "5"
 msgstr "5"
 
-#: src/reference/state.md:85
+#: src/reference/state.md:97
 msgid "cluster-scoped"
 msgstr "cluster-scoped"
 
-#: src/reference/state.md:85
+#: src/reference/state.md:97
 msgid "`{manifest}/{group}/{kind}/{name}`"
 msgstr "`{manifest}/{group}/{kind}/{name}`"
 
-#: src/reference/state.md:85
+#: src/reference/state.md:97
 msgid "4"
 msgstr "4"
 
-#: src/reference/state.md:87
+#: src/reference/state.md:99
 msgid ""
 "`group` は core group（`\"\"`）の場合は空セグメントになります。 例: core/v1 "
 "の `ConfigMap`（namespaced）であれば、`my-manifest//ConfigMap/default/my-cm` "
@@ -11020,11 +11094,11 @@ msgstr ""
 "v1 `ConfigMap` (namespaced) is written like `my-manifest//ConfigMap/default/"
 "my-cm`, with the gap between the first and second slashes empty."
 
-#: src/reference/state.md:91
+#: src/reference/state.md:103
 msgid "API version とスコープの扱い"
 msgstr "How API versions and scopes are handled"
 
-#: src/reference/state.md:93
+#: src/reference/state.md:105
 msgid ""
 "State key には **API version を含めません**。 `v1beta1` から `v1` への昇格の"
 "ように apiVersion だけが変わっても、同じオブジェクトは同じ key になります。 "
@@ -11042,7 +11116,7 @@ msgstr ""
 "(for example, because its CRD was deleted), the object is treated as not "
 "existing either."
 
-#: src/reference/state.md:99
+#: src/reference/state.md:111
 msgid ""
 "`namespace` セグメントの有無は、manifest に書かれた `metadata.namespace` では"
 "なく **リソースの種類のスコープ** で決まります。 `defaultNamespace` は "
@@ -11064,40 +11138,40 @@ msgstr ""
 "neither can determine the scope, Tazuna falls back to whether "
 "`metadata.namespace` is set and emits a warning."
 
-#: src/reference/state.md:108
+#: src/reference/state.md:120
 msgid "schema version と旧形式からの移行"
 msgstr "Schema version and migrating from the legacy format"
 
-#: src/reference/state.md:110
+#: src/reference/state.md:122
 msgid "`_metadata` の `schemaVersion` は、key 形式のバージョンを表します。"
 msgstr ""
 "`schemaVersion` in `_metadata` indicates the version of the key format."
 
-#: src/reference/state.md:112 src/reference/state.md:170
+#: src/reference/state.md:124 src/reference/state.md:188
 msgid "`schemaVersion`"
 msgstr "`schemaVersion`"
 
-#: src/reference/state.md:112
+#: src/reference/state.md:124
 msgid "key 形式"
 msgstr "Key format"
 
-#: src/reference/state.md:114
+#: src/reference/state.md:126
 msgid "なし（= 1）"
 msgstr "absent (= 1)"
 
-#: src/reference/state.md:114
+#: src/reference/state.md:126
 msgid "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}`（旧形式）"
 msgstr "`{manifest}/{group}/{version}/{kind}/[{namespace}/]{name}` (legacy)"
 
-#: src/reference/state.md:115 src/reference/cli/index.md:78
+#: src/reference/state.md:127 src/reference/cli/index.md:78
 msgid "`2`"
 msgstr "`2`"
 
-#: src/reference/state.md:115
+#: src/reference/state.md:127
 msgid "`{manifest}/{group}/{kind}/[{namespace}/]{name}`（現行）"
 msgstr "`{manifest}/{group}/{kind}/[{namespace}/]{name}` (current)"
 
-#: src/reference/state.md:117
+#: src/reference/state.md:129
 msgid ""
 "旧形式の State は、読み込むときに自動で現行形式へ変換されます。手作業での移行"
 "は不要です。"
@@ -11105,7 +11179,7 @@ msgstr ""
 "State in the legacy format is converted to the current format automatically "
 "when it is read. No manual migration is needed."
 
-#: src/reference/state.md:119
+#: src/reference/state.md:131
 msgid ""
 "key から version を取り除きます。同じオブジェクトが複数の version で記録され"
 "ていた場合は、1 つのエントリにまとめます。"
@@ -11113,7 +11187,7 @@ msgstr ""
 "The version is removed from each key. If the same object was recorded under "
 "multiple versions, the entries are merged into one."
 
-#: src/reference/state.md:120
+#: src/reference/state.md:132
 msgid ""
 "cluster-scoped リソースの key に残っていた注入 namespace を、RESTMapper の判"
 "定に基づいて取り除きます。"
@@ -11121,7 +11195,7 @@ msgstr ""
 "Injected namespaces left in the keys of cluster-scoped resources are "
 "removed, based on the RESTMapper."
 
-#: src/reference/state.md:122
+#: src/reference/state.md:134
 msgid ""
 "変換後の State は、次に保存されるとき（`apply`、または差分がある `apply --"
 "sync`）に現行形式で書き直されます。"
@@ -11129,11 +11203,11 @@ msgstr ""
 "The converted State is rewritten in the current format the next time it is "
 "saved (`apply`, or `apply --sync` with changes)."
 
-#: src/reference/state.md:124
+#: src/reference/state.md:136
 msgid "**ダウングレードについて**"
 msgstr "**About downgrading**"
 
-#: src/reference/state.md:126
+#: src/reference/state.md:138
 msgid ""
 "現行形式で書き直された State は、旧バージョンの Tazuna では正しく読めません "
 "（key のパート数が変わるため、別のリソースとして解釈されます）。 旧バージョン"
@@ -11145,11 +11219,11 @@ msgstr ""
 "different resources). If you go back to an older version, delete the `tazuna-"
 "state-*` ConfigMaps and run `apply` again."
 
-#: src/reference/state.md:130
+#: src/reference/state.md:142
 msgid "ConfigMap data key へのエンコード"
 msgstr "Encoding to ConfigMap data Key"
 
-#: src/reference/state.md:132
+#: src/reference/state.md:144
 msgid ""
 "Kubernetes の `ConfigMap.data` の key は `[-._a-zA-Z0-9]+` しか許さず、`/` を"
 "含められません。 そのため Tazuna は ConfigMap への書き込み時に State key 文字"
@@ -11160,7 +11234,7 @@ msgstr ""
 "string with `__` when writing to the ConfigMap, and reverses the "
 "substitution on read."
 
-#: src/reference/state.md:141
+#: src/reference/state.md:153
 msgid ""
 "Kubernetes の DNS-1123 名（manifest 名 / group / namespace / name）に `_` は"
 "含まれないため、 `__` は安全なセパレータとして使えます。"
@@ -11168,61 +11242,72 @@ msgstr ""
 "Since the Kubernetes DNS-1123 names (manifest name / group / namespace / "
 "name) do not contain `_`, `__` works safely as a separator."
 
-#: src/reference/state.md:144
+#: src/reference/state.md:156
 msgid "State エントリ (`StateEntry`)"
 msgstr "State Entry (`StateEntry`)"
 
-#: src/reference/state.md:146
+#: src/reference/state.md:158
 msgid ""
 "各エントリは ConfigMap 上 1 つの value として、次の JSON 形で書き込まれます。"
 msgstr ""
 "Each entry is written into one value in the ConfigMap as the following JSON "
 "form."
 
-#: src/reference/state.md:149
+#: src/reference/state.md:161 src/reference/state.md:167
 msgid "\"contentHash\""
 msgstr "\"contentHash\""
 
-#: src/reference/state.md:149
+#: src/reference/state.md:161
 msgid "\"<hex sha256>\""
 msgstr "\"<hex sha256>\""
 
-#: src/reference/state.md:149
+#: src/reference/state.md:161 src/reference/state.md:167
 msgid "\"liveHash\""
 msgstr "\"liveHash\""
 
-#: src/reference/state.md:154
+#: src/reference/state.md:164
+msgid ""
+"Secret（`v1` の `Secret`）のエントリだけは、[ハッシュ鍵](#ハッシュ鍵) による "
+"HMAC-SHA256 になります。"
+msgstr ""
+"Only entries for Secrets (`v1` `Secret`) use HMAC-SHA256 with the [state "
+"hash key](#state-hash-key)."
+
+#: src/reference/state.md:167
+msgid "\"hmac-sha256:<鍵 ID>:<hex>\""
+msgstr "\"hmac-sha256:<key ID>:<hex>\""
+
+#: src/reference/state.md:172
 msgid "`contentHash`"
 msgstr "`contentHash`"
 
-#: src/reference/state.md:154
+#: src/reference/state.md:172
 msgid ""
-"Build 結果（apply した内容）に対する SHA-256 ハッシュ。`state diff` / `apply "
-"--sync` が使う。詳細は [ContentHash](#contenthash) 参照。"
+"Build 結果（apply した内容）に対するハッシュ。`state diff` / `apply --sync` "
+"が使う。詳細は [ContentHash](#contenthash) 参照。"
 msgstr ""
-"The SHA-256 hash of the Build result (what was applied). Used by `state "
-"diff` / `apply --sync`. See [ContentHash](#contenthash) for details."
+"The hash of the Build result (what was applied). Used by `state diff` / "
+"`apply --sync`. See [ContentHash](#contenthash) for details."
 
-#: src/reference/state.md:155
+#: src/reference/state.md:173
 msgid "`liveHash`"
 msgstr "`liveHash`"
 
-#: src/reference/state.md:155
+#: src/reference/state.md:173
 msgid ""
-"apply 直後のライブから、tazuna が所有するフィールドだけを取り出した SHA-256 "
-"ハッシュ。`state drift` が使う。詳細は [liveHash](#livehash) 参照。記録しない"
-"古い tazuna が保存した State では省略される。"
+"apply 直後のライブから、tazuna が所有するフィールドだけを取り出したハッシュ。"
+"`state drift` が使う。詳細は [liveHash](#livehash) 参照。記録しない古い "
+"tazuna が保存した State では省略される。"
 msgstr ""
-"The SHA-256 hash of only the fields owned by tazuna, taken from the live "
-"object right after apply. Used by `state drift`. See [liveHash](#livehash) "
-"for details. Omitted in State saved by an older tazuna that does not record "
-"it."
+"The hash of only the fields owned by tazuna, taken from the live object "
+"right after apply. Used by `state drift`. See [liveHash](#livehash) for "
+"details. Omitted in State saved by an older tazuna that does not record it."
 
-#: src/reference/state.md:157
+#: src/reference/state.md:175
 msgid "`_metadata` キー"
 msgstr "`_metadata` Key"
 
-#: src/reference/state.md:159
+#: src/reference/state.md:177
 msgid ""
 "ConfigMap には予約キー `_metadata` がもう 1 つ入ります。 これは State エント"
 "リではなく、State 全体のメタ情報です。"
@@ -11230,43 +11315,43 @@ msgstr ""
 "ConfigMaps also contain one more reserved key, `_metadata`. This is not a "
 "State entry but metadata for the State as a whole."
 
-#: src/reference/state.md:163
+#: src/reference/state.md:181
 msgid "\"gitCommitHash\""
 msgstr "\"gitCommitHash\""
 
-#: src/reference/state.md:163
+#: src/reference/state.md:181
 msgid "\"<sha>\""
 msgstr "\"<sha>\""
 
-#: src/reference/state.md:163
+#: src/reference/state.md:181
 msgid "\"lastSyncedAt\""
 msgstr "\"lastSyncedAt\""
 
-#: src/reference/state.md:163
+#: src/reference/state.md:181
 msgid "\"<rfc3339>\""
 msgstr "\"<rfc3339>\""
 
-#: src/reference/state.md:163
+#: src/reference/state.md:181
 msgid "\"schemaVersion\""
 msgstr "\"schemaVersion\""
 
-#: src/reference/state.md:168
+#: src/reference/state.md:186
 msgid "`gitCommitHash`"
 msgstr "`gitCommitHash`"
 
-#: src/reference/state.md:168
+#: src/reference/state.md:186
 msgid "同期時に記録された git commit hash。"
 msgstr "The git commit hash recorded at sync time."
 
-#: src/reference/state.md:169
+#: src/reference/state.md:187
 msgid "`lastSyncedAt`"
 msgstr "`lastSyncedAt`"
 
-#: src/reference/state.md:169
+#: src/reference/state.md:187
 msgid "同期時刻。"
 msgstr "Sync timestamp."
 
-#: src/reference/state.md:170
+#: src/reference/state.md:188
 msgid ""
 "State key 形式のバージョン。詳細は [schema version と旧形式からの移行]"
 "(#schema-version-と旧形式からの移行) 参照。"
@@ -11275,7 +11360,7 @@ msgstr ""
 "legacy format](#schema-version-and-migrating-from-the-legacy-format) for "
 "details."
 
-#: src/reference/state.md:172
+#: src/reference/state.md:190
 msgid ""
 "Manifest の `name` には `_metadata` は使えません （[`tazuna.yaml` の `name`]"
 "(./tazuna-yaml.md#name) で予約語として扱われています）。 この衝突を避けるため"
@@ -11285,7 +11370,7 @@ msgstr ""
 "reserved word in [`tazuna.yaml`'s `name`](./tazuna-yaml.md#name)). This is a "
 "guard against the collision."
 
-#: src/reference/state.md:178
+#: src/reference/state.md:196
 msgid ""
 "ContentHash は、各リソースの YAML 表現から計算される SHA-256 の hex 文字列で"
 "す。 Tazuna は **server-side で付与される field** と **`status`** を除いて計"
@@ -11295,68 +11380,68 @@ msgstr ""
 "representation. Tazuna computes it after stripping **server-side-assigned "
 "fields** and **`status`**."
 
-#: src/reference/state.md:181
+#: src/reference/state.md:199
 msgid "除外するフィールド:"
 msgstr "Excluded fields:"
 
-#: src/reference/state.md:183
+#: src/reference/state.md:201
 msgid "除外理由"
 msgstr "Reason for exclusion"
 
-#: src/reference/state.md:185
+#: src/reference/state.md:203
 msgid "`metadata.resourceVersion`"
 msgstr "`metadata.resourceVersion`"
 
-#: src/reference/state.md:185
+#: src/reference/state.md:203
 msgid "クラスタの世代管理用、適用ごとに変動するため"
 msgstr "Used for cluster generation tracking; changes on every apply"
 
-#: src/reference/state.md:186
+#: src/reference/state.md:204
 msgid "`metadata.uid`"
 msgstr "`metadata.uid`"
 
-#: src/reference/state.md:186 src/reference/state.md:187
-#: src/reference/state.md:188
+#: src/reference/state.md:204 src/reference/state.md:205
+#: src/reference/state.md:206
 msgid "クラスタ採番、適用ごとに変動するため"
 msgstr "Assigned by the cluster; changes on every apply"
 
-#: src/reference/state.md:187
+#: src/reference/state.md:205
 msgid "`metadata.creationTimestamp`"
 msgstr "`metadata.creationTimestamp`"
 
-#: src/reference/state.md:188
+#: src/reference/state.md:206
 msgid "`metadata.generation`"
 msgstr "`metadata.generation`"
 
-#: src/reference/state.md:189 src/reference/cli/plan.md:82
+#: src/reference/state.md:207 src/reference/cli/plan.md:82
 msgid "`metadata.managedFields`"
 msgstr "`metadata.managedFields`"
 
-#: src/reference/state.md:189
+#: src/reference/state.md:207
 msgid "server-side apply の追跡情報"
 msgstr "Server-side apply tracking information"
 
-#: src/reference/state.md:190
+#: src/reference/state.md:208
 msgid "`metadata.selfLink`"
 msgstr "`metadata.selfLink`"
 
-#: src/reference/state.md:190
+#: src/reference/state.md:208
 msgid "クラスタ採番"
 msgstr "Assigned by the cluster"
 
-#: src/reference/state.md:191 src/reference/cli/plan.md:84
+#: src/reference/state.md:209 src/reference/cli/plan.md:84
 msgid "`status`"
 msgstr "`status`"
 
-#: src/reference/state.md:191
+#: src/reference/state.md:209
 msgid "コントローラが書く動的フィールド"
 msgstr "Dynamic field written by controllers"
 
-#: src/reference/state.md:192 src/reference/cli/plan.md:85
+#: src/reference/state.md:210 src/reference/cli/plan.md:85
 msgid "`metadata.annotations.\"tazuna.pepabo.com/applied-content-hash\"`"
 msgstr "`metadata.annotations.\"tazuna.pepabo.com/applied-content-hash\"`"
 
-#: src/reference/state.md:192
+#: src/reference/state.md:210
 msgid ""
 "Tazuna が Job / Pod に付与する再作成判定用の値（[Job / Pod の再作成判定]"
 "(#job--pod-の再作成判定) 参照）"
@@ -11364,27 +11449,27 @@ msgstr ""
 "Value Tazuna attaches to Jobs / Pods to decide whether to recreate them (see "
 "[Job / Pod recreation check](#job--pod-recreation-check))"
 
-#: src/reference/state.md:194 src/reference/state.md:229
+#: src/reference/state.md:212 src/reference/state.md:249
 msgid "計算手順:"
 msgstr "Computation procedure:"
 
-#: src/reference/state.md:196
+#: src/reference/state.md:214
 msgid "オブジェクトを JSON マーシャル / アンマーシャルして deep copy する。"
 msgstr "Deep-copy the object via JSON marshal / unmarshal."
 
-#: src/reference/state.md:197
+#: src/reference/state.md:215
 msgid "上記の除外対象フィールドを削除する。"
 msgstr "Remove the excluded fields above."
 
-#: src/reference/state.md:198
+#: src/reference/state.md:216
 msgid "残りを JSON マーシャルする。"
 msgstr "JSON-marshal the rest."
 
-#: src/reference/state.md:199
+#: src/reference/state.md:217
 msgid "SHA-256 を取り hex 文字列化する。"
 msgstr "Take SHA-256 and convert to a hex string."
 
-#: src/reference/state.md:201
+#: src/reference/state.md:219
 msgid ""
 "`status` を含めると Pod の再起動などで毎回ハッシュが変わってしまうので、 **"
 "「`tazuna.yaml` から見て同じ状態か」** を判定できる粒度に絞っています。"
@@ -11393,11 +11478,19 @@ msgstr ""
 "it down to the granularity \"is this the same state as expressed by "
 "`tazuna.yaml`.\""
 
-#: src/reference/state.md:204
+#: src/reference/state.md:222
+msgid ""
+"Secret では、手順 4 の SHA-256 の代わりに [ハッシュ鍵](#ハッシュ鍵) で HMAC-"
+"SHA256 を取ります。"
+msgstr ""
+"For Secrets, step 4 takes HMAC-SHA256 with the [state hash key](#state-hash-"
+"key) instead of SHA-256."
+
+#: src/reference/state.md:224
 msgid "Job / Pod の再作成判定"
 msgstr "Job / Pod recreation check"
 
-#: src/reference/state.md:206
+#: src/reference/state.md:226
 msgid ""
 "Job と Pod は spec の大半が immutable で Server-Side Apply では更新できないた"
 "め、 Tazuna は Delete → Create で適用します。ただし作り直すのは **内容に変更"
@@ -11407,7 +11500,7 @@ msgstr ""
 "Server-Side Apply, so Tazuna applies them with Delete → Create. However, it "
 "recreates them **only when their content has changed**."
 
-#: src/reference/state.md:209
+#: src/reference/state.md:229
 msgid ""
 "desired の ContentHash を計算し、`tazuna.pepabo.com/applied-content-hash` ア"
 "ノテーションとして付与したうえで作成する。"
@@ -11415,7 +11508,7 @@ msgstr ""
 "Compute the ContentHash of the desired object, attach it as the "
 "`tazuna.pepabo.com/applied-content-hash` annotation, and create the object."
 
-#: src/reference/state.md:211
+#: src/reference/state.md:231
 msgid ""
 "次回の apply では、ライブのアノテーションと desired の ContentHash を比較す"
 "る。 一致すれば何もしない（Job は再実行されない）。"
@@ -11423,7 +11516,7 @@ msgstr ""
 "On the next apply, compare the live annotation with the ContentHash of the "
 "desired object. If they match, do nothing (the Job is not re-run)."
 
-#: src/reference/state.md:213
+#: src/reference/state.md:233
 msgid ""
 "一致しない、またはアノテーションが無い場合は `propagationPolicy: Background` "
 "で削除し、 削除完了を待ってから作成し直す。旧 Job の Pod もガベージコレクショ"
@@ -11434,7 +11527,7 @@ msgstr ""
 "create it again. The Pods of the old Job are also removed by garbage "
 "collection."
 
-#: src/reference/state.md:216
+#: src/reference/state.md:236
 msgid ""
 "この判定は `--sync` の有無や Manifest の種類（helmfile / kustomize）を問わず"
 "行われます。 アノテーションは ContentHash の計算対象から外しているので、"
@@ -11444,7 +11537,7 @@ msgstr ""
 "(helmfile / kustomize). The annotation is excluded from the ContentHash, so "
 "it does not show up in `state diff` / `state drift` / `plan` differences."
 
-#: src/reference/state.md:220
+#: src/reference/state.md:240
 msgid ""
 "アノテーションを付与しない旧バージョンの Tazuna で作成した Job / Pod は、 "
 "アップグレード後の初回 apply で 1 回だけ再作成されます。"
@@ -11452,7 +11545,7 @@ msgstr ""
 "Jobs / Pods created by older versions of Tazuna, which do not attach the "
 "annotation, are recreated once on the first apply after upgrading."
 
-#: src/reference/state.md:225
+#: src/reference/state.md:245
 msgid ""
 "liveHash は、`state drift` が「apply した後にライブが変わったか」を判定するた"
 "めの基準です。 ContentHash は Build 結果のハッシュなので、API サーバが入れる"
@@ -11463,7 +11556,7 @@ msgstr ""
 "so it cannot be compared with the live object, which includes default values "
 "set by the API server and fields added by controllers."
 
-#: src/reference/state.md:231
+#: src/reference/state.md:251
 msgid ""
 "ライブオブジェクトの `metadata.managedFields` から、field manager が "
 "`tazuna` で `subresource` が空のエントリを集める（Server-Side Apply の "
@@ -11473,7 +11566,7 @@ msgstr ""
 "field manager is `tazuna` and whose `subresource` is empty (both the Server-"
 "Side Apply `Apply` entry and the `Update` entry from creating a Job / Pod)."
 
-#: src/reference/state.md:234
+#: src/reference/state.md:254
 msgid ""
 "それらのフィールド集合に含まれるフィールドごとに、ライブでの値を取り出す。 子"
 "フィールドを持つ要素（コンテナのようなリストの要素など）は、要素全体ではなく"
@@ -11487,28 +11580,32 @@ msgstr ""
 "tazuna does not own stay out of the hash. A field that is owned but missing "
 "from the live object is recorded as missing."
 
-#: src/reference/state.md:238
-msgid "フィールドのパスで並べて JSON にし、SHA-256 を取り hex 文字列化する。"
+#: src/reference/state.md:258
+msgid ""
+"フィールドのパスで並べて JSON にし、SHA-256 を取り hex 文字列化する （Secret "
+"では [ハッシュ鍵](#ハッシュ鍵) で HMAC-SHA256 を取る）。"
 msgstr ""
 "Sort by field path, encode as JSON, take SHA-256, and convert to a hex "
-"string."
+"string (for Secrets, take HMAC-SHA256 with the [state hash key](#state-hash-"
+"key))."
 
-#: src/reference/state.md:240
+#: src/reference/state.md:261
 msgid "記録するタイミング:"
 msgstr "When it is recorded:"
 
-#: src/reference/state.md:242 src/reference/manifest-types/kustomize.md:23
+#: src/reference/state.md:263 src/reference/state.md:301
+#: src/reference/manifest-types/kustomize.md:23
 #: src/reference/manifest-types/helmfile.md:205
 #: src/reference/manifest-types/oras.md:49
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "操作"
 msgstr "Operation"
 
-#: src/reference/state.md:244
+#: src/reference/state.md:265 src/reference/state.md:305
 msgid "`apply`（`--sync` なし）"
 msgstr "`apply` (without `--sync`)"
 
-#: src/reference/state.md:244
+#: src/reference/state.md:265
 msgid ""
 "Build したすべてのリソースについて、適用後（`spec.tests` まで終わった後）に取"
 "り直す"
@@ -11516,11 +11613,11 @@ msgstr ""
 "Recomputed for every Built resource after applying (after `spec.tests` have "
 "finished)"
 
-#: src/reference/state.md:245
+#: src/reference/state.md:266 src/reference/state.md:304
 msgid "`apply --sync`"
 msgstr "`apply --sync`"
 
-#: src/reference/state.md:245
+#: src/reference/state.md:266
 msgid ""
 "今回適用した（`added` / `modified` / `always-sync`）リソースだけ取り直す。適"
 "用しなかったリソースは前回の値を引き継ぐ"
@@ -11528,23 +11625,23 @@ msgstr ""
 "Recomputed only for resources applied in this run (`added` / `modified` / "
 "`always-sync`). Resources not applied keep the previous value"
 
-#: src/reference/state.md:246
+#: src/reference/state.md:267
 msgid "Manifest から消えて State に残しているリソース"
 msgstr "Resources removed from the Manifest but kept in State"
 
-#: src/reference/state.md:246
+#: src/reference/state.md:267
 msgid "前回の値を引き継ぐ"
 msgstr "Keeps the previous value"
 
-#: src/reference/state.md:247
+#: src/reference/state.md:268
 msgid "`type: genesissecret` の Manifest"
 msgstr "Manifests of `type: genesissecret`"
 
-#: src/reference/state.md:247
+#: src/reference/state.md:268
 msgid "記録しない（`state drift` の対象外）"
 msgstr "Not recorded (not covered by `state drift`)"
 
-#: src/reference/state.md:249
+#: src/reference/state.md:270
 msgid ""
 "`state drift` は、ライブの version を RESTMapper の preferred version で取得"
 "してから同じ手順でハッシュを取り、liveHash と比べます。 記録時も同じ version "
@@ -11555,7 +11652,172 @@ msgstr ""
 "also fetches at the same version, so the result does not depend on the "
 "apiVersion written in the manifest."
 
-#: src/reference/state.md:254
+#: src/reference/state.md:273
+msgid "ハッシュ鍵"
+msgstr "State hash key"
+
+#: src/reference/state.md:275
+msgid ""
+"Secret の ContentHash / liveHash は値を含めて計算するので、ただの SHA-256 だ"
+"と、 State の ConfigMap を読める人が短いパスワードやポート番号のような値を総"
+"当たりで当てられます （ConfigMap は Secret より広い範囲に読み取りを許している"
+"ことが多いため）。 ConfigMap に salt を一緒に置いても、salt が見えるので防げ"
+"ません。"
+msgstr ""
+"The ContentHash / liveHash of a Secret is computed over its values, so with "
+"plain SHA-256 anyone who can read the State ConfigMap could brute-force "
+"short values such as passwords or port numbers (ConfigMaps are often "
+"readable by a wider audience than Secrets). Storing a salt in the ConfigMap "
+"would not help, because the salt would be visible too."
+
+#: src/reference/state.md:280
+msgid ""
+"そこで Secret のエントリだけ、Secret に置いた鍵による HMAC-SHA256 にします。 "
+"ConfigMap だけを読める人は鍵を知らないので、値を当てても照合できません。"
+msgstr ""
+"Therefore, only Secret entries use HMAC-SHA256 with a key stored in a "
+"Secret. Those who can read only the ConfigMap do not know the key, so they "
+"cannot verify a guessed value."
+
+#: src/reference/state.md:285
+msgid "`v1` の Secret"
+msgstr "`v1` Secret"
+
+#: src/reference/state.md:287
+msgid "Secret 名"
+msgstr "Secret name"
+
+#: src/reference/state.md:287
+msgid "`tazuna-state-hash-key`"
+msgstr "`tazuna-state-hash-key`"
+
+#: src/reference/state.md:288 src/contributing/development.md:36
+msgid "中身"
+msgstr "Contents"
+
+#: src/reference/state.md:288
+msgid "`data.key` に 32 バイトの乱数"
+msgstr "32 random bytes in `data.key`"
+
+#: src/reference/state.md:289
+msgid "作成"
+msgstr "Creation"
+
+#: src/reference/state.md:289
+msgid ""
+"`apply` が State を保存するとき、無ければ作る。`state diff` / `state drift` "
+"は作らない"
+msgstr ""
+"Created by `apply` when it saves State, if missing. `state diff` / `state "
+"drift` never create it"
+
+#: src/reference/state.md:291
+msgid ""
+"ハッシュは `hmac-sha256:<鍵 ID>:<hex>` の形式です。 鍵 ID は鍵から導いた 16 "
+"文字の識別子で、どの鍵で作ったハッシュかを見分けるのに使います（鍵そのものは"
+"分かりません）。 Secret 以外のエントリは、これまでどおり鍵なしの SHA-256 で"
+"す。 Job / Pod に付ける `tazuna.pepabo.com/applied-content-hash` アノテーショ"
+"ンも鍵なしのままです。"
+msgstr ""
+"The hash has the form `hmac-sha256:<key ID>:<hex>`. The key ID is a 16-"
+"character identifier derived from the key, used to tell which key produced a "
+"hash (it does not reveal the key). Entries other than Secrets keep using "
+"unkeyed SHA-256 as before. The `tazuna.pepabo.com/applied-content-hash` "
+"annotation added to Jobs / Pods also stays unkeyed."
+
+#: src/reference/state.md:296
+msgid "今の鍵で作っていない Secret のハッシュ"
+msgstr "Secret hashes not made with the current key"
+
+#: src/reference/state.md:298
+msgid ""
+"鍵を入れる前の tazuna が保存した Secret のハッシュ（鍵なしの SHA-256）と、 鍵"
+"の Secret を消して作り直す前のハッシュは、今の鍵では照合できません。次のよう"
+"に扱います。"
+msgstr ""
+"Secret hashes saved by a tazuna version before the hash key was introduced "
+"(unkeyed SHA-256), and hashes made before the key Secret was deleted and "
+"recreated, cannot be verified with the current key. They are handled as "
+"follows."
+
+#: src/reference/state.md:301
+msgid "挙動"
+msgstr "Behavior"
+
+#: src/reference/state.md:303 src/reference/cli/state-diff.md:37
+#: src/reference/cli/state-drift.md:61
+msgid "`state diff`"
+msgstr "`state diff`"
+
+#: src/reference/state.md:303
+msgid "`modified` として出る"
+msgstr "Shown as `modified`"
+
+#: src/reference/state.md:304
+msgid "`modified` として一度だけ再適用し、今の鍵で書き直す"
+msgstr "Reapplied once as `modified` and rewritten with the current key"
+
+#: src/reference/state.md:305
+msgid "今の鍵で書き直す"
+msgstr "Rewritten with the current key"
+
+#: src/reference/state.md:306 src/reference/cli/state-diff.md:37
+#: src/reference/cli/state-drift.md:61
+msgid "`state drift`"
+msgstr "`state drift`"
+
+#: src/reference/state.md:306
+msgid ""
+"基準なしとして扱い、`live-drifted` を出さない（[`liveHash` が無い State](./"
+"cli/state-drift.md#livehash-が無い-state) と同じ）"
+msgstr ""
+"Treated as having no baseline and `live-drifted` is not reported (same as "
+"[State without `liveHash`](./cli/state-drift.md#state-without-livehash))"
+
+#: src/reference/state.md:307
+msgid "State の保存"
+msgstr "Saving State"
+
+#: src/reference/state.md:307
+msgid ""
+"Manifest から消えて State に残しているエントリも含め、今の鍵で作っていない"
+"ハッシュは空にする"
+msgstr ""
+"Hashes not made with the current key are cleared, including entries removed "
+"from the Manifest but kept in State"
+
+#: src/reference/state.md:309
+msgid ""
+"このため、アップグレード後（または鍵の Secret を消した後）の最初の `apply` "
+"で、 鍵なしのハッシュは State から消えます。"
+msgstr ""
+"As a result, unkeyed hashes disappear from State on the first `apply` after "
+"upgrading (or after deleting the key Secret)."
+
+#: src/reference/state.md:312
+msgid ""
+"`state diff` / `state drift` の実行時に鍵の Secret が無い場合は、その実行の間"
+"だけ使う一時鍵で計算し、 `state hash key Secret is not found` という警告ログ"
+"を出します。 一時鍵のハッシュは State のどれとも一致しないので、上の表と同じ"
+"扱いになります。"
+msgstr ""
+"If the key Secret does not exist when `state diff` / `state drift` runs, "
+"hashes are computed with a temporary key used only for that run, and a "
+"`state hash key Secret is not found` warning is logged. Hashes made with the "
+"temporary key match nothing in State, so they are handled as in the table "
+"above."
+
+#: src/reference/state.md:316
+msgid ""
+"鍵の Secret を消すと、次の `apply` で新しい鍵が作られ、Secret のエントリは上"
+"の表の扱いを一度通ります。 鍵の漏えいが疑われるときは、Secret を消してから "
+"`apply --sync` を実行してください。"
+msgstr ""
+"If you delete the key Secret, the next `apply` creates a new key and Secret "
+"entries go through the handling in the table above once. If you suspect the "
+"key has leaked, delete the Secret and then run `apply --sync`."
+
+#: src/reference/state.md:321
 msgid ""
 "`tazuna state diff` と `tazuna apply --sync` は、`Build` 結果と既存 State の"
 "比較結果を **Diff type** で分類します。"
@@ -11563,37 +11825,37 @@ msgstr ""
 "`tazuna state diff` and `tazuna apply --sync` classify the comparison "
 "between the `Build` result and existing State by **Diff type**."
 
-#: src/reference/state.md:257 src/reference/cli/index.md:74
+#: src/reference/state.md:324 src/reference/cli/index.md:74
 #: src/reference/cli/state-diff.md:17
 msgid "意味"
 msgstr "Meaning"
 
-#: src/reference/state.md:257
+#: src/reference/state.md:324
 msgid "`apply --sync` の挙動"
 msgstr "`apply --sync` behavior"
 
-#: src/reference/state.md:259 src/reference/state.md:260
-#: src/reference/state.md:262
+#: src/reference/state.md:326 src/reference/state.md:327
+#: src/reference/state.md:329
 msgid "反映する"
 msgstr "Apply"
 
-#: src/reference/state.md:260
+#: src/reference/state.md:327
 msgid "両方に存在するが、ContentHash が異なる"
 msgstr "Present in both, but with different ContentHash"
 
-#: src/reference/state.md:261
+#: src/reference/state.md:328
 msgid "State に存在し、Build 結果に無い"
 msgstr "Present in State, absent from the Build result"
 
-#: src/reference/state.md:261
+#: src/reference/state.md:328
 msgid "デフォルトはスキップ。`--prune` のときだけ削除"
 msgstr "Skipped by default. Deleted only with `--prune`"
 
-#: src/reference/state.md:262
+#: src/reference/state.md:329
 msgid "差分計算をスキップし、常に同期扱いとする"
 msgstr "Skip diff computation; always treat as a sync target"
 
-#: src/reference/state.md:264
+#: src/reference/state.md:331
 msgid ""
 "`state diff` の出力は **`added` → `modified` → `removed` → `always-sync`** の"
 "順、 同 Diff type 内は State key 昇順で安定ソートされます。"
@@ -11601,11 +11863,11 @@ msgstr ""
 "`state diff` output is stably sorted in the order **`added` → `modified` → "
 "`removed` → `always-sync`**, with State keys ascending within each Diff type."
 
-#: src/reference/state.md:267
+#: src/reference/state.md:334
 msgid "`always-sync` の対象"
 msgstr "`always-sync` Targets"
 
-#: src/reference/state.md:269
+#: src/reference/state.md:336
 msgid ""
 "現バージョンでは、`type: genesissecret` 由来の Secret が `always-sync` 分類に"
 "なります。 これらは Provider 側を真実の源として毎回同期する性質を持ち、"
@@ -11619,7 +11881,7 @@ msgstr ""
 "based diffing. See [GenesisSecret schema - State and always-sync](./genesis-"
 "secret.md#state-と-always-sync) for details."
 
-#: src/reference/state.md:275
+#: src/reference/state.md:342
 msgid ""
 "操作する CLI: [`tazuna state list`](./cli/state-list.md) / [`tazuna state "
 "diff`](./cli/state-diff.md) / [`tazuna state drift`](./cli/state-drift.md) / "
@@ -11632,17 +11894,19 @@ msgstr ""
 "plan.md) / [`tazuna apply --sync`](./cli/apply.md#state-連携---sync----"
 "prune----atomic)"
 
-#: src/reference/state.md:281
+#: src/reference/state.md:348
 msgid ""
 "用語: [State](../concepts/glossary.md#state) / [State key](../concepts/"
 "glossary.md#state-key) / [ContentHash](../concepts/"
-"glossary.md#contenthash) / [Diff type](../concepts/glossary.md#diff-type) / "
-"[always-sync](../concepts/glossary.md#always-sync)"
+"glossary.md#contenthash) / [ハッシュ鍵](#ハッシュ鍵) / [Diff type](../"
+"concepts/glossary.md#diff-type) / [always-sync](../concepts/"
+"glossary.md#always-sync)"
 msgstr ""
 "Terminology: [State](../concepts/glossary.md#state) / [State key](../"
 "concepts/glossary.md#state-key) / [ContentHash](../concepts/"
-"glossary.md#contenthash) / [Diff type](../concepts/glossary.md#diff-type) / "
-"[always-sync](../concepts/glossary.md#always-sync)"
+"glossary.md#contenthash) / [State hash key](#state-hash-key) / [Diff type]"
+"(../concepts/glossary.md#diff-type) / [always-sync](../concepts/"
+"glossary.md#always-sync)"
 
 #: src/reference/manifest-types/index.md:1
 msgid "Manifest type 別リファレンス"
@@ -11827,7 +12091,7 @@ msgstr ""
 #: src/reference/manifest-types/oras.md:47
 #: src/reference/manifest-types/genesissecret.md:38
 #: src/reference/cli/init.md:10 src/reference/cli/apply.md:11
-#: src/reference/cli/apply.md:43 src/reference/cli/build.md:10
+#: src/reference/cli/apply.md:44 src/reference/cli/build.md:13
 #: src/reference/cli/check.md:10 src/reference/cli/destroy.md:11
 #: src/reference/cli/plan.md:11 src/reference/cli/status.md:11
 #: src/reference/cli/state-list.md:10 src/reference/cli/state-diff.md:10
@@ -12763,7 +13027,7 @@ msgstr "staticMap"
 msgid "tier"
 msgstr "tier"
 
-#: src/reference/manifest-types/helmfile.md:240
+#: src/reference/manifest-types/helmfile.md:240 src/reference/cli/build.md:43
 msgid "platform"
 msgstr "platform"
 
@@ -13371,11 +13635,14 @@ msgstr "# genesisSecret: {}  # empty for now, no need to write it\n"
 #: src/reference/manifest-types/genesissecret.md:42
 msgid ""
 "GenesisSecret YAML を読み込み、Provider から値を取得し、"
-"`outputs[0].kubernetesSecret` 1 件分の Secret YAML を標準出力に書く。"
+"`outputs[0].kubernetesSecret` 1 件分の Secret YAML を標準出力に書く。値は `--"
+"show-secrets` を付けない限り伏せる（[`tazuna build` - Secret の値のマスク]"
+"(../cli/build.md#secret-の値のマスク)）。"
 msgstr ""
 "Read the GenesisSecret YAML, retrieve values from the Provider, and write a "
 "single Secret YAML (corresponding to `outputs[0].kubernetesSecret`) to "
-"stdout."
+"stdout. Values are masked unless `--show-secrets` is given (see [`tazuna "
+"build` - Masking Secret values](../cli/build.md#masking-secret-values))."
 
 #: src/reference/manifest-types/genesissecret.md:43
 msgid ""
@@ -13595,10 +13862,10 @@ msgid "すべてのサブコマンドが継承する persistent フラグです�
 msgstr "Persistent flags inherited by every subcommand."
 
 #: src/reference/cli/index.md:30 src/reference/cli/init.md:60
-#: src/reference/cli/apply.md:56 src/reference/cli/build.md:25
+#: src/reference/cli/apply.md:57 src/reference/cli/build.md:81
 #: src/reference/cli/check.md:25 src/reference/cli/destroy.md:36
-#: src/reference/cli/plan.md:133 src/reference/cli/state-diff.md:45
-#: src/reference/cli/state-drift.md:104 src/reference/cli/tags.md:31
+#: src/reference/cli/plan.md:133 src/reference/cli/state-diff.md:50
+#: src/reference/cli/state-drift.md:107 src/reference/cli/tags.md:31
 msgid "エイリアス"
 msgstr "Alias"
 
@@ -13967,10 +14234,10 @@ msgstr ""
 "[`tazuna.yaml` schema - `minimumSupportedTazunaVersion`](../tazuna-"
 "yaml.md#minimumsupportedtazunaversion)."
 
-#: src/reference/cli/init.md:58 src/reference/cli/apply.md:54
-#: src/reference/cli/build.md:23 src/reference/cli/check.md:23
+#: src/reference/cli/init.md:58 src/reference/cli/apply.md:55
+#: src/reference/cli/build.md:79 src/reference/cli/check.md:23
 #: src/reference/cli/destroy.md:34 src/reference/cli/plan.md:131
-#: src/reference/cli/state-diff.md:43 src/reference/cli/state-drift.md:102
+#: src/reference/cli/state-diff.md:48 src/reference/cli/state-drift.md:105
 #: src/reference/cli/secret-to-genesissecret.md:32 src/reference/cli/tags.md:29
 msgid ""
 "[グローバルフラグ](./index.md#グローバルフラグ) に加えて次を受け付けます。"
@@ -14016,7 +14283,7 @@ msgid "実行順序は次のとおりです。クラスタに触れるのは 5 �
 msgstr ""
 "The execution order is as follows. Cluster access happens from step 5 onward."
 
-#: src/reference/cli/apply.md:15 src/reference/cli/build.md:12
+#: src/reference/cli/apply.md:15 src/reference/cli/build.md:15
 #: src/reference/cli/destroy.md:16 src/reference/cli/tags.md:12
 msgid "`tazuna.yaml` をロードしてバリデーションする。"
 msgstr "Load and validate `tazuna.yaml`."
@@ -14080,18 +14347,22 @@ msgstr "After each Manifest applies successfully, run its `tests`."
 msgid ""
 "apply とテストが成功した Manifest について **state ConfigMap** に content "
 "hash と、適用後のライブから取った [liveHash](../state.md#livehash) を書き戻"
-"す （以降の `state diff` / `state drift` / `plan` の起点）。"
+"す （以降の `state diff` / `state drift` / `plan` の起点）。 Secret のハッ"
+"シュは [ハッシュ鍵](../state.md#ハッシュ鍵) で計算する。鍵の Secret が無けれ"
+"ば作る。"
 msgstr ""
 "For Manifests whose apply and tests succeeded, write the content hash and "
 "the [liveHash](../state.md#livehash) taken from the live objects after "
 "applying back to the **state ConfigMap** (the starting point for subsequent "
-"`state diff` / `state drift` / `plan`)."
+"`state diff` / `state drift` / `plan`). Secret hashes are computed with the "
+"[state hash key](../state.md#state-hash-key); the key Secret is created if "
+"missing."
 
-#: src/reference/cli/apply.md:33
+#: src/reference/cli/apply.md:34
 msgid "すべての Manifest 適用後、`spec.tests`（全体 Tests）を実行する。"
 msgstr "After all Manifests are applied, execute `spec.tests` (overall Tests)."
 
-#: src/reference/cli/apply.md:35
+#: src/reference/cli/apply.md:36
 msgid ""
 "`dependsOn` の挙動は [`dependsOn` による DAG 実行](../../concepts/depends-"
 "on.md) を参照してください。"
@@ -14099,11 +14370,11 @@ msgstr ""
 "For `dependsOn` behavior, see [DAG Execution via `dependsOn`](../../concepts/"
 "depends-on.md)."
 
-#: src/reference/cli/apply.md:37
+#: src/reference/cli/apply.md:38
 msgid "State 連携 (--sync / --prune / --atomic)"
 msgstr "State integration (--sync / --prune / --atomic)"
 
-#: src/reference/cli/apply.md:39
+#: src/reference/cli/apply.md:40
 msgid ""
 "`tazuna apply` は **デフォルトでも state ConfigMap を書き込む** 設計です。 以"
 "前は別コマンドだった `tazuna state sync` の役割は、`--sync` フラグを付けた "
@@ -14115,11 +14386,11 @@ msgstr ""
 "merged into `apply` with the `--sync` flag (see \"Migration: replacing the "
 "old `state sync`\" below)."
 
-#: src/reference/cli/apply.md:45 src/contributing/testing.md:15
+#: src/reference/cli/apply.md:46 src/contributing/testing.md:15
 msgid "なし"
 msgstr "None"
 
-#: src/reference/cli/apply.md:45
+#: src/reference/cli/apply.md:46
 msgid ""
 "すべての Manifest を Manager の `Apply()` 経由で **無条件に** 反映し、その後 "
 "state を保存する。Manifest から消したリソースは削除せず、state のエントリも残"
@@ -14129,11 +14400,11 @@ msgstr ""
 "save state. Resources removed from a Manifest are not deleted and their "
 "state entries are kept (a later `--sync --prune` deletes them)."
 
-#: src/reference/cli/apply.md:46 src/reference/cli/apply.md:61
+#: src/reference/cli/apply.md:47 src/reference/cli/apply.md:62
 msgid "`--sync`"
 msgstr "`--sync`"
 
-#: src/reference/cli/apply.md:46
+#: src/reference/cli/apply.md:47
 msgid ""
 "差分モードに切り替わる。各 Manager の `Build()` 結果と保存 state を比較し、"
 "`added` / `modified` / `always-sync` 分類のリソースだけを `CreateOrUpdate` す"
@@ -14143,11 +14414,11 @@ msgstr ""
 "saved state and `CreateOrUpdate`s only resources classified as `added` / "
 "`modified` / `always-sync`."
 
-#: src/reference/cli/apply.md:47
+#: src/reference/cli/apply.md:48
 msgid "`--sync --prune`"
 msgstr "`--sync --prune`"
 
-#: src/reference/cli/apply.md:47
+#: src/reference/cli/apply.md:48
 msgid ""
 "上記に加え、**state にあって Build 結果に無い** リソース（`removed`）を "
 "`Delete` する。`--sync` 必須。"
@@ -14155,11 +14426,11 @@ msgstr ""
 "In addition to the above, `Delete`s resources that are **in state but absent "
 "from the Build result** (`removed`). Requires `--sync`."
 
-#: src/reference/cli/apply.md:48
+#: src/reference/cli/apply.md:49
 msgid "`--sync --atomic`"
 msgstr "`--sync --atomic`"
 
-#: src/reference/cli/apply.md:48
+#: src/reference/cli/apply.md:49
 msgid ""
 "各 Manifest の state 保存を後段にまとめる。途中で 1 つでもエラーが出たら "
 "state は **一切更新せず** 終了する。`--sync` 必須。"
@@ -14167,32 +14438,32 @@ msgstr ""
 "Defers each Manifest's state save to the end. If even one error occurs "
 "partway, it exits **without updating state at all**. Requires `--sync`."
 
-#: src/reference/cli/apply.md:50
+#: src/reference/cli/apply.md:51
 msgid ""
 "`--prune` / `--atomic` を `--sync` 無しで指定するとバリデーションエラーになり"
 "ます。"
 msgstr ""
 "Specifying `--prune` / `--atomic` without `--sync` is a validation error."
 
-#: src/reference/cli/apply.md:58 src/reference/cli/build.md:27
+#: src/reference/cli/apply.md:59 src/reference/cli/build.md:83
 #: src/reference/cli/destroy.md:39 src/reference/cli/plan.md:135
 #: src/reference/cli/tags.md:33
 msgid "`--tags`"
 msgstr "`--tags`"
 
-#: src/reference/cli/apply.md:58 src/reference/cli/build.md:27
+#: src/reference/cli/apply.md:59 src/reference/cli/build.md:83
 #: src/reference/cli/destroy.md:39 src/reference/cli/plan.md:135
 #: src/reference/cli/tags.md:33
 msgid "`-t`"
 msgstr "`-t`"
 
-#: src/reference/cli/apply.md:58 src/reference/cli/build.md:27
+#: src/reference/cli/apply.md:59 src/reference/cli/build.md:83
 #: src/reference/cli/destroy.md:39 src/reference/cli/plan.md:135
 #: src/reference/cli/tags.md:33
 msgid "\\[\\]string"
 msgstr "\\[\\]string"
 
-#: src/reference/cli/apply.md:58 src/reference/cli/build.md:27
+#: src/reference/cli/apply.md:59 src/reference/cli/build.md:83
 msgid ""
 "指定したタグのいずれかが付いている Manifest だけを処理対象にします（OR 評"
 "価）。"
@@ -14200,12 +14471,12 @@ msgstr ""
 "Limits the processing target to Manifests with at least one of the specified "
 "tags (OR evaluation)."
 
-#: src/reference/cli/apply.md:59 src/reference/cli/build.md:28
+#: src/reference/cli/apply.md:60 src/reference/cli/build.md:84
 #: src/reference/cli/destroy.md:40
 msgid "`--no-cache`"
 msgstr "`--no-cache`"
 
-#: src/reference/cli/apply.md:59 src/reference/cli/build.md:28
+#: src/reference/cli/apply.md:60 src/reference/cli/build.md:84
 #: src/reference/cli/destroy.md:40
 msgid ""
 "`type: oras` の Manifest で、キャッシュを使わずに常に registry から再取得しま"
@@ -14214,12 +14485,12 @@ msgstr ""
 "For `type: oras` Manifests, always refetch from the registry without using "
 "the cache."
 
-#: src/reference/cli/apply.md:60 src/reference/cli/build.md:29
+#: src/reference/cli/apply.md:61 src/reference/cli/build.md:85
 #: src/reference/cli/destroy.md:41
 msgid "`--offline`"
 msgstr "`--offline`"
 
-#: src/reference/cli/apply.md:60 src/reference/cli/build.md:29
+#: src/reference/cli/apply.md:61 src/reference/cli/build.md:85
 msgid ""
 "`type: oras` の Manifest で、registry へのアクセスを禁止します。キャッシュに"
 "ヒットしなければエラーになります。"
@@ -14227,26 +14498,26 @@ msgstr ""
 "For `type: oras` Manifests, forbid access to the registry. If the cache "
 "misses, it is an error."
 
-#: src/reference/cli/apply.md:61
+#: src/reference/cli/apply.md:62
 msgid "差分モードを有効化。state と Build 結果の差分のみを反映する。"
 msgstr ""
 "Enables diff mode. Applies only the diff between state and the Build result."
 
-#: src/reference/cli/apply.md:62
+#: src/reference/cli/apply.md:63
 msgid "`--prune`"
 msgstr "`--prune`"
 
-#: src/reference/cli/apply.md:62
+#: src/reference/cli/apply.md:63
 msgid "state にあって Build 結果に無いリソースを削除する。`--sync` 必須。"
 msgstr ""
 "Deletes resources present in state but absent from the Build result. "
 "Requires `--sync`."
 
-#: src/reference/cli/apply.md:63
+#: src/reference/cli/apply.md:64
 msgid "`--atomic`"
 msgstr "`--atomic`"
 
-#: src/reference/cli/apply.md:63
+#: src/reference/cli/apply.md:64
 msgid ""
 "全 Manifest 成功後にまとめて state を保存する。途中エラーで state を変更しな"
 "い。`--sync` 必須。"
@@ -14254,54 +14525,54 @@ msgstr ""
 "Saves state in a batch after all Manifests succeed. State is not changed on "
 "a mid-run error. Requires `--sync`."
 
-#: src/reference/cli/apply.md:64
+#: src/reference/cli/apply.md:65
 msgid "`--parallelism`"
 msgstr "`--parallelism`"
 
-#: src/reference/cli/apply.md:64
+#: src/reference/cli/apply.md:65
 msgid "`10`"
 msgstr "`10`"
 
-#: src/reference/cli/apply.md:64
+#: src/reference/cli/apply.md:65
 msgid "`dependsOn` の同じ層で同時に apply する Manifest 数の上限。1 以上。"
 msgstr ""
 "Maximum number of Manifests applied at the same time within a `dependsOn` "
 "layer. Must be at least 1."
 
-#: src/reference/cli/apply.md:66 src/reference/cli/build.md:31
+#: src/reference/cli/apply.md:67 src/reference/cli/build.md:88
 #: src/reference/cli/destroy.md:43
 msgid "`--no-cache` と `--offline` は同時に指定できません。"
 msgstr "`--no-cache` and `--offline` cannot be specified together."
 
-#: src/reference/cli/apply.md:71
+#: src/reference/cli/apply.md:72
 msgid "# 通常の apply (state は自動保存される)\n"
 msgstr "# Normal apply (state is saved automatically)\n"
 
-#: src/reference/cli/apply.md:73
+#: src/reference/cli/apply.md:74
 msgid "# タグで絞り込み\n"
 msgstr "# Filter by tags\n"
 
-#: src/reference/cli/apply.md:76
+#: src/reference/cli/apply.md:77
 msgid "# 差分モード: state と差があるリソースだけを反映\n"
 msgstr "# Diff mode: apply only resources that differ from state\n"
 
-#: src/reference/cli/apply.md:79
+#: src/reference/cli/apply.md:80
 msgid "# 差分モード + 不要リソースの削除\n"
 msgstr "# Diff mode + deletion of obsolete resources\n"
 
-#: src/reference/cli/apply.md:82
+#: src/reference/cli/apply.md:83
 msgid "# 差分モード + atomic (途中エラーで state を巻き戻す)\n"
 msgstr "# Diff mode + atomic (roll state back on a mid-run error)\n"
 
-#: src/reference/cli/apply.md:85
+#: src/reference/cli/apply.md:86
 msgid "# OTLP/gRPC エンドポイントに trace を流す\n"
 msgstr "# Stream traces to an OTLP/gRPC endpoint\n"
 
-#: src/reference/cli/apply.md:90
+#: src/reference/cli/apply.md:91
 msgid "移行: 旧 `tazuna state sync` からの置き換え"
 msgstr "Migration: replacing the old `tazuna state sync`"
 
-#: src/reference/cli/apply.md:92
+#: src/reference/cli/apply.md:93
 msgid ""
 "以前の Tazuna には `tazuna state sync` という別コマンドがあり、`state` と "
 "Build 結果の 差分を反映する役割を担っていました。本リファクタでこのコマンド"
@@ -14313,31 +14584,31 @@ msgstr ""
 "this refactor that command has been **removed** and merged into `tazuna "
 "apply --sync`. The correspondence is as follows."
 
-#: src/reference/cli/apply.md:96
+#: src/reference/cli/apply.md:97
 msgid "旧コマンド"
 msgstr "Old command"
 
-#: src/reference/cli/apply.md:96
+#: src/reference/cli/apply.md:97
 msgid "新コマンド"
 msgstr "New command"
 
-#: src/reference/cli/apply.md:98
+#: src/reference/cli/apply.md:99
 msgid "`tazuna state sync`"
 msgstr "`tazuna state sync`"
 
-#: src/reference/cli/apply.md:99
+#: src/reference/cli/apply.md:100
 msgid "`TAZUNA_STATE_SYNC_DELETE=true tazuna state sync`"
 msgstr "`TAZUNA_STATE_SYNC_DELETE=true tazuna state sync`"
 
-#: src/reference/cli/apply.md:100
+#: src/reference/cli/apply.md:101
 msgid "`tazuna state sync --atomic`"
 msgstr "`tazuna state sync --atomic`"
 
-#: src/reference/cli/apply.md:100
+#: src/reference/cli/apply.md:101
 msgid "`tazuna apply --sync --atomic`"
 msgstr "`tazuna apply --sync --atomic`"
 
-#: src/reference/cli/apply.md:102
+#: src/reference/cli/apply.md:103
 msgid ""
 "挙動上の違いとして、新しい `apply` は **`--sync` を付けなくても state を保存"
 "する** ように なっています（旧 `apply` は state を一切書きませんでした）。こ"
@@ -14349,28 +14620,28 @@ msgstr ""
 "`apply` makes `state list` / `state diff` / `state drift` / `plan` / "
 "`status` always return meaningful results."
 
-#: src/reference/cli/apply.md:109 src/reference/cli/destroy.md:61
+#: src/reference/cli/apply.md:110 src/reference/cli/destroy.md:61
 msgid "評価される [`context_matches`](../tazuna-yaml.md#context_matches)"
 msgstr "Evaluated [`context_matches`](../tazuna-yaml.md#context_matches)"
 
-#: src/reference/cli/apply.md:110
+#: src/reference/cli/apply.md:111
 msgid "フィルタの仕様は [`manifests[].tags`](../tazuna-yaml.md#tags)"
 msgstr "Filter spec: [`manifests[].tags`](../tazuna-yaml.md#tags)"
 
-#: src/reference/cli/apply.md:111
+#: src/reference/cli/apply.md:112
 msgid "反映前にレンダリングだけ確認したい場合は [`tazuna build`](./build.md)"
 msgstr "Verify rendering before apply: [`tazuna build`](./build.md)"
 
-#: src/reference/cli/apply.md:112
+#: src/reference/cli/apply.md:113
 msgid "フィールド単位の dry-run diff は [`tazuna plan`](./plan.md)"
 msgstr "For a field-level dry-run diff, see [`tazuna plan`](./plan.md)"
 
-#: src/reference/cli/apply.md:113
+#: src/reference/cli/apply.md:114
 msgid "反映後の readiness 確認は [`tazuna status`](./status.md)"
 msgstr ""
 "For readiness checks after applying, see [`tazuna status`](./status.md)"
 
-#: src/reference/cli/apply.md:114
+#: src/reference/cli/apply.md:115
 msgid ""
 "State 差分の参照は [`tazuna state diff`](./state-diff.md) / [`tazuna state "
 "drift`](./state-drift.md)"
@@ -14378,11 +14649,11 @@ msgstr ""
 "For State diffs, see [`tazuna state diff`](./state-diff.md) / [`tazuna state "
 "drift`](./state-drift.md)"
 
-#: src/reference/cli/apply.md:115
+#: src/reference/cli/apply.md:116
 msgid "既存リソースを取り外す場合は [`tazuna destroy`](./destroy.md)"
 msgstr "Remove existing resources: [`tazuna destroy`](./destroy.md)"
 
-#: src/reference/cli/apply.md:116
+#: src/reference/cli/apply.md:117
 msgid ""
 "DAG 実行モデル: [`dependsOn` による DAG 実行](../../concepts/depends-on.md)"
 msgstr ""
@@ -14399,19 +14670,34 @@ msgstr ""
 "stdout. **Does not modify the cluster.** Useful for previewing before apply "
 "or as pipe input to other tools."
 
-#: src/reference/cli/build.md:13 src/reference/cli/plan.md:14
+#: src/reference/cli/build.md:6
+msgid ""
+"Secret の値はデフォルトで伏せて出力します（[Secret の値のマスク](#secret-の値"
+"のマスク)）。 伏せた出力は `kubectl` に渡せないので、`kubectl diff` などに流"
+"すときは `--show-secrets` を付けます。"
+msgstr ""
+"Secret values are masked by default (see [Masking Secret values](#masking-"
+"secret-values)). Masked output cannot be passed to `kubectl`, so add `--show-"
+"secrets` when piping it to tools such as `kubectl diff`."
+
+#: src/reference/cli/build.md:16 src/reference/cli/plan.md:14
 msgid "`--tags` でフィルタする。"
 msgstr "Filter by `--tags`."
 
-#: src/reference/cli/build.md:14
-msgid ""
-"各 Manifest を対応する Manager の Build に渡し、結果を連結して標準出力に書き"
-"出す。"
+#: src/reference/cli/build.md:17
+msgid "各 Manifest を対応する Manager の Build に渡し、結果を連結する。"
 msgstr ""
-"Passes each Manifest to its Manager's Build, concatenates the results, and "
-"writes them to stdout."
+"Passes each Manifest to its Manager's Build and concatenates the results."
 
-#: src/reference/cli/build.md:16
+#: src/reference/cli/build.md:18
+msgid "`--show-secrets` が無ければ Secret の値を伏せる。"
+msgstr "Unless `--show-secrets` is given, masks Secret values."
+
+#: src/reference/cli/build.md:19
+msgid "標準出力に書き出す。"
+msgstr "Writes the result to stdout."
+
+#: src/reference/cli/build.md:21
 msgid ""
 "`context_matches` の評価は行いません。 クラスタへの reach も Manager の "
 "Build 実装次第ですが、 組み込みの Manager は基本的に kubeconfig を要求しませ"
@@ -14422,13 +14708,156 @@ msgstr ""
 "do not require kubeconfig (ORAS's registry pull does perform network access "
 "separately)."
 
+#: src/reference/cli/build.md:26 src/reference/cli/plan.md:87
+msgid "Secret の値のマスク"
+msgstr "Masking Secret values"
+
+#: src/reference/cli/build.md:28
+msgid ""
+"`build` の出力は CI のログやアーティファクトに残りやすいため、Secret（`v1` "
+"の `Secret`。 `kind: List` の `items` 内も含む）の次の値を伏せて出力します。 "
+"GenesisSecret が Provider（1Password など）から取った値に加え、helmfile / "
+"kustomize / ORAS が描画した Secret も対象です。"
+msgstr ""
+"Because `build` output tends to end up in CI logs and artifacts, the "
+"following values of Secrets (`v1` `Secret`, including those inside the "
+"`items` of a `kind: List`) are masked. This covers values that GenesisSecret "
+"fetches from a Provider (such as 1Password) as well as Secrets rendered by "
+"helmfile / kustomize / ORAS."
+
+#: src/reference/cli/build.md:32 src/reference/cli/plan.md:92
+msgid "`data` / `stringData` のすべての値"
+msgstr "Every value in `data` / `stringData`"
+
+#: src/reference/cli/build.md:33
+msgid ""
+"`metadata.annotations.\"kubectl.kubernetes.io/last-applied-configuration\"` "
+"（client-side の `kubectl apply` が付けるアノテーションで、`data` を丸ごと含"
+"みます）"
+msgstr ""
+"`metadata.annotations.\"kubectl.kubernetes.io/last-applied-configuration\"` "
+"(added by client-side `kubectl apply`; it contains the entire `data`)"
+
+#: src/reference/cli/build.md:36
+msgid ""
+"キーは残し、値だけを次のマップに置き換えます。どのキーが出力されるかは分かり"
+"ますが、値は分かりません。"
+msgstr ""
+"Keys are kept and only the values are replaced with the following map, so "
+"you can see which keys are output but not their values."
+
+#: src/reference/cli/build.md:42
+msgid "db"
+msgstr "db"
+
 #: src/reference/cli/build.md:43
+msgid "stringData"
+msgstr "stringData"
+
+#: src/reference/cli/build.md:45
+msgid "HOST"
+msgstr "HOST"
+
+#: src/reference/cli/build.md:46 src/reference/cli/build.md:48
+msgid "masked"
+msgstr "masked"
+
+#: src/reference/cli/build.md:46 src/reference/cli/build.md:48
+msgid "(sensitive value)"
+msgstr "(sensitive value)"
+
+#: src/reference/cli/build.md:47
+msgid "PASSWORD"
+msgstr "PASSWORD"
+
+#: src/reference/cli/build.md:49
+msgid "Opaque"
+msgstr "Opaque"
+
+#: src/reference/cli/build.md:52
+msgid ""
+"置き換える値を文字列ではなくマップにしているのは、伏せた出力を誤ってクラスタ"
+"に適用させないためです。 `data` / `stringData` / `annotations` はどれも値が文"
+"字列の型なので、伏せた Secret は `kubectl apply`（client-side / server-side "
+"とも）でも `kubectl diff` でも API server に拒否されます。 文字列の "
+"placeholder にすると `stringData` ではそのまま受け付けられ、 実際の Secret "
+"が placeholder で上書きされてしまいます。 ただし拒否されるのは Secret だけな"
+"ので、同じ出力に含まれる Secret 以外のリソースは適用されます。"
+msgstr ""
+"The replacement is a map rather than a string so that masked output cannot "
+"be applied to a cluster by mistake. Values of `data` / `stringData` / "
+"`annotations` are all typed as strings, so the API server rejects a masked "
+"Secret on `kubectl apply` (both client-side and server-side) and on `kubectl "
+"diff`. With a string placeholder, `stringData` would be accepted as is and "
+"the real Secret would be overwritten with the placeholder. Note that only "
+"the Secrets are rejected; non-Secret resources in the same output are still "
+"applied."
+
+#: src/reference/cli/build.md:59
+msgid ""
+"Secret を 1 件でも伏せたときは、その旨を警告ログ（標準エラー出力）に出しま"
+"す。"
+msgstr "When at least one Secret is masked, a warning is logged (to stderr)."
+
+#: src/reference/cli/build.md:61
+msgid ""
+"Secret を含まないドキュメントはバイト列をそのまま出力します。 Secret を含むド"
+"キュメントだけは YAML として出し直すので、そのドキュメントのコメントやキーの"
+"並びは保たれません。"
+msgstr ""
+"Documents without a Secret are output byte for byte. Only documents "
+"containing a Secret are re-serialized as YAML, so their comments and key "
+"order are not preserved."
+
+#: src/reference/cli/build.md:64
+msgid "別ツールに渡すときは `--show-secrets` が必須"
+msgstr "`--show-secrets` is required when passing the output to other tools"
+
+#: src/reference/cli/build.md:66
+msgid ""
+"デフォルトの出力は上記のとおり `kubectl` に渡せません。 次のように描画結果を"
+"別ツールに流すときは、`--show-secrets` を付けて平文で出力します。"
+msgstr ""
+"As described above, the default output cannot be passed to `kubectl`. When "
+"piping the rendered result to another tool as below, add `--show-secrets` to "
+"output it in plain text."
+
+#: src/reference/cli/build.md:73
+msgid ""
+"`--show-secrets` の出力には Secret の値が平文で含まれます。 CI のログやアー"
+"ティファクトに残さないでください。 クラスタとの差分をレビューに残したい場合"
+"は、Secret の値を伏せる [`tazuna plan`](./plan.md) を使います。"
+msgstr ""
+"The output of `--show-secrets` contains Secret values in plain text. Do not "
+"leave it in CI logs or artifacts. To keep the diff against the cluster for "
+"review, use [`tazuna plan`](./plan.md), which masks Secret values."
+
+#: src/reference/cli/build.md:86
+msgid "`--show-secrets`"
+msgstr "`--show-secrets`"
+
+#: src/reference/cli/build.md:86
+msgid ""
+"Secret の値を伏せずに平文で出力します。出力を `kubectl` などに渡すときは必須"
+"です。"
+msgstr ""
+"Outputs Secret values in plain text instead of masking them. Required when "
+"passing the output to tools such as `kubectl`."
+
+#: src/reference/cli/build.md:100
 msgid "反映する場合は [`tazuna apply`](./apply.md)"
 msgstr "To apply: [`tazuna apply`](./apply.md)"
 
-#: src/reference/cli/build.md:44
+#: src/reference/cli/build.md:101
 msgid "差分は [`tazuna state diff`](./state-diff.md)"
 msgstr "Differences: [`tazuna state diff`](./state-diff.md)"
+
+#: src/reference/cli/build.md:102
+msgid ""
+"Secret の値を伏せたままクラスタとの差分を見るなら [`tazuna plan`](./plan.md)"
+msgstr ""
+"To see the diff against the cluster with Secret values masked, use [`tazuna "
+"plan`](./plan.md)"
 
 #: src/reference/cli/check.md:3
 msgid ""
@@ -14733,10 +15162,6 @@ msgstr "`metadata.resourceVersion` / `uid` / `generation`"
 msgid "`metadata.creationTimestamp` / `selfLink`"
 msgstr "`metadata.creationTimestamp` / `selfLink`"
 
-#: src/reference/cli/plan.md:87
-msgid "Secret の値のマスク"
-msgstr "Masking Secret values"
-
 #: src/reference/cli/plan.md:89
 msgid ""
 "`plan` の出力は CI のログや PR のコメントに残るため、Secret（`v1` の "
@@ -14747,10 +15172,6 @@ msgstr ""
 "Secrets (`v1` `Secret`) are never shown in the diff. Before comparing, the "
 "following values are replaced with placeholders on both the live object and "
 "the dry-run result."
-
-#: src/reference/cli/plan.md:92
-msgid "`data` / `stringData` のすべての値"
-msgstr "Every value in `data` / `stringData`"
 
 #: src/reference/cli/plan.md:93
 msgid ""
@@ -14850,7 +15271,7 @@ msgstr ""
 "Neither the length of a value nor any part of its hash is shown either, "
 "because a low-entropy value can be recovered from its hash by brute force."
 
-#: src/reference/cli/plan.md:123 src/reference/cli/state-drift.md:89
+#: src/reference/cli/plan.md:123 src/reference/cli/state-drift.md:92
 msgid "スキップされる Manifest"
 msgstr "Skipped Manifests"
 
@@ -15079,7 +15500,7 @@ msgstr ""
 "No specific flags besides the [global flags](./index.md#グローバルフラグ)."
 
 #: src/reference/cli/status.md:90 src/reference/cli/state-list.md:34
-#: src/reference/cli/state-drift.md:139
+#: src/reference/cli/state-drift.md:142
 msgid "宣言 vs State の差分は [`tazuna state diff`](./state-diff.md)"
 msgstr ""
 "For the declared-vs-State diff, see [`tazuna state diff`](./state-diff.md)"
@@ -15201,10 +15622,25 @@ msgstr ""
 "performed; nothing is modified."
 
 #: src/reference/cli/state-diff.md:27
+msgid ""
+"Secret のハッシュは State に [ハッシュ鍵](../state.md#ハッシュ鍵) 付きで保存"
+"されているので、 `tazuna` namespace の Secret `tazuna-state-hash-key` も読み"
+"ます。 鍵を入れる前の tazuna が保存した State（または鍵の Secret が無いとき）"
+"では、 Secret は内容が同じでも一度だけ `modified` として出ます。次の `apply` "
+"で解消します。"
+msgstr ""
+"Because Secret hashes are stored in State with the [state hash key](../"
+"state.md#state-hash-key), it also reads the Secret `tazuna-state-hash-key` "
+"in the `tazuna` namespace. With State saved by a tazuna version before the "
+"hash key was introduced (or when the key Secret is missing), Secrets are "
+"shown once as `modified` even if their content is unchanged. The next "
+"`apply` resolves it."
+
+#: src/reference/cli/state-diff.md:32
 msgid "`state drift` との違い"
 msgstr "Difference from `state drift`"
 
-#: src/reference/cli/state-diff.md:29
+#: src/reference/cli/state-diff.md:34
 msgid ""
 "`state diff` と [`state drift`](./state-drift.md) はどちらも「差分」を表示し"
 "ますが、 比較対象が違います。"
@@ -15212,51 +15648,43 @@ msgstr ""
 "Both `state diff` and [`state drift`](./state-drift.md) show a \"diff,\" but "
 "they compare different things."
 
-#: src/reference/cli/state-diff.md:32 src/reference/cli/state-drift.md:58
+#: src/reference/cli/state-diff.md:37 src/reference/cli/state-drift.md:61
 msgid "観点"
 msgstr "Aspect"
 
-#: src/reference/cli/state-diff.md:32 src/reference/cli/state-drift.md:58
-msgid "`state diff`"
-msgstr "`state diff`"
-
-#: src/reference/cli/state-diff.md:32 src/reference/cli/state-drift.md:58
-msgid "`state drift`"
-msgstr "`state drift`"
-
-#: src/reference/cli/state-diff.md:34 src/reference/cli/state-drift.md:60
+#: src/reference/cli/state-diff.md:39 src/reference/cli/state-drift.md:63
 msgid "比較対象"
 msgstr "Compared against"
 
-#: src/reference/cli/state-diff.md:34 src/reference/cli/state-drift.md:60
+#: src/reference/cli/state-diff.md:39 src/reference/cli/state-drift.md:63
 msgid "Build 結果 vs State"
 msgstr "Build result vs State"
 
-#: src/reference/cli/state-diff.md:34 src/reference/cli/state-drift.md:60
+#: src/reference/cli/state-diff.md:39 src/reference/cli/state-drift.md:63
 msgid "State vs ライブクラスタ"
 msgstr "State vs live cluster"
 
-#: src/reference/cli/state-diff.md:35
+#: src/reference/cli/state-diff.md:40
 msgid "検出する変化"
 msgstr "Changes detected"
 
-#: src/reference/cli/state-diff.md:35 src/reference/cli/state-drift.md:62
+#: src/reference/cli/state-diff.md:40 src/reference/cli/state-drift.md:65
 msgid "`tazuna.yaml` 側の変更"
 msgstr "Changes on the `tazuna.yaml` side"
 
-#: src/reference/cli/state-diff.md:35
+#: src/reference/cli/state-diff.md:40
 msgid "手動 `kubectl apply` / 手動削除"
 msgstr "Manual `kubectl apply` / manual deletion"
 
-#: src/reference/cli/state-diff.md:36
+#: src/reference/cli/state-diff.md:41
 msgid "出力分類"
 msgstr "Output categories"
 
-#: src/reference/cli/state-diff.md:36
+#: src/reference/cli/state-diff.md:41
 msgid "`added` / `modified` / `removed` / `always-sync`"
 msgstr "`added` / `modified` / `removed` / `always-sync`"
 
-#: src/reference/cli/state-diff.md:38
+#: src/reference/cli/state-diff.md:43
 msgid ""
 "`tazuna.yaml` 側の更新を反映していない drift か、クラスタ側を直接触られた "
 "drift かで 使うコマンドを切り替えると、ノイズの少ない監視を組み立てられます。"
@@ -15265,11 +15693,11 @@ msgstr ""
 "update on the `tazuna.yaml` side not yet applied\" or \"the cluster side "
 "touched directly,\" you can build low-noise monitoring."
 
-#: src/reference/cli/state-diff.md:47 src/reference/cli/state-drift.md:106
+#: src/reference/cli/state-diff.md:52 src/reference/cli/state-drift.md:109
 msgid "`--exit-code`"
 msgstr "`--exit-code`"
 
-#: src/reference/cli/state-diff.md:47
+#: src/reference/cli/state-diff.md:52
 msgid ""
 "差分の有無を終了コードで返します。差分なしは `0`、エラーは `1`、差分ありは "
 "`2` です。"
@@ -15277,7 +15705,7 @@ msgstr ""
 "Report whether differences exist through the exit code: `0` for no changes, "
 "`1` for an error, and `2` for differences."
 
-#: src/reference/cli/state-diff.md:49
+#: src/reference/cli/state-diff.md:54
 msgid ""
 "`--exit-code` を付けなければ、差分があっても終了コードは `0` です。 `always-"
 "sync` も差分として数えるので、GenesisSecret を含む `tazuna.yaml` では常に "
@@ -15287,7 +15715,7 @@ msgstr ""
 "`always-sync` also counts as a difference, so a `tazuna.yaml` that contains "
 "a GenesisSecret always returns `2`."
 
-#: src/reference/cli/state-diff.md:62
+#: src/reference/cli/state-diff.md:67
 msgid ""
 "反映は [`tazuna apply --sync`](./apply.md#state-連携---sync----prune----"
 "atomic)"
@@ -15295,17 +15723,17 @@ msgstr ""
 "To apply, see [`tazuna apply --sync`](./apply.md#state-連携---sync----"
 "prune----atomic)"
 
-#: src/reference/cli/state-diff.md:63
+#: src/reference/cli/state-diff.md:68
 msgid "ライブクラスタとの差分検知は [`tazuna state drift`](./state-drift.md)"
 msgstr ""
 "For detecting diffs against the live cluster, see [`tazuna state drift`](./"
 "state-drift.md)"
 
-#: src/reference/cli/state-diff.md:64
+#: src/reference/cli/state-diff.md:69
 msgid "全件レンダリング結果が欲しいときは [`tazuna build`](./build.md)"
 msgstr "For the full rendering result, see [`tazuna build`](./build.md)"
 
-#: src/reference/cli/state-diff.md:65
+#: src/reference/cli/state-diff.md:70
 msgid ""
 "用語: [Diff type](../../concepts/glossary.md#diff-type) / [ContentHash]"
 "(../../concepts/glossary.md#contenthash)"
@@ -15485,38 +15913,49 @@ msgstr ""
 "records `liveHash`."
 
 #: src/reference/cli/state-drift.md:56
+msgid ""
+"Secret の `liveHash` が今の [ハッシュ鍵](../state.md#ハッシュ鍵) で作られてい"
+"ない場合も同じ扱いです （鍵を入れる前の tazuna が保存した State や、鍵の "
+"Secret を消した後など）。"
+msgstr ""
+"The same applies when a Secret's `liveHash` was not made with the current "
+"[state hash key](../state.md#state-hash-key) (for example, State saved by a "
+"tazuna version before the hash key was introduced, or after the key Secret "
+"was deleted)."
+
+#: src/reference/cli/state-drift.md:59
 msgid "`state diff` との違い"
 msgstr "Difference from `state diff`"
 
-#: src/reference/cli/state-drift.md:61
+#: src/reference/cli/state-drift.md:64
 msgid "クラスタ read"
 msgstr "Cluster read"
 
-#: src/reference/cli/state-drift.md:61
+#: src/reference/cli/state-drift.md:64
 msgid "State ConfigMap のみ"
 msgstr "State ConfigMap only"
 
-#: src/reference/cli/state-drift.md:61
+#: src/reference/cli/state-drift.md:64
 msgid "State + 各リソース実体"
 msgstr "State + each actual resource"
 
-#: src/reference/cli/state-drift.md:62
+#: src/reference/cli/state-drift.md:65
 msgid "検出できるもの"
 msgstr "What can be detected"
 
-#: src/reference/cli/state-drift.md:62
+#: src/reference/cli/state-drift.md:65
 msgid "tazuna が書いたフィールドの手動変更 / 手動削除"
 msgstr "Manual changes to fields written by tazuna / manual deletion"
 
-#: src/reference/cli/state-drift.md:63
+#: src/reference/cli/state-drift.md:66
 msgid "常に `always-sync`"
 msgstr "Always `always-sync`"
 
-#: src/reference/cli/state-drift.md:63
+#: src/reference/cli/state-drift.md:66
 msgid "スキップ"
 msgstr "Skips"
 
-#: src/reference/cli/state-drift.md:65
+#: src/reference/cli/state-drift.md:68
 msgid ""
 "`state diff` は「`tazuna.yaml` を更新したのにまだ反映していない」を検知し、 "
 "`state drift` は「`tazuna.yaml` は変えていないのに、誰かがクラスタを触った」"
@@ -15526,11 +15965,11 @@ msgstr ""
 "updated `tazuna.yaml` but haven't applied it yet,\" while `state drift` "
 "detects \"you didn't change `tazuna.yaml`, but someone touched the cluster.\""
 
-#: src/reference/cli/state-drift.md:71
+#: src/reference/cli/state-drift.md:74
 msgid "drift が見つかった場合、Manifest 単位で次のように出力します。"
 msgstr "When drift is found, it is output on a per-Manifest basis as follows."
 
-#: src/reference/cli/state-drift.md:73
+#: src/reference/cli/state-drift.md:76
 msgid ""
 "```text\n"
 "Manifest: ingress-nginx\n"
@@ -15552,11 +15991,11 @@ msgstr ""
 "extra                 (stored: zzz999...)\n"
 "```"
 
-#: src/reference/cli/state-drift.md:80
+#: src/reference/cli/state-drift.md:83
 msgid "drift が無い場合は次の 1 行だけが出ます。"
 msgstr "If there is no drift, only the following single line is emitted."
 
-#: src/reference/cli/state-drift.md:86
+#: src/reference/cli/state-drift.md:89
 msgid ""
 "デフォルトでは drift の有無で終了コードは変わりません。CI で「drift あり」を "
 "検知したい場合は `--exit-code` を付けます。drift があれば終了コード `2` で終"
@@ -15566,16 +16005,16 @@ msgstr ""
 "\"drift present\" in CI, add `--exit-code`. The command then exits with code "
 "`2` when drift is found."
 
-#: src/reference/cli/state-drift.md:91
+#: src/reference/cli/state-drift.md:94
 msgid "次の Manifest は drift 検知対象外として **スキップ** されます。"
 msgstr ""
 "The following Manifests are **skipped** as out of scope for drift detection."
 
-#: src/reference/cli/state-drift.md:93
+#: src/reference/cli/state-drift.md:96
 msgid "`name` が空の Manifest（State key を作れないため）"
 msgstr "Manifests with an empty `name` (because a State key cannot be created)"
 
-#: src/reference/cli/state-drift.md:94
+#: src/reference/cli/state-drift.md:97
 msgid ""
 "`type: genesissecret`（[always-sync](../../concepts/glossary.md#always-sync) "
 "設計上、 毎回 Provider から再取得するためそもそも drift という概念を持たな"
@@ -15585,19 +16024,19 @@ msgstr ""
 "sync) design, it re-fetches from the Provider every time, so it has no "
 "concept of drift to begin with)"
 
-#: src/reference/cli/state-drift.md:96
+#: src/reference/cli/state-drift.md:99
 msgid ""
 "State ConfigMap が空または存在しない Manifest（一度も apply / sync されていな"
 "い）"
 msgstr ""
 "Manifests whose State ConfigMap is empty or absent (never applied / synced)"
 
-#: src/reference/cli/state-drift.md:98
+#: src/reference/cli/state-drift.md:101
 msgid "GenesisSecret の Manifest は、`apply` でも `liveHash` を記録しません。"
 msgstr ""
 "For GenesisSecret Manifests, `apply` does not record `liveHash` either."
 
-#: src/reference/cli/state-drift.md:106
+#: src/reference/cli/state-drift.md:109
 msgid ""
 "drift の有無を終了コードで返します。drift なしは `0`、エラーは `1`、drift あ"
 "りは `2` です。"
@@ -15605,31 +16044,31 @@ msgstr ""
 "Report whether drift exists through the exit code: `0` for no drift, `1` for "
 "an error, and `2` for drift."
 
-#: src/reference/cli/state-drift.md:117
+#: src/reference/cli/state-drift.md:120
 msgid "KinD での再現手順"
 msgstr "Reproduction steps with KinD"
 
-#: src/reference/cli/state-drift.md:119
+#: src/reference/cli/state-drift.md:122
 msgid "手元で `live-drifted` を再現するには次の手順がもっとも簡単です。"
 msgstr ""
 "The easiest way to reproduce `live-drifted` locally is the following "
 "procedure."
 
-#: src/reference/cli/state-drift.md:122
+#: src/reference/cli/state-drift.md:125
 msgid "# 1. 普通に適用して state を作る\n"
 msgstr "# 1. Apply normally to create state\n"
 
-#: src/reference/cli/state-drift.md:124
+#: src/reference/cli/state-drift.md:127
 msgid "# 2. tazuna が書いたフィールドを、手で別の値に変更する\n"
 msgstr "# 2. Change a field written by tazuna to a different value by hand\n"
 
-#: src/reference/cli/state-drift.md:135
+#: src/reference/cli/state-drift.md:138
 msgid "`live-missing` は手で `kubectl delete` すると同様に再現できます。"
 msgstr ""
 "`live-missing` can be reproduced similarly by running `kubectl delete` by "
 "hand."
 
-#: src/reference/cli/state-drift.md:140
+#: src/reference/cli/state-drift.md:143
 msgid ""
 "drift モニタリングの組み立て方は [Drift モニタリング](../../operations/drift-"
 "monitoring.md)"
@@ -15637,12 +16076,12 @@ msgstr ""
 "For how to set up drift monitoring, see [Drift Monitoring](../../operations/"
 "drift-monitoring.md)"
 
-#: src/reference/cli/state-drift.md:141
+#: src/reference/cli/state-drift.md:144
 msgid "State に記録される `liveHash`: [State の内部構造](../state.md)"
 msgstr ""
 "The `liveHash` recorded in State: [Internal Structure of State](../state.md)"
 
-#: src/reference/cli/state-drift.md:142
+#: src/reference/cli/state-drift.md:145
 msgid ""
 "用語: [State](../../concepts/glossary.md#state) / [ContentHash](../../"
 "concepts/glossary.md#contenthash)"
@@ -16069,10 +16508,6 @@ msgstr "Only the targets defined in `Makefile` are listed."
 #: src/contributing/development.md:36
 msgid "ターゲット"
 msgstr "Target"
-
-#: src/contributing/development.md:36
-msgid "中身"
-msgstr "Contents"
 
 #: src/contributing/development.md:38
 msgid "`make build`"
