@@ -63,17 +63,17 @@ ORAS Manifest の `manifests[].path` は **実体としては使用されず、�
 
 ### Pull とキャッシュ
 
-ORAS の pull は **digest 単位でローカルにキャッシュ** されます。
-同じ digest を持つ artifact の 2 回目以降の pull は registry にアクセスしません。
+ORAS の pull は **digest 単位でローカルにキャッシュ** されます。digest 指定の reference は、キャッシュがあれば registry にアクセスしません。
+tag 指定の reference は registry 側で付け替えられることがあるため、毎回 registry で digest を解決し直します（manifest の resolve のみ）。解決した digest の展開済みキャッシュがあれば、layer は取り直しません。
 
 - キャッシュディレクトリ:
   - `$XDG_CACHE_HOME` が設定されていれば `$XDG_CACHE_HOME/tazuna/oras`
   - そうでなければ `$HOME/.cache/tazuna/oras`
 - キャッシュ構造:
   - `blobs/<sanitized digest>/` 配下に artifact を展開する
-  - `refs/<sanitized reference>` に tag → digest のマッピングを記録する
+  - `refs/<sanitized reference>` に tag → digest のマッピングを記録する（`--offline` のときだけ使う）
 - `--no-cache` を `apply` / `build` / `destroy` に指定するとキャッシュを無視して常に registry から再取得します。
-- `--offline` を指定すると registry へのアクセスを禁止します。キャッシュにヒットしなければエラーになります。
+- `--offline` を指定すると registry へのアクセスを禁止します。tag 指定の reference は、最後に online で解決した digest を使います。キャッシュにヒットしなければエラーになります。
 - `--no-cache` と `--offline` は同時には指定できません。
 - CLI フラグは [`apply` / `build` / `destroy`](../cli/index.md#サブコマンド一覧) のページを参照。
 

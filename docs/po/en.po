@@ -13275,11 +13275,17 @@ msgstr "Pull and Cache"
 
 #: src/reference/manifest-types/oras.md:66
 msgid ""
-"ORAS の pull は **digest 単位でローカルにキャッシュ** されます。 同じ digest "
-"を持つ artifact の 2 回目以降の pull は registry にアクセスしません。"
+"ORAS の pull は **digest 単位でローカルにキャッシュ** されます。digest 指定"
+"の reference は、キャッシュがあれば registry にアクセスしません。 tag 指定の "
+"reference は registry 側で付け替えられることがあるため、毎回 registry で "
+"digest を解決し直します（manifest の resolve のみ）。解決した digest の展開済"
+"みキャッシュがあれば、layer は取り直しません。"
 msgstr ""
-"ORAS pulls are **cached locally per digest**. Subsequent pulls of an "
-"artifact with the same digest do not access the registry."
+"ORAS pulls are **cached locally per digest**. A digest reference does not "
+"access the registry when it is cached. A tag reference may be moved on the "
+"registry side, so its digest is resolved against the registry on every pull "
+"(only the manifest is resolved). If the resolved digest is already extracted "
+"in the cache, the layer is not fetched again."
 
 #: src/reference/manifest-types/oras.md:69
 msgid "キャッシュディレクトリ:"
@@ -13302,8 +13308,12 @@ msgid "`blobs/<sanitized digest>/` 配下に artifact を展開する"
 msgstr "Artifact is extracted under `blobs/<sanitized digest>/`"
 
 #: src/reference/manifest-types/oras.md:74
-msgid "`refs/<sanitized reference>` に tag → digest のマッピングを記録する"
-msgstr "Tag → digest mapping is recorded in `refs/<sanitized reference>`"
+msgid ""
+"`refs/<sanitized reference>` に tag → digest のマッピングを記録する"
+"（`--offline` のときだけ使う）"
+msgstr ""
+"Tag → digest mapping is recorded in `refs/<sanitized reference>` (used only "
+"with `--offline`)"
 
 #: src/reference/manifest-types/oras.md:75
 msgid ""
@@ -13315,11 +13325,12 @@ msgstr ""
 
 #: src/reference/manifest-types/oras.md:76
 msgid ""
-"`--offline` を指定すると registry へのアクセスを禁止します。キャッシュにヒッ"
-"トしなければエラーになります。"
+"`--offline` を指定すると registry へのアクセスを禁止します。tag 指定の "
+"reference は、最後に online で解決した digest を使います。キャッシュにヒット"
+"しなければエラーになります。"
 msgstr ""
-"Specifying `--offline` forbids registry access. If the cache misses, it is "
-"an error."
+"Specifying `--offline` forbids registry access. A tag reference uses the "
+"digest it last resolved to online. If the cache misses, it is an error."
 
 #: src/reference/manifest-types/oras.md:77
 msgid "`--no-cache` と `--offline` は同時には指定できません。"

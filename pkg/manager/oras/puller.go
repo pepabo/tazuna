@@ -2,8 +2,11 @@
 //
 // registry から OCI artifact を pull し、tar.gz layer を manifest の digest / size で検証してから
 // extractor で展開してローカルキャッシュに格納する。
-// digest ベースでキャッシュを共有するため、同一 digest の 2 回目以降の
-// pull はネットワークアクセスを伴わない。
+// 展開済みの artifact は digest 単位でキャッシュを共有する。
+// digest 指定の reference はキャッシュがあれば registry にアクセスしない。
+// tag 指定の reference は可変なので、online では毎回 registry で digest を解決し
+// (manifest の resolve のみ)、その digest の展開済みキャッシュがあれば layer は取り直さない。
+// tag → digest の記録 (refs/) は --offline のときだけ使う。
 package oras
 
 import (
@@ -78,8 +81,12 @@ func NewCachingPullerWithLimits(factory RepositoryFactory, limits Limits) Puller
 	return &cachingPuller{factory: factory, limits: limits}
 }
 
-// Pull は spec.Reference をキャッシュ→ registry の順に解決し、
-// 展開済みディレクトリのパスを返します。
+// Pull は spec.Reference を digest に解決し、展開済みディレクトリのパスを返します。
+//
+// digest 指定ならその digest を、tag 指定かつ Offline なら最後に online で解決した
+// digest (refs/ の記録) をキャッシュから引きます。tag 指定かつ online なら、
+// registry 側でタグが付け替えられていても追従するよう、キャッシュの有無にかかわらず
+// registry で resolve し直します。
 func (p *cachingPuller) Pull(ctx context.Context, logger *slog.Logger, spec v1.ManifestORAS, opts PullOptions) (PullResult, error) {
 	if logger == nil {
 		logger = slog.Default()
@@ -103,13 +110,14 @@ func (p *cachingPuller) Pull(ctx context.Context, logger *slog.Logger, spec v1.M
 	isDigest := ref.ValidateReferenceAsDigest() == nil
 	refKey := sanitizeRef(spec.Reference)
 
-	// digest 指定の場合は即座に digest を確定させる。
-	// tag 指定の場合は !NoCache なら refs マッピングから過去の解決結果を試す
-	// (registry を叩かずにキャッシュヒットさせるため)。
+	// digest 指定の場合は即座に digest を確定させる (digest は不変なので
+	// キャッシュがあれば registry に問い合わせる必要がない)。
+	// tag 指定の場合、refs マッピングを使うのは Offline のときだけにする。
+	// online で使うと、registry 側でタグを付け替えても古い内容を返し続けてしまう。
 	var resolvedDigest string
 	if isDigest {
 		resolvedDigest = ref.Reference
-	} else if !opts.NoCache {
+	} else if opts.Offline {
 		if mapped, ok := readRefMapping(refsDir, refKey); ok {
 			resolvedDigest = mapped
 		}
@@ -140,6 +148,12 @@ func (p *cachingPuller) Pull(ctx context.Context, logger *slog.Logger, spec v1.M
 	}
 	resolvedDigest = manifestDesc.Digest.String()
 	blobDir := filepath.Join(blobsDir, sanitizeDigest(resolvedDigest))
+	if !isDigest {
+		if prev, ok := readRefMapping(refsDir, refKey); ok && prev != resolvedDigest {
+			logger.Info("oras tag now resolves to a different digest",
+				"ref", spec.Reference, "previous", prev, "digest", resolvedDigest)
+		}
+	}
 
 	if opts.NoCache {
 		if err := os.RemoveAll(blobDir); err != nil {

@@ -8,6 +8,7 @@ import (
 	"compress/gzip"
 	"context"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -107,9 +108,10 @@ func newTestPuller(t *testing.T, store *memory.Store) (*spyFactory, Puller) {
 }
 
 type spyFactory struct {
-	store *memory.Store
-	calls int32
-	err   error
+	store   *memory.Store
+	calls   int32
+	fetches int32
+	err     error
 }
 
 func (s *spyFactory) factory() RepositoryFactory {
@@ -118,11 +120,26 @@ func (s *spyFactory) factory() RepositoryFactory {
 		if s.err != nil {
 			return nil, s.err
 		}
-		return s.store, nil
+		return &fetchCountingTarget{ReadOnlyTarget: s.store, fetches: &s.fetches}, nil
 	}
 }
 
 func (s *spyFactory) callCount() int { return int(atomic.LoadInt32(&s.calls)) }
+
+// fetchCount は factory が返した target に対する Fetch (manifest / layer) の回数を返す。
+func (s *spyFactory) fetchCount() int { return int(atomic.LoadInt32(&s.fetches)) }
+
+// fetchCountingTarget は Fetch の回数を数える oras.ReadOnlyTarget のラッパ。
+// Resolve だけで済んだのか、manifest / layer まで取り直したのかを区別するために使う。
+type fetchCountingTarget struct {
+	oras.ReadOnlyTarget
+	fetches *int32
+}
+
+func (t *fetchCountingTarget) Fetch(ctx context.Context, desc ocispec.Descriptor) (io.ReadCloser, error) {
+	atomic.AddInt32(t.fetches, 1)
+	return t.ReadOnlyTarget.Fetch(ctx, desc)
+}
 
 func newFixtureFiles() map[string][]byte {
 	return map[string][]byte{
@@ -200,19 +217,119 @@ func TestCachingPuller_CacheHit(t *testing.T) {
 	cacheDir := t.TempDir()
 	spec := v1.ManifestORAS{Reference: testRegistry + ":v1"}
 
-	if _, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir}); err != nil {
+	first, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir})
+	if err != nil {
 		t.Fatalf("first pull: %v", err)
 	}
 	if spy.callCount() != 1 {
 		t.Fatalf("after first pull factory calls = %d, want 1", spy.callCount())
 	}
+	fetchesAfterFirst := spy.fetchCount()
 
-	// 2回目: tag は既知だが事前マッピングがあるので factory 非呼び出しで cache hit する。
+	// 2回目: tag は可変なので registry で resolve し直す (factory は呼ばれる) が、
+	// digest が同じなので展開済みの blob を再利用し、manifest / layer は取り直さない。
+	second, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir})
+	if err != nil {
+		t.Fatalf("second pull: %v", err)
+	}
+	if spy.callCount() != 2 {
+		t.Errorf("after second pull factory calls = %d, want 2 (tag must be re-resolved)", spy.callCount())
+	}
+	if spy.fetchCount() != fetchesAfterFirst {
+		t.Errorf("fetch calls = %d, want %d (blob cache should be reused)", spy.fetchCount(), fetchesAfterFirst)
+	}
+	if second.LocalPath != first.LocalPath || second.Digest != first.Digest {
+		t.Errorf("second pull = %+v, want %+v", second, first)
+	}
+}
+
+func TestCachingPuller_DigestReferenceCacheHitSkipsRegistry(t *testing.T) {
+	store := memory.New()
+	dig := pushTarGzArtifact(t, store, "v1", newFixtureFiles())
+
+	spy, p := newTestPuller(t, store)
+	cacheDir := t.TempDir()
+	spec := v1.ManifestORAS{Reference: testRegistry + "@" + dig}
+
+	if _, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir}); err != nil {
+		t.Fatalf("first pull: %v", err)
+	}
+	// digest は不変なので、キャッシュがあれば registry にアクセスしない。
 	if _, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir}); err != nil {
 		t.Fatalf("second pull: %v", err)
 	}
 	if spy.callCount() != 1 {
-		t.Errorf("after second pull factory calls = %d, want 1 (cache hit expected)", spy.callCount())
+		t.Errorf("factory calls = %d, want 1 (digest cache hit expected)", spy.callCount())
+	}
+}
+
+// 可変タグを registry 側で付け替えたら、--no-cache なしでも新しい内容を取得する (O-3)。
+func TestCachingPuller_TagMovedIsRefetched(t *testing.T) {
+	store := memory.New()
+	oldDigest := pushTarGzArtifact(t, store, "v1", map[string][]byte{"file.txt": []byte("old")})
+
+	_, p := newTestPuller(t, store)
+	cacheDir := t.TempDir()
+	spec := v1.ManifestORAS{Reference: testRegistry + ":v1"}
+
+	first, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir})
+	if err != nil {
+		t.Fatalf("first pull: %v", err)
+	}
+	if first.Digest != oldDigest {
+		t.Fatalf("first digest = %q, want %q", first.Digest, oldDigest)
+	}
+
+	newDigest := pushTarGzArtifact(t, store, "v1", map[string][]byte{"file.txt": []byte("new")})
+	if newDigest == oldDigest {
+		t.Fatal("test setup: new artifact has the same digest")
+	}
+
+	second, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir})
+	if err != nil {
+		t.Fatalf("second pull: %v", err)
+	}
+	if second.Digest != newDigest {
+		t.Errorf("second digest = %q, want %q (moved tag must be re-resolved)", second.Digest, newDigest)
+	}
+	if got := mustReadFile(t, filepath.Join(second.LocalPath, "file.txt")); string(got) != "new" {
+		t.Errorf("file.txt = %q, want %q", got, "new")
+	}
+
+	// offline では最後に online で解決した digest (新しい方) を使う。
+	offline, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir, Offline: true})
+	if err != nil {
+		t.Fatalf("offline pull: %v", err)
+	}
+	if offline.Digest != newDigest {
+		t.Errorf("offline digest = %q, want %q", offline.Digest, newDigest)
+	}
+}
+
+// offline では registry に問い合わせないため、付け替え後でも最後に解決した digest を返す。
+func TestCachingPuller_OfflineUsesLastResolvedDigestAfterTagMoved(t *testing.T) {
+	store := memory.New()
+	oldDigest := pushTarGzArtifact(t, store, "v1", map[string][]byte{"file.txt": []byte("old")})
+
+	spy, p := newTestPuller(t, store)
+	cacheDir := t.TempDir()
+	spec := v1.ManifestORAS{Reference: testRegistry + ":v1"}
+
+	if _, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir}); err != nil {
+		t.Fatalf("warmup pull: %v", err)
+	}
+	pushTarGzArtifact(t, store, "v1", map[string][]byte{"file.txt": []byte("new")})
+	calls := spy.callCount()
+
+	res, err := p.Pull(context.Background(), nil, spec, PullOptions{CacheDir: cacheDir, Offline: true})
+	if err != nil {
+		t.Fatalf("offline pull: %v", err)
+	}
+	if res.Digest != oldDigest {
+		t.Errorf("offline digest = %q, want %q", res.Digest, oldDigest)
+	}
+	if spy.callCount() != calls {
+		t.Errorf("factory called during offline pull")
 	}
 }
 
