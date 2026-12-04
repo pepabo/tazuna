@@ -47,6 +47,11 @@ func (t *TazunaRunner) StateDiff(
 		return false, errors.Wrap(err, "failed to setup managers")
 	}
 	store := state.NewConfigMapStateStore(t.k8sClient)
+	// state diff はクラスタを変更しないので、鍵の Secret が無くても作らない。
+	hasher, err := t.stateHasher(ctx, false)
+	if err != nil {
+		return false, err
+	}
 
 	for i, m := range tazuna.Spec.Manifests {
 		if m.Name == "" {
@@ -84,7 +89,7 @@ func (t *TazunaRunner) StateDiff(
 			if !ok {
 				continue
 			}
-			hash, err := state.ComputeContentHash(uns)
+			hash, err := hasher.ContentHash(uns)
 			if err != nil {
 				return false, errors.Wrapf(err, "failed to compute content hash for %s", key.String())
 			}

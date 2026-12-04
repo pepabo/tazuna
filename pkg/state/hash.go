@@ -40,15 +40,26 @@ func RemoveAppliedContentHashAnnotation(obj map[string]interface{}) {
 // server-side付与のフィールド（resourceVersion, uid等）とstatus、
 // tazuna 自身が付与する AppliedContentHashAnnotation は除外してハッシュを計算する。
 func ComputeContentHash(obj *unstructured.Unstructured) (string, error) {
+	data, err := contentHashInput(obj)
+	if err != nil {
+		return "", err
+	}
+	hash := sha256.Sum256(data)
+	return hex.EncodeToString(hash[:]), nil
+}
+
+// contentHashInput は ComputeContentHash がハッシュを取る対象のバイト列 (正規化した JSON) を返す。
+// Hasher も同じバイト列から鍵付きのハッシュを取る。
+func contentHashInput(obj *unstructured.Unstructured) ([]byte, error) {
 	// ディープコピーしてオリジナルを変更しない
 	// NOTE: obj.DeepCopy()はint64値でpanicするため、JSON経由でコピーする
 	raw, err := json.Marshal(obj.Object)
 	if err != nil {
-		return "", fmt.Errorf("failed to marshal object for copying: %w", err)
+		return nil, fmt.Errorf("failed to marshal object for copying: %w", err)
 	}
 	var copied map[string]interface{}
 	if err := json.Unmarshal(raw, &copied); err != nil {
-		return "", fmt.Errorf("failed to unmarshal object for copying: %w", err)
+		return nil, fmt.Errorf("failed to unmarshal object for copying: %w", err)
 	}
 
 	// server-side付与のmetadataフィールドを除外
@@ -67,9 +78,7 @@ func ComputeContentHash(obj *unstructured.Unstructured) (string, error) {
 
 	data, err := json.Marshal(copied)
 	if err != nil {
-		return "", fmt.Errorf("failed to marshal object for hashing: %w", err)
+		return nil, fmt.Errorf("failed to marshal object for hashing: %w", err)
 	}
-
-	hash := sha256.Sum256(data)
-	return hex.EncodeToString(hash[:]), nil
+	return data, nil
 }

@@ -36,6 +36,17 @@ type managedFieldValue struct {
 //
 // manager の managedFields エントリが無い場合は、空集合のハッシュを返す。
 func ComputeManagedFieldsHash(obj *unstructured.Unstructured, manager string) (string, error) {
+	data, err := managedFieldsHashInput(obj, manager)
+	if err != nil {
+		return "", err
+	}
+	hash := sha256.Sum256(data)
+	return hex.EncodeToString(hash[:]), nil
+}
+
+// managedFieldsHashInput は ComputeManagedFieldsHash がハッシュを取る対象のバイト列を返す。
+// Hasher も同じバイト列から鍵付きのハッシュを取る。
+func managedFieldsHashInput(obj *unstructured.Unstructured, manager string) ([]byte, error) {
 	owned := &fieldpath.Set{}
 	for _, entry := range obj.GetManagedFields() {
 		if entry.Manager != manager || entry.Subresource != "" || entry.FieldsV1 == nil {
@@ -43,23 +54,22 @@ func ComputeManagedFieldsHash(obj *unstructured.Unstructured, manager string) (s
 		}
 		s := &fieldpath.Set{}
 		if err := s.FromJSON(bytes.NewReader(entry.FieldsV1.Raw)); err != nil {
-			return "", fmt.Errorf("failed to parse managedFields of manager %q: %w", manager, err)
+			return nil, fmt.Errorf("failed to parse managedFields of manager %q: %w", manager, err)
 		}
 		owned = owned.Union(s)
 	}
 
 	values := make([]managedFieldValue, 0, owned.Size())
 	if err := collectManagedValues(owned, obj.Object, fieldpath.Path{}, &values); err != nil {
-		return "", err
+		return nil, err
 	}
 	sort.Slice(values, func(i, j int) bool { return values[i].Path < values[j].Path })
 
 	data, err := json.Marshal(values)
 	if err != nil {
-		return "", fmt.Errorf("failed to marshal managed fields for hashing: %w", err)
+		return nil, fmt.Errorf("failed to marshal managed fields for hashing: %w", err)
 	}
-	hash := sha256.Sum256(data)
-	return hex.EncodeToString(hash[:]), nil
+	return data, nil
 }
 
 // collectManagedValues は set をたどり、メンバーのパスごとに node 内の値を values に集める。

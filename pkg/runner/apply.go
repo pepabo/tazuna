@@ -333,6 +333,11 @@ func (t *TazunaRunner) SyncManifest(
 		return errors.Wrapf(err, "failed to convert manifests to objects for %q", m.Name)
 	}
 
+	hasher, err := t.stateHasher(ctx, true)
+	if err != nil {
+		return err
+	}
+
 	// 現在のエントリとオブジェクトのマッピングを構築
 	scoper := newKeyScoper(t.restMapper(), t.logger, objects)
 	currentEntries := make(map[string]state.StateEntry, len(objects))
@@ -346,7 +351,7 @@ func (t *TazunaRunner) SyncManifest(
 		if !ok {
 			continue
 		}
-		hash, err := state.ComputeContentHash(uns)
+		hash, err := hasher.ContentHash(uns)
 		if err != nil {
 			return errors.Wrapf(err, "failed to compute content hash for %s", key.String())
 		}
@@ -452,6 +457,9 @@ func (t *TazunaRunner) SyncManifest(
 			}
 		}
 
+		// 今の鍵で作っていない Secret のハッシュ (旧形式の無塩 SHA-256 など) を残さない。
+		hasher.ScrubForeignSecretHashes(newEntries)
+
 		// ステートを保存（atomicモード時は後でまとめて保存）
 		newStateData := &state.StateData{
 			Metadata: state.StateMetadata{
@@ -537,6 +545,11 @@ func (t *TazunaRunner) saveManifestState(
 		return nil
 	}
 
+	hasher, err := t.stateHasher(ctx, true)
+	if err != nil {
+		return err
+	}
+
 	scoper := newKeyScoper(t.restMapper(), t.logger, objects)
 	currentEntries := make(map[string]state.StateEntry, len(objects))
 	for _, obj := range objects {
@@ -548,7 +561,7 @@ func (t *TazunaRunner) saveManifestState(
 		if !ok {
 			continue
 		}
-		hash, err := state.ComputeContentHash(uns)
+		hash, err := hasher.ContentHash(uns)
 		if err != nil {
 			t.logger.WarnContext(ctx, "failed to compute content hash for state save", slog.String("key", key.String()), slog.String("error", err.Error()))
 			return errors.Wrapf(err, "failed to compute content hash for %s", key.String())
@@ -592,6 +605,9 @@ func (t *TazunaRunner) saveManifestState(
 			slog.String("manifest", m.Name),
 			slog.String("resource", formatDiffResourceKey(key)))
 	}
+
+	// 今の鍵で作っていない Secret のハッシュ (旧形式の無塩 SHA-256 など) を残さない。
+	hasher.ScrubForeignSecretHashes(currentEntries)
 
 	stateData := &state.StateData{
 		Metadata: state.StateMetadata{

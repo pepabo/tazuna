@@ -5,6 +5,7 @@ import (
 	"io"
 	"log/slog"
 	"path/filepath"
+	"sync"
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
@@ -12,6 +13,7 @@ import (
 	"github.com/pepabo/tazuna/pkg/manager"
 	orasmanager "github.com/pepabo/tazuna/pkg/manager/oras"
 	"github.com/pepabo/tazuna/pkg/op"
+	"github.com/pepabo/tazuna/pkg/state"
 	"github.com/pepabo/tazuna/pkg/testplugin"
 	"github.com/pepabo/tazuna/pkg/tfstate"
 	"k8s.io/client-go/rest"
@@ -92,6 +94,12 @@ type TazunaRunner struct {
 	// showSecrets が true のとき、build は Secret の値を伏せずに平文で出力する。
 	// --show-secrets フラグから WithShowSecrets で設定する。
 	showSecrets bool
+
+	// hasher は state のハッシュ計算に使う。stateHasher で遅延して読み込む。
+	// hasherEphemeral は、鍵の Secret が無かったので一時鍵で作ったことを表す。
+	hasherMu        sync.Mutex
+	hasher          *state.Hasher
+	hasherEphemeral bool
 }
 
 type RunnerOption func(*TazunaRunner)
