@@ -89,6 +89,9 @@ type TazunaRunner struct {
 	// include の描画 / helmfile vars / tfstate Secret provider と state のキャッシュを
 	// 共有する。未設定の場合は expandIncludes の入口で spec.tfstates から構築する。
 	tfstateResolver *tfstate.Resolver
+	// showSecrets が true のとき、build は Secret の値を伏せずに平文で出力する。
+	// --show-secrets フラグから WithShowSecrets で設定する。
+	showSecrets bool
 }
 
 type RunnerOption func(*TazunaRunner)
@@ -337,6 +340,14 @@ func WithApplyOptions(opts ApplyOptions) RunnerOption {
 func WithColorMode(mode ColorMode) RunnerOption {
 	return func(r *TazunaRunner) {
 		r.colorMode = mode
+	}
+}
+
+// WithShowSecrets は build の出力で Secret の値を伏せずに平文で出すようにします。
+// 未設定時は伏せます (maskSecretsInBuildOutput 参照)。
+func WithShowSecrets() RunnerOption {
+	return func(r *TazunaRunner) {
+		r.showSecrets = true
 	}
 }
 

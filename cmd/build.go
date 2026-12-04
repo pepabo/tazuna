@@ -21,9 +21,15 @@ The cluster is not actually modified. Useful for previewing or debugging before 
 
 Use the --tags flag to target only manifests with the specified tags.
 
+Secret values (data / stringData and the last-applied-configuration annotation)
+are masked by default, because the output often ends up in CI logs. The masked
+output is rejected by kubectl on purpose, so pass --show-secrets when piping the
+output to another tool such as kubectl diff.
+
 Examples:
   tazuna build -f tazuna.yaml
   tazuna build -f tazuna.yaml --tags web
+  tazuna build -f tazuna.yaml --tags web --show-secrets | kubectl diff -f -
   tazuna build -f tazuna.yaml --otlp-endpoint=localhost:4317`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
@@ -44,6 +50,11 @@ Examples:
 		}
 
 		tags := getTags(cmd)
+
+		showSecrets, err := cmd.Flags().GetBool("show-secrets")
+		if err != nil {
+			return err
+		}
 
 		// build はクラスタを変更しないため、kubeconfig がなくても実行できる
 		// ように client の構築失敗は警告に留めて nil のまま進める
@@ -67,7 +78,11 @@ Examples:
 		if err != nil {
 			return err
 		}
-		r := runner.NewTazunaRunner(logger, k8sClient, &op.CommandClient{}, runner.WithTags(tags), runner.WithORASPullOptions(orasOpts), runner.WithEnvironment(environment), runner.WithRESTConfig(restConfig), runner.WithCapabilitiesFallback(), runner.WithTFStateResolver(tfstates))
+		opts := []runner.RunnerOption{runner.WithTags(tags), runner.WithORASPullOptions(orasOpts), runner.WithEnvironment(environment), runner.WithRESTConfig(restConfig), runner.WithCapabilitiesFallback(), runner.WithTFStateResolver(tfstates)}
+		if showSecrets {
+			opts = append(opts, runner.WithShowSecrets())
+		}
+		r := runner.NewTazunaRunner(logger, k8sClient, &op.CommandClient{}, opts...)
 
 		// tazuna.yamlのvalidation（include展開前のバリデーション）
 		if err := validator.ValidateTazunaWithBasePath(tazuna, filepath.Dir(path)); err != nil {
@@ -87,5 +102,6 @@ Examples:
 func init() {
 	addTagsFlag(buildCmd, "Filter manifests by tag; only matching tags are built")
 	addORASPullFlags(buildCmd)
+	buildCmd.Flags().Bool("show-secrets", false, "Print Secret values in plain text instead of masking them (required when piping the output to kubectl)")
 	rootCmd.AddCommand(buildCmd)
 }

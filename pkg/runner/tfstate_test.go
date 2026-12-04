@@ -34,7 +34,7 @@ func TestBuild_TFState(t *testing.T) {
 
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
-	r := runner.NewTazunaRunner(logger, nil, nil)
+	r := runner.NewTazunaRunner(logger, nil, nil, runner.WithShowSecrets())
 
 	out, err := r.Build(context.Background(), tz, path)
 	require.NoError(t, err)
@@ -53,6 +53,29 @@ func TestBuild_TFState(t *testing.T) {
 	// state は 1 回だけ読まれ、ログに値は出ない
 	assert.Equal(t, 1, bytes.Count(logs.Bytes(), []byte("tfstate: loaded state")))
 	assert.NotContains(t, logs.String(), "s3cr3t")
+}
+
+// TestBuild_TFStateMasksSecretValues は --show-secrets なしの build で、tfstate provider から
+// 取った GenesisSecret の値が出力にもログにも出ず、キーと Secret 以外の出力は残ることを確認します。
+func TestBuild_TFStateMasksSecretValues(t *testing.T) {
+	t.Parallel()
+	tz, path := loadTFStateFixture(t)
+
+	var logs bytes.Buffer
+	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
+	r := runner.NewTazunaRunner(logger, nil, nil)
+
+	out, err := r.Build(context.Background(), tz, path)
+	require.NoError(t, err)
+
+	for _, secret := range []string{"s3cr3t", "db.example.invalid", "5432"} {
+		assert.NotContains(t, out, secret)
+		assert.NotContains(t, logs.String(), secret)
+	}
+	assert.Contains(t, out, "PASSWORD:\n    masked: (sensitive value)")
+	// Secret 以外 (helmfile の ConfigMap) はそのまま出る
+	assert.Contains(t, out, `vpc-id: "vpc-0123456789abcdef0"`)
+	assert.Contains(t, logs.String(), "--show-secrets")
 }
 
 // TestBuild_TFStateSharedResolver は cmd 層から渡された Resolver が使われることを確認します。

@@ -64,6 +64,20 @@ func (t *TazunaRunner) Build(
 		}
 	}
 
-	return strings.Join(allOutputs, "\n---\n"), nil
+	out := strings.Join(allOutputs, "\n---\n")
+	if t.showSecrets {
+		return out, nil
+	}
 
+	// build の出力は CI のログなどに残るため、Secret の値はデフォルトで伏せる
+	// (maskSecretsInBuildOutput 参照)。伏せた出力は kubectl に渡せないので、
+	// 別ツールに流すときは --show-secrets を付けてもらう。
+	masked, maskedAny, err := maskSecretsInBuildOutput(out)
+	if err != nil {
+		return "", errors.Wrap(err, "failed to mask Secret values in build output")
+	}
+	if maskedAny {
+		t.logger.WarnContext(ctx, "Secret values in the build output are masked and the output cannot be applied as is; pass --show-secrets to print them in plain text")
+	}
+	return masked, nil
 }
