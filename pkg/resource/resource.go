@@ -10,13 +10,21 @@ import (
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
-// fieldManager は Server-Side Apply の FieldOwner 名。
+// FieldManager は Server-Side Apply の FieldOwner 名。
 // この名前で managedFields に所有権が記録される。
-const fieldManager = "tazuna"
+// state drift は、この manager が所有するフィールドだけをライブオブジェクトから取り出して比べる。
+const FieldManager = "tazuna"
+
+// IsRecreatedKind は、SSA ではなく内容が変わったときの Delete→Create で適用する
+// immutable な種類 (Job / Pod) かどうかを返す。
+func IsRecreatedKind(gvk schema.GroupVersionKind) bool {
+	return (gvk.Group == "batch" && gvk.Kind == "Job") || (gvk.Group == "" && gvk.Kind == "Pod")
+}
 
 // CreateOrUpdateForObject はリソースを Server-Side Apply (SSA) で適用する。
 //
@@ -33,30 +41,57 @@ func CreateOrUpdateForObject(
 	c client.Client,
 	obj client.Object,
 ) error {
-	gvk := obj.GetObjectKind().GroupVersionKind()
-
 	// JobはimmutableなフィールドがありSSAでも衝突するため、変更時のみDelete→Createで対応する。
 	// Podもspec内のほとんどのフィールドがimmutableなため同様に対応する。
-	if (gvk.Group == "batch" && gvk.Kind == "Job") || (gvk.Group == "" && gvk.Kind == "Pod") {
+	if IsRecreatedKind(obj.GetObjectKind().GroupVersionKind()) {
 		return recreateImmutableObject(ctx, c, obj)
 	}
 
-	// SSA は desired を直接 Apply する。tazuna は任意の CRD を unstructured で扱うため、
-	// ApplyConfigurationFromUnstructured で動的に ApplyConfiguration を構築する。
-	// managedFields / resourceVersion は SSA では不要 (含めると衝突の原因になる) なので
-	// 落としてから適用する。
+	_, err := serverSideApply(ctx, c, obj)
+	return err
+}
+
+// DryRunApply は CreateOrUpdateForObject と同じ Server-Side Apply を dry-run で送り、
+// 適用した場合のオブジェクト (デフォルト値や admission webhook の書き換えを含む) を返す。
+// クラスタの状態は変更しない。Job / Pod のような再作成で適用する種類には使わないこと
+// (immutable なフィールドの変更が dry-run でもエラーになる)。
+func DryRunApply(ctx context.Context, c client.Client, obj client.Object) (*unstructured.Unstructured, error) {
+	return serverSideApply(ctx, c, obj, client.DryRunAll)
+}
+
+// serverSideApply は obj を FieldOwner(FieldManager) + ForceOwnership で Server-Side Apply し、
+// API サーバの応答 (適用後のオブジェクト) を返す。
+//
+// tazuna は任意の CRD を unstructured で扱うため、ApplyConfigurationFromUnstructured で
+// 動的に ApplyConfiguration を構築する。managedFields / resourceVersion は SSA では不要
+// (含めると衝突の原因になる) なので落としてから適用する。
+func serverSideApply(ctx context.Context, c client.Client, obj client.Object, opts ...client.ApplyOption) (*unstructured.Unstructured, error) {
 	u, ok := obj.(*unstructured.Unstructured)
 	if !ok {
-		return errors.Errorf("server-side apply requires *unstructured.Unstructured, got %T", obj)
+		return nil, errors.Errorf("server-side apply requires *unstructured.Unstructured, got %T", obj)
 	}
 	applyObj := u.DeepCopy()
 	applyObj.SetResourceVersion("")
 	applyObj.SetManagedFields(nil)
 
-	if err := c.Apply(ctx, client.ApplyConfigurationFromUnstructured(applyObj), client.FieldOwner(fieldManager), client.ForceOwnership); err != nil {
-		return errors.WithStack(err)
+	applyOpts := append([]client.ApplyOption{client.FieldOwner(FieldManager), client.ForceOwnership}, opts...)
+	// Apply は応答を ApplyConfiguration が包む applyObj に書き戻す。
+	if err := c.Apply(ctx, client.ApplyConfigurationFromUnstructured(applyObj), applyOpts...); err != nil {
+		return nil, errors.WithStack(err)
 	}
-	return nil
+	return applyObj, nil
+}
+
+// NeedsRecreate は Job / Pod のような再作成で適用する種類について、ライブの
+// AppliedContentHashAnnotation と desired の ContentHash を比べ、作り直しが必要かを返す。
+// アノテーションが無い (旧バージョンの tazuna や他ツールが作った) 場合は変更ありとみなす。
+func NeedsRecreate(live, desired *unstructured.Unstructured) (bool, error) {
+	hash, err := state.ComputeContentHash(desired)
+	if err != nil {
+		return false, errors.Wrapf(err, "failed to compute content hash for %s %s/%s",
+			desired.GetKind(), desired.GetNamespace(), desired.GetName())
+	}
+	return live.GetAnnotations()[state.AppliedContentHashAnnotation] != hash, nil
 }
 
 // recreateImmutableObject は immutable なリソース (Job/Pod) を Delete→Create で再適用する。
@@ -97,9 +132,11 @@ func recreateImmutableObject(ctx context.Context, c client.Client, obj client.Ob
 		Name:      u.GetName(),
 	}
 
+	// Create にも FieldOwner を付け、managedFields に tazuna の所有として記録させる
+	// (state drift は tazuna が所有するフィールドを比べるため)。
 	err = c.Get(ctx, key, live)
 	if apierrors.IsNotFound(err) {
-		return errors.WithStack(c.Create(ctx, desired))
+		return errors.WithStack(c.Create(ctx, desired, client.FieldOwner(FieldManager)))
 	}
 	if err != nil {
 		// apierrors.IsNotFound() 以外のget errorを返すためerrを返す
@@ -111,7 +148,11 @@ func recreateImmutableObject(ctx context.Context, c client.Client, obj client.Ob
 		slog.String("name", u.GetName()),
 		slog.String("kind", gvk.Kind),
 	}
-	if live.GetAnnotations()[state.AppliedContentHashAnnotation] == hash {
+	recreate, err := NeedsRecreate(live, u)
+	if err != nil {
+		return err
+	}
+	if !recreate {
 		slog.InfoContext(ctx, "immutable resource is unchanged, skipping recreate", logAttrs...)
 		return nil
 	}
@@ -123,7 +164,7 @@ func recreateImmutableObject(ctx context.Context, c client.Client, obj client.Ob
 	if err := WaitForDeletion(ctx, c, live); err != nil {
 		return errors.WithStack(err)
 	}
-	return errors.WithStack(c.Create(ctx, desired))
+	return errors.WithStack(c.Create(ctx, desired, client.FieldOwner(FieldManager)))
 }
 
 // deletionTimeout は WaitForDeletion の上限タイムアウト。

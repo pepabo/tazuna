@@ -2,6 +2,7 @@ package resource
 
 import (
 	"context"
+	"slices"
 	"testing"
 	"time"
 
@@ -204,4 +205,100 @@ func TestCreateOrUpdateForObject_PodUnchangedIsNotRecreated(t *testing.T) {
 
 	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestPodObject("busybox:2")))
 	assert.Len(t, rec.calls, 1, "changed Pod must be recreated")
+}
+
+// applyRecorder は fake client の Apply 呼び出しと渡された ApplyOptions を記録する。
+//
+// controller-runtime の fake client は Apply の DryRun を無視して書き込んでしまうので、
+// dry-run の Apply は下に流さず、受け取った内容をそのまま応答とする (サーバは書き込まない)。
+type applyRecorder struct {
+	calls []client.ApplyOptions
+}
+
+func (r *applyRecorder) funcs() interceptor.Funcs {
+	return interceptor.Funcs{
+		Apply: func(ctx context.Context, c client.WithWatch, obj runtime.ApplyConfiguration, opts ...client.ApplyOption) error {
+			o := client.ApplyOptions{}
+			o.ApplyOptions(opts)
+			r.calls = append(r.calls, o)
+			if slices.Contains(o.DryRun, metav1.DryRunAll) {
+				return nil
+			}
+			return c.Apply(ctx, obj, opts...)
+		},
+	}
+}
+
+func TestDryRunApply_UsesSameOwnerAsApply(t *testing.T) {
+	t.Parallel()
+	rec := &applyRecorder{}
+	c := fake.NewClientBuilder().WithInterceptorFuncs(rec.funcs()).Build()
+	desired := newTestConfigMapObject("default", "dry-run")
+	_ = unstructured.SetNestedField(desired.Object, "v", "data", "k")
+
+	got, err := DryRunApply(context.Background(), c, desired)
+	require.NoError(t, err)
+	assert.Equal(t, "v", got.Object["data"].(map[string]any)["k"])
+
+	require.Len(t, rec.calls, 1)
+	assert.Equal(t, []string{metav1.DryRunAll}, rec.calls[0].DryRun)
+	require.NotNil(t, rec.calls[0].Force)
+	assert.True(t, *rec.calls[0].Force)
+	assert.Equal(t, FieldManager, rec.calls[0].FieldManager)
+	// 呼び出し元のオブジェクトは書き換えない
+	assert.Empty(t, desired.GetManagedFields())
+	assert.NotSame(t, desired, got)
+}
+
+func TestCreateOrUpdateForObject_ApplyIsNotDryRun(t *testing.T) {
+	t.Parallel()
+	rec := &applyRecorder{}
+	c := fake.NewClientBuilder().WithInterceptorFuncs(rec.funcs()).Build()
+
+	require.NoError(t, CreateOrUpdateForObject(context.Background(), c, newTestConfigMapObject("default", "real")))
+
+	require.Len(t, rec.calls, 1)
+	assert.Empty(t, rec.calls[0].DryRun)
+	assert.Equal(t, FieldManager, rec.calls[0].FieldManager)
+	getLive(t, c, newTestConfigMapObject("default", "real"))
+}
+
+func TestCreateOrUpdateForObject_JobIsCreatedWithFieldOwner(t *testing.T) {
+	t.Parallel()
+	var owners []string
+	c := fake.NewClientBuilder().WithScheme(newImmutableTestScheme(t)).WithInterceptorFuncs(interceptor.Funcs{
+		Create: func(ctx context.Context, c client.WithWatch, obj client.Object, opts ...client.CreateOption) error {
+			o := client.CreateOptions{}
+			o.ApplyOptions(opts)
+			owners = append(owners, o.FieldManager)
+			return c.Create(ctx, obj, opts...)
+		},
+	}).Build()
+	ctx := context.Background()
+
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestJobObject("migrate:v1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestJobObject("migrate:v2")))
+
+	assert.Equal(t, []string{FieldManager, FieldManager}, owners)
+}
+
+func TestNeedsRecreate(t *testing.T) {
+	t.Parallel()
+	desired := newTestJobObject("migrate:v1")
+	hash, err := state.ComputeContentHash(desired)
+	require.NoError(t, err)
+
+	live := newTestJobObject("migrate:v1")
+	live.SetAnnotations(map[string]string{state.AppliedContentHashAnnotation: hash})
+	got, err := NeedsRecreate(live, desired)
+	require.NoError(t, err)
+	assert.False(t, got)
+
+	got, err = NeedsRecreate(live, newTestJobObject("migrate:v2"))
+	require.NoError(t, err)
+	assert.True(t, got)
+
+	got, err = NeedsRecreate(newTestJobObject("migrate:v1"), desired)
+	require.NoError(t, err)
+	assert.True(t, got, "live without the annotation must be recreated")
 }

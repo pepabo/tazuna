@@ -385,6 +385,9 @@ func (t *TazunaRunner) SyncManifest(
 			newEntries[k] = v
 		}
 
+		// 今回適用したリソースの state key。適用しなかったリソースは live drift の基準
+		// (LiveHash) を取り直さない。取り直すと、手で変えた内容が基準に吸収されるため。
+		var appliedKeys []string
 		for _, entry := range diffEntries {
 			resourceDisplay := formatDiffResourceKey(entry.Key)
 
@@ -402,6 +405,7 @@ func (t *TazunaRunner) SyncManifest(
 					slog.String("diff", string(entry.DiffType)),
 					slog.String("resource", resourceDisplay))
 				newEntries[entry.Key] = state.StateEntry{ContentHash: entry.NewHash}
+				appliedKeys = append(appliedKeys, entry.Key)
 
 			case state.DiffTypeRemoved:
 				if t.applyOpts.Prune {
@@ -440,6 +444,13 @@ func (t *TazunaRunner) SyncManifest(
 		if wait, timeoutSeconds := manifestWaitConfig(m); wait {
 			if err := resource.WaitForReady(ctx, t.k8sClient, t.logger, objects, timeoutSeconds); err != nil {
 				return errors.Wrapf(err, "failed to wait for resources of manifest %q", m.Name)
+			}
+		}
+
+		// GenesisSecret は state drift の対象外なので基準を取らない。
+		if m.Type != v1.ManifestTypeGenesisSecret {
+			if err := t.recordLiveHashes(ctx, m.Name, newEntries, appliedKeys); err != nil {
+				return err
 			}
 		}
 
@@ -545,6 +556,18 @@ func (t *TazunaRunner) saveManifestState(
 			return errors.Wrapf(err, "failed to compute content hash for %s", key.String())
 		}
 		currentEntries[key.String()] = state.StateEntry{ContentHash: hash}
+	}
+
+	// 描画したリソースはすべて適用済みなので、live drift の基準 (LiveHash) を取り直す。
+	// GenesisSecret は state drift の対象外なので基準を取らない。
+	if m.Type != v1.ManifestTypeGenesisSecret {
+		appliedKeys := make([]string, 0, len(currentEntries))
+		for key := range currentEntries {
+			appliedKeys = append(appliedKeys, key)
+		}
+		if err := t.recordLiveHashes(ctx, m.Name, currentEntries, appliedKeys); err != nil {
+			return err
+		}
 	}
 
 	// manifest から消えたリソースのエントリは旧 hash のまま残す。今回の render 結果だけで

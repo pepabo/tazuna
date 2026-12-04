@@ -141,8 +141,11 @@ drift が出たときの選択肢は次のいずれかです。
 
 `tazuna state diff` が「Build 結果 vs State」だけを見るのに対し、
 [`tazuna state drift`](../reference/cli/state-drift.md) は「State vs ライブクラスタ」を
-比較します。`tazuna.yaml` を変えていなくても、`kubectl apply` で手で書き換えられた
-リソースや、`kubectl delete` で消えたリソースが検知できます。
+比較します。`tazuna.yaml` を変えていなくても、tazuna が書いたフィールドを
+`kubectl edit` / `patch` などで手で書き換えたリソースや、`kubectl delete` で消えたリソースが検知できます。
+API サーバが入れたデフォルト値や、コントローラが足したアノテーションは drift になりません。
+判定の詳細は [`tazuna state drift` - 何を drift とみなすか](../reference/cli/state-drift.md#何を-drift-とみなすか)
+を参照してください。
 
 ```bash
 # 30 分ごとに live drift をチェックして Slack に投げる例
@@ -155,8 +158,11 @@ case "$rc" in
 esac
 ```
 
-出力分類は `live-drifted`（ハッシュ不一致）と `live-missing`（クラスタから消えている）の
+出力分類は `live-drifted`（tazuna が書いたフィールドが変わった）と `live-missing`（クラスタから消えている）の
 2 種類です。
+
+`live-drifted` の基準は `apply` のたびに State へ記録されます（[liveHash](../reference/state.md#livehash)）。
+基準を記録しない古い tazuna で apply した State では、一度 `apply` し直すまで `live-drifted` は出ません。
 
 ライブ drift と宣言 drift を **両方** モニタリングするのが推奨構成です。前者は
 クラスタ運用者のオペレーションミスを、後者は GitOps パイプラインの reach の問題を、

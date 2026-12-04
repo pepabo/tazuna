@@ -6,7 +6,13 @@ import (
 
 // StateEntry はステートに保存される個別リソースのエントリ
 type StateEntry struct {
+	// ContentHash は apply したときの描画結果のハッシュ。state diff と apply --sync が
+	// 「manifest の内容が変わったか」の判定に使う。
 	ContentHash string `json:"contentHash"`
+	// LiveHash は apply 直後のライブオブジェクトから、tazuna が所有するフィールドだけを
+	// 取り出したハッシュ (ComputeManagedFieldsHash)。state drift が基準として使う。
+	// この項目が入る前の tazuna が保存した state では空。
+	LiveHash string `json:"liveHash,omitempty"`
 }
 
 // CurrentSchemaVersion は state ConfigMap に書き込むキー形式のバージョン。

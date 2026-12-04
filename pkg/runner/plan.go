@@ -13,6 +13,7 @@ import (
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/manager"
 	"github.com/pepabo/tazuna/pkg/manifest"
+	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -37,27 +38,27 @@ const (
 	planChangeCreate planChangeKind = "create"
 	// planChangeUpdate は live と desired の間にフィールド差分があるリソースを表す
 	planChangeUpdate planChangeKind = "update"
+	// planChangeReplace は apply で Delete→Create される Job / Pod のうち、内容が変わったものを表す
+	planChangeReplace planChangeKind = "replace"
 )
 
 // planChange は 1 リソースに対する plan の検出結果を表す
 type planChange struct {
 	kind        planChangeKind
 	resourceKey string // "Kind/namespace/name" 形式の表示用キー
-	// diff は planChangeUpdate のときに live と desired を比較した unified diff 文字列。
-	// planChangeCreate のときは空。
+	// diff は planChangeUpdate / planChangeReplace のときに live と適用後の姿を比較した
+	// unified diff 文字列。planChangeCreate のときは空。
 	diff string
 }
 
-// Plan は server-side dry-run のスローガン下で、tazuna.yaml で宣言された manifest を
-// Build() でレンダリングし、ライブクラスタとフィールド単位で比較した結果を出力する。
+// Plan は tazuna.yaml で宣言された manifest を Build() でレンダリングし、apply した場合に
+// ライブクラスタがどう変わるかをフィールド単位で出力する。
 //
-// 実装は client-side diff である:
-//   - fake client が server-side apply (client.Patch + client.Apply + client.DryRunAll)
-//     を完全にはサポートしておらず、integration test が成立しないため
-//   - util/diff.Diff を使った unified diff で「どのフィールドが変わるか」を可視化する
-//
-// 後ろ向きの正確性 (admission webhook や defaulting の結果は反映されない) を犠牲に、
-// integration test 可能なロジックを優先している。
+// 既存のリソースは apply と同じ Server-Side Apply を dry-run (DryRunAll) で送り、
+// 返ってきた「適用後の姿」とライブオブジェクトを util/diff.Diff で比べる。
+// 描画結果をそのままライブと比べると、サーバが入れたデフォルト値がすべて差分に出てしまうため。
+// dry-run には対象リソースへの patch 権限が要る。Job / Pod は apply と同じく
+// AppliedContentHashAnnotation で作り直しの要否を判定する (computePlanChangeForObject 参照)。
 func (t *TazunaRunner) Plan(
 	ctx context.Context,
 	tazuna v1.Tazuna,
@@ -240,12 +241,35 @@ func (t *TazunaRunner) computePlanChangeForObject(
 		return nil, errors.Wrapf(err, "failed to get live resource for %s", resourceKey)
 	}
 
-	// 比較に不要な server-managed フィールドを落として diff のノイズを減らす。
-	// resourceVersion / uid などは apply に直接関係しないため。
-	liveForDiff := sanitizeForDiff(live)
-	desiredForDiff := sanitizeForDiff(desiredUns)
+	// Job / Pod は apply で SSA ではなく Delete→Create される (immutable なフィールドの変更は
+	// dry-run でもエラーになる)。apply と同じくアノテーションのハッシュで作り直しの要否を判定し、
+	// 作り直すときは描画結果との diff を付ける。ライブ側はデフォルト値やコントローラが付けた
+	// ラベルで埋まっているので、描画結果に書かれたフィールドの範囲に絞ってから比べる。
+	if resource.IsRecreatedKind(desiredUns.GroupVersionKind()) {
+		recreate, err := resource.NeedsRecreate(live, desiredUns)
+		if err != nil {
+			return nil, err
+		}
+		if !recreate {
+			return nil, nil
+		}
+		return &planChange{
+			kind:        planChangeReplace,
+			resourceKey: resourceKey,
+			diff:        utildiff.Diff(pruneToShape(sanitizeForDiff(live).Object, desiredUns.Object), sanitizeForDiff(desiredUns).Object),
+		}, nil
+	}
 
-	diff := utildiff.Diff(liveForDiff.Object, desiredForDiff.Object)
+	// apply と同じ SSA を dry-run で送り、サーバが返す適用後の姿 (デフォルト値や
+	// admission webhook の書き換えを含む) とライブを比べる。
+	applied, err := resource.DryRunApply(ctx, t.k8sClient, desiredUns)
+	if err != nil {
+		return nil, errors.Wrapf(err, "failed to dry-run apply %s", resourceKey)
+	}
+
+	// 比較に不要な server-managed フィールドを落として diff のノイズを減らす。
+	// resourceVersion / managedFields などは dry-run でも書き換わるため。
+	diff := utildiff.Diff(sanitizeForDiff(live).Object, sanitizeForDiff(applied).Object)
 	if strings.TrimSpace(diff) == "" {
 		return nil, nil
 	}
@@ -273,6 +297,38 @@ func sanitizeForDiff(in *unstructured.Unstructured) *unstructured.Unstructured {
 	state.RemoveAppliedContentHashAnnotation(out.Object)
 	sanitizeNamespaceForDiff(out)
 	return out
+}
+
+// pruneToShape は live から、shape (描画結果) に書かれていないフィールドを取り除いた写しを返す。
+// map は shape にあるキーだけを残して再帰する。要素数が同じリストは要素ごとに再帰し、
+// それ以外の値はそのまま返す (shape に書かれた値と比べるため)。
+func pruneToShape(live, shape any) any {
+	switch s := shape.(type) {
+	case map[string]any:
+		l, ok := live.(map[string]any)
+		if !ok {
+			return live
+		}
+		out := make(map[string]any, len(s))
+		for k, sv := range s {
+			if lv, ok := l[k]; ok {
+				out[k] = pruneToShape(lv, sv)
+			}
+		}
+		return out
+	case []any:
+		l, ok := live.([]any)
+		if !ok || len(l) != len(s) {
+			return live
+		}
+		out := make([]any, len(l))
+		for i := range l {
+			out[i] = pruneToShape(l[i], s[i])
+		}
+		return out
+	default:
+		return live
+	}
 }
 
 // sanitizeNamespaceForDiff は Namespace に対して Kubernetes がサーバサイドで
@@ -314,15 +370,17 @@ func formatPlanResourceKey(u *unstructured.Unstructured) string {
 }
 
 // planChangeOrder は planChange を安定ソートするための優先度を返す。
-// create -> update の順で並べる。
+// create -> update -> replace の順で並べる。
 func planChangeOrder(k planChangeKind) int {
 	switch k {
 	case planChangeCreate:
 		return 0
 	case planChangeUpdate:
 		return 1
-	default:
+	case planChangeReplace:
 		return 2
+	default:
+		return 3
 	}
 }
 
@@ -337,16 +395,21 @@ func writePlanManifestHeader(w io.Writer, name string) error {
 // writePlanChange は 1 件の planChange を出力する。
 //   - create: "  + <Kind/ns/name> (to be created)"
 //   - update: "  ~ <Kind/ns/name>" の直後に util/diff.Diff の unified diff をインデントして出力
+//   - replace: "  -/+ <Kind/ns/name> (to be recreated)" の直後に update と同じ形式で diff を出力
 //
-// colorize が true のとき、update の diff 行に対して colorizeDiff で ANSI カラーを付与する。
+// colorize が true のとき、update / replace の diff 行に対して colorizeDiff で ANSI カラーを付与する。
 func writePlanChange(w io.Writer, ch planChange, colorize bool) error {
 	switch ch.kind {
 	case planChangeCreate:
 		if _, err := fmt.Fprintf(w, "  + %s (to be created)\n", ch.resourceKey); err != nil {
 			return errors.WithStack(err)
 		}
-	case planChangeUpdate:
-		if _, err := fmt.Fprintf(w, "  ~ %s\n", ch.resourceKey); err != nil {
+	case planChangeUpdate, planChangeReplace:
+		header := fmt.Sprintf("  ~ %s", ch.resourceKey)
+		if ch.kind == planChangeReplace {
+			header = fmt.Sprintf("  -/+ %s (to be recreated)", ch.resourceKey)
+		}
+		if _, err := fmt.Fprintln(w, header); err != nil {
 			return errors.WithStack(err)
 		}
 		diff := ch.diff
