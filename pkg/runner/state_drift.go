@@ -10,6 +10,7 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -188,46 +189,101 @@ func (t *TazunaRunner) detectDriftForEntry(
 		return nil, nil
 	}
 
-	obj, err := resolveObjectFromStateKey(t.restMapper(), keyStr)
-	if errors.Is(err, errResourceTypeGone) {
-		// 種類自体がクラスタに無い = オブジェクトも存在しない
+	liveHash, found, err := t.fetchLiveHash(ctx, keyStr)
+	if err != nil {
+		return nil, err
+	}
+	if !found {
 		return &DriftEntry{
 			Key:        keyStr,
 			DriftType:  DriftTypeMissing,
-			StoredHash: stored.ContentHash,
+			StoredHash: stored.LiveHash,
 		}, nil
 	}
-	if err != nil {
-		return nil, errors.Wrapf(err, "failed to resolve resource for %s", keyStr)
+
+	// LiveHash はこの判定方法を入れた後の apply で記録される。それより前の state には
+	// 比べる基準が無いので、drift とは判定しない (描画結果のハッシュ ContentHash は
+	// サーバが入れるデフォルト値を含まないので、ライブとは比べられない)。
+	if stored.LiveHash == "" {
+		t.logger.WarnContext(ctx, "no baseline recorded for live drift detection; re-run apply to enable it",
+			slog.String("manifest", manifestName),
+			slog.String("resource", formatDiffResourceKey(keyStr)))
+		return nil, nil
 	}
 
-	getErr := t.k8sClient.Get(ctx, client.ObjectKeyFromObject(obj), obj)
-	if getErr != nil {
-		if apierrors.IsNotFound(getErr) {
-			return &DriftEntry{
-				Key:        keyStr,
-				DriftType:  DriftTypeMissing,
-				StoredHash: stored.ContentHash,
-			}, nil
-		}
-		return nil, errors.Wrapf(getErr, "failed to get live resource for %s", keyStr)
-	}
-
-	liveHash, err := state.ComputeContentHash(obj)
-	if err != nil {
-		return nil, errors.Wrapf(err, "failed to compute live content hash for %s", keyStr)
-	}
-
-	if liveHash != stored.ContentHash {
+	if liveHash != stored.LiveHash {
 		return &DriftEntry{
 			Key:        keyStr,
 			DriftType:  DriftTypeDrifted,
-			StoredHash: stored.ContentHash,
+			StoredHash: stored.LiveHash,
 			LiveHash:   liveHash,
 		}, nil
 	}
 
 	return nil, nil
+}
+
+// fetchLiveHash は state key が指すライブオブジェクトを取得し、tazuna が所有する
+// フィールドのハッシュ (state.ComputeManagedFieldsHash) を返す。
+// オブジェクトが無い (種類ごとクラスタに無い場合を含む) ときは found = false を返す。
+//
+// apply 直後の基準の記録 (recordLiveHashes) と state drift の両方がこれを使う。
+// 同じ version で取得して同じ関数でハッシュを取るので、両者を比べられる。
+func (t *TazunaRunner) fetchLiveHash(ctx context.Context, keyStr string) (hash string, found bool, err error) {
+	obj, err := resolveObjectFromStateKey(t.restMapper(), keyStr)
+	if errors.Is(err, errResourceTypeGone) {
+		// 種類自体がクラスタに無い = オブジェクトも存在しない
+		return "", false, nil
+	}
+	if err != nil {
+		return "", false, errors.Wrapf(err, "failed to resolve resource for %s", keyStr)
+	}
+
+	if err := t.k8sClient.Get(ctx, client.ObjectKeyFromObject(obj), obj); err != nil {
+		if apierrors.IsNotFound(err) {
+			return "", false, nil
+		}
+		return "", false, errors.Wrapf(err, "failed to get live resource for %s", keyStr)
+	}
+
+	hash, err = state.ComputeManagedFieldsHash(obj, resource.FieldManager)
+	if err != nil {
+		return "", false, errors.Wrapf(err, "failed to compute live hash for %s", keyStr)
+	}
+	return hash, true, nil
+}
+
+// recordLiveHashes は apply したリソースについて、apply 直後のライブから取った
+// fetchLiveHash を entries の LiveHash に記録する。state drift はこれを基準に比べる。
+// keys に含まれない entry は変更しない。オブジェクトが見つからなければ LiveHash を空にする。
+func (t *TazunaRunner) recordLiveHashes(ctx context.Context, manifestName string, entries map[string]state.StateEntry, keys []string) error {
+	hashes := make([]string, len(keys))
+	g, gctx := errgroup.WithContext(ctx)
+	g.SetLimit(liveGetConcurrency)
+	for i, key := range keys {
+		g.Go(func() error {
+			hash, found, err := t.fetchLiveHash(gctx, key)
+			if err != nil {
+				return err
+			}
+			if !found {
+				t.logger.WarnContext(gctx, "applied resource was not found; live drift baseline is not recorded",
+					slog.String("manifest", manifestName),
+					slog.String("resource", formatDiffResourceKey(key)))
+			}
+			hashes[i] = hash
+			return nil
+		})
+	}
+	if err := g.Wait(); err != nil {
+		return errors.Wrapf(err, "failed to record live drift baseline for manifest %q", manifestName)
+	}
+	for i, key := range keys {
+		entry := entries[key]
+		entry.LiveHash = hashes[i]
+		entries[key] = entry
+	}
+	return nil
 }
 
 // driftTypeOrder は DriftType の安定ソート順を返す
@@ -246,6 +302,10 @@ func driftTypeOrder(d DriftType) int {
 func formatDriftHash(entry DriftEntry) string {
 	switch entry.DriftType {
 	case DriftTypeMissing:
+		if entry.StoredHash == "" {
+			// liveHash を記録しない古い tazuna が保存した state
+			return "(no baseline)"
+		}
 		return fmt.Sprintf("(stored: %s)", entry.StoredHash)
 	default:
 		return fmt.Sprintf("%s (stored: %s)", entry.LiveHash, entry.StoredHash)

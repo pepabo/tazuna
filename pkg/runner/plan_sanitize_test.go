@@ -1,6 +1,7 @@
 package runner
 
 import (
+	"reflect"
 	"testing"
 
 	"github.com/pepabo/tazuna/pkg/state"
@@ -121,4 +122,54 @@ func TestSanitizeForDiff_StripsAppliedContentHashAnnotation(t *testing.T) {
 			t.Errorf("other annotations should be kept, got: %v", annotations)
 		}
 	})
+}
+
+func TestPruneToShape(t *testing.T) {
+	live := map[string]any{
+		"metadata": map[string]any{
+			"name":   "migrate",
+			"labels": map[string]any{"job-name": "migrate"},
+		},
+		"spec": map[string]any{
+			"backoffLimit": int64(6),
+			"template": map[string]any{"spec": map[string]any{
+				"restartPolicy": "Never",
+				"dnsPolicy":     "ClusterFirst",
+				"containers": []any{map[string]any{
+					"name":                   "migrate",
+					"image":                  "migrate:v1",
+					"terminationMessagePath": "/dev/termination-log",
+				}},
+				"args": []any{"a", "b"},
+			}},
+		},
+	}
+	shape := map[string]any{
+		"metadata": map[string]any{"name": "migrate"},
+		"spec": map[string]any{"template": map[string]any{"spec": map[string]any{
+			"restartPolicy": "Always",
+			"containers": []any{map[string]any{
+				"name":  "migrate",
+				"image": "migrate:v2",
+				"ports": []any{map[string]any{"containerPort": int64(80)}},
+			}},
+			"args": []any{"a"},
+		}}},
+	}
+
+	want := map[string]any{
+		"metadata": map[string]any{"name": "migrate"},
+		"spec": map[string]any{"template": map[string]any{"spec": map[string]any{
+			"restartPolicy": "Never",
+			"containers": []any{map[string]any{
+				"name":  "migrate",
+				"image": "migrate:v1",
+			}},
+			// 要素数が違うリストは比べるためにそのまま残す
+			"args": []any{"a", "b"},
+		}}},
+	}
+	if got := pruneToShape(live, shape); !reflect.DeepEqual(want, got) {
+		t.Fatalf("pruneToShape() = %#v, want %#v", got, want)
+	}
 }
