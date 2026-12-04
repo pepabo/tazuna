@@ -28,12 +28,17 @@ type fakeDAGManager struct {
 	onApply func(name string) error
 	// sleep を指定するとその時間だけ Apply() がブロックする。
 	// 同一層で並列実行されることを timing で観測するために使う。
+	// ctx が cancel されたら待たずに ctx.Err() を返す。
 	sleep time.Duration
 }
 
 func (f *fakeDAGManager) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error) {
 	if f.sleep > 0 {
-		time.Sleep(f.sleep)
+		select {
+		case <-time.After(f.sleep):
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		}
 	}
 	if f.onApply != nil {
 		return nil, f.onApply(m.Name)
@@ -232,6 +237,134 @@ func TestApply_DependsOn_LayerFailureStopsNextLayer(t *testing.T) {
 	assert.True(t, aApplied.Load(), "layer 0 (a) must have been applied")
 	assert.True(t, bApplied.Load(), "layer 1 (b) must have been attempted")
 	assert.False(t, cApplied.Load(), "layer 2 (c) must NOT be applied after layer 1 failure")
+}
+
+// fakeCtxManager は manifest 名ごとに Apply() の中身を差し替えられる manager。
+// ctx を受け取れるので、cancel の伝搬を観測できる。
+type fakeCtxManager struct {
+	apply func(ctx context.Context, name string) error
+}
+
+func (f *fakeCtxManager) Apply(ctx context.Context, _ *slog.Logger, m v1.Manifest) ([]client.Object, error) {
+	return nil, f.apply(ctx, m.Name)
+}
+
+func (f *fakeCtxManager) Destroy(_ context.Context, _ *slog.Logger, _ v1.Manifest) error {
+	return nil
+}
+
+func (f *fakeCtxManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {
+	return "", nil
+}
+
+// TestApply_Parallelism_LimitsConcurrency は同一層の manifest が Parallelism 件までしか
+// 同時に適用されないことを縛る。
+func TestApply_Parallelism_LimitsConcurrency(t *testing.T) {
+	t.Parallel()
+
+	const limit = 2
+	var running, maxRunning, applied atomic.Int32
+	mgr := &fakeCtxManager{apply: func(_ context.Context, _ string) error {
+		n := running.Add(1)
+		defer running.Add(-1)
+		for {
+			cur := maxRunning.Load()
+			if n <= cur || maxRunning.CompareAndSwap(cur, n) {
+				break
+			}
+		}
+		time.Sleep(50 * time.Millisecond)
+		applied.Add(1)
+		return nil
+	}}
+
+	managers := map[string]manager.Manager{
+		string(v1.ManifestTypeKustomize): mgr,
+	}
+	c := fake.NewClientBuilder().Build()
+	r := NewTazunaRunner(discardLoggerForDAG(), c, nil,
+		WithManagersOverride(managers),
+		WithApplyOptions(ApplyOptions{Parallelism: limit}))
+
+	// dependsOn を 1 つでも使うと DAG モードになり、依存の無い manifest は同じ層に入る。
+	tazuna := v1.Tazuna{
+		Spec: v1.TazunaSpec{
+			Manifests: []v1.Manifest{
+				{Name: "root", Type: v1.ManifestTypeKustomize},
+				{Name: "a", Type: v1.ManifestTypeKustomize, DependsOn: []string{"root"}},
+				{Name: "b", Type: v1.ManifestTypeKustomize, DependsOn: []string{"root"}},
+				{Name: "c", Type: v1.ManifestTypeKustomize, DependsOn: []string{"root"}},
+				{Name: "d", Type: v1.ManifestTypeKustomize, DependsOn: []string{"root"}},
+				{Name: "e", Type: v1.ManifestTypeKustomize, DependsOn: []string{"root"}},
+				{Name: "f", Type: v1.ManifestTypeKustomize, DependsOn: []string{"root"}},
+			},
+		},
+	}
+
+	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
+	assert.Equal(t, int32(7), applied.Load(), "all manifests must be applied")
+	assert.Equal(t, int32(limit), maxRunning.Load(),
+		"concurrency within a layer must reach but not exceed the parallelism limit")
+}
+
+// TestApply_LayerFailureCancelsSiblings は同一層の manifest が失敗したとき、
+// 同じ層で実行中の manifest が cancel され、失敗した manifest のエラーが返ることを縛る。
+func TestApply_LayerFailureCancelsSiblings(t *testing.T) {
+	t.Parallel()
+
+	const longWait = 10 * time.Second
+	errBoom := errors.New("simulated failure of a")
+	slowStarted := make(chan struct{})
+	var slowCanceled atomic.Bool
+
+	mgr := &fakeCtxManager{apply: func(ctx context.Context, name string) error {
+		switch name {
+		case "fail":
+			// slow が走り始めてから失敗させ、実行中の manifest への cancel を確かめる。
+			select {
+			case <-slowStarted:
+			case <-time.After(longWait):
+			}
+			return errBoom
+		case "slow":
+			close(slowStarted)
+			select {
+			case <-time.After(longWait):
+				return nil
+			case <-ctx.Done():
+				slowCanceled.Store(true)
+				return ctx.Err()
+			}
+		}
+		return nil
+	}}
+
+	managers := map[string]manager.Manager{
+		string(v1.ManifestTypeKustomize): mgr,
+	}
+	c := fake.NewClientBuilder().Build()
+	r := NewTazunaRunner(discardLoggerForDAG(), c, nil, WithManagersOverride(managers))
+
+	tazuna := v1.Tazuna{
+		Spec: v1.TazunaSpec{
+			Manifests: []v1.Manifest{
+				{Name: "fail", Type: v1.ManifestTypeKustomize},
+				{Name: "slow", Type: v1.ManifestTypeKustomize},
+				{Name: "after", Type: v1.ManifestTypeKustomize, DependsOn: []string{"fail", "slow"}},
+			},
+		},
+	}
+
+	start := time.Now()
+	err := r.ApplyToCluster(context.Background(), tazuna)
+	elapsed := time.Since(start)
+
+	require.Error(t, err)
+	assert.ErrorIs(t, err, errBoom, "the error of the failed manifest must be returned")
+	assert.NotErrorIs(t, err, context.Canceled, "errors of canceled siblings must not be reported")
+	assert.Contains(t, err.Error(), "layer 0 apply failed")
+	assert.True(t, slowCanceled.Load(), "the running sibling must observe cancellation")
+	assert.Less(t, elapsed, longWait/2, "apply must not wait for the canceled sibling; elapsed %v", elapsed)
 }
 
 // TestApply_DependsOn_TagExcludedDependencyFails は --tags で依存先が除外され

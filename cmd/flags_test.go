@@ -61,6 +61,7 @@ func TestSubcommandFlags(t *testing.T) {
 				{name: "sync", defaultVal: "false"},
 				{name: "prune", defaultVal: "false"},
 				{name: "atomic", defaultVal: "false"},
+				{name: "parallelism", defaultVal: "10"},
 			},
 		},
 		{

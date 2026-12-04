@@ -92,6 +92,14 @@ Examples:
 			return errors.WithStack(err)
 		}
 
+		parallelism, err := cmd.Flags().GetInt("parallelism")
+		if err != nil {
+			return errors.WithStack(err)
+		}
+		if parallelism < 1 {
+			return errors.Newf("--parallelism must be at least 1, got %d", parallelism)
+		}
+
 		// --prune / --atomic は --sync 必須。CLI 層で早期に弾く。
 		if prune && !sync {
 			return errors.New("--prune requires --sync")
@@ -101,9 +109,10 @@ Examples:
 		}
 
 		applyOpts := runner.ApplyOptions{
-			Sync:   sync,
-			Prune:  prune,
-			Atomic: atomic,
+			Sync:        sync,
+			Prune:       prune,
+			Atomic:      atomic,
+			Parallelism: parallelism,
 		}
 
 		environment := cliutil.Environment(cmd)
@@ -151,6 +160,7 @@ func init() {
 	applyCmd.Flags().Bool("sync", false, "Enable differential apply: only added/modified resources are applied based on the saved state")
 	applyCmd.Flags().Bool("prune", false, "Delete resources that exist in the state but not in the current manifest output (requires --sync)")
 	applyCmd.Flags().Bool("atomic", false, "Save state only after all manifests succeed; leaves the state untouched on error (requires --sync)")
+	applyCmd.Flags().Int("parallelism", 10, "Maximum number of manifests applied concurrently within a dependsOn layer")
 	rootCmd.AddCommand(applyCmd)
 
 }

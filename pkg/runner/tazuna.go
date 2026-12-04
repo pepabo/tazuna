@@ -28,10 +28,25 @@ import (
 // する。Sync が前提で、単独で指定された場合は呼び出し側でエラーにすること。
 //
 // Atomic が true のとき、Sync 時の state 保存を全 manifest 処理完了後にまとめて行う。
+//
+// Parallelism は dependsOn の同一層内で同時に適用する manifest 数の上限。
+// 0 以下のときは defaultApplyParallelism を使う。
 type ApplyOptions struct {
-	Sync   bool
-	Prune  bool
-	Atomic bool
+	Sync        bool
+	Prune       bool
+	Atomic      bool
+	Parallelism int
+}
+
+// defaultApplyParallelism は ApplyOptions.Parallelism 未指定時の同時適用数の上限。
+const defaultApplyParallelism = 10
+
+// parallelism は ApplyOptions.Parallelism を正規化した値を返す。
+func (o ApplyOptions) parallelism() int {
+	if o.Parallelism <= 0 {
+		return defaultApplyParallelism
+	}
+	return o.Parallelism
 }
 
 // TazunaRunner はTazuna操作を管理するオーバーオールな構造体
