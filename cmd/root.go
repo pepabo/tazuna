@@ -66,7 +66,11 @@ func init() {
 	rootCmd.PersistentFlags().StringP("environment", "e", "", "Environment name; selects spec.environments.<name> and is exposed to tazuna.yaml as {{ .Environment }}")
 	// OpenTelemetry tracing は短命 CLI 向けに opt-in 設計。
 	// --otlp-endpoint が空文字 (default) のときは no-op tracer を使うため外部依存ゼロ。
-	// 例: --otlp-endpoint=localhost:4317 で OTLP/gRPC collector に出力する。
+	// 例: --otlp-endpoint=localhost:4317 --otlp-insecure で平文のローカル collector に出力する。
 	rootCmd.PersistentFlags().String("otlp-endpoint", "", "OTLP/gRPC endpoint to send traces to (e.g. localhost:4317). Empty disables tracing.")
-	rootCmd.PersistentFlags().Bool("otlp-insecure", true, "Use plaintext gRPC for the OTLP exporter (no TLS)")
+	// span にはエラーメッセージが載り、OTEL_EXPORTER_OTLP_HEADERS で API キーを渡す
+	// こともあるため、デフォルトは TLS (ホストのルート CA で検証) にする。平文にするのは
+	// ローカルの collector などに向けて --otlp-insecure を明示したときだけ。
+	// --otlp-insecure を付けなければ OTEL_EXPORTER_OTLP_INSECURE 等の環境変数も効く。
+	rootCmd.PersistentFlags().Bool("otlp-insecure", false, "Use plaintext gRPC for the OTLP exporter (no TLS). Defaults to TLS; set this for a local plaintext collector such as localhost:4317")
 }

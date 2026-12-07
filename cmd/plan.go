@@ -35,7 +35,7 @@ Examples:
   tazuna plan -f tazuna.yaml --tags web,batch
   tazuna plan -f tazuna.yaml --log-level debug
   tazuna plan -f tazuna.yaml --color on
-  tazuna plan -f tazuna.yaml --otlp-endpoint=localhost:4317`,
+  tazuna plan -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
 		_, shutdownTracer, err := cliutil.SetupTracerFromCmd(ctx, cmd)

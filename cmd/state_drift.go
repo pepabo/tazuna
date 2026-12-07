@@ -39,7 +39,7 @@ Examples:
   tazuna state drift
   tazuna state drift -f tazuna.yaml
   tazuna state drift -f tazuna.yaml --exit-code
-  tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317`,
+  tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
 		_, shutdownTracer, err := cliutil.SetupTracerFromCmd(ctx, cmd)

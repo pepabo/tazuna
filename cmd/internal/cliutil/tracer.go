@@ -29,7 +29,11 @@ const tracerShutdownTimeout = 5 * time.Second
 // CLI runs without any external dependency.
 //
 // When endpoint is non-empty, an OTLP/gRPC exporter is wired into a SDK
-// TracerProvider tagged with the "tazuna" service name. The returned shutdown
+// TracerProvider tagged with the "tazuna" service name. The exporter uses TLS
+// verified against the host's root CAs unless insecure is true, in which case
+// it sends spans over plaintext gRPC. When insecure is false the
+// OTEL_EXPORTER_OTLP_INSECURE / OTEL_EXPORTER_OTLP_TRACES_INSECURE environment
+// variables are still honored by the exporter. The returned shutdown
 // function must be deferred at the top of each cobra RunE so that pending
 // spans are flushed before the CLI exits.
 //

@@ -48,7 +48,7 @@ Examples:
   tazuna apply -f tazuna.yaml --sync
   tazuna apply -f tazuna.yaml --sync --prune
   tazuna apply -f tazuna.yaml --sync --atomic
-  tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317`,
+  tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
 		_, shutdownTracer, err := cliutil.SetupTracerFromCmd(ctx, cmd)

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-07T09:30:48+09:00\n"
+"POT-Creation-Date: 2026-12-07T10:51:29+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -1568,7 +1568,7 @@ msgstr "manifests"
 #: src/guides/terraform-values.md:170 src/guides/terraform-values.md:186
 #: src/operations/ci-pipeline.md:27 src/operations/ci-pipeline.md:30
 #: src/operations/ci-pipeline.md:44 src/operations/ci-pipeline.md:47
-#: src/operations/ci-pipeline.md:75 src/operations/observability.md:71
+#: src/operations/ci-pipeline.md:75 src/operations/observability.md:78
 #: src/reference/tazuna-yaml.md:26 src/reference/tazuna-yaml.md:201
 #: src/reference/tazuna-yaml.md:353 src/reference/tazuna-yaml.md:356
 #: src/reference/tazuna-yaml.md:360 src/reference/tazuna-yaml.md:364
@@ -1993,8 +1993,8 @@ msgstr ""
 "-> app)."
 
 #: src/concepts/depends-on.md:119 src/operations/destroy-runbook.md:109
-#: src/operations/drift-monitoring.md:172 src/operations/ci-pipeline.md:159
-#: src/operations/observability.md:80 src/reference/tazuna-hint-yaml.md:144
+#: src/operations/drift-monitoring.md:172 src/operations/ci-pipeline.md:160
+#: src/operations/observability.md:89 src/reference/tazuna-hint-yaml.md:144
 #: src/reference/genesis-secret.md:262 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:345 src/reference/manifest-types/kustomize.md:49
@@ -5323,7 +5323,7 @@ msgstr "tazuna check"
 
 #: src/operations/ci-pipeline.md:28 src/operations/ci-pipeline.md:31
 #: src/operations/ci-pipeline.md:46 src/operations/ci-pipeline.md:49
-#: src/operations/ci-pipeline.md:76 src/operations/observability.md:74
+#: src/operations/ci-pipeline.md:76 src/operations/observability.md:81
 msgid "run"
 msgstr "run"
 
@@ -5618,26 +5618,26 @@ msgid ""
 "きに State を更新せず終了します。**反映自体は途中まで進む** ため、CI で「全部"
 "入ったか 何も入らなかったか」の二値にはなりませんが、State 上の整合性は守れま"
 "す。 State をまとめて保存する途中で失敗した場合も、保存済みの Manifest の "
-"State を元に戻します。 詳細は [`tazuna apply`](../reference/cli/apply.md#state-連携---sync----"
-"prune----atomic) を参照。"
+"State を元に戻します。 詳細は [`tazuna apply`](../reference/cli/"
+"apply.md#state-連携---sync----prune----atomic) を参照。"
 msgstr ""
 "With `tazuna apply --sync --atomic`, it exits without updating State if any "
 "resource errors out. **The apply itself still progresses partway**, so CI "
 "cannot treat the run as the binary \"either everything went in or nothing "
 "did,\" but State-level consistency is preserved. If saving State fails "
 "partway through the batch, the State of the Manifests already saved is also "
-"rolled back. See [`tazuna apply`](../"
-"reference/cli/apply.md#state-連携---sync----prune----atomic) for details."
+"rolled back. See [`tazuna apply`](../reference/cli/apply.md#state-連携---"
+"sync----prune----atomic) for details."
 
-#: src/operations/ci-pipeline.md:126
+#: src/operations/ci-pipeline.md:127
 msgid "取り外しステージ"
 msgstr "Removal Stage"
 
-#: src/operations/ci-pipeline.md:128
+#: src/operations/ci-pipeline.md:129
 msgid "CI から `tazuna destroy` を回す運用は推奨しません。"
 msgstr "We do not recommend running `tazuna destroy` from CI."
 
-#: src/operations/ci-pipeline.md:130
+#: src/operations/ci-pipeline.md:131
 msgid ""
 "環境変数 `TAZUNA_DESTROY_EXECUTABLE=true` を CI に常設すると、誤発火時のガー"
 "ドが プロンプトしか残らなくなる（しかも CI ではプロンプトに答えられないので、"
@@ -5648,7 +5648,7 @@ msgstr ""
 "firing (and since CI cannot respond to prompts, combined with `--force` it "
 "would delete unconditionally)."
 
-#: src/operations/ci-pipeline.md:133
+#: src/operations/ci-pipeline.md:134
 msgid ""
 "どうしても CI から消す必要がある場合は、**手動トリガの専用 workflow** を作"
 "り、 その job に限って環境変数を渡す構成にします。"
@@ -5656,16 +5656,16 @@ msgstr ""
 "If you absolutely need to delete from CI, create a **dedicated manually-"
 "triggered workflow** and pass the env var only for that job."
 
-#: src/operations/ci-pipeline.md:136
+#: src/operations/ci-pipeline.md:137
 msgid ""
 "詳細は [`tazuna destroy` の運用](./destroy-runbook.md) を参照してください。"
 msgstr "See [Operating `tazuna destroy`](./destroy-runbook.md) for details."
 
-#: src/operations/ci-pipeline.md:138
+#: src/operations/ci-pipeline.md:139
 msgid "Tag を使った段階的反映"
 msgstr "Phased Apply With Tags"
 
-#: src/operations/ci-pipeline.md:140
+#: src/operations/ci-pipeline.md:141
 msgid ""
 "`tazuna apply --tags` で、CI で反映する Manifest を絞り込めます。 たとえば"
 "「インフラレイヤと application レイヤを分けて回す」「実験 add-on を独立した "
@@ -5676,15 +5676,15 @@ msgstr ""
 "application layer in separate CI passes\" or \"run experimental add-ons in a "
 "separate job.\""
 
-#: src/operations/ci-pipeline.md:145
+#: src/operations/ci-pipeline.md:146
 msgid "# 先に基盤を入れる\n"
 msgstr "# Install the foundation first\n"
 
-#: src/operations/ci-pipeline.md:146
+#: src/operations/ci-pipeline.md:147
 msgid "# 次にアプリ側\n"
 msgstr "# Then the application side\n"
 
-#: src/operations/ci-pipeline.md:149
+#: src/operations/ci-pipeline.md:150
 msgid ""
 "タグの設計は `tazuna.yaml` 側の [`manifests[].tags`](../reference/tazuna-"
 "yaml.md#tags) で 行います。"
@@ -5692,11 +5692,11 @@ msgstr ""
 "Tag design happens on the `tazuna.yaml` side via [`manifests[].tags`](../"
 "reference/tazuna-yaml.md#tags)."
 
-#: src/operations/ci-pipeline.md:152
+#: src/operations/ci-pipeline.md:153
 msgid "監視・通知との接続"
 msgstr "Wiring Up Monitoring and Notifications"
 
-#: src/operations/ci-pipeline.md:154
+#: src/operations/ci-pipeline.md:155
 msgid ""
 "CI とは別系で、`tazuna state diff` の定期実行を回しておくのが推奨構成です。 "
 "詳細は [Drift モニタリング](./drift-monitoring.md) を参照してください。 CI "
@@ -5708,7 +5708,7 @@ msgstr ""
 "you only watch the success/failure of CI `apply`, you will miss cases where "
 "drift occurs without any `tazuna.yaml` update."
 
-#: src/operations/ci-pipeline.md:161
+#: src/operations/ci-pipeline.md:162
 msgid ""
 "仕様: [`tazuna apply`](../reference/cli/apply.md) / [`tazuna build`](../"
 "reference/cli/build.md) / [`tazuna check`](../reference/cli/check.md) / "
@@ -5718,16 +5718,16 @@ msgstr ""
 "reference/cli/build.md) / [`tazuna check`](../reference/cli/check.md) / "
 "[`tazuna plan`](../reference/cli/plan.md)"
 
-#: src/operations/ci-pipeline.md:165
+#: src/operations/ci-pipeline.md:166
 msgid "事故防止: [`tazuna destroy` の運用](./destroy-runbook.md)"
 msgstr ""
 "Incident prevention: [Operating `tazuna destroy`](./destroy-runbook.md)"
 
-#: src/operations/ci-pipeline.md:166
+#: src/operations/ci-pipeline.md:167
 msgid "drift 検知: [Drift モニタリング](./drift-monitoring.md)"
 msgstr "Drift detection: [Drift Monitoring](./drift-monitoring.md)"
 
-#: src/operations/ci-pipeline.md:167
+#: src/operations/ci-pipeline.md:168
 msgid "tracing: [オブザーバビリティ](./observability.md)"
 msgstr "tracing: [Observability](./observability.md)"
 
@@ -5938,14 +5938,33 @@ msgstr "`--otlp-insecure`"
 msgid "bool"
 msgstr "bool"
 
-#: src/operations/observability.md:17 src/reference/cli/index.md:35
-#: src/reference/cli/index.md:100 src/reference/cli/destroy.md:73
-msgid "`true`"
-msgstr "`true`"
+#: src/operations/observability.md:17 src/reference/tazuna-hint-yaml.md:53
+#: src/reference/genesis-secret.md:57 src/reference/tfstate.md:88
+#: src/reference/manifest-types/helmfile.md:126
+#: src/reference/manifest-types/helmfile.md:129
+#: src/reference/manifest-types/oras.md:25
+#: src/reference/manifest-types/oras.md:26 src/reference/cli/index.md:35
+#: src/reference/cli/init.md:62 src/reference/cli/apply.md:60
+#: src/reference/cli/apply.md:61 src/reference/cli/apply.md:62
+#: src/reference/cli/apply.md:63 src/reference/cli/apply.md:64
+#: src/reference/cli/build.md:84 src/reference/cli/build.md:85
+#: src/reference/cli/build.md:86 src/reference/cli/check.md:27
+#: src/reference/cli/destroy.md:62 src/reference/cli/destroy.md:64
+#: src/reference/cli/destroy.md:65 src/reference/cli/state-diff.md:52
+#: src/reference/cli/state-drift.md:109
+#: src/reference/cli/secret-to-genesissecret.md:43
+msgid "`false`"
+msgstr "`false`"
 
 #: src/operations/observability.md:17 src/reference/cli/index.md:35
-msgid "OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。"
-msgstr "Use plaintext gRPC for the OTLP exporter (no TLS)."
+msgid ""
+"OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。付けなければ TLS"
+"（ホストのルート CA で検証）で送る。平文の collector（ローカルの Jaeger な"
+"ど）に送るときだけ付ける。"
+msgstr ""
+"Use plaintext gRPC for the OTLP exporter (no TLS). Without it, spans are sent "
+"over TLS (verified against the host's root CAs). Set it only when sending to "
+"a plaintext collector (such as a local Jaeger)."
 
 #: src/operations/observability.md:19
 msgid ""
@@ -5956,22 +5975,44 @@ msgstr ""
 "Only commands passed `--otlp-endpoint` fire traces. To keep a short-lived "
 "CLI from hanging on the collector, shutdown has a 5-second timeout."
 
-#: src/operations/observability.md:23
+#: src/operations/observability.md:22
+msgid ""
+"span にはエラーメッセージが載るため、デフォルトでは TLS で送ります。平文で待"
+"ち受けている collector に `--otlp-insecure` なしで送ると、trace の送信だけが"
+"失敗して警告ログが出ます （コマンド自体は失敗しません）。`--otlp-insecure` を"
+"付けない場合は、 `OTEL_EXPORTER_OTLP_INSECURE` などの OpenTelemetry の環境変"
+"数も効きます。"
+msgstr ""
+"Spans carry error messages, so they are sent over TLS by default. If you "
+"send to a collector listening in plaintext without `--otlp-insecure`, only "
+"sending the traces fails and a warning is logged (the command itself does not "
+"fail). When `--otlp-insecure` is not set, OpenTelemetry environment variables "
+"such as `OTEL_EXPORTER_OTLP_INSECURE` also take effect."
+
+#: src/operations/observability.md:27
+msgid ""
+"ローカルの collector は平文で待ち受けていることが多いので、次の例では `--"
+"otlp-insecure` を付けています。"
+msgstr ""
+"Local collectors often listen in plaintext, so the following examples pass "
+"`--otlp-insecure`."
+
+#: src/operations/observability.md:30
 msgid ""
 "# Jaeger / Tempo / OTel Collector など、OTLP/gRPC を受けられる先に向ける\n"
 msgstr ""
 "# Point it at something that can receive OTLP/gRPC, such as Jaeger / Tempo / "
 "OTel Collector\n"
 
-#: src/operations/observability.md:28
+#: src/operations/observability.md:35
 msgid "トレースの構造"
 msgstr "Trace structure"
 
-#: src/operations/observability.md:30
+#: src/operations/observability.md:37
 msgid "Tazuna は 3 階層の trace tree を出します。"
 msgstr "Tazuna emits a 3-layer trace tree."
 
-#: src/operations/observability.md:39
+#: src/operations/observability.md:46
 msgid ""
 "**Runner span**（tracer 名 `tazuna/runner`）— トップレベルコマンドの実行時間"
 "を まとめて測ります。CLI から最初に開く span です。"
@@ -5980,7 +6021,7 @@ msgstr ""
 "execution time of a top-level command. It is the first span opened from the "
 "CLI."
 
-#: src/operations/observability.md:41
+#: src/operations/observability.md:48
 msgid ""
 "**Manager span**（tracer 名 `tazuna/manager`）— 各 Manifest type 固有の処理 "
 "（`kubectl apply` 相当 / `helmfile sync` / oras pull / etc.）を 1 span ずつ計"
@@ -5990,7 +6031,7 @@ msgstr ""
 "type-specific operation (equivalent to `kubectl apply` / `helmfile sync` / "
 "oras pull / etc.) as one span apiece."
 
-#: src/operations/observability.md:44
+#: src/operations/observability.md:51
 msgid ""
 "Runner span と Manager span の名前を分けてあるので、Datadog / Jaeger 等で "
 "service / operation 単位の分析がしやすくなっています。"
@@ -5998,106 +6039,106 @@ msgstr ""
 "Because the Runner span and Manager span names are kept separate, it is easy "
 "to analyze by service / operation in Datadog / Jaeger and the like."
 
-#: src/operations/observability.md:47
+#: src/operations/observability.md:54
 msgid "主な span attribute"
 msgstr "Main span attributes"
 
-#: src/operations/observability.md:49
+#: src/operations/observability.md:56
 msgid "Attribute"
 msgstr "Attribute"
 
-#: src/operations/observability.md:49
+#: src/operations/observability.md:56
 msgid "付くタイミング"
 msgstr "When it is attached"
 
-#: src/operations/observability.md:49
+#: src/operations/observability.md:56
 msgid "値の例"
 msgstr "Example value"
 
-#: src/operations/observability.md:51
+#: src/operations/observability.md:58
 msgid "`tazuna.yaml.path`"
 msgstr "`tazuna.yaml.path`"
 
-#: src/operations/observability.md:51 src/operations/observability.md:52
+#: src/operations/observability.md:58 src/operations/observability.md:59
 msgid "Runner span"
 msgstr "Runner span"
 
-#: src/operations/observability.md:51
+#: src/operations/observability.md:58
 msgid "`./tazuna.yaml`"
 msgstr "`./tazuna.yaml`"
 
-#: src/operations/observability.md:52
+#: src/operations/observability.md:59
 msgid "`manifests.count`"
 msgstr "`manifests.count`"
 
-#: src/operations/observability.md:52
+#: src/operations/observability.md:59
 msgid "`12`"
 msgstr "`12`"
 
-#: src/operations/observability.md:53
+#: src/operations/observability.md:60
 msgid "`apply.sync`"
 msgstr "`apply.sync`"
 
-#: src/operations/observability.md:53 src/operations/observability.md:54
-#: src/operations/observability.md:55
+#: src/operations/observability.md:60 src/operations/observability.md:61
+#: src/operations/observability.md:62
 msgid "`tazuna.Apply` span"
 msgstr "`tazuna.Apply` span"
 
-#: src/operations/observability.md:53 src/operations/observability.md:54
-#: src/operations/observability.md:55
+#: src/operations/observability.md:60 src/operations/observability.md:61
+#: src/operations/observability.md:62
 msgid "`true` / `false`"
 msgstr "`true` / `false`"
 
-#: src/operations/observability.md:54
+#: src/operations/observability.md:61
 msgid "`apply.prune`"
 msgstr "`apply.prune`"
 
-#: src/operations/observability.md:55
+#: src/operations/observability.md:62
 msgid "`apply.atomic`"
 msgstr "`apply.atomic`"
 
-#: src/operations/observability.md:56
+#: src/operations/observability.md:63
 msgid "`manifest.name`"
 msgstr "`manifest.name`"
 
-#: src/operations/observability.md:56 src/operations/observability.md:57
-#: src/operations/observability.md:58
+#: src/operations/observability.md:63 src/operations/observability.md:64
+#: src/operations/observability.md:65
 msgid "Manager span"
 msgstr "Manager span"
 
-#: src/operations/observability.md:56
+#: src/operations/observability.md:63
 msgid "`ingress-nginx`"
 msgstr "`ingress-nginx`"
 
-#: src/operations/observability.md:57
+#: src/operations/observability.md:64
 msgid "`manifest.type`"
 msgstr "`manifest.type`"
 
-#: src/operations/observability.md:57
+#: src/operations/observability.md:64
 msgid "`kustomize` / `helmfile` / `oras` / `genesissecret`"
 msgstr "`kustomize` / `helmfile` / `oras` / `genesissecret`"
 
-#: src/operations/observability.md:58
+#: src/operations/observability.md:65
 msgid "`manifest.path`"
 msgstr "`manifest.path`"
 
-#: src/operations/observability.md:58
+#: src/operations/observability.md:65
 msgid "`./kustomize/ingress`"
 msgstr "`./kustomize/ingress`"
 
-#: src/operations/observability.md:59
+#: src/operations/observability.md:66
 msgid "`genesissecret.provider`"
 msgstr "`genesissecret.provider`"
 
-#: src/operations/observability.md:59
+#: src/operations/observability.md:66
 msgid "`GenesisSecret.Apply` span"
 msgstr "`GenesisSecret.Apply` span"
 
-#: src/operations/observability.md:59
+#: src/operations/observability.md:66
 msgid "`primary-op` / `default-op`"
 msgstr "`primary-op` / `default-op`"
 
-#: src/operations/observability.md:61
+#: src/operations/observability.md:68
 msgid ""
 "エラー時には span に `error` ステータスが付き、メッセージは "
 "`span.RecordError` で ぶら下がります。"
@@ -6105,11 +6146,11 @@ msgstr ""
 "On error, the span is marked with an `error` status and the message is "
 "attached via `span.RecordError`."
 
-#: src/operations/observability.md:64
+#: src/operations/observability.md:71
 msgid "CI での使い方"
 msgstr "Using it in CI"
 
-#: src/operations/observability.md:66
+#: src/operations/observability.md:73
 msgid ""
 "Datadog / Honeycomb / Grafana Cloud などの SaaS collector を使うと、apply の"
 "所要時間や 失敗率を時系列で追えます。CI から渡す例:"
@@ -6118,33 +6159,41 @@ msgstr ""
 "track apply duration and failure rate over time. An example of passing it "
 "from CI:"
 
-#: src/operations/observability.md:70
+#: src/operations/observability.md:77
 msgid "# GitHub Actions\n"
 msgstr "# GitHub Actions\n"
 
-#: src/operations/observability.md:71
+#: src/operations/observability.md:78
 msgid "tazuna apply (with tracing)"
 msgstr "tazuna apply (with tracing)"
 
-#: src/operations/observability.md:72
+#: src/operations/observability.md:79
 #: src/reference/manifest-types/helmfile.md:227
 #: src/reference/manifest-types/helmfile.md:228
 msgid "env"
 msgstr "env"
 
-#: src/operations/observability.md:73
+#: src/operations/observability.md:80
 msgid "OTEL_EXPORTER_OTLP_HEADERS"
 msgstr "OTEL_EXPORTER_OTLP_HEADERS"
 
-#: src/operations/observability.md:73
+#: src/operations/observability.md:80
 msgid "api-key=${{ secrets.OTEL_API_KEY }}"
 msgstr "api-key=${{ secrets.OTEL_API_KEY }}"
 
-#: src/operations/observability.md:74
+#: src/operations/observability.md:81
 msgid "tazuna apply -f tazuna.yaml --otlp-endpoint=otel.example.com:4317"
 msgstr "tazuna apply -f tazuna.yaml --otlp-endpoint=otel.example.com:4317"
 
-#: src/operations/observability.md:77
+#: src/operations/observability.md:84
+msgid ""
+"`--otlp-insecure` を付けていないので、API キーを載せたヘッダも含めて TLS で送"
+"られます。"
+msgstr ""
+"Since `--otlp-insecure` is not set, everything is sent over TLS, including "
+"the header that carries the API key."
+
+#: src/operations/observability.md:86
 msgid ""
 "short-lived な CLI なので、collector 側で `service.name=tazuna` で絞ると、CI "
 "run ごとの span tree がそのまま見えるはずです。"
@@ -6152,18 +6201,18 @@ msgstr ""
 "Since it is a short-lived CLI, filtering by `service.name=tazuna` on the "
 "collector side should let you see the span tree for each CI run directly."
 
-#: src/operations/observability.md:82
+#: src/operations/observability.md:91
 msgid ""
 "フラグ仕様: [CLI - グローバルフラグ](../reference/cli/index.md#グローバルフラ"
 "グ)"
 msgstr ""
 "Flag spec: [CLI - Global flags](../reference/cli/index.md#グローバルフラグ)"
 
-#: src/operations/observability.md:83
+#: src/operations/observability.md:92
 msgid "Drift モニタリング: [Drift モニタリング](./drift-monitoring.md)"
 msgstr "Drift monitoring: [Drift Monitoring](./drift-monitoring.md)"
 
-#: src/operations/observability.md:84
+#: src/operations/observability.md:93
 msgid "CI 連携: [CI パイプライン](./ci-pipeline.md)"
 msgstr "CI integration: [CI Pipeline](./ci-pipeline.md)"
 
@@ -8156,22 +8205,6 @@ msgstr "The var's type. One of `string` / `slice` / `map`."
 #: src/reference/tazuna-hint-yaml.md:53
 msgid "`required`"
 msgstr "`required`"
-
-#: src/reference/tazuna-hint-yaml.md:53 src/reference/genesis-secret.md:57
-#: src/reference/tfstate.md:88 src/reference/manifest-types/helmfile.md:126
-#: src/reference/manifest-types/helmfile.md:129
-#: src/reference/manifest-types/oras.md:25
-#: src/reference/manifest-types/oras.md:26 src/reference/cli/init.md:62
-#: src/reference/cli/apply.md:60 src/reference/cli/apply.md:61
-#: src/reference/cli/apply.md:62 src/reference/cli/apply.md:63
-#: src/reference/cli/apply.md:64 src/reference/cli/build.md:84
-#: src/reference/cli/build.md:85 src/reference/cli/build.md:86
-#: src/reference/cli/check.md:27 src/reference/cli/destroy.md:62
-#: src/reference/cli/destroy.md:64 src/reference/cli/destroy.md:65
-#: src/reference/cli/state-diff.md:52 src/reference/cli/state-drift.md:109
-#: src/reference/cli/secret-to-genesissecret.md:43
-msgid "`false`"
-msgstr "`false`"
 
 #: src/reference/tazuna-hint-yaml.md:53
 msgid "ユーザーから必ず提供されなければならないかどうか。"
@@ -14501,6 +14534,10 @@ msgstr "Effect"
 msgid "`TAZUNA_DESTROY_EXECUTABLE`"
 msgstr "`TAZUNA_DESTROY_EXECUTABLE`"
 
+#: src/reference/cli/index.md:100 src/reference/cli/destroy.md:73
+msgid "`true`"
+msgstr "`true`"
+
 #: src/reference/cli/index.md:100
 msgid "`destroy`"
 msgstr "`destroy`"
@@ -14866,15 +14903,15 @@ msgstr "`--sync --atomic`"
 #: src/reference/cli/apply.md:49
 msgid ""
 "各 Manifest の state 保存を後段にまとめる。途中で 1 つでもエラーが出たら "
-"state は **一切更新せず** 終了する。まとめて保存する途中で失敗した場合は、保存"
-"済みの Manifest の state を元に戻す。クラスタに適用したリソースは戻さない。"
+"state は **一切更新せず** 終了する。まとめて保存する途中で失敗した場合は、保"
+"存済みの Manifest の state を元に戻す。クラスタに適用したリソースは戻さない。"
 "`--sync` 必須。"
 msgstr ""
 "Defers each Manifest's state save to the end. If even one error occurs "
 "partway, it exits **without updating state at all**. If saving fails partway "
 "through the batch, the state of the Manifests already saved is rolled back. "
-"Resources already applied to the cluster are not rolled back. Requires "
-"`--sync`."
+"Resources already applied to the cluster are not rolled back. Requires `--"
+"sync`."
 
 #: src/reference/cli/apply.md:51
 msgid ""
@@ -18151,6 +18188,9 @@ msgstr ""
 "The documentation site is published by a separate workflow ([`docs.yaml`]"
 "(https://github.com/pepabo/tazuna/blob/main/.github/workflows/docs.yaml)), "
 "triggered by pushes to `main`. It is independent of release cutting."
+
+#~ msgid "OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。"
+#~ msgstr "Use plaintext gRPC for the OTLP exporter (no TLS)."
 
 #~ msgid "**Destroy** — その manifest が入れたものをクラスタから取り除く"
 #~ msgstr "**Destroy** — remove from the cluster what that manifest installed"

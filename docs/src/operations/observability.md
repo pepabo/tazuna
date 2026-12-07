@@ -14,15 +14,22 @@ Tazuna は **OpenTelemetry** ベースのトレーシングを組み込みでサ
 | フラグ              | 型     | デフォルト | 説明 |
 |---------------------|--------|------------|------|
 | `--otlp-endpoint`   | string | `""`       | OTLP/gRPC collector のエンドポイント（例: `localhost:4317`）。空文字なら no-op。 |
-| `--otlp-insecure`   | bool   | `true`     | OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。 |
+| `--otlp-insecure`   | bool   | `false`    | OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。付けなければ TLS（ホストのルート CA で検証）で送る。平文の collector（ローカルの Jaeger など）に送るときだけ付ける。 |
 
 `--otlp-endpoint` を渡したコマンドだけが trace を発火します。短命 CLI が collector に
 ぶら下がってしまわないよう、shutdown には 5 秒のタイムアウトが入っています。
 
+span にはエラーメッセージが載るため、デフォルトでは TLS で送ります。平文で待ち受けている
+collector に `--otlp-insecure` なしで送ると、trace の送信だけが失敗して警告ログが出ます
+（コマンド自体は失敗しません）。`--otlp-insecure` を付けない場合は、
+`OTEL_EXPORTER_OTLP_INSECURE` などの OpenTelemetry の環境変数も効きます。
+
+ローカルの collector は平文で待ち受けていることが多いので、次の例では `--otlp-insecure` を付けています。
+
 ```bash
 # Jaeger / Tempo / OTel Collector など、OTLP/gRPC を受けられる先に向ける
-tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317
-tazuna plan  -f tazuna.yaml --otlp-endpoint=localhost:4317
+tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
+tazuna plan  -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
 ```
 
 ## トレースの構造
@@ -73,6 +80,8 @@ Datadog / Honeycomb / Grafana Cloud などの SaaS collector を使うと、appl
     OTEL_EXPORTER_OTLP_HEADERS: api-key=${{ secrets.OTEL_API_KEY }}
   run: tazuna apply -f tazuna.yaml --otlp-endpoint=otel.example.com:4317
 ```
+
+`--otlp-insecure` を付けていないので、API キーを載せたヘッダも含めて TLS で送られます。
 
 short-lived な CLI なので、collector 側で `service.name=tazuna` で絞ると、CI run
 ごとの span tree がそのまま見えるはずです。

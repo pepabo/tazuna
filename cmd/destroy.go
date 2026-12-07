@@ -30,7 +30,7 @@ Use the --tags flag to target only manifests with the specified tags.
 Examples:
   TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy -f tazuna.yaml
   TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy -f tazuna.yaml --force
-  TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy -f tazuna.yaml --otlp-endpoint=localhost:4317`,
+  TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		// 実行ガード: 環境変数が無ければ何も削除しないので、kubeconfig の読み込みや
 		// 確認プロンプトより前に判定してエラー終了する。exit 0 で終わると、CI で

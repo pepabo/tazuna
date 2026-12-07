@@ -36,6 +36,9 @@ func TestRootPersistentFlags(t *testing.T) {
 		{name: "file-path", defaultVal: "tazuna.yaml"},
 		{name: "log-level", defaultVal: "info"},
 		{name: "environment", defaultVal: ""},
+		{name: "otlp-endpoint", defaultVal: ""},
+		// span を平文で送らないよう、TLS がデフォルト (S-7)。
+		{name: "otlp-insecure", defaultVal: "false"},
 	} {
 		if f := rootCmd.PersistentFlags().Lookup(spec.name); f == nil {
 			t.Errorf("root persistent flag %q missing", spec.name)
