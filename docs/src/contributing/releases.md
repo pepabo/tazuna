@@ -98,9 +98,12 @@ gh attestation verify <file> --repo pepabo/tazuna
 ## 切るときの実務
 
 1. `main` が安定していることを確認する（CI が green）。
-2. `vX.Y.Z` 形式のタグを切って push する。
-3. `Release` ワークフローが走り、Releases が公開されることを確認する。
-4. 必要なら自動生成された changelog を手で整える。
+2. メジャーバージョンを上げる場合は、先に [アップグレードガイド](../upgrading/index.md) を追加する。
+   `docs/src/upgrading/v<N>-to-v<N+1>.md` を既存のガイドと同じ節構成で作り、
+   `upgrading/index.md` の一覧と `SUMMARY.md` に 1 行ずつ足す。
+3. `vX.Y.Z` 形式のタグを切って push する。
+4. `Release` ワークフローが走り、Releases が公開されることを確認する。
+5. 必要なら自動生成された changelog を手で整える。
 
 ドキュメントサイトの公開は別ワークフロー（[`docs.yaml`](https://github.com/pepabo/tazuna/blob/main/.github/workflows/docs.yaml)）
 で、こちらは `main` への push をトリガに動きます。リリース切りとは独立しています。

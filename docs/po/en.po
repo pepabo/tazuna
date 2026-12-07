@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-07T18:59:42+09:00\n"
+"POT-Creation-Date: 2026-12-07T19:15:54+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -44,7 +44,7 @@ msgstr "DAG Execution via `dependsOn`"
 msgid "用語集"
 msgstr "Glossary"
 
-#: src/SUMMARY.md:10 src/guides/index.md:1
+#: src/SUMMARY.md:10 src/guides/index.md:1 src/upgrading/index.md:11
 msgid "ガイド"
 msgstr "Guides"
 
@@ -80,136 +80,144 @@ msgstr "CI Pipeline"
 msgid "オブザーバビリティ"
 msgstr "Observability"
 
-#: src/SUMMARY.md:19 src/reference/index.md:1
+#: src/SUMMARY.md:19 src/upgrading/index.md:1
+msgid "アップグレードガイド"
+msgstr "Upgrade guides"
+
+#: src/SUMMARY.md:20 src/upgrading/v0-to-v1.md:1
+msgid "v0 から v1 へ"
+msgstr "From v0 to v1"
+
+#: src/SUMMARY.md:21 src/reference/index.md:1
 msgid "リファレンス"
 msgstr "Reference"
 
-#: src/SUMMARY.md:20 src/reference/tazuna-yaml.md:1
+#: src/SUMMARY.md:22 src/reference/tazuna-yaml.md:1
 msgid "`tazuna.yaml` スキーマ"
 msgstr "`tazuna.yaml` Schema"
 
-#: src/SUMMARY.md:21 src/reference/tazuna-hint-yaml.md:1
+#: src/SUMMARY.md:23 src/reference/tazuna-hint-yaml.md:1
 msgid "`tazuna.hint.yaml` スキーマ"
 msgstr "`tazuna.hint.yaml` Schema"
 
-#: src/SUMMARY.md:22 src/reference/genesis-secret.md:1
+#: src/SUMMARY.md:24 src/reference/genesis-secret.md:1
 msgid "GenesisSecret スキーマ"
 msgstr "GenesisSecret Schema"
 
-#: src/SUMMARY.md:23 src/concepts/architecture.md:117
+#: src/SUMMARY.md:25 src/concepts/architecture.md:117
 #: src/reference/secret-providers.md:1
 msgid "Secret provider"
 msgstr "Secret provider"
 
-#: src/SUMMARY.md:24 src/reference/tfstate.md:1
+#: src/SUMMARY.md:26 src/reference/tfstate.md:1
 msgid "tfstate 参照"
 msgstr "tfstate References"
 
-#: src/SUMMARY.md:25 src/concepts/architecture.md:126
+#: src/SUMMARY.md:27 src/concepts/architecture.md:126
 #: src/concepts/glossary.md:31 src/reference/test-plugin.md:1
 msgid "Test plugin"
 msgstr "Test plugin"
 
-#: src/SUMMARY.md:26 src/reference/state.md:1
+#: src/SUMMARY.md:28 src/reference/state.md:1
 msgid "State の内部構造"
 msgstr "Internal Structure of State"
 
-#: src/SUMMARY.md:27
+#: src/SUMMARY.md:29
 msgid "Manifest type 別"
 msgstr "By Manifest Type"
 
-#: src/SUMMARY.md:28 src/reference/manifest-types/kustomize.md:1
+#: src/SUMMARY.md:30 src/reference/manifest-types/kustomize.md:1
 msgid "`type: kustomize`"
 msgstr "`type: kustomize`"
 
-#: src/SUMMARY.md:29 src/reference/manifest-types/helmfile.md:1
+#: src/SUMMARY.md:31 src/reference/manifest-types/helmfile.md:1
 msgid "`type: helmfile`"
 msgstr "`type: helmfile`"
 
-#: src/SUMMARY.md:30 src/reference/manifest-types/oras.md:1
+#: src/SUMMARY.md:32 src/reference/manifest-types/oras.md:1
 msgid "`type: oras`"
 msgstr "`type: oras`"
 
-#: src/SUMMARY.md:31 src/reference/manifest-types/genesissecret.md:1
+#: src/SUMMARY.md:33 src/reference/manifest-types/genesissecret.md:1
 msgid "`type: genesissecret`"
 msgstr "`type: genesissecret`"
 
-#: src/SUMMARY.md:32 src/concepts/architecture.md:55
+#: src/SUMMARY.md:34 src/concepts/architecture.md:55
 #: src/reference/cli/index.md:1
 msgid "CLI"
 msgstr "CLI"
 
-#: src/SUMMARY.md:33 src/reference/cli/init.md:1
+#: src/SUMMARY.md:35 src/reference/cli/init.md:1
 msgid "`tazuna init`"
 msgstr "`tazuna init`"
 
-#: src/SUMMARY.md:34 src/operations/ci-pipeline.md:109
+#: src/SUMMARY.md:36 src/operations/ci-pipeline.md:109
 #: src/reference/cli/apply.md:1
 msgid "`tazuna apply`"
 msgstr "`tazuna apply`"
 
-#: src/SUMMARY.md:35 src/reference/cli/build.md:1
+#: src/SUMMARY.md:37 src/reference/cli/build.md:1
 msgid "`tazuna build`"
 msgstr "`tazuna build`"
 
-#: src/SUMMARY.md:36 src/reference/cli/check.md:1
+#: src/SUMMARY.md:38 src/reference/cli/check.md:1
 msgid "`tazuna check`"
 msgstr "`tazuna check`"
 
-#: src/SUMMARY.md:37 src/operations/ci-pipeline.md:15
+#: src/SUMMARY.md:39 src/operations/ci-pipeline.md:15
 #: src/reference/cli/destroy.md:1
 msgid "`tazuna destroy`"
 msgstr "`tazuna destroy`"
 
-#: src/SUMMARY.md:38 src/reference/cli/plan.md:1
+#: src/SUMMARY.md:40 src/reference/cli/plan.md:1
 msgid "`tazuna plan`"
 msgstr "`tazuna plan`"
 
-#: src/SUMMARY.md:39 src/reference/cli/status.md:1
+#: src/SUMMARY.md:41 src/reference/cli/status.md:1
 msgid "`tazuna status`"
 msgstr "`tazuna status`"
 
-#: src/SUMMARY.md:40 src/reference/cli/state-list.md:1
+#: src/SUMMARY.md:42 src/reference/cli/state-list.md:1
 msgid "`tazuna state list`"
 msgstr "`tazuna state list`"
 
-#: src/SUMMARY.md:41 src/reference/cli/state-diff.md:1
+#: src/SUMMARY.md:43 src/reference/cli/state-diff.md:1
 msgid "`tazuna state diff`"
 msgstr "`tazuna state diff`"
 
-#: src/SUMMARY.md:42 src/reference/cli/state-drift.md:1
+#: src/SUMMARY.md:44 src/reference/cli/state-drift.md:1
 msgid "`tazuna state drift`"
 msgstr "`tazuna state drift`"
 
-#: src/SUMMARY.md:43 src/reference/cli/secret-to-genesissecret.md:1
+#: src/SUMMARY.md:45 src/reference/cli/secret-to-genesissecret.md:1
 msgid "`tazuna secret-to-genesissecret`"
 msgstr "`tazuna secret-to-genesissecret`"
 
-#: src/SUMMARY.md:44 src/reference/cli/tags.md:1
+#: src/SUMMARY.md:46 src/reference/cli/tags.md:1
 msgid "`tazuna tags`"
 msgstr "`tazuna tags`"
 
-#: src/SUMMARY.md:45 src/reference/cli/version.md:1
+#: src/SUMMARY.md:47 src/reference/cli/version.md:1
 msgid "`tazuna version`"
 msgstr "`tazuna version`"
 
-#: src/SUMMARY.md:46 src/contributing/index.md:1
+#: src/SUMMARY.md:48 src/contributing/index.md:1
 msgid "コントリビュート"
 msgstr "Contributing"
 
-#: src/SUMMARY.md:47 src/contributing/development.md:1
+#: src/SUMMARY.md:49 src/contributing/development.md:1
 msgid "開発環境"
 msgstr "Development Environment"
 
-#: src/SUMMARY.md:48 src/contributing/testing.md:1
+#: src/SUMMARY.md:50 src/contributing/testing.md:1
 msgid "テスト"
 msgstr "Testing"
 
-#: src/SUMMARY.md:49 src/contributing/documentation.md:1
+#: src/SUMMARY.md:51 src/contributing/documentation.md:1
 msgid "ドキュメント"
 msgstr "Documentation"
 
-#: src/SUMMARY.md:50 src/contributing/releases.md:1
+#: src/SUMMARY.md:52 src/contributing/releases.md:1
 msgid "リリース"
 msgstr "Release"
 
@@ -1544,16 +1552,18 @@ msgstr ""
 #: src/guides/environments.md:91 src/guides/environments.md:130
 #: src/guides/terraform-values.md:42 src/guides/terraform-values.md:109
 #: src/guides/terraform-values.md:126 src/operations/destroy-runbook.md:21
-#: src/reference/tazuna-yaml.md:23 src/reference/tazuna-yaml.md:66
-#: src/reference/tazuna-yaml.md:101 src/reference/tazuna-yaml.md:141
-#: src/reference/tazuna-yaml.md:186 src/reference/tazuna-yaml.md:351
-#: src/reference/tazuna-yaml.md:377 src/reference/tazuna-yaml.md:405
-#: src/reference/tazuna-yaml.md:440 src/reference/genesis-secret.md:115
-#: src/reference/genesis-secret.md:223 src/reference/genesis-secret.md:243
-#: src/reference/secret-providers.md:29 src/reference/secret-providers.md:82
-#: src/reference/secret-providers.md:100 src/reference/secret-providers.md:128
-#: src/reference/secret-providers.md:151 src/reference/tfstate.md:14
-#: src/reference/tfstate.md:284 src/reference/cli/init.md:26
+#: src/upgrading/v0-to-v1.md:103 src/upgrading/v0-to-v1.md:307
+#: src/upgrading/v0-to-v1.md:501 src/reference/tazuna-yaml.md:23
+#: src/reference/tazuna-yaml.md:66 src/reference/tazuna-yaml.md:101
+#: src/reference/tazuna-yaml.md:141 src/reference/tazuna-yaml.md:186
+#: src/reference/tazuna-yaml.md:351 src/reference/tazuna-yaml.md:377
+#: src/reference/tazuna-yaml.md:405 src/reference/tazuna-yaml.md:440
+#: src/reference/genesis-secret.md:115 src/reference/genesis-secret.md:223
+#: src/reference/genesis-secret.md:243 src/reference/secret-providers.md:29
+#: src/reference/secret-providers.md:82 src/reference/secret-providers.md:100
+#: src/reference/secret-providers.md:128 src/reference/secret-providers.md:151
+#: src/reference/tfstate.md:14 src/reference/tfstate.md:284
+#: src/reference/cli/init.md:26
 msgid "spec"
 msgstr "spec"
 
@@ -1592,6 +1602,7 @@ msgstr "manifests"
 #: src/operations/ci-pipeline.md:27 src/operations/ci-pipeline.md:30
 #: src/operations/ci-pipeline.md:44 src/operations/ci-pipeline.md:47
 #: src/operations/ci-pipeline.md:75 src/operations/observability.md:78
+#: src/upgrading/v0-to-v1.md:163 src/upgrading/v0-to-v1.md:218
 #: src/reference/tazuna-yaml.md:26 src/reference/tazuna-yaml.md:201
 #: src/reference/tazuna-yaml.md:353 src/reference/tazuna-yaml.md:356
 #: src/reference/tazuna-yaml.md:360 src/reference/tazuna-yaml.md:364
@@ -2137,7 +2148,7 @@ msgstr ""
 "present) and `exist-nonexist` (assert presence/absence). They are written "
 "under `spec.manifests[].tests` or `spec.tests`."
 
-#: src/concepts/glossary.md:36
+#: src/concepts/glossary.md:36 src/upgrading/v0-to-v1.md:402
 msgid "State"
 msgstr "State"
 
@@ -2344,8 +2355,9 @@ msgstr ""
 "live cluster (a field owned by tazuna has changed); `live-missing` is a "
 "resource recorded in State but NotFound on the live cluster."
 
-#: src/concepts/glossary.md:104 src/reference/tazuna-yaml.md:43
-#: src/reference/tazuna-yaml.md:71 src/reference/tazuna-yaml.md:161
+#: src/concepts/glossary.md:104 src/upgrading/v0-to-v1.md:85
+#: src/reference/tazuna-yaml.md:43 src/reference/tazuna-yaml.md:71
+#: src/reference/tazuna-yaml.md:161
 msgid "`contextMatches`"
 msgstr "`contextMatches`"
 
@@ -2358,8 +2370,9 @@ msgstr ""
 "current kubeconfig context name must match — a guard against applying to the "
 "wrong cluster."
 
-#: src/concepts/glossary.md:109 src/reference/tazuna-yaml.md:44
-#: src/reference/tazuna-yaml.md:92 src/reference/tazuna-yaml.md:162
+#: src/concepts/glossary.md:109 src/upgrading/v0-to-v1.md:86
+#: src/reference/tazuna-yaml.md:44 src/reference/tazuna-yaml.md:92
+#: src/reference/tazuna-yaml.md:162
 msgid "`contextMatchMode`"
 msgstr "`contextMatchMode`"
 
@@ -2892,12 +2905,13 @@ msgid "nginx"
 msgstr "nginx"
 
 #: src/guides/first-tazuna-yaml.md:87 src/guides/terraform-values.md:95
-#: src/guides/terraform-values.md:135 src/reference/genesis-secret.md:128
-#: src/reference/genesis-secret.md:235 src/reference/genesis-secret.md:255
-#: src/reference/secret-providers.md:39 src/reference/tfstate.md:297
-#: src/reference/test-plugin.md:103 src/reference/test-plugin.md:134
-#: src/reference/test-plugin.md:146 src/reference/state.md:68
-#: src/reference/manifest-types/helmfile.md:45 src/reference/cli/build.md:43
+#: src/guides/terraform-values.md:135 src/upgrading/v0-to-v1.md:162
+#: src/reference/genesis-secret.md:128 src/reference/genesis-secret.md:235
+#: src/reference/genesis-secret.md:255 src/reference/secret-providers.md:39
+#: src/reference/tfstate.md:297 src/reference/test-plugin.md:103
+#: src/reference/test-plugin.md:134 src/reference/test-plugin.md:146
+#: src/reference/state.md:68 src/reference/manifest-types/helmfile.md:45
+#: src/reference/cli/build.md:43
 msgid "namespace"
 msgstr "namespace"
 
@@ -2911,7 +2925,8 @@ msgstr "default"
 msgid "labels"
 msgstr "labels"
 
-#: src/guides/first-tazuna-yaml.md:91 src/reference/tazuna-hint-yaml.md:41
+#: src/guides/first-tazuna-yaml.md:91 src/upgrading/v0-to-v1.md:143
+#: src/reference/tazuna-hint-yaml.md:41
 msgid "replicas"
 msgstr "replicas"
 
@@ -2931,7 +2946,7 @@ msgstr "template"
 msgid "containers"
 msgstr "containers"
 
-#: src/guides/first-tazuna-yaml.md:102
+#: src/guides/first-tazuna-yaml.md:102 src/upgrading/v0-to-v1.md:141
 msgid "image"
 msgstr "image"
 
@@ -3001,7 +3016,7 @@ msgid "Tazuna"
 msgstr "Tazuna"
 
 #: src/guides/first-tazuna-yaml.md:128 src/guides/first-tazuna-yaml.md:147
-#: src/reference/tazuna-yaml.md:67
+#: src/upgrading/v0-to-v1.md:502 src/reference/tazuna-yaml.md:67
 msgid "minimumSupportedTazunaVersion"
 msgstr "minimumSupportedTazunaVersion"
 
@@ -3418,9 +3433,9 @@ msgstr "staging"
 #: src/guides/environments.md:54 src/guides/environments.md:59
 #: src/guides/environments.md:94 src/guides/environments.md:131
 #: src/guides/environments.md:135 src/guides/environments.md:137
-#: src/operations/destroy-runbook.md:22 src/reference/tazuna-yaml.md:102
-#: src/reference/tazuna-yaml.md:142 src/reference/tazuna-yaml.md:192
-#: src/reference/tazuna-yaml.md:197
+#: src/operations/destroy-runbook.md:22 src/upgrading/v0-to-v1.md:105
+#: src/reference/tazuna-yaml.md:102 src/reference/tazuna-yaml.md:142
+#: src/reference/tazuna-yaml.md:192 src/reference/tazuna-yaml.md:197
 msgid "contextMatches"
 msgstr "contextMatches"
 
@@ -3433,12 +3448,14 @@ msgid "^staging-osaka$"
 msgstr "^staging-osaka$"
 
 #: src/guides/environments.md:57 src/guides/environments.md:61
-#: src/operations/destroy-runbook.md:24 src/reference/tazuna-yaml.md:105
-#: src/reference/tazuna-yaml.md:195 src/reference/tazuna-yaml.md:199
+#: src/operations/destroy-runbook.md:24 src/upgrading/v0-to-v1.md:107
+#: src/reference/tazuna-yaml.md:105 src/reference/tazuna-yaml.md:195
+#: src/reference/tazuna-yaml.md:199
 msgid "contextMatchMode"
 msgstr "contextMatchMode"
 
 #: src/guides/environments.md:57 src/operations/destroy-runbook.md:24
+#: src/upgrading/v0-to-v1.md:101 src/upgrading/v0-to-v1.md:107
 #: src/reference/tazuna-yaml.md:195
 msgid "or"
 msgstr "or"
@@ -3515,19 +3532,23 @@ msgstr ""
 "`clusterUID` — the UID of the `kube-system` Namespace. It does not change "
 "unless the cluster is recreated."
 
-#: src/guides/environments.md:96 src/reference/tazuna-yaml.md:144
+#: src/guides/environments.md:96 src/upgrading/v0-to-v1.md:308
+#: src/reference/tazuna-yaml.md:144
 msgid "serverMatches"
 msgstr "serverMatches"
 
-#: src/guides/environments.md:97 src/reference/tazuna-yaml.md:145
+#: src/guides/environments.md:97 src/upgrading/v0-to-v1.md:309
+#: src/reference/tazuna-yaml.md:145
 msgid "https://prod-tokyo\\.example\\.com:6443"
 msgstr "https://prod-tokyo\\.example\\.com:6443"
 
-#: src/guides/environments.md:98 src/reference/tazuna-yaml.md:146
+#: src/guides/environments.md:98 src/upgrading/v0-to-v1.md:310
+#: src/reference/tazuna-yaml.md:146
 msgid "clusterUID"
 msgstr "clusterUID"
 
-#: src/guides/environments.md:98 src/reference/tazuna-yaml.md:146
+#: src/guides/environments.md:98 src/upgrading/v0-to-v1.md:310
+#: src/reference/tazuna-yaml.md:146
 msgid "8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f"
 msgstr "8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f"
 
@@ -3615,7 +3636,8 @@ msgstr ""
 msgid "^staging-"
 msgstr "^staging-"
 
-#: src/guides/environments.md:137
+#: src/guides/environments.md:137 src/upgrading/v0-to-v1.md:100
+#: src/upgrading/v0-to-v1.md:106
 msgid "^prod-"
 msgstr "^prod-"
 
@@ -3878,9 +3900,10 @@ msgstr "aws-load-balancer-controller"
 msgid "./helmfile/aws-load-balancer-controller"
 msgstr "./helmfile/aws-load-balancer-controller"
 
-#: src/guides/terraform-values.md:75 src/reference/tazuna-hint-yaml.md:36
-#: src/reference/tazuna-hint-yaml.md:110 src/reference/tfstate.md:37
-#: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:72
+#: src/guides/terraform-values.md:75 src/upgrading/v0-to-v1.md:209
+#: src/reference/tazuna-hint-yaml.md:36 src/reference/tazuna-hint-yaml.md:110
+#: src/reference/tfstate.md:37 src/reference/tfstate.md:206
+#: src/reference/manifest-types/helmfile.md:72
 #: src/reference/manifest-types/helmfile.md:292
 msgid "vars"
 msgstr "vars"
@@ -3891,6 +3914,7 @@ msgid "vpcId"
 msgstr "vpcId"
 
 #: src/guides/terraform-values.md:77 src/guides/terraform-values.md:82
+#: src/upgrading/v0-to-v1.md:193 src/upgrading/v0-to-v1.md:211
 #: src/reference/tfstate.md:40 src/reference/tfstate.md:208
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:218
 #: src/reference/manifest-types/helmfile.md:74
@@ -4081,15 +4105,17 @@ msgstr "mapTo"
 msgid "DB_PASSWORD"
 msgstr "DB_PASSWORD"
 
-#: src/guides/terraform-values.md:133 src/reference/genesis-secret.md:126
-#: src/reference/genesis-secret.md:157 src/reference/genesis-secret.md:233
-#: src/reference/genesis-secret.md:253 src/reference/secret-providers.md:37
+#: src/guides/terraform-values.md:133 src/upgrading/v0-to-v1.md:160
+#: src/reference/genesis-secret.md:126 src/reference/genesis-secret.md:157
+#: src/reference/genesis-secret.md:233 src/reference/genesis-secret.md:253
+#: src/reference/secret-providers.md:37
 msgid "outputs"
 msgstr "outputs"
 
-#: src/guides/terraform-values.md:134 src/reference/genesis-secret.md:127
-#: src/reference/genesis-secret.md:234 src/reference/genesis-secret.md:254
-#: src/reference/secret-providers.md:38 src/reference/tfstate.md:296
+#: src/guides/terraform-values.md:134 src/upgrading/v0-to-v1.md:161
+#: src/reference/genesis-secret.md:127 src/reference/genesis-secret.md:234
+#: src/reference/genesis-secret.md:254 src/reference/secret-providers.md:38
+#: src/reference/tfstate.md:296
 msgid "kubernetesSecret"
 msgstr "kubernetesSecret"
 
@@ -4256,8 +4282,9 @@ msgstr ""
 "This section focuses on **operations that avoid incidents** and **operations "
 "that can detect drift**."
 
-#: src/operations/index.md:10 src/reference/index.md:10
-#: src/reference/manifest-types/index.md:16 src/contributing/index.md:7
+#: src/operations/index.md:10 src/upgrading/index.md:9
+#: src/reference/index.md:10 src/reference/manifest-types/index.md:16
+#: src/contributing/index.md:7
 msgid "一覧"
 msgstr "Contents"
 
@@ -6194,8 +6221,9 @@ msgstr "# GitHub Actions\n"
 msgid "tazuna apply (with tracing)"
 msgstr "tazuna apply (with tracing)"
 
-#: src/operations/observability.md:79
-#: src/reference/manifest-types/helmfile.md:74
+#: src/operations/observability.md:79 src/upgrading/v0-to-v1.md:193
+#: src/upgrading/v0-to-v1.md:194 src/upgrading/v0-to-v1.md:211
+#: src/upgrading/v0-to-v1.md:212 src/reference/manifest-types/helmfile.md:74
 #: src/reference/manifest-types/helmfile.md:75
 #: src/reference/manifest-types/helmfile.md:294
 #: src/reference/manifest-types/helmfile.md:295
@@ -6246,6 +6274,1786 @@ msgstr "Drift monitoring: [Drift Monitoring](./drift-monitoring.md)"
 #: src/operations/observability.md:93
 msgid "CI 連携: [CI パイプライン](./ci-pipeline.md)"
 msgstr "CI integration: [CI Pipeline](./ci-pipeline.md)"
+
+#: src/upgrading/index.md:3
+msgid ""
+"このセクションは、Tazuna のメジャーバージョンを上げるときに必要な対応をまとめ"
+"ます。"
+msgstr ""
+"This section describes what you need to do when upgrading Tazuna to a new "
+"major version."
+
+#: src/upgrading/index.md:5
+msgid ""
+"Tazuna は [Semantic Versioning](https://semver.org/lang/ja/) に従い、 **既存"
+"の `tazuna.yaml` や運用手順をそのままでは動かなくする変更（破壊的変更）を入れ"
+"るたびにメジャーバージョンを上げます**。 マイナー / パッチバージョンの更新で"
+"は、このセクションの対応は不要です。"
+msgstr ""
+"Tazuna follows [Semantic Versioning](https://semver.org/) and **bumps the "
+"major version every time it introduces a change that stops an existing "
+"`tazuna.yaml` or operational procedure from working as is (a breaking "
+"change)**. Minor / patch updates do not require anything in this section."
+
+#: src/upgrading/index.md:11
+msgid "移行元"
+msgstr "From"
+
+#: src/upgrading/index.md:11
+msgid "移行先"
+msgstr "To"
+
+#: src/upgrading/index.md:13
+msgid "v0.x"
+msgstr "v0.x"
+
+#: src/upgrading/index.md:13
+msgid "v1.0.0"
+msgstr "v1.0.0"
+
+#: src/upgrading/index.md:13
+msgid "[v0 から v1 へ](./v0-to-v1.md)"
+msgstr "[From v0 to v1](./v0-to-v1.md)"
+
+#: src/upgrading/index.md:15
+msgid "読み方"
+msgstr "How to read these guides"
+
+#: src/upgrading/index.md:17
+msgid ""
+"各ガイドは、移行元のメジャーバージョンの **最後のリリース** から、移行先の **"
+"最初のリリース** までの破壊的変更を扱います。"
+msgstr ""
+"Each guide covers the breaking changes from the **last release** of the "
+"source major version to the **first release** of the target major version."
+
+#: src/upgrading/index.md:18
+msgid ""
+"複数のメジャーバージョンをまたいで上げる場合は、古いほうのガイドから順に読"
+"み、それぞれの対応を済ませてください。"
+msgstr ""
+"When upgrading across several major versions, read the guides in order "
+"starting from the oldest, and complete each of them."
+
+#: src/upgrading/index.md:19
+msgid "各ガイドは同じ構成です。"
+msgstr "Every guide has the same structure:"
+
+#: src/upgrading/index.md:20
+msgid "アップグレード前のチェックリスト（やることの一覧）"
+msgstr "A pre-upgrade checklist (what to do)"
+
+#: src/upgrading/index.md:21 src/upgrading/v0-to-v1.md:52
+msgid "追加で必要になる権限"
+msgstr "Additional permissions required"
+
+#: src/upgrading/index.md:22
+msgid "変更点の詳細（変更内容・影響・対応）"
+msgstr "Changes in detail (what changed, impact, action)"
+
+#: src/upgrading/index.md:23 src/upgrading/v0-to-v1.md:487
+msgid "アップグレード手順"
+msgstr "Upgrade steps"
+
+#: src/upgrading/index.md:24
+msgid ""
+"アップグレード後に `tazuna.yaml` の [`spec.minimumSupportedTazunaVersion`]"
+"(../reference/tazuna-yaml.md#minimumsupportedtazunaversion) を移行先のバー"
+"ジョンにしておくと、古いバイナリで誤って処理する事故を防げます。"
+msgstr ""
+"After upgrading, set [`spec.minimumSupportedTazunaVersion`](../reference/"
+"tazuna-yaml.md#minimumsupportedtazunaversion) in `tazuna.yaml` to the target "
+"version to prevent an older binary from processing it by mistake."
+
+#: src/upgrading/index.md:27
+msgid "ダウングレードについて"
+msgstr "About downgrades"
+
+#: src/upgrading/index.md:29
+msgid ""
+"メジャーバージョンを上げると、クラスタ内の [State](../reference/state.md) が"
+"新しい形式で書き直されることがあります。 その場合、古いバージョンの Tazuna に"
+"は戻せません。戻せるかどうかと戻し方は、各ガイドに書きます。"
+msgstr ""
+"Upgrading the major version may rewrite the [State](../reference/state.md) "
+"in the cluster in a new format. In that case you cannot go back to an older "
+"version of Tazuna. Each guide states whether and how you can go back."
+
+#: src/upgrading/v0-to-v1.md:3
+msgid ""
+"このページは、v0.8.0 から v1.0.0 へ上げるときに必要な対応をまとめます。 "
+"v0.8.0 より古いバージョンから上げる場合も、このページの対応で足ります。"
+msgstr ""
+"This page describes what you need to do when upgrading from v0.8.0 to "
+"v1.0.0. It also covers upgrades from versions older than v0.8.0."
+
+#: src/upgrading/v0-to-v1.md:6
+msgid "**ダウングレードはできません**"
+msgstr "**Downgrading is not possible**"
+
+#: src/upgrading/v0-to-v1.md:8
+msgid ""
+"v1 の Tazuna は、`apply` のときに State を新しい形式（key 形式・ハッシュ形"
+"式）で書き直します。 書き直された State は v0 の Tazuna では正しく読めませ"
+"ん。 v0 に戻す場合は、`tazuna-state-*` ConfigMap を削除してから v0 で "
+"`apply` し直す必要があります （[State - schema version と旧形式からの移行]"
+"(../reference/state.md#schema-version-と旧形式からの移行)）。"
+msgstr ""
+"Tazuna v1 rewrites the State in a new format (key format and hash format) on "
+"`apply`. A rewritten State cannot be read correctly by Tazuna v0. To go back "
+"to v0, you must delete the `tazuna-state-*` ConfigMaps and run `apply` again "
+"with v0 ([State - Schema version and migrating from the legacy format](../"
+"reference/state.md#schema-version-and-migrating-from-the-legacy-format))."
+
+#: src/upgrading/v0-to-v1.md:13
+msgid "アップグレード前のチェックリスト"
+msgstr "Pre-upgrade checklist"
+
+#: src/upgrading/v0-to-v1.md:15
+msgid "上から順に確認してください。詳細は各項目のリンク先にあります。"
+msgstr ""
+"Check the items from top to bottom. Details are in the linked sections."
+
+#: src/upgrading/v0-to-v1.md:17 src/upgrading/v0-to-v1.md:69
+#: src/contributing/testing.md:54
+msgid "設定ファイル"
+msgstr "Config file"
+
+#: src/upgrading/v0-to-v1.md:19
+msgid ""
+"`tazuna.yaml` / include ファイル / `tazuna.hint.yaml` の snake_case のキーを "
+"camelCase に直す （[キーの改名](#snake_case-のキーを-camelcase-に改名した)）"
+msgstr ""
+"Rename snake_case keys in `tazuna.yaml` / include files / `tazuna.hint.yaml` "
+"to camelCase ([Key renames](#snake_case-keys-renamed-to-camelcase))"
+
+#: src/upgrading/v0-to-v1.md:21
+msgid ""
+"`tazuna.yaml` / include ファイルに typo や重複キーが無いか確かめる（[strict "
+"パース](#tazunayaml-を-strict-にパースする)）"
+msgstr ""
+"Make sure `tazuna.yaml` / include files have no typos or duplicate keys "
+"([Strict parsing](#tazunayaml-is-parsed-strictly))"
+
+#: src/upgrading/v0-to-v1.md:22
+msgid ""
+"helmfile.yaml で tazuna が解釈しないキー（`environments` / `helmDefaults` / "
+"`releases[].set` など）を使っていないか確かめる （[helmfile.yaml の strict "
+"パース](#helmfileyaml-を-strict-にパースする)）"
+msgstr ""
+"Make sure helmfile.yaml does not use keys that tazuna does not interpret "
+"(`environments` / `helmDefaults` / `releases[].set`, etc.) ([Strict parsing "
+"of helmfile.yaml](#helmfileyaml-is-parsed-strictly))"
+
+#: src/upgrading/v0-to-v1.md:24
+msgid ""
+"helmfile.yaml / `.gotmpl` の values ファイルで、未定義かもしれない vars を "
+"`get` / `hasKey` で参照する （[未定義 vars の参照](#helmfile-で未定義の-vars-"
+"を参照するとエラーになる)）"
+msgstr ""
+"In helmfile.yaml / `.gotmpl` values files, reference possibly undefined vars "
+"with `get` / `hasKey` ([Referencing undefined vars](#referencing-undefined-"
+"vars-in-helmfile-is-an-error))"
+
+#: src/upgrading/v0-to-v1.md:26
+msgid ""
+"GenesisSecret から `outputs[].kubernetesSecret.context` を消す"
+"（[GenesisSecret](#genesissecret-を-strict-にパースしcontext-を削除した)）"
+msgstr ""
+"Remove `outputs[].kubernetesSecret.context` from GenesisSecrets "
+"([GenesisSecret](#genesissecret-is-parsed-strictly-and-context-is-removed))"
+
+#: src/upgrading/v0-to-v1.md:27
+msgid ""
+"`oras.auth.password` と helmfile の `repositories[].password` の平文をやめる"
+"（[認証情報](#認証情報)）"
+msgstr ""
+"Stop writing `oras.auth.password` and helmfile `repositories[].password` in "
+"plain text ([Credentials](#credentials))"
+
+#: src/upgrading/v0-to-v1.md:29
+msgid "権限"
+msgstr "Permissions"
+
+#: src/upgrading/v0-to-v1.md:31
+msgid ""
+"`apply` / `plan` / `destroy` / `state diff` / `state drift` の実行主体に権限"
+"を足す（[追加で必要になる権限](#追加で必要になる権限)）"
+msgstr ""
+"Add permissions to the principals running `apply` / `plan` / `destroy` / "
+"`state diff` / `state drift` ([Additional permissions required](#additional-"
+"permissions-required))"
+
+#: src/upgrading/v0-to-v1.md:33
+msgid "CI・運用"
+msgstr "CI and operations"
+
+#: src/upgrading/v0-to-v1.md:35
+msgid ""
+"`tazuna build | kubectl ...` のように `build` の出力を別ツールに流していれば "
+"`--show-secrets` を付ける （[build の Secret マスク](#build-が-secret-の値を"
+"伏せる)）"
+msgstr ""
+"If you pipe the output of `build` to another tool, as in `tazuna build | "
+"kubectl ...`, add `--show-secrets` ([Secret masking in build](#build-masks-"
+"secret-values))"
+
+#: src/upgrading/v0-to-v1.md:37
+msgid ""
+"`destroy` を `TAZUNA_DESTROY_EXECUTABLE` なしで呼んでいる CI があれば、終了"
+"コード 1 になることを踏まえて直す （[destroy の終了コード](#destroy-のガード"
+"が失敗終了になった)）"
+msgstr ""
+"If a CI job calls `destroy` without `TAZUNA_DESTROY_EXECUTABLE`, fix it "
+"knowing that it now exits with code 1 ([Exit code of destroy](#the-destroy-"
+"guard-now-exits-with-failure))"
+
+#: src/upgrading/v0-to-v1.md:39
+msgid ""
+"`apply --tags` で、依存先（`dependsOn`）のタグを含めずに依存元だけを流してい"
+"ないか確かめる （[`--tags` と `dependsOn`](#--tags-で依存先を除外すると-"
+"apply-がエラーになる)）"
+msgstr ""
+"Make sure you do not run `apply --tags` on dependents without including the "
+"tags of their dependencies (`dependsOn`) ([`--tags` and `dependsOn`](#apply-"
+"fails-when---tags-excludes-a-dependency))"
+
+#: src/upgrading/v0-to-v1.md:41
+msgid ""
+"同じ Manifest への `apply` が同時に走りうる CI は直列化する（[State のロック]"
+"(#apply--destroy-が-state-をロックする)）"
+msgstr ""
+"Serialize CI jobs that may run `apply` on the same Manifest concurrently "
+"([State locking](#apply--destroy-lock-the-state))"
+
+#: src/upgrading/v0-to-v1.md:42
+msgid ""
+"Pod 内で `contextMatches` を使っていれば `serverMatches` / `clusterUID` に置"
+"き換える （[接続先の検証](#接続先の検証)）"
+msgstr ""
+"If you use `contextMatches` inside a Pod, replace it with `serverMatches` / "
+"`clusterUID` ([Target cluster verification](#target-cluster-verification))"
+
+#: src/upgrading/v0-to-v1.md:44
+msgid ""
+"平文の OTLP collector に送っていれば `--otlp-insecure` を付ける（[OTLP](#--"
+"otlp-insecure-のデフォルトを-false-にした)）"
+msgstr ""
+"If you send traces to a plaintext OTLP collector, add `--otlp-insecure` "
+"([OTLP](#--otlp-insecure-defaults-to-false))"
+
+#: src/upgrading/v0-to-v1.md:45
+msgid ""
+"registry に届かない環境で ORAS の tag 指定をキャッシュに頼っていれば `--"
+"offline` を付ける （[ORAS の tag 解決](#tag-指定の-reference-を毎回-registry-"
+"で解決する)）"
+msgstr ""
+"If you rely on the ORAS tag cache in an environment that cannot reach the "
+"registry, add `--offline` ([ORAS tag resolution](#tag-references-are-"
+"resolved-against-the-registry-every-time))"
+
+#: src/upgrading/v0-to-v1.md:48 src/upgrading/v0-to-v1.md:477
+msgid "Go から組み込んでいる場合"
+msgstr "If you embed tazuna from Go"
+
+#: src/upgrading/v0-to-v1.md:50
+msgid ""
+"独自 Manager に `Render` と `DestroyTargets` を実装する（[Manager インター"
+"フェース](#go-から組み込んでいる場合-1)）"
+msgstr ""
+"Implement `Render` and `DestroyTargets` in your own Managers ([Manager "
+"interface](#if-you-embed-tazuna-from-go-1))"
+
+#: src/upgrading/v0-to-v1.md:54
+msgid ""
+"v1 では、次の権限が追加で必要になります。既存の Role / ClusterRole に足してく"
+"ださい。"
+msgstr ""
+"v1 additionally requires the following permissions. Add them to your "
+"existing Roles / ClusterRoles."
+
+#: src/upgrading/v0-to-v1.md:56
+msgid "実行するコマンド"
+msgstr "Command"
+
+#: src/upgrading/v0-to-v1.md:56
+msgid "追加で必要な権限"
+msgstr "Additional permissions"
+
+#: src/upgrading/v0-to-v1.md:56
+msgid "理由"
+msgstr "Reason"
+
+#: src/upgrading/v0-to-v1.md:58 src/upgrading/v0-to-v1.md:59
+msgid "`apply`"
+msgstr "`apply`"
+
+#: src/upgrading/v0-to-v1.md:58
+msgid ""
+"`tazuna` namespace の `coordination.k8s.io` `leases` の get / create / "
+"update / delete"
+msgstr ""
+"get / create / update / delete on `coordination.k8s.io` `leases` in the "
+"`tazuna` namespace"
+
+#: src/upgrading/v0-to-v1.md:58
+msgid "[State のロック](#apply--destroy-が-state-をロックする)"
+msgstr "[State locking](#apply--destroy-lock-the-state)"
+
+#: src/upgrading/v0-to-v1.md:59
+msgid ""
+"`tazuna` namespace の `secrets` の get（`tazuna-state-hash-key`）と create"
+msgstr ""
+"get (`tazuna-state-hash-key`) and create on `secrets` in the `tazuna` "
+"namespace"
+
+#: src/upgrading/v0-to-v1.md:59 src/upgrading/v0-to-v1.md:62
+msgid "[Secret ハッシュの鍵](#secret-のハッシュを鍵付き-hmac-にした)"
+msgstr "[Secret hash key](#secret-hashes-are-keyed-hmacs)"
+
+#: src/upgrading/v0-to-v1.md:60
+msgid "`plan`"
+msgstr "`plan`"
+
+#: src/upgrading/v0-to-v1.md:60
+msgid "対象リソースの `patch`"
+msgstr "`patch` on the target resources"
+
+#: src/upgrading/v0-to-v1.md:60
+msgid "[server-side dry-run](#plan-が-server-side-dry-run-で比較する)"
+msgstr "[server-side dry-run](#plan-compares-with-server-side-dry-run)"
+
+#: src/upgrading/v0-to-v1.md:61 src/reference/cli/index.md:100
+msgid "`destroy`"
+msgstr "`destroy`"
+
+#: src/upgrading/v0-to-v1.md:61
+msgid ""
+"`tazuna` namespace の `configmaps` の get / delete、`leases` の get / "
+"create / update / delete、cluster スコープの `namespaces` の get / create"
+msgstr ""
+"get / delete on `configmaps` and get / create / update / delete on `leases` "
+"in the `tazuna` namespace, and get / create on cluster-scoped `namespaces`"
+
+#: src/upgrading/v0-to-v1.md:61
+msgid "[destroy の変更](#destroy-の対象順序待ち合わせ)"
+msgstr "[Changes to destroy](#destroy-targets-order-and-waiting)"
+
+#: src/upgrading/v0-to-v1.md:62
+msgid "`state diff` / `state drift`"
+msgstr "`state diff` / `state drift`"
+
+#: src/upgrading/v0-to-v1.md:62
+msgid "`tazuna` namespace の `secrets` の get（`tazuna-state-hash-key`）"
+msgstr "get on `secrets` (`tazuna-state-hash-key`) in the `tazuna` namespace"
+
+#: src/upgrading/v0-to-v1.md:63
+msgid "`plan` / `apply` / `destroy`（`clusterUID` を設定した場合のみ）"
+msgstr "`plan` / `apply` / `destroy` (only when `clusterUID` is set)"
+
+#: src/upgrading/v0-to-v1.md:63
+msgid "`kube-system` Namespace（cluster スコープの `namespaces`）の get"
+msgstr "get on the `kube-system` Namespace (cluster-scoped `namespaces`)"
+
+#: src/upgrading/v0-to-v1.md:63
+msgid "[接続先の検証](#接続先の検証)"
+msgstr "[Target cluster verification](#target-cluster-verification)"
+
+#: src/upgrading/v0-to-v1.md:65
+msgid ""
+"`tazuna` namespace に置く Role の全体像は [State - ロック](../reference/"
+"state.md#ロック) を参照してください。"
+msgstr ""
+"See [State - Locking](../reference/state.md#locking) for the full Role to "
+"place in the `tazuna` namespace."
+
+#: src/upgrading/v0-to-v1.md:67
+msgid "変更点の詳細"
+msgstr "Changes in detail"
+
+#: src/upgrading/v0-to-v1.md:71
+msgid "`tazuna.yaml` を strict にパースする"
+msgstr "`tazuna.yaml` is parsed strictly"
+
+#: src/upgrading/v0-to-v1.md:73
+msgid ""
+"`tazuna.yaml` と include ファイルを strict にパースするようになりました。 未"
+"知のフィールド（typo）や重複キーは、以前は黙って無視されていましたが、エラー"
+"になります。"
+msgstr ""
+"`tazuna.yaml` and include files are now parsed strictly. Unknown fields "
+"(typos) and duplicate keys used to be silently ignored; they are now errors."
+
+#: src/upgrading/v0-to-v1.md:76
+msgid "**対応**: `tazuna check` を実行し、エラーになったキーを直してください。"
+msgstr "**Action**: run `tazuna check` and fix the keys that are reported."
+
+#: src/upgrading/v0-to-v1.md:78
+msgid "snake_case のキーを camelCase に改名した"
+msgstr "snake_case keys renamed to camelCase"
+
+#: src/upgrading/v0-to-v1.md:80
+msgid ""
+"`tazuna.yaml` / include ファイル / `tazuna.hint.yaml` の snake_case のキーを "
+"camelCase に揃えました。 旧キーを書くと、`spec.context_matches has been "
+"renamed to contextMatches` のように改名先を示すエラーで終わります。"
+msgstr ""
+"snake_case keys in `tazuna.yaml` / include files / `tazuna.hint.yaml` are "
+"now camelCase. Writing an old key fails with an error that names the new "
+"key, such as `spec.context_matches has been renamed to contextMatches`."
+
+#: src/upgrading/v0-to-v1.md:83
+msgid "場所"
+msgstr "Location"
+
+#: src/upgrading/v0-to-v1.md:83
+msgid "旧キー"
+msgstr "Old key"
+
+#: src/upgrading/v0-to-v1.md:83
+msgid "新キー"
+msgstr "New key"
+
+#: src/upgrading/v0-to-v1.md:85 src/upgrading/v0-to-v1.md:86
+msgid "`spec` / `spec.environments.<name>`"
+msgstr "`spec` / `spec.environments.<name>`"
+
+#: src/upgrading/v0-to-v1.md:85
+msgid "`context_matches`"
+msgstr "`context_matches`"
+
+#: src/upgrading/v0-to-v1.md:86
+msgid "`context_match_mode`"
+msgstr "`context_match_mode`"
+
+#: src/upgrading/v0-to-v1.md:87 src/upgrading/v0-to-v1.md:88
+msgid "`tazuna.hint.yaml` の `vars.<name>`"
+msgstr "`vars.<name>` in `tazuna.hint.yaml`"
+
+#: src/upgrading/v0-to-v1.md:87
+msgid "`required_with`"
+msgstr "`required_with`"
+
+#: src/upgrading/v0-to-v1.md:87 src/reference/tazuna-hint-yaml.md:57
+msgid "`requiredWith`"
+msgstr "`requiredWith`"
+
+#: src/upgrading/v0-to-v1.md:88
+msgid "`required_without`"
+msgstr "`required_without`"
+
+#: src/upgrading/v0-to-v1.md:88 src/reference/tazuna-hint-yaml.md:58
+msgid "`requiredWithout`"
+msgstr "`requiredWithout`"
+
+#: src/upgrading/v0-to-v1.md:90
+msgid ""
+"`tazuna.hint.yaml` は strict にはパースしませんが、旧キーは黙って無視せずにエ"
+"ラーにします。 上記のキー名を含むエラーメッセージや `hint` の表示も、新しい名"
+"前になりました。"
+msgstr ""
+"`tazuna.hint.yaml` is not parsed strictly, but old keys are reported as "
+"errors instead of being silently ignored. Error messages and `hint` output "
+"that contain these key names also use the new names."
+
+#: src/upgrading/v0-to-v1.md:93
+msgid ""
+"`check --fix` などで `tazuna.yaml` を書き出すとき、省略していた "
+"`spec.tests` / `manifests[].tests` に `tests: null` を出さなくなりました。"
+msgstr ""
+"When `tazuna.yaml` is written out (by `check --fix`, etc.), omitted "
+"`spec.tests` / `manifests[].tests` are no longer emitted as `tests: null`."
+
+#: src/upgrading/v0-to-v1.md:97
+msgid ""
+"# v0\n"
+"spec"
+msgstr ""
+"# v0\n"
+"spec"
+
+#: src/upgrading/v0-to-v1.md:99
+msgid "context_matches"
+msgstr "context_matches"
+
+#: src/upgrading/v0-to-v1.md:101
+msgid "context_match_mode"
+msgstr "context_match_mode"
+
+#: src/upgrading/v0-to-v1.md:103 src/upgrading/v0-to-v1.md:141
+#: src/upgrading/v0-to-v1.md:188 src/reference/test-plugin.md:144
+#: src/reference/cli/build.md:39
+msgid "v1"
+msgstr "v1"
+
+#: src/upgrading/v0-to-v1.md:110
+msgid "helmfile.yaml を strict にパースする"
+msgstr "helmfile.yaml is parsed strictly"
+
+#: src/upgrading/v0-to-v1.md:112
+msgid ""
+"helmfile.yaml（`.gotmpl` を含む。`type: oras` で取得した helmfile も同じ）"
+"を、テンプレートを評価したあとに strict にパースするようになりました。tazuna "
+"が解釈しないキーは、以前は黙って無視されていましたが、エラーになります。"
+msgstr ""
+"helmfile.yaml (including `.gotmpl`, and helmfiles fetched with `type: oras`) "
+"is now parsed strictly after the template is evaluated. Keys that tazuna "
+"does not interpret used to be silently ignored; they are now errors."
+
+#: src/upgrading/v0-to-v1.md:115
+msgid ""
+"helmfile 本体にあって tazuna が対応していないキー（`environments` / "
+"`helmDefaults` / `bases` / `helmfiles` / トップレベルの `values` / "
+"`releases[].needs` / `set` / `setString` / `installed` / `wait` / "
+"`timeout` / `labels` / `secrets` / `repositories[].caFile` など）は "
+"`helmfile keys not supported by tazuna: releases[0].set (...)` のように、 "
+"typo などその他の未知のキーは `unknown helmfile keys: releases[0].namspace` "
+"のように、位置付きでエラーになります。"
+msgstr ""
+"Keys that helmfile itself supports but tazuna does not (`environments` / "
+"`helmDefaults` / `bases` / `helmfiles` / top-level `values` / "
+"`releases[].needs` / `set` / `setString` / `installed` / `wait` / "
+"`timeout` / `labels` / `secrets` / `repositories[].caFile`, etc.) fail with "
+"their location, as in `helmfile keys not supported by tazuna: "
+"releases[0].set (...)`. Other unknown keys, such as typos, fail as in "
+"`unknown helmfile keys: releases[0].namspace`."
+
+#: src/upgrading/v0-to-v1.md:119
+msgid ""
+"重複キー、`---` で区切った 2 つ目以降の空でないドキュメント（以前は黙って捨て"
+"ていた）、 `releases[].name` / `repositories[].name` / `repositories[].url` "
+"の欠落、`repositories[].name` の重複もエラーになります。"
+msgstr ""
+"Duplicate keys, non-empty second and later documents separated by `---` "
+"(previously dropped silently), missing `releases[].name` / "
+"`repositories[].name` / `repositories[].url`, and duplicate "
+"`repositories[].name` are also errors."
+
+#: src/upgrading/v0-to-v1.md:121
+msgid ""
+"`build` / `plan` / `apply` / `destroy` / `state diff` / `chart list` のどれ"
+"も、chart を取得・render する前に失敗します。"
+msgstr ""
+"`build` / `plan` / `apply` / `destroy` / `state diff` / `chart list` all "
+"fail before fetching or rendering charts."
+
+#: src/upgrading/v0-to-v1.md:123
+msgid ""
+"これらのキーはもともと tazuna では効いていなかったので、消しても適用される内"
+"容は変わりません。"
+msgstr ""
+"These keys never had any effect in tazuna, so removing them does not change "
+"what is applied."
+
+#: src/upgrading/v0-to-v1.md:125
+msgid ""
+"**対応**: 該当するキーを消すか、tazuna での書き方に置き換えてください。 代わ"
+"りの書き方の一覧は [`type: helmfile` - サブセット外の記述はエラーになる](../"
+"reference/manifest-types/helmfile.md#サブセット外の記述はエラーになる) にあり"
+"ます。"
+msgstr ""
+"**Action**: remove the keys or replace them with the tazuna equivalent. The "
+"list of equivalents is in [`type: helmfile` - Anything outside the subset is "
+"an error](../reference/manifest-types/helmfile.md#anything-outside-the-"
+"subset-is-an-error)."
+
+#: src/upgrading/v0-to-v1.md:128
+msgid "helmfile で未定義の vars を参照するとエラーになる"
+msgstr "Referencing undefined vars in helmfile is an error"
+
+#: src/upgrading/v0-to-v1.md:130
+msgid ""
+"helmfile.yaml と `.gotmpl` の values ファイルのテンプレートで、定義されていな"
+"い vars（typo を含む）を参照するとエラーになるようになりました （Go template "
+"の `missingkey=zero` から `missingkey=error` への変更）。以前は `<no value>` "
+"や空文字のまま描画されていました。"
+msgstr ""
+"Referencing an undefined var (including typos) in the templates of "
+"helmfile.yaml and `.gotmpl` values files is now an error (Go template "
+"`missingkey=zero` changed to `missingkey=error`). Previously it was rendered "
+"as `<no value>` or an empty string."
+
+#: src/upgrading/v0-to-v1.md:133
+msgid ""
+"`{{ .Values.foo | default \"x\" }}` も、`foo` が未定義ならエラーになります。"
+msgstr ""
+"`{{ .Values.foo | default \"x\" }}` is also an error when `foo` is undefined."
+
+#: src/upgrading/v0-to-v1.md:135
+msgid "**対応**: 省略可能な値は `get` か `hasKey` で参照してください。"
+msgstr "**Action**: reference optional values with `get` or `hasKey`."
+
+#: src/upgrading/v0-to-v1.md:138
+msgid ""
+"# v0\n"
+"image"
+msgstr ""
+"# v0\n"
+"image"
+
+#: src/upgrading/v0-to-v1.md:139
+msgid ".Values.image | default \"nginx\""
+msgstr ".Values.image | default \"nginx\""
+
+#: src/upgrading/v0-to-v1.md:142
+msgid "get .Values \"image\" | default \"nginx\""
+msgstr "get .Values \"image\" | default \"nginx\""
+
+#: src/upgrading/v0-to-v1.md:143
+msgid "if hasKey .Values \"replicas\""
+msgstr "if hasKey .Values \"replicas\""
+
+#: src/upgrading/v0-to-v1.md:144
+msgid ".Values.replicas"
+msgstr ".Values.replicas"
+
+#: src/upgrading/v0-to-v1.md:145
+msgid "end"
+msgstr "end"
+
+#: src/upgrading/v0-to-v1.md:148
+msgid "GenesisSecret を strict にパースし、`context` を削除した"
+msgstr "GenesisSecret is parsed strictly and `context` is removed"
+
+#: src/upgrading/v0-to-v1.md:150
+msgid ""
+"GenesisSecret の YAML を strict にパースするようになりました。 未知のフィール"
+"ド（typo）や重複キーは `check` / `apply` / `build` / `destroy` でエラーになり"
+"ます。"
+msgstr ""
+"GenesisSecret YAML is now parsed strictly. Unknown fields (typos) and "
+"duplicate keys are errors in `check` / `apply` / `build` / `destroy`."
+
+#: src/upgrading/v0-to-v1.md:153
+msgid ""
+"あわせて `outputs[].kubernetesSecret.context` を削除しました。 このフィールド"
+"はもともと参照されておらず、Secret は常に current-context のクラスタに書かれ"
+"ていました。 `tazuna secret-to-genesissecret` で生成したファイルには "
+"`context: \"\"` が含まれるので、そのままでは未知フィールドとしてエラーになり"
+"ます。"
+msgstr ""
+"`outputs[].kubernetesSecret.context` has also been removed. This field was "
+"never read, and Secrets were always written to the cluster of the current-"
+"context. Files generated by `tazuna secret-to-genesissecret` contain "
+"`context: \"\"`, which is now an unknown-field error."
+
+#: src/upgrading/v0-to-v1.md:157
+msgid "**対応**: `context:` の行を削除してください。"
+msgstr "**Action**: delete the `context:` line."
+
+#: src/upgrading/v0-to-v1.md:162 src/reference/manifest-types/helmfile.md:307
+#: src/reference/cli/build.md:43
+msgid "platform"
+msgstr "platform"
+
+#: src/upgrading/v0-to-v1.md:163 src/reference/cli/build.md:42
+msgid "db"
+msgstr "db"
+
+#: src/upgrading/v0-to-v1.md:164
+msgid "context"
+msgstr "context"
+
+#: src/upgrading/v0-to-v1.md:164
+msgid "\"\"   # この行を削除する\n"
+msgstr "\"\"   # delete this line\n"
+
+#: src/upgrading/v0-to-v1.md:167
+msgid "認証情報"
+msgstr "Credentials"
+
+#: src/upgrading/v0-to-v1.md:169
+msgid "`oras.auth.password` の平文を拒否する"
+msgstr "Plain-text `oras.auth.password` is rejected"
+
+#: src/upgrading/v0-to-v1.md:171
+msgid ""
+"`oras.auth.password` を平文で書くと、`check` / `plan` / `apply` などのバリ"
+"デーションでエラーになるようになりました。 新設の `oras.auth.passwordFrom` "
+"で、helmfile の vars と同じ `from: env` / `op` / `tfstate` 形式で指定してくだ"
+"さい。"
+msgstr ""
+"Writing `oras.auth.password` in plain text is now an error in the validation "
+"of `check` / `plan` / `apply`, etc. Use the new `oras.auth.passwordFrom` "
+"with the same `from: env` / `op` / `tfstate` format as helmfile vars."
+
+#: src/upgrading/v0-to-v1.md:174
+msgid ""
+"ユーザ名も `oras.auth.usernameFrom` で参照できます。`username` の平文はこれま"
+"でどおり使えます。"
+msgstr ""
+"The username can also be referenced with `oras.auth.usernameFrom`. A plain-"
+"text `username` still works."
+
+#: src/upgrading/v0-to-v1.md:175
+msgid "`username` と `usernameFrom` の併用はエラーです。"
+msgstr "Specifying both `username` and `usernameFrom` is an error."
+
+#: src/upgrading/v0-to-v1.md:176
+msgid "`usernameFrom` / `passwordFrom` に `from: static` は使えません。"
+msgstr "`from: static` cannot be used for `usernameFrom` / `passwordFrom`."
+
+#: src/upgrading/v0-to-v1.md:178
+msgid ""
+"以前のドキュメントの例にあった `password: ${REGISTRY_TOKEN}` は展開されず、 "
+"`${REGISTRY_TOKEN}` という文字列がそのままパスワードとして送られていました。"
+msgstr ""
+"`password: ${REGISTRY_TOKEN}` in an example from the earlier documentation "
+"was never expanded; the literal string `${REGISTRY_TOKEN}` was sent as the "
+"password."
+
+#: src/upgrading/v0-to-v1.md:182
+msgid ""
+"# v0\n"
+"oras"
+msgstr ""
+"# v0\n"
+"oras"
+
+#: src/upgrading/v0-to-v1.md:184 src/upgrading/v0-to-v1.md:190
+#: src/reference/manifest-types/oras.md:175
+msgid "auth"
+msgstr "auth"
+
+#: src/upgrading/v0-to-v1.md:185 src/upgrading/v0-to-v1.md:191
+#: src/upgrading/v0-to-v1.md:220 src/reference/manifest-types/helmfile.md:83
+#: src/reference/manifest-types/oras.md:176
+msgid "username"
+msgstr "username"
+
+#: src/upgrading/v0-to-v1.md:185 src/upgrading/v0-to-v1.md:191
+#: src/upgrading/v0-to-v1.md:220 src/reference/manifest-types/helmfile.md:83
+#: src/reference/manifest-types/oras.md:176
+msgid "ci-bot"
+msgstr "ci-bot"
+
+#: src/upgrading/v0-to-v1.md:186 src/upgrading/v0-to-v1.md:221
+#: src/reference/manifest-types/helmfile.md:84
+msgid "password"
+msgstr "password"
+
+#: src/upgrading/v0-to-v1.md:186
+msgid "${REGISTRY_TOKEN}"
+msgstr "${REGISTRY_TOKEN}"
+
+#: src/upgrading/v0-to-v1.md:188 src/reference/manifest-types/oras.md:155
+#: src/reference/manifest-types/oras.md:171
+#: src/reference/manifest-types/oras.md:172
+msgid "oras"
+msgstr "oras"
+
+#: src/upgrading/v0-to-v1.md:192 src/reference/manifest-types/oras.md:177
+msgid "passwordFrom"
+msgstr "passwordFrom"
+
+#: src/upgrading/v0-to-v1.md:194
+msgid "REGISTRY_TOKEN"
+msgstr "REGISTRY_TOKEN"
+
+#: src/upgrading/v0-to-v1.md:197
+msgid ""
+"詳細は [`type: oras` - ORASAuth](../reference/manifest-types/"
+"oras.md#orasauth) を参照してください。"
+msgstr ""
+"See [`type: oras` - ORASAuth](../reference/manifest-types/oras.md#orasauth) "
+"for details."
+
+#: src/upgrading/v0-to-v1.md:199
+msgid "helmfile の `repositories[].password` の平文を拒否する"
+msgstr "Plain-text `repositories[].password` in helmfile is rejected"
+
+#: src/upgrading/v0-to-v1.md:201
+msgid ""
+"helmfile.yaml の `repositories[].password` を平文で書くとエラーになるようにな"
+"りました（ORAS 経由の helmfile も含む）。 `from: env` / `op` / `tfstate` の "
+"helmfile var をテンプレートで **そのまま** 参照する必要があります。 描画後の"
+"値がそれらの var の値と一致しない場合（直書き、`from: static` の var、"
+"`tazuna.hint.yaml` の `default`、 var の値を加工したもの）はエラーになりま"
+"す。"
+msgstr ""
+"Writing `repositories[].password` in helmfile.yaml in plain text is now an "
+"error (including helmfiles fetched via ORAS). You must reference a `from: "
+"env` / `op` / `tfstate` helmfile var **as is** in the template. If the "
+"rendered value does not match the value of one of those vars (a literal "
+"value, a `from: static` var, a `default` from `tazuna.hint.yaml`, or a "
+"transformed var value), it is an error."
+
+#: src/upgrading/v0-to-v1.md:207
+msgid ""
+"# tazuna.yaml\n"
+"helmfile"
+msgstr ""
+"# tazuna.yaml\n"
+"helmfile"
+
+#: src/upgrading/v0-to-v1.md:210 src/reference/manifest-types/helmfile.md:73
+msgid "repoPassword"
+msgstr "repoPassword"
+
+#: src/upgrading/v0-to-v1.md:212 src/reference/manifest-types/helmfile.md:75
+msgid "CHART_REPO_PASSWORD"
+msgstr "CHART_REPO_PASSWORD"
+
+#: src/upgrading/v0-to-v1.md:216
+msgid ""
+"# helmfile.yaml.gotmpl\n"
+"repositories"
+msgstr ""
+"# helmfile.yaml.gotmpl\n"
+"repositories"
+
+#: src/upgrading/v0-to-v1.md:218 src/reference/manifest-types/helmfile.md:81
+msgid "private"
+msgstr "private"
+
+#: src/upgrading/v0-to-v1.md:219 src/reference/genesis-secret.md:124
+#: src/reference/manifest-types/helmfile.md:38
+#: src/reference/manifest-types/helmfile.md:82
+msgid "url"
+msgstr "url"
+
+#: src/upgrading/v0-to-v1.md:219 src/reference/manifest-types/helmfile.md:82
+msgid "https://charts.example.com"
+msgstr "https://charts.example.com"
+
+#: src/upgrading/v0-to-v1.md:221 src/reference/manifest-types/helmfile.md:84
+msgid ".Values.repoPassword"
+msgstr ".Values.repoPassword"
+
+#: src/upgrading/v0-to-v1.md:224
+msgid "CLI の挙動"
+msgstr "CLI behavior"
+
+#: src/upgrading/v0-to-v1.md:226
+msgid "`destroy` のガードが失敗終了になった"
+msgstr "The `destroy` guard now exits with failure"
+
+#: src/upgrading/v0-to-v1.md:228
+msgid ""
+"`destroy` は `TAZUNA_DESTROY_EXECUTABLE=true` が無いと終了コード 1 で終わるよ"
+"うになりました （以前はログだけ出して 0 で終わっていました）。 判定は "
+"`tazuna.yaml` の読み込みと確認プロンプトより前に移したので、環境変数が無いと"
+"きはプロンプトも出ません。"
+msgstr ""
+"`destroy` now exits with code 1 when `TAZUNA_DESTROY_EXECUTABLE=true` is not "
+"set (previously it only logged and exited with 0). The check now runs before "
+"loading `tazuna.yaml` and before the confirmation prompt, so no prompt is "
+"shown when the variable is missing."
+
+#: src/upgrading/v0-to-v1.md:232
+msgid ""
+"**対応**: 環境変数なしの `destroy` が成功することを前提にした CI があれば直し"
+"てください。"
+msgstr ""
+"**Action**: fix any CI job that expects `destroy` without the environment "
+"variable to succeed."
+
+#: src/upgrading/v0-to-v1.md:234
+msgid "`build` が Secret の値を伏せる"
+msgstr "`build` masks Secret values"
+
+#: src/upgrading/v0-to-v1.md:236
+msgid ""
+"`build` が Secret（`v1` の `Secret`。`kind: List` の items 内も含む）の値をデ"
+"フォルトで伏せるようになりました。 `data` / `stringData` の値と "
+"`kubectl.kubernetes.io/last-applied-configuration` アノテーションを "
+"`{masked: \"(sensitive value)\"}` に置き換えます。"
+msgstr ""
+"`build` now masks the values of Secrets (`v1` `Secret`, including those "
+"inside `kind: List` items) by default. The values of `data` / `stringData` "
+"and the `kubectl.kubernetes.io/last-applied-configuration` annotation are "
+"replaced with `{masked: \"(sensitive value)\"}`."
+
+#: src/upgrading/v0-to-v1.md:240
+msgid ""
+"伏せた出力は `kubectl apply` / `kubectl diff` で API server に拒否されます。 "
+"Secret を含むドキュメントは YAML として出し直すため、そのドキュメントのコメン"
+"トやキーの並びは保たれません。"
+msgstr ""
+"The masked output is rejected by the API server in `kubectl apply` / "
+"`kubectl diff`. Documents that contain a Secret are re-emitted as YAML, so "
+"their comments and key order are not preserved."
+
+#: src/upgrading/v0-to-v1.md:243
+msgid ""
+"**対応**: `build` の出力を別ツールに流している場合は `--show-secrets` を付け"
+"てください。 その出力は平文なので、CI のログに残さないでください。"
+msgstr ""
+"**Action**: if you pipe the output of `build` to another tool, add `--show-"
+"secrets`. That output is in plain text, so do not leave it in CI logs."
+
+#: src/upgrading/v0-to-v1.md:250
+msgid ""
+"詳細は [`tazuna build` - Secret の値のマスク](../reference/cli/"
+"build.md#secret-の値のマスク) を参照してください。"
+msgstr ""
+"See [`tazuna build` - Masking Secret values](../reference/cli/"
+"build.md#masking-secret-values) for details."
+
+#: src/upgrading/v0-to-v1.md:252
+msgid "`plan` が server-side dry-run で比較する"
+msgstr "`plan` compares with server-side dry-run"
+
+#: src/upgrading/v0-to-v1.md:254
+msgid ""
+"`plan` が既存リソースとの比較に server-side dry-run（SSA + `dryRun=All`）を使"
+"うようになりました。 API server が入れるデフォルト値が差分として出なくなりま"
+"す。"
+msgstr ""
+"`plan` now uses server-side dry-run (SSA + `dryRun=All`) to compare with "
+"existing resources. Default values set by the API server no longer show up "
+"as differences."
+
+#: src/upgrading/v0-to-v1.md:257
+msgid ""
+"`plan` の実行主体に、対象リソースへの `patch` 権限が追加で必要になります（以"
+"前は `get` だけで動いていました）。"
+msgstr ""
+"The principal running `plan` additionally needs `patch` on the target "
+"resources (previously `get` was enough)."
+
+#: src/upgrading/v0-to-v1.md:258
+msgid ""
+"dry-run が拒否されると（admission webhook、immutable なフィールドの変更な"
+"ど）、`plan` はエラーで終わります。"
+msgstr ""
+"If the dry-run is rejected (admission webhooks, changes to immutable fields, "
+"etc.), `plan` fails."
+
+#: src/upgrading/v0-to-v1.md:259
+msgid ""
+"Job / Pod は dry-run せず、作り直す場合は `-/+ ... (to be recreated)` と表示"
+"します。"
+msgstr ""
+"Jobs / Pods are not dry-run; when they will be recreated, `plan` shows `-/"
+"+ ... (to be recreated)`."
+
+#: src/upgrading/v0-to-v1.md:260
+msgid ""
+"Secret の値は diff に出さず、`(sensitive value)` / `(sensitive value, "
+"changed)` に置き換えます （[`tazuna plan` - Secret の値のマスク](../"
+"reference/cli/plan.md#secret-の値のマスク)）。"
+msgstr ""
+"Secret values are not shown in the diff; they are replaced with `(sensitive "
+"value)` / `(sensitive value, changed)` ([`tazuna plan` - Masking Secret "
+"values](../reference/cli/plan.md#masking-secret-values))."
+
+#: src/upgrading/v0-to-v1.md:263
+msgid "`--tags` で依存先を除外すると `apply` がエラーになる"
+msgstr "`apply` fails when `--tags` excludes a dependency"
+
+#: src/upgrading/v0-to-v1.md:265
+msgid ""
+"`apply --tags` で選んだ Manifest の `dependsOn` に、タグで除外された "
+"Manifest が含まれていると、 クラスタに触れずにエラーで終わるようになりました"
+"（以前は依存先を飛ばして依存元だけを適用していました）。 違反は `\"<依存元"
+">\" depends on \"<依存先>\"` の形ですべて列挙されます。`plan` / `build` / "
+"`destroy` の挙動は変わりません。"
+msgstr ""
+"If the `dependsOn` of a Manifest selected by `apply --tags` includes a "
+"Manifest excluded by the tags, `apply` now fails without touching the "
+"cluster (previously it skipped the dependency and applied only the "
+"dependent). All violations are listed in the form `\"<dependent>\" depends "
+"on \"<dependency>\"`. The behavior of `plan` / `build` / `destroy` does not "
+"change."
+
+#: src/upgrading/v0-to-v1.md:269
+msgid "**対応**: 依存先のタグも `--tags` に含めてください。"
+msgstr "**Action**: include the tags of the dependencies in `--tags` as well."
+
+#: src/upgrading/v0-to-v1.md:271
+msgid "`apply` の並列数に上限を設けた"
+msgstr "`apply` parallelism is capped"
+
+#: src/upgrading/v0-to-v1.md:273
+msgid ""
+"`dependsOn` の同じ層に入った Manifest を、上限なしではなく最大 10 件ずつ並列"
+"に適用するようになりました。 上限は `--parallelism` で変えられます。 また、同"
+"じ層の 1 件が失敗したら、実行中の残りをキャンセルし、まだ始まっていない "
+"Manifest には着手しないようになりました （以前は残りを最後まで走らせていまし"
+"た）。"
+msgstr ""
+"Manifests in the same `dependsOn` layer are now applied in parallel up to 10 "
+"at a time instead of without limit. The limit can be changed with `--"
+"parallelism`. Also, when one Manifest in a layer fails, the rest that are "
+"running are canceled and those not yet started are not started (previously "
+"the rest ran to completion)."
+
+#: src/upgrading/v0-to-v1.md:278
+msgid "`--otlp-insecure` のデフォルトを `false` にした"
+msgstr "`--otlp-insecure` defaults to `false`"
+
+#: src/upgrading/v0-to-v1.md:280
+msgid ""
+"`--otlp-endpoint` を指定すると、TLS（ホストのルート CA で検証）で OTLP "
+"collector に接続するようになりました。 平文で待ち受けている collector"
+"（`localhost:4317` の Jaeger など）に TLS で接続しようとすると、 trace の送信"
+"だけが失敗し、`failed to flush traces on tracer shutdown` の警告ログが出ます"
+"（コマンドは失敗しません）。"
+msgstr ""
+"With `--otlp-endpoint`, tazuna now connects to the OTLP collector over TLS "
+"(verified against the host's root CAs). When it tries TLS against a "
+"collector listening in plaintext (such as Jaeger on `localhost:4317`), only "
+"sending traces fails, with the warning log `failed to flush traces on tracer "
+"shutdown` (the command does not fail)."
+
+#: src/upgrading/v0-to-v1.md:284
+msgid ""
+"**対応**: 平文の collector に送る場合は `--otlp-insecure` を付けてください。 "
+"`OTEL_EXPORTER_OTLP_INSECURE=true` などの環境変数でも平文にできます。"
+msgstr ""
+"**Action**: add `--otlp-insecure` when sending to a plaintext collector. "
+"Environment variables such as `OTEL_EXPORTER_OTLP_INSECURE=true` also enable "
+"plaintext."
+
+#: src/upgrading/v0-to-v1.md:287 src/reference/cli/index.md:51
+msgid "接続先の検証"
+msgstr "Target cluster verification"
+
+#: src/upgrading/v0-to-v1.md:289
+msgid "`contextMatches` の判定に使う context 名を、接続に使う設定から取る"
+msgstr "`contextMatches` uses the context name from the connection config"
+
+#: src/upgrading/v0-to-v1.md:291
+msgid ""
+"`contextMatches` の判定に使う context 名を、クラスタに接続するクライアントと"
+"同じ kubeconfig の読み込みから取るようになりました （以前は検証用に "
+"kubeconfig を読み直していました）。"
+msgstr ""
+"The context name used for `contextMatches` now comes from the same "
+"kubeconfig loading as the client that connects to the cluster (previously "
+"the kubeconfig was loaded again just for the check)."
+
+#: src/upgrading/v0-to-v1.md:294
+msgid ""
+"`KUBECONFIG` が未設定の Pod 内では、クライアントは in-cluster config で接続す"
+"るのに、 検証は `~/.kube/config` の current-context で行われていました。 この"
+"場合に `contextMatches` を設定していると、`plan` / `apply` / `destroy` はエ"
+"ラーで終わるようになりました。"
+msgstr ""
+"In a Pod without `KUBECONFIG`, the client connected with the in-cluster "
+"config while the check used the current-context of `~/.kube/config`. In this "
+"case, if `contextMatches` is set, `plan` / `apply` / `destroy` now fail."
+
+#: src/upgrading/v0-to-v1.md:298
+msgid ""
+"**対応**: Pod 内で接続先を固定するには、新設の `serverMatches` / "
+"`clusterUID` を使ってください。"
+msgstr ""
+"**Action**: to pin the target inside a Pod, use the new `serverMatches` / "
+"`clusterUID`."
+
+#: src/upgrading/v0-to-v1.md:300
+msgid "`serverMatches` / `clusterUID` を追加した"
+msgstr "Added `serverMatches` / `clusterUID`"
+
+#: src/upgrading/v0-to-v1.md:302
+msgid ""
+"`spec.serverMatches`（API サーバ URL の正規表現）と `spec.clusterUID`（`kube-"
+"system` Namespace の UID）を追加しました。 `spec.environments.<name>` にも置"
+"けます（環境の値はルート直下を置き換え、継承しません）。 `clusterUID` を使う"
+"場合、`plan` / `apply` / `destroy` の実行主体に `kube-system` Namespace の "
+"`get` 権限が必要です。"
+msgstr ""
+"Added `spec.serverMatches` (regular expressions for the API server URL) and "
+"`spec.clusterUID` (the UID of the `kube-system` Namespace). They can also be "
+"placed in `spec.environments.<name>` (an environment's value replaces the "
+"root value and is not merged). When using `clusterUID`, the principal "
+"running `plan` / `apply` / `destroy` needs `get` on the `kube-system` "
+"Namespace."
+
+#: src/upgrading/v0-to-v1.md:313
+msgid ""
+"詳細は [`tazuna.yaml` - serverMatches](../reference/tazuna-"
+"yaml.md#servermatches) / [clusterUID](../reference/tazuna-"
+"yaml.md#clusteruid) を参照してください。"
+msgstr ""
+"See [`tazuna.yaml` - serverMatches](../reference/tazuna-"
+"yaml.md#servermatches) / [clusterUID](../reference/tazuna-"
+"yaml.md#clusteruid) for details."
+
+#: src/upgrading/v0-to-v1.md:316
+msgid "apply の挙動"
+msgstr "apply behavior"
+
+#: src/upgrading/v0-to-v1.md:318
+msgid "`apply` / `destroy` が State をロックする"
+msgstr "`apply` / `destroy` lock the State"
+
+#: src/upgrading/v0-to-v1.md:320
+msgid ""
+"`apply` が Manifest ごとに `tazuna` namespace の Lease（`tazuna-lock-"
+"<manifest>`）で State をロックするようになりました。 同時に走った `apply` が"
+"互いの State を上書きするのを防ぎます。"
+msgstr ""
+"`apply` now locks the State per Manifest with a Lease (`tazuna-lock-"
+"<manifest>`) in the `tazuna` namespace. This prevents concurrent `apply` "
+"runs from overwriting each other's State."
+
+#: src/upgrading/v0-to-v1.md:323
+msgid ""
+"同じ Manifest への `apply` が同時に走ると、後から来た側はどの Manifest も適用"
+"せずに終了コード 1 で終わります。待ち合わせはしません。"
+msgstr ""
+"When `apply` runs concurrently on the same Manifest, the later one exits "
+"with code 1 without applying any Manifest. It does not wait."
+
+#: src/upgrading/v0-to-v1.md:324
+msgid ""
+"`destroy` も同じロックを取ります。`apply` 中の Manifest を `destroy` しようと"
+"すると、何も消さずに終了コード 1 で終わります。"
+msgstr ""
+"`destroy` takes the same lock. Running `destroy` on a Manifest that is being "
+"applied exits with code 1 without deleting anything."
+
+#: src/upgrading/v0-to-v1.md:325
+msgid ""
+"実行主体に `coordination.k8s.io` の `leases` への get / create / update / "
+"delete 権限が必要です。"
+msgstr ""
+"The principal needs get / create / update / delete on `coordination.k8s.io` "
+"`leases`."
+
+#: src/upgrading/v0-to-v1.md:327
+msgid ""
+"**対応**: 権限を足し、同じ Manifest への `apply` が同時に走りうる CI は直列化"
+"してください。 詳細は [State - ロック](../reference/state.md#ロック) を参照し"
+"てください。"
+msgstr ""
+"**Action**: add the permissions, and serialize CI jobs that may run `apply` "
+"on the same Manifest concurrently. See [State - Locking](../reference/"
+"state.md#locking) for details."
+
+#: src/upgrading/v0-to-v1.md:330
+msgid "State のサイズ上限を超えると保存前にエラーになる"
+msgstr "Exceeding the State size limit fails before saving"
+
+#: src/upgrading/v0-to-v1.md:332
+msgid ""
+"State が ConfigMap の上限（`data` 合計 1MiB）を超える場合、保存前にサイズとエ"
+"ントリ数を添えてエラーで終わるようになりました （以前は API エラーでした）。"
+"超える場合は Manifest を分割してください。"
+msgstr ""
+"When the State exceeds the ConfigMap limit (1MiB in total for `data`), "
+"tazuna now fails before saving, reporting the size and the number of entries "
+"(previously it was an API error). If you hit the limit, split the Manifest."
+
+#: src/upgrading/v0-to-v1.md:335
+msgid "Ready 判定を厳しくした"
+msgstr "Stricter Ready checks"
+
+#: src/upgrading/v0-to-v1.md:337
+msgid "helmfile の `wait: true` と `status` の Ready 判定を厳しくしました。"
+msgstr "The Ready checks of helmfile `wait: true` and `status` are stricter."
+
+#: src/upgrading/v0-to-v1.md:339
+msgid ""
+"Deployment / StatefulSet / DaemonSet は `status.observedGeneration` と更新済"
+"み replica 数を見るようになり、 ロールアウトが終わるまで Ready になりません。"
+msgstr ""
+"Deployments / StatefulSets / DaemonSets now look at "
+"`status.observedGeneration` and the number of updated replicas, and do not "
+"become Ready until the rollout finishes."
+
+#: src/upgrading/v0-to-v1.md:341
+msgid ""
+"Job は完了まで待つようになりました。Failed の Job があると、`wait` はタイムア"
+"ウトを待たずにエラーで終わります（`status` では `Error` と表示されます）。"
+msgstr ""
+"Jobs are now waited on until they complete. If a Job has failed, `wait` "
+"fails without waiting for the timeout (`status` shows `Error`)."
+
+#: src/upgrading/v0-to-v1.md:342
+msgid "CRD は Established になるまで待ちます。"
+msgstr "CRDs are waited on until they are Established."
+
+#: src/upgrading/v0-to-v1.md:343
+msgid ""
+"対象ノードが 0 の DaemonSet は、タイムアウトせずに Ready と判定されるようにな"
+"りました。"
+msgstr "A DaemonSet with zero target nodes is now Ready instead of timing out."
+
+#: src/upgrading/v0-to-v1.md:345
+msgid ""
+"`wait: true` の Manifest は、以前より `apply` に時間がかかることがあります。 "
+"時間のかかる Job を含む場合は `timeoutSeconds` を見直してください。 条件の一"
+"覧は [`tazuna status` - Kind ごとの Ready 判定](../reference/cli/"
+"status.md#kind-ごとの-ready-判定) を参照してください。"
+msgstr ""
+"Manifests with `wait: true` may take longer to `apply` than before. If they "
+"contain long-running Jobs, review `timeoutSeconds`. See [`tazuna status` - "
+"Ready check per Kind](../reference/cli/status.md#ready-check-per-kind) for "
+"the conditions."
+
+#: src/upgrading/v0-to-v1.md:349
+msgid "chart の helm hook を適用する"
+msgstr "Helm hooks in charts are applied"
+
+#: src/upgrading/v0-to-v1.md:351
+msgid ""
+"helmfile の chart に含まれる helm hook のうち、`pre-install` / `pre-"
+"upgrade` / `post-install` / `post-upgrade` の hook を 通常リソースとして適用"
+"するようになりました（以前は黙って捨てていました）。"
+msgstr ""
+"Among the helm hooks contained in helmfile charts, `pre-install` / `pre-"
+"upgrade` / `post-install` / `post-upgrade` hooks are now applied as regular "
+"resources (previously they were silently dropped)."
+
+#: src/upgrading/v0-to-v1.md:354
+msgid ""
+"pre 系は release 本体の前に、post 系は後に、`helm.sh/hook-weight` 順で並びま"
+"す。"
+msgstr ""
+"Pre hooks are placed before the release body and post hooks after it, "
+"ordered by `helm.sh/hook-weight`."
+
+#: src/upgrading/v0-to-v1.md:355
+msgid "`build` / `plan` の出力、State、`destroy` の削除対象にも含まれます。"
+msgstr ""
+"They are also included in the output of `build` / `plan`, in the State, and "
+"in the deletion targets of `destroy`."
+
+#: src/upgrading/v0-to-v1.md:356
+msgid ""
+"`helm.sh/hook-delete-policy` は解釈しないので、hook のリソースは成功後も残り"
+"ます。"
+msgstr ""
+"`helm.sh/hook-delete-policy` is not interpreted, so hook resources remain "
+"after they succeed."
+
+#: src/upgrading/v0-to-v1.md:357
+msgid ""
+"`test` / `pre-delete` / `post-delete` / `pre-rollback` / `post-rollback` だけ"
+"の hook は、これまでどおり適用しません。そのかわり hook ごとに警告ログを出し"
+"ます。"
+msgstr ""
+"Hooks that have only `test` / `pre-delete` / `post-delete` / `pre-"
+"rollback` / `post-rollback` are still not applied, but a warning log is "
+"emitted for each of them."
+
+#: src/upgrading/v0-to-v1.md:359
+msgid ""
+"アップグレード後の最初の `apply` で、これまで適用されていなかった hook のリ"
+"ソース（Job など）が作られて実行されます。 `plan` で事前に確認してください。"
+"詳細は [`type: helmfile` - chart の helm hook](../reference/manifest-types/"
+"helmfile.md#chart-の-helm-hook) を参照してください。"
+msgstr ""
+"On the first `apply` after the upgrade, hook resources (such as Jobs) that "
+"were not applied before are created and run. Check them with `plan` "
+"beforehand. See [`type: helmfile` - Helm hooks in charts](../reference/"
+"manifest-types/helmfile.md#helm-hooks-in-charts) for details."
+
+#: src/upgrading/v0-to-v1.md:362
+msgid "Job / Pod を内容に変更があるときだけ作り直す"
+msgstr "Jobs / Pods are recreated only when their content changes"
+
+#: src/upgrading/v0-to-v1.md:364
+msgid ""
+"Job / Pod は、以前は `apply` のたびに削除して作り直していました（Job は毎回再"
+"実行されていました）。 v1 では、適用した内容のハッシュを `tazuna.pepabo.com/"
+"applied-content-hash` アノテーションに記録し、 内容が変わったときだけ作り直し"
+"ます。削除は `propagationPolicy: Background` で行うので、旧 Job の Pod も消え"
+"ます。"
+msgstr ""
+"Jobs / Pods used to be deleted and recreated on every `apply` (Jobs ran "
+"again every time). v1 records the hash of the applied content in the "
+"`tazuna.pepabo.com/applied-content-hash` annotation and recreates them only "
+"when the content changes. Deletion uses `propagationPolicy: Background`, so "
+"the Pods of the old Job are removed too."
+
+#: src/upgrading/v0-to-v1.md:368
+msgid ""
+"アノテーションの無い Job / Pod（v0 で作ったもの）は、アップグレード後の最初"
+"の `apply` で 1 回だけ作り直されます。"
+msgstr ""
+"Jobs / Pods without the annotation (created by v0) are recreated once on the "
+"first `apply` after the upgrade."
+
+#: src/upgrading/v0-to-v1.md:369
+msgid ""
+"毎回の `apply` で Job が再実行されることを前提にしていた場合は、Job の内容"
+"（名前や引数など）を変えるか、 `ttlSecondsAfterFinished` で完了後に消えるよう"
+"にしてください。"
+msgstr ""
+"If you relied on Jobs running again on every `apply`, change the Job's "
+"content (name, arguments, etc.) or make it disappear after completion with "
+"`ttlSecondsAfterFinished`."
+
+#: src/upgrading/v0-to-v1.md:372
+msgid ""
+"あわせて、Job / Pod の作成に field manager `tazuna` を付けるようになりました"
+"（managedFields の manager 名が変わります）。"
+msgstr ""
+"Jobs / Pods are now also created with the field manager `tazuna` (the "
+"manager name in managedFields changes)."
+
+#: src/upgrading/v0-to-v1.md:374
+msgid ""
+"詳細は [State - Job / Pod の再作成判定](../reference/state.md#job--pod-の再作"
+"成判定) を参照してください。"
+msgstr ""
+"See [State - Job / Pod recreation check](../reference/state.md#job--pod-"
+"recreation-check) for details."
+
+#: src/upgrading/v0-to-v1.md:376
+msgid "helmfile の discovery に失敗したら止まる"
+msgstr "helmfile stops when discovery fails"
+
+#: src/upgrading/v0-to-v1.md:378
+msgid ""
+"helmfile の描画で cluster の discovery（`.Capabilities` の取得）に失敗した場"
+"合、 以前は helm の既定値（`KubeVersion=v1.20.0` など）で描画を続けていまし"
+"た。 v1 では、cluster に接続できるのに discovery に失敗すると、`plan` / "
+"`apply` / `destroy` / `state diff` はエラーで終わります。 一部の API group だ"
+"けが取得できない場合は、取得できた分で続行して警告を出します。 `build` は、警"
+"告を出したうえで従来どおり既定値で描画します。"
+msgstr ""
+"When cluster discovery (fetching `.Capabilities`) failed while rendering a "
+"helmfile, tazuna used to continue rendering with helm's defaults "
+"(`KubeVersion=v1.20.0`, etc.). In v1, if discovery fails even though the "
+"cluster is reachable, `plan` / `apply` / `destroy` / `state diff` fail. If "
+"only some API groups cannot be fetched, tazuna continues with what it could "
+"fetch and emits a warning. `build` emits a warning and renders with the "
+"defaults as before."
+
+#: src/upgrading/v0-to-v1.md:384
+msgid "destroy の挙動"
+msgstr "destroy behavior"
+
+#: src/upgrading/v0-to-v1.md:386
+msgid "`destroy` の対象・順序・待ち合わせ"
+msgstr "`destroy` targets, order and waiting"
+
+#: src/upgrading/v0-to-v1.md:388
+msgid ""
+"`destroy` の挙動を大きく変えました。詳細は [`tazuna destroy`](../reference/"
+"cli/destroy.md#削除の順序と対象) を参照してください。"
+msgstr ""
+"The behavior of `destroy` has changed significantly. See [`tazuna destroy`]"
+"(../reference/cli/destroy.md#deletion-order-and-targets) for details."
+
+#: src/upgrading/v0-to-v1.md:390
+msgid ""
+"**削除対象**: Manifest の render 結果に加えて、State に記録されたリソースも削"
+"除するようになりました。 `apply --sync`（`--prune` なし）や `--sync` なしの "
+"`apply` で Manifest から外して State に残していたリソースも消えます。"
+msgstr ""
+"**Targets**: in addition to the render result of the Manifest, resources "
+"recorded in the State are now deleted. Resources removed from the Manifest "
+"but kept in the State by `apply --sync` (without `--prune`) or by `apply` "
+"without `--sync` are deleted as well."
+
+#: src/upgrading/v0-to-v1.md:392
+msgid ""
+"**Manifest の順序**: 宣言順ではなく `apply` の逆順（`dependsOn` の依存元 → 依"
+"存先、`dependsOn` が無ければ宣言の逆順）になりました。"
+msgstr ""
+"**Manifest order**: the reverse of `apply` (dependents → dependencies by "
+"`dependsOn`, or the reverse of declaration order without `dependsOn`) "
+"instead of declaration order."
+
+#: src/upgrading/v0-to-v1.md:393
+msgid ""
+"**Manifest 内の順序**: render 順ではなく、Kind ごとに helm の uninstall 順"
+"（CR → workload → RBAC → CRD → ConfigMap / Secret → Namespace など）になりま"
+"した。"
+msgstr ""
+"**Order within a Manifest**: by Kind in helm's uninstall order (CR → "
+"workload → RBAC → CRD → ConfigMap / Secret → Namespace, etc.) instead of "
+"render order."
+
+#: src/upgrading/v0-to-v1.md:394
+msgid ""
+"**削除待ち**: Kind のまとまりごとに、リソースが消えきるまで待つようになりまし"
+"た（以前は Delete を投げて終わり）。 finalizer などで 5 分経っても消えなけれ"
+"ばエラーで終わり、その Manifest の State は残します。"
+msgstr ""
+"**Waiting for deletion**: tazuna now waits, per group of Kinds, until the "
+"resources are gone (previously it just sent Delete). If they are not gone "
+"after 5 minutes because of finalizers, etc., it fails and keeps the State of "
+"that Manifest."
+
+#: src/upgrading/v0-to-v1.md:396
+msgid ""
+"**State の削除**: リソースを消しきった Manifest の State ConfigMap（`tazuna-"
+"state-<manifest>`）を削除するようになりました。"
+msgstr ""
+"**State deletion**: the State ConfigMap (`tazuna-state-<manifest>`) of a "
+"Manifest whose resources are all gone is now deleted."
+
+#: src/upgrading/v0-to-v1.md:397
+msgid "**ロック**: `apply` と同じ State ロックを取ります。"
+msgstr "**Locking**: takes the same State lock as `apply`."
+
+#: src/upgrading/v0-to-v1.md:399
+msgid ""
+"`destroy` の実行主体に、`tazuna` namespace の `configmaps` の get / delete、"
+"`coordination.k8s.io` の `leases` の get / create / update / delete、 "
+"`namespaces` の get / create の権限が追加で必要です。"
+msgstr ""
+"The principal running `destroy` additionally needs get / delete on "
+"`configmaps` in the `tazuna` namespace, get / create / update / delete on "
+"`coordination.k8s.io` `leases`, and get / create on `namespaces`."
+
+#: src/upgrading/v0-to-v1.md:404
+msgid ""
+"State の形式は、アップグレード後に読み込むときと、最初の `apply` で保存すると"
+"きに自動で変換されます。手作業での移行は不要です。 ただし、次の点に注意してく"
+"ださい。"
+msgstr ""
+"The State format is converted automatically when it is read after the "
+"upgrade and when it is saved by the first `apply`. No manual migration is "
+"needed. Note the following, however."
+
+#: src/upgrading/v0-to-v1.md:407
+msgid "State key の形式を変えた"
+msgstr "Changed the State key format"
+
+#: src/upgrading/v0-to-v1.md:409
+msgid ""
+"State key から API version と、manifest 変換時に注入される namespace"
+"（cluster-scoped リソースにも付いていたもの）を外しました。 apiVersion の昇格"
+"や `defaultNamespace` の変更で、同じオブジェクトが `added` と `removed` に分"
+"かれ、 `apply --sync --prune` で適用直後に削除される問題を防ぎます。"
+msgstr ""
+"The API version and the namespace injected during manifest conversion (which "
+"was also attached to cluster-scoped resources) have been removed from State "
+"keys. This prevents the same object from being split into `added` and "
+"`removed` by an apiVersion promotion or a `defaultNamespace` change, and "
+"being deleted right after it was applied by `apply --sync --prune`."
+
+#: src/upgrading/v0-to-v1.md:413
+msgid ""
+"key は `{manifest}/{group}/{kind}/[{namespace}/]{name}` になり、`_metadata` "
+"に `schemaVersion: 2` が入ります。"
+msgstr ""
+"Keys are now `{manifest}/{group}/{kind}/[{namespace}/]{name}`, and "
+"`_metadata` contains `schemaVersion: 2`."
+
+#: src/upgrading/v0-to-v1.md:414
+msgid ""
+"旧形式の State は読み込むときに自動で変換され、次に保存するときに新しい形式で"
+"書き直されます。"
+msgstr ""
+"A State in the old format is converted automatically when read, and "
+"rewritten in the new format the next time it is saved."
+
+#: src/upgrading/v0-to-v1.md:415
+msgid ""
+"書き直した State は v0 では読めません（[冒頭の注意](#v0-から-v1-へ) を参"
+"照）。"
+msgstr ""
+"A rewritten State cannot be read by v0 (see [the note at the top](#from-v0-"
+"to-v1))."
+
+#: src/upgrading/v0-to-v1.md:417
+msgid ""
+"State の ConfigMap を直接読んでいるスクリプトがあれば、新しい key 形式に合わ"
+"せてください。 詳細は [State - State key](../reference/state.md#state-key) を"
+"参照してください。"
+msgstr ""
+"If you have scripts that read the State ConfigMaps directly, update them to "
+"the new key format. See [State - State key](../reference/state.md#state-key) "
+"for details."
+
+#: src/upgrading/v0-to-v1.md:420
+msgid "`--sync` なしの `apply` でも、消したリソースを State に残す"
+msgstr "`apply` without `--sync` keeps removed resources in the State"
+
+#: src/upgrading/v0-to-v1.md:422
+msgid ""
+"`--sync` なしの `apply` は、以前は今回 render したリソースだけで State を作り"
+"直していました。 そのため Manifest から消したリソースが State から外れ、後で "
+"`apply --sync --prune` を流しても削除されずに orphan として残っていました。"
+msgstr ""
+"`apply` without `--sync` used to rebuild the State from only the resources "
+"rendered this time. As a result, resources removed from the Manifest dropped "
+"out of the State and remained as orphans even after a later `apply --sync --"
+"prune`."
+
+#: src/upgrading/v0-to-v1.md:425
+msgid ""
+"v1 では、Manifest から消したリソースを State に残し、`--sync --prune` で削除"
+"できる旨の警告を出します。 v0 で Manifest から消したリソースは、すでに State "
+"から外れているので対象になりません。"
+msgstr ""
+"In v1, resources removed from the Manifest are kept in the State, with a "
+"warning that they can be deleted with `--sync --prune`. Resources removed "
+"from the Manifest under v0 have already dropped out of the State and are not "
+"covered."
+
+#: src/upgrading/v0-to-v1.md:428
+msgid "`state drift` の判定に `liveHash` を使う"
+msgstr "`state drift` uses `liveHash`"
+
+#: src/upgrading/v0-to-v1.md:430
+msgid ""
+"`state drift` の判定方法を変えました。描画結果のハッシュ（`contentHash`）では"
+"なく、 `apply` 直後のライブから tazuna が所有するフィールド（managedFields）"
+"だけを取り出したハッシュ（新設の `liveHash`）と比べます。 デフォルト値やコン"
+"トローラが足したフィールドは drift にならず、tazuna が書いていないフィールド"
+"を手で足しても drift になりません。"
+msgstr ""
+"`state drift` now compares against a hash (the new `liveHash`) of only the "
+"fields tazuna owns (managedFields), taken from the live object right after "
+"`apply`, instead of the hash of the rendered result (`contentHash`). Default "
+"values and fields added by controllers are not drift, and neither are fields "
+"added by hand that tazuna did not write."
+
+#: src/upgrading/v0-to-v1.md:434
+msgid ""
+"`liveHash` を持たない v0 の State では、アップグレード後に一度 `apply` するま"
+"で `live-drifted` を出しません （リソースごとに警告ログを出します。`live-"
+"missing` は判定します）。 詳細は [`tazuna state drift` - 何を drift とみなす"
+"か](../reference/cli/state-drift.md#何を-drift-とみなすか) を参照してくださ"
+"い。"
+msgstr ""
+"With a v0 State that has no `liveHash`, `live-drifted` is not reported until "
+"you run `apply` once after the upgrade (a warning log is emitted per "
+"resource; `live-missing` is still checked). See [`tazuna state drift` - What "
+"counts as drift](../reference/cli/state-drift.md#what-counts-as-drift) for "
+"details."
+
+#: src/upgrading/v0-to-v1.md:438
+msgid "Secret のハッシュを鍵付き HMAC にした"
+msgstr "Secret hashes are keyed HMACs"
+
+#: src/upgrading/v0-to-v1.md:440
+msgid ""
+"State に保存する Secret（`v1` の `Secret`）の `contentHash` / `liveHash` "
+"を、 Secret `tazuna/tazuna-state-hash-key` に置いた鍵による HMAC-SHA256"
+"（`hmac-sha256:<keyID>:<hex>`）にしました。 State の ConfigMap を読める人が、"
+"短い値を総当たりで当てられないようにするためです。Secret 以外のハッシュは変わ"
+"りません。"
+msgstr ""
+"The `contentHash` / `liveHash` of Secrets (`v1` `Secret`) stored in the "
+"State are now HMAC-SHA256 (`hmac-sha256:<keyID>:<hex>`) with a key stored in "
+"the Secret `tazuna/tazuna-state-hash-key`. This prevents people who can read "
+"the State ConfigMaps from brute-forcing short values. Hashes of non-Secret "
+"resources do not change."
+
+#: src/upgrading/v0-to-v1.md:444
+msgid "アップグレード直後は、次のことが一度だけ起きます。"
+msgstr "Right after the upgrade, the following happens once:"
+
+#: src/upgrading/v0-to-v1.md:446
+msgid ""
+"`state diff` で Secret が `modified` に出て、`apply --sync` で再適用されます"
+"（以降は解消します）。"
+msgstr ""
+"Secrets show up as `modified` in `state diff` and are reapplied by `apply --"
+"sync` (resolved afterwards)."
+
+#: src/upgrading/v0-to-v1.md:447
+msgid ""
+"`state drift` は、次の `apply` まで Secret の `live-drifted` を判定しません"
+"（警告ログを出します。`live-missing` は判定します）。"
+msgstr ""
+"`state drift` does not report `live-drifted` for Secrets until the next "
+"`apply` (a warning log is emitted; `live-missing` is still checked)."
+
+#: src/upgrading/v0-to-v1.md:448
+msgid ""
+"最初の `apply` で、旧形式の鍵なしハッシュは State から消えます（Manifest から"
+"外して State に残しているエントリも含む）。"
+msgstr ""
+"The first `apply` removes old unkeyed hashes from the State (including "
+"entries removed from the Manifest but kept in the State)."
+
+#: src/upgrading/v0-to-v1.md:450
+msgid ""
+"権限は、`apply` の実行主体に `tazuna` namespace の `secrets` の get（`tazuna-"
+"state-hash-key`）と create、 `state diff` / `state drift` の実行主体に同じ "
+"Secret の get が必要です。 詳細は [State - ハッシュ鍵](../reference/state.md#"
+"ハッシュ鍵) を参照してください。"
+msgstr ""
+"As for permissions, the principal running `apply` needs get (`tazuna-state-"
+"hash-key`) and create on `secrets` in the `tazuna` namespace, and the "
+"principal running `state diff` / `state drift` needs get on the same Secret. "
+"See [State - State hash key](../reference/state.md#state-hash-key) for "
+"details."
+
+#: src/upgrading/v0-to-v1.md:454
+msgid "ORAS"
+msgstr "ORAS"
+
+#: src/upgrading/v0-to-v1.md:456
+msgid "tag 指定の reference を毎回 registry で解決する"
+msgstr "Tag references are resolved against the registry every time"
+
+#: src/upgrading/v0-to-v1.md:458
+msgid ""
+"`type: oras` の tag 指定（`:v1` など）の reference は、online のとき毎回 "
+"registry で digest を解決するようになりました （manifest の resolve のみ。展"
+"開済みの digest なら layer は取り直しません）。 registry 側でタグを付け替える"
+"と、`--no-cache` なしでも次の `apply` / `build` / `destroy` から新しい内容が"
+"使われます。"
+msgstr ""
+"Tag references (such as `:v1`) of `type: oras` are now resolved to a digest "
+"against the registry every time when online (manifest resolution only; "
+"layers are not fetched again if the digest is already extracted). When a tag "
+"is moved on the registry, the new content is used from the next `apply` / "
+"`build` / `destroy` without `--no-cache`."
+
+#: src/upgrading/v0-to-v1.md:462
+msgid ""
+"以前は一度 pull した tag は registry にアクセスせずキャッシュから返していまし"
+"た。 registry に到達できない環境で tag のキャッシュに頼っていた場合は、`--"
+"offline` を付けてください。 digest 指定（`@sha256:...`）の reference は、これ"
+"までどおりキャッシュがあれば registry にアクセスしません。"
+msgstr ""
+"Previously, a tag that had been pulled once was served from the cache "
+"without accessing the registry. If you relied on the tag cache in an "
+"environment that cannot reach the registry, add `--offline`. Digest "
+"references (`@sha256:...`) still do not access the registry when cached."
+
+#: src/upgrading/v0-to-v1.md:466
+msgid "artifact の検証を厳しくした"
+msgstr "Stricter artifact verification"
+
+#: src/upgrading/v0-to-v1.md:468
+msgid ""
+"layer を、manifest に記載された digest と size で検証してから展開するようにな"
+"りました。一致しない layer はエラーになります。"
+msgstr ""
+"Layers are now verified against the digest and size in the manifest before "
+"extraction. Layers that do not match are errors."
+
+#: src/upgrading/v0-to-v1.md:469
+msgid ""
+"展開先を脱出する symlink / hardlink（他の symlink を経由するものも含む）と、"
+"展開先の中で解決できない symlink を拒否するようになりました。"
+msgstr ""
+"Symlinks / hardlinks that escape the extraction directory (including via "
+"other symlinks) and symlinks that cannot be resolved inside the extraction "
+"directory are now rejected."
+
+#: src/upgrading/v0-to-v1.md:470
+msgid ""
+"artifact 内の helmfile の `values:` のファイルパスとローカルチャートの "
+"`chart:` パスは、artifact root 配下の相対パスに限られるようになりました。 絶"
+"対パスや artifact root の外を指すパスはエラーになります。tazuna.yaml 側の "
+"`delegate.helmfile.extraValueFiles` は対象外です。"
+msgstr ""
+"In a helmfile inside an artifact, file paths in `values:` and local chart "
+"paths in `chart:` are now limited to relative paths under the artifact root. "
+"Absolute paths and paths outside the artifact root are errors. "
+"`delegate.helmfile.extraValueFiles` in tazuna.yaml is not affected."
+
+#: src/upgrading/v0-to-v1.md:473
+msgid ""
+"正しく作られた artifact には影響しません。詳細は [`type: oras` - 展開時の制"
+"約](../reference/manifest-types/oras.md#展開時の制約) / [セキュリティ上の注"
+"意](../reference/manifest-types/oras.md#セキュリティ上の注意) を参照してくだ"
+"さい。"
+msgstr ""
+"Correctly built artifacts are not affected. See [`type: oras` - Constraints "
+"at Extraction Time](../reference/manifest-types/oras.md#constraints-at-"
+"extraction-time) / [Security notes](../reference/manifest-types/"
+"oras.md#security-notes) for details."
+
+#: src/upgrading/v0-to-v1.md:479
+msgid ""
+"Go から tazuna をライブラリとして使い、独自の Manager を実装している場合だけ"
+"影響します。"
+msgstr ""
+"This only affects you if you use tazuna as a Go library and implement your "
+"own Managers."
+
+#: src/upgrading/v0-to-v1.md:481
+msgid ""
+"Manager インターフェースに `Render(ctx, logger, m) ([]client.Object, error)` "
+"を追加しました。 `plan` / `state diff` / `apply --sync` は `Build` の出力では"
+"なく `Render` の戻り値から State key を作ります。 `Render` は `Apply` が適用"
+"するのと同じオブジェクト群を、クラスタを変更せずに返す必要があります。"
+msgstr ""
+"`Render(ctx, logger, m) ([]client.Object, error)` has been added to the "
+"Manager interface. `plan` / `state diff` / `apply --sync` build State keys "
+"from the return value of `Render` instead of the output of `Build`. `Render` "
+"must return the same set of objects that `Apply` applies, without changing "
+"the cluster."
+
+#: src/upgrading/v0-to-v1.md:484
+msgid ""
+"`Destroy(ctx, logger, m) error` を `DestroyTargets(ctx, logger, m) "
+"([]client.Object, error)` に置き換えました。 Manager は削除対象を返すだけで、"
+"削除の順序・待ち合わせ・State の削除は tazuna が行います。"
+msgstr ""
+"`Destroy(ctx, logger, m) error` has been replaced with `DestroyTargets(ctx, "
+"logger, m) ([]client.Object, error)`. Managers only return the deletion "
+"targets; tazuna handles the deletion order, waiting and State deletion."
+
+#: src/upgrading/v0-to-v1.md:489
+msgid ""
+"[チェックリスト](#アップグレード前のチェックリスト) の設定ファイルと権限の対"
+"応を済ませる。"
+msgstr ""
+"Complete the config file and permission items in the [checklist](#pre-"
+"upgrade-checklist)."
+
+#: src/upgrading/v0-to-v1.md:490
+msgid "tazuna を v1.0.0 に上げる。"
+msgstr "Upgrade tazuna to v1.0.0."
+
+#: src/upgrading/v0-to-v1.md:491
+msgid "`tazuna check` を実行し、設定ファイルのエラーが無いことを確かめる。"
+msgstr "Run `tazuna check` and make sure there are no config file errors."
+
+#: src/upgrading/v0-to-v1.md:492
+msgid ""
+"`tazuna plan` を実行し、差分を確かめる。v1 で初めて適用される helm hook のリ"
+"ソースが `+` で出ることがあります。"
+msgstr ""
+"Run `tazuna plan` and review the differences. Helm hook resources applied "
+"for the first time in v1 may show up as `+`."
+
+#: src/upgrading/v0-to-v1.md:493
+msgid "`tazuna apply` を実行する。最初の `apply` では次のことが起きます。"
+msgstr "Run `tazuna apply`. The first `apply` does the following:"
+
+#: src/upgrading/v0-to-v1.md:494
+msgid ""
+"State が新しい形式で書き直され、`liveHash` と Secret の鍵付きハッシュが記録さ"
+"れる"
+msgstr ""
+"Rewrites the State in the new format and records `liveHash` and keyed hashes "
+"for Secrets"
+
+#: src/upgrading/v0-to-v1.md:495
+msgid "ハッシュ鍵の Secret（`tazuna/tazuna-state-hash-key`）が作られる"
+msgstr "Creates the hash key Secret (`tazuna/tazuna-state-hash-key`)"
+
+#: src/upgrading/v0-to-v1.md:496
+msgid "v0 で作った Job / Pod が 1 回だけ作り直される"
+msgstr "Recreates Jobs / Pods created by v0 once"
+
+#: src/upgrading/v0-to-v1.md:497
+msgid ""
+"`tazuna state drift` を実行し、警告ログ（`no baseline recorded ...`）が出なく"
+"なったことを確かめる。"
+msgstr ""
+"Run `tazuna state drift` and make sure the warning log (`no baseline "
+"recorded ...`) no longer appears."
+
+#: src/upgrading/v0-to-v1.md:498
+msgid ""
+"`tazuna.yaml` に `minimumSupportedTazunaVersion: \"1.0.0\"` を設定し、v0 のバ"
+"イナリで処理されないようにする。"
+msgstr ""
+"Set `minimumSupportedTazunaVersion: \"1.0.0\"` in `tazuna.yaml` so that v0 "
+"binaries do not process it."
+
+#: src/upgrading/v0-to-v1.md:502
+msgid "\"1.0.0\""
+msgstr "\"1.0.0\""
+
+#: src/upgrading/v0-to-v1.md:505
+msgid ""
+"CI で `apply --sync` を使っている場合、手順 5 の最初の実行で Secret が一度だ"
+"け `modified` として再適用されます。"
+msgstr ""
+"If CI uses `apply --sync`, Secrets are reapplied once as `modified` on the "
+"first run in step 5."
 
 #: src/reference/index.md:3
 msgid ""
@@ -8267,10 +10075,6 @@ msgstr ""
 "[format](#format) for details."
 
 #: src/reference/tazuna-hint-yaml.md:57
-msgid "`requiredWith`"
-msgstr "`requiredWith`"
-
-#: src/reference/tazuna-hint-yaml.md:57
 msgid ""
 "「ここで挙げた var のいずれかが提供されているとき、この var も必須」を意味す"
 "る条件付き必須。`required: true` との併用不可。参照先は `vars` に存在しなけれ"
@@ -8279,10 +10083,6 @@ msgstr ""
 "Conditional-required meaning \"if any of the vars listed here is provided, "
 "then this var is also required.\" Cannot be combined with `required: true`. "
 "References must exist in `vars`."
-
-#: src/reference/tazuna-hint-yaml.md:58
-msgid "`requiredWithout`"
-msgstr "`requiredWithout`"
 
 #: src/reference/tazuna-hint-yaml.md:58
 msgid ""
@@ -8987,12 +10787,6 @@ msgstr "sshPrivateKey"
 #: src/reference/manifest-types/helmfile.md:304
 msgid "static"
 msgstr "static"
-
-#: src/reference/genesis-secret.md:124
-#: src/reference/manifest-types/helmfile.md:38
-#: src/reference/manifest-types/helmfile.md:82
-msgid "url"
-msgstr "url"
 
 #: src/reference/genesis-secret.md:124
 msgid "git@example.com:example/example.git"
@@ -11148,10 +12942,6 @@ msgstr "shouldExist"
 msgid "# 廃止したリソースが残っていないことの表明\n"
 msgstr "# Assert that a deprecated resource does not remain\n"
 
-#: src/reference/test-plugin.md:144 src/reference/cli/build.md:39
-msgid "v1"
-msgstr "v1"
-
 #: src/reference/test-plugin.md:145 src/reference/cli/build.md:40
 msgid "Secret"
 msgstr "Secret"
@@ -12822,43 +14612,9 @@ msgstr "# tazuna.yaml\n"
 msgid "./app/helmfile.yaml.gotmpl"
 msgstr "./app/helmfile.yaml.gotmpl"
 
-#: src/reference/manifest-types/helmfile.md:73
-msgid "repoPassword"
-msgstr "repoPassword"
-
-#: src/reference/manifest-types/helmfile.md:75
-msgid "CHART_REPO_PASSWORD"
-msgstr "CHART_REPO_PASSWORD"
-
 #: src/reference/manifest-types/helmfile.md:79
 msgid "# helmfile.yaml.gotmpl\n"
 msgstr "# helmfile.yaml.gotmpl\n"
-
-#: src/reference/manifest-types/helmfile.md:81
-msgid "private"
-msgstr "private"
-
-#: src/reference/manifest-types/helmfile.md:82
-msgid "https://charts.example.com"
-msgstr "https://charts.example.com"
-
-#: src/reference/manifest-types/helmfile.md:83
-#: src/reference/manifest-types/oras.md:176
-msgid "username"
-msgstr "username"
-
-#: src/reference/manifest-types/helmfile.md:83
-#: src/reference/manifest-types/oras.md:176
-msgid "ci-bot"
-msgstr "ci-bot"
-
-#: src/reference/manifest-types/helmfile.md:84
-msgid "password"
-msgstr "password"
-
-#: src/reference/manifest-types/helmfile.md:84
-msgid ".Values.repoPassword"
-msgstr ".Values.repoPassword"
 
 #: src/reference/manifest-types/helmfile.md:86
 msgid ""
@@ -13736,10 +15492,6 @@ msgstr "staticMap"
 msgid "tier"
 msgstr "tier"
 
-#: src/reference/manifest-types/helmfile.md:307 src/reference/cli/build.md:43
-msgid "platform"
-msgstr "platform"
-
 #: src/reference/manifest-types/helmfile.md:308
 msgid "hostedZoneId"
 msgstr "hostedZoneId"
@@ -14294,12 +16046,6 @@ msgstr ""
 msgid "tag 指定 + helmfile 委譲:"
 msgstr "Tag-based + helmfile delegation:"
 
-#: src/reference/manifest-types/oras.md:155
-#: src/reference/manifest-types/oras.md:171
-#: src/reference/manifest-types/oras.md:172
-msgid "oras"
-msgstr "oras"
-
 #: src/reference/manifest-types/oras.md:156
 msgid ""
 "# path は不要（ORAS では省略可能）\n"
@@ -14336,14 +16082,6 @@ msgstr "target"
 #: src/reference/manifest-types/oras.md:174
 msgid "kustomize/ingress-nginx"
 msgstr "kustomize/ingress-nginx"
-
-#: src/reference/manifest-types/oras.md:175
-msgid "auth"
-msgstr "auth"
-
-#: src/reference/manifest-types/oras.md:177
-msgid "passwordFrom"
-msgstr "passwordFrom"
 
 #: src/reference/manifest-types/oras.md:179
 msgid ""
@@ -14753,10 +16491,6 @@ msgstr ""
 "(`KUBECONFIG`, or `~/.kube/config` if unset) and connects to its current-"
 "context."
 
-#: src/reference/cli/index.md:51
-msgid "接続先の検証"
-msgstr "Target cluster verification"
-
 #: src/reference/cli/index.md:53
 msgid ""
 "`tazuna.yaml` に `spec.contextMatches` / `spec.serverMatches` / "
@@ -14895,10 +16629,6 @@ msgstr "`TAZUNA_DESTROY_EXECUTABLE`"
 #: src/reference/cli/index.md:100 src/reference/cli/destroy.md:73
 msgid "`true`"
 msgstr "`true`"
-
-#: src/reference/cli/index.md:100
-msgid "`destroy`"
-msgstr "`destroy`"
 
 #: src/reference/cli/index.md:100
 msgid ""
@@ -15585,10 +17315,6 @@ msgid ""
 msgstr ""
 "Keys are kept and only the values are replaced with the following map, so "
 "you can see which keys are output but not their values."
-
-#: src/reference/cli/build.md:42
-msgid "db"
-msgstr "db"
 
 #: src/reference/cli/build.md:43
 msgid "stringData"
@@ -17967,10 +19693,6 @@ msgid "`kind-tazuna`"
 msgstr "`kind-tazuna`"
 
 #: src/contributing/testing.md:54
-msgid "設定ファイル"
-msgstr "Config file"
-
-#: src/contributing/testing.md:54
 msgid ""
 "[`.github/kind-config.yaml`](https://github.com/pepabo/tazuna/blob/"
 "main/.github/kind-config.yaml)"
@@ -18539,18 +20261,30 @@ msgid "`main` が安定していることを確認する（CI が green）。"
 msgstr "Verify `main` is stable (CI green)."
 
 #: src/contributing/releases.md:101
+msgid ""
+"メジャーバージョンを上げる場合は、先に [アップグレードガイド](../upgrading/"
+"index.md) を追加する。 `docs/src/upgrading/v<N>-to-v<N+1>.md` を既存のガイド"
+"と同じ節構成で作り、 `upgrading/index.md` の一覧と `SUMMARY.md` に 1 行ずつ足"
+"す。"
+msgstr ""
+"When bumping the major version, add an [upgrade guide](../upgrading/"
+"index.md) first: create `docs/src/upgrading/v<N>-to-v<N+1>.md` with the same "
+"section structure as the existing guides, and add one line each to the list "
+"in `upgrading/index.md` and to `SUMMARY.md`."
+
+#: src/contributing/releases.md:104
 msgid "`vX.Y.Z` 形式のタグを切って push する。"
 msgstr "Cut and push a tag in `vX.Y.Z` form."
 
-#: src/contributing/releases.md:102
+#: src/contributing/releases.md:105
 msgid "`Release` ワークフローが走り、Releases が公開されることを確認する。"
 msgstr "Confirm the `Release` workflow runs and the release is published."
 
-#: src/contributing/releases.md:103
+#: src/contributing/releases.md:106
 msgid "必要なら自動生成された changelog を手で整える。"
 msgstr "If needed, hand-curate the auto-generated changelog."
 
-#: src/contributing/releases.md:105
+#: src/contributing/releases.md:108
 msgid ""
 "ドキュメントサイトの公開は別ワークフロー（[`docs.yaml`](https://github.com/"
 "pepabo/tazuna/blob/main/.github/workflows/docs.yaml)） で、こちらは `main` へ"
@@ -18565,9 +20299,6 @@ msgstr ""
 
 #~ msgid "registry のパスワード。"
 #~ msgstr "Registry password."
-
-#~ msgid "${REGISTRY_TOKEN}"
-#~ msgstr "${REGISTRY_TOKEN}"
 
 #~ msgid ""
 #~ "`--no-cache` を `apply` / `build` / `destroy` に指定するとキャッシュを無視"
