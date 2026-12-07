@@ -30,7 +30,8 @@ current manifest output are deleted from the cluster.
 
 With --atomic (requires --sync), state is saved only after all manifests have been
 processed successfully; if any error occurs, the previously stored state is left
-untouched.
+untouched. If saving fails partway through, the state of the manifests already saved
+is rolled back. Resources already applied to the cluster are not rolled back.
 
 The target cluster is determined by the kubeconfig context.
 When context_matches is configured, the current context name is validated.
@@ -152,7 +153,7 @@ func init() {
 	addORASPullFlags(applyCmd)
 	applyCmd.Flags().Bool("sync", false, "Enable differential apply: only added/modified resources are applied based on the saved state")
 	applyCmd.Flags().Bool("prune", false, "Delete resources that exist in the state but not in the current manifest output (requires --sync)")
-	applyCmd.Flags().Bool("atomic", false, "Save state only after all manifests succeed; leaves the state untouched on error (requires --sync)")
+	applyCmd.Flags().Bool("atomic", false, "Save state only after all manifests succeed; leaves the state untouched on error, but does not roll back applied resources (requires --sync)")
 	applyCmd.Flags().Int("parallelism", 10, "Maximum number of manifests applied concurrently within a dependsOn layer")
 	rootCmd.AddCommand(applyCmd)
 

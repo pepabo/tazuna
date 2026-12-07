@@ -10,7 +10,7 @@ Tazuna は、マルチクラスタ Kubernetes 環境のブートストラップ�
 
 - **`tazuna apply`** — `tazuna.yaml` をクラスタに反映し、State を書き戻します。
   `--sync` で差分のみ反映、`--sync --prune` で不要リソースの削除、`--sync --atomic` で
-  途中エラー時の State 巻き戻しに対応します。
+  途中エラー時に State を更新せず終了できます。
 - **`tazuna plan`** — apply したらどのフィールドが変わるかを unified diff で見せます。
 - **`tazuna status`** — State に記録された managed リソースの readiness を一覧します。
 - **`tazuna state diff` / `tazuna state drift`** — 宣言 drift と live drift を別々に検知します。

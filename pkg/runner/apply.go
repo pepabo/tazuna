@@ -218,12 +218,10 @@ func (t *TazunaRunner) ApplyToCluster(
 		}
 	}
 
-	// atomicモード時はここで一括保存
+	// atomicモード時はここで一括保存 (途中で失敗したら保存済みの分を元に戻す)
 	if t.applyOpts.Sync && t.applyOpts.Atomic {
-		for name, sd := range pendingSaves {
-			if err := store.Save(ctx, name, sd); err != nil {
-				return errors.Wrapf(err, "failed to save state for manifest %q", name)
-			}
+		if err := t.saveStatesAtomically(ctx, store, pendingSaves); err != nil {
+			return err
 		}
 	}
 
@@ -240,6 +238,64 @@ func (t *TazunaRunner) ApplyToCluster(
 		}
 	}
 
+	return nil
+}
+
+// saveStatesAtomically は apply --sync --atomic で溜めた state をまとめて保存する。
+//
+// 保存の前に全 manifest の state ConfigMap の Snapshot を取り (取れなければ何も書かない)、
+// 名前順に保存する。途中で保存に失敗したら、それまでに保存した manifest と失敗した manifest
+// (Update が通ってから応答だけ失敗した場合に備える) を逆順に Snapshot の時点へ戻す。
+// 戻すのは state だけで、クラスタに適用したリソースは戻さない。
+//
+// 戻せなかった manifest は新しい state のまま残りうるので、その名前をエラーに含める。
+// ロックを失って ctx が cancel されている場合は、Save と同じく Restore も書かない
+// (別の apply が書いた state を上書きしないため)。
+func (t *TazunaRunner) saveStatesAtomically(ctx context.Context, store *state.ConfigMapStateStore, pending map[string]*state.StateData) error {
+	names := make([]string, 0, len(pending))
+	for name := range pending {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
+	snapshots := make([]*state.Snapshot, 0, len(names))
+	for _, name := range names {
+		snap, err := store.Snapshot(ctx, name)
+		if err != nil {
+			return errors.Wrapf(err, "failed to snapshot state for manifest %q before saving; no state was saved", name)
+		}
+		snapshots = append(snapshots, snap)
+	}
+
+	for i, name := range names {
+		saveErr := store.Save(ctx, name, pending[name])
+		if saveErr == nil {
+			continue
+		}
+
+		retErr := errors.Wrapf(saveErr, "failed to save state for manifest %q", name)
+		var notRestored []string
+		var restoreErr error
+		for j := i; j >= 0; j-- {
+			if err := store.Restore(ctx, snapshots[j]); err != nil {
+				notRestored = append(notRestored, names[j])
+				restoreErr = errors.CombineErrors(restoreErr, errors.Wrapf(err, "manifest %q", names[j]))
+			}
+		}
+		if len(notRestored) == 0 {
+			t.logger.WarnContext(ctx, "failed to save state in atomic mode; rolled back the state of already saved manifests (applied resources are not rolled back)",
+				slog.String("failed-manifest", name),
+				slog.String("rolled-back-manifests", strings.Join(names[:i+1], ",")))
+			return errors.Wrap(retErr, "state of all manifests was left as before")
+		}
+		sort.Strings(notRestored)
+		t.logger.ErrorContext(ctx, "failed to save state in atomic mode and could not roll back some manifests; they may keep the new state",
+			slog.String("failed-manifest", name),
+			slog.String("not-rolled-back-manifests", strings.Join(notRestored, ",")))
+		return errors.WithSecondaryError(
+			errors.Wrapf(retErr, "could not roll back the state of manifests [%s]; they may keep the new state", strings.Join(notRestored, ", ")),
+			restoreErr)
+	}
 	return nil
 }
 

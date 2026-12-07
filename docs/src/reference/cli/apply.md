@@ -46,7 +46,7 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 | なし          | すべての Manifest を Manager の `Apply()` 経由で **無条件に** 反映し、その後 state を保存する。Manifest から消したリソースは削除せず、state のエントリも残す（後で `--sync --prune` を流すと削除される）。 |
 | `--sync`      | 差分モードに切り替わる。各 Manager の `Build()` 結果と保存 state を比較し、`added` / `modified` / `always-sync` 分類のリソースだけを `CreateOrUpdate` する。 |
 | `--sync --prune` | 上記に加え、**state にあって Build 結果に無い** リソース（`removed`）を `Delete` する。`--sync` 必須。 |
-| `--sync --atomic` | 各 Manifest の state 保存を後段にまとめる。途中で 1 つでもエラーが出たら state は **一切更新せず** 終了する。`--sync` 必須。 |
+| `--sync --atomic` | 各 Manifest の state 保存を後段にまとめる。途中で 1 つでもエラーが出たら state は **一切更新せず** 終了する。まとめて保存する途中で失敗した場合は、保存済みの Manifest の state を元に戻す。クラスタに適用したリソースは戻さない。`--sync` 必須。 |
 
 `--prune` / `--atomic` を `--sync` 無しで指定するとバリデーションエラーになります。
 
@@ -61,7 +61,7 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 | `--offline`   | -          | bool     | `false`    | `type: oras` の Manifest で、registry へのアクセスを禁止します。キャッシュにヒットしなければエラーになります。 |
 | `--sync`      | -          | bool     | `false`    | 差分モードを有効化。state と Build 結果の差分のみを反映する。 |
 | `--prune`     | -          | bool     | `false`    | state にあって Build 結果に無いリソースを削除する。`--sync` 必須。 |
-| `--atomic`    | -          | bool     | `false`    | 全 Manifest 成功後にまとめて state を保存する。途中エラーで state を変更しない。`--sync` 必須。 |
+| `--atomic`    | -          | bool     | `false`    | 全 Manifest 成功後にまとめて state を保存する。途中エラーで state を変更しない（適用したリソースは戻さない）。`--sync` 必須。 |
 | `--parallelism` | -        | int      | `10`       | `dependsOn` の同じ層で同時に apply する Manifest 数の上限。1 以上。 |
 
 `--no-cache` と `--offline` は同時に指定できません。
@@ -81,7 +81,7 @@ tazuna apply -f tazuna.yaml --sync
 # 差分モード + 不要リソースの削除
 tazuna apply -f tazuna.yaml --sync --prune
 
-# 差分モード + atomic (途中エラーで state を巻き戻す)
+# 差分モード + atomic (途中エラーで state を更新しない)
 tazuna apply -f tazuna.yaml --sync --atomic
 
 # OTLP/gRPC エンドポイントに trace を流す

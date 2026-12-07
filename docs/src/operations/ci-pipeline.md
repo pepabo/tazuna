@@ -121,6 +121,7 @@ jobs:
 `tazuna apply --sync --atomic` を付けると、いずれかのリソースでエラーが出たときに
 State を更新せず終了します。**反映自体は途中まで進む** ため、CI で「全部入ったか
 何も入らなかったか」の二値にはなりませんが、State 上の整合性は守れます。
+State をまとめて保存する途中で失敗した場合も、保存済みの Manifest の State を元に戻します。
 詳細は [`tazuna apply`](../reference/cli/apply.md#state-連携---sync----prune----atomic) を参照。
 
 ## 取り外しステージ
