@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-07T10:51:29+09:00\n"
+"POT-Creation-Date: 2026-12-07T11:17:59+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -1548,8 +1548,8 @@ msgstr "spec"
 #: src/reference/tfstate.md:32 src/reference/tfstate.md:201
 #: src/reference/tfstate.md:243 src/reference/manifest-types/kustomize.md:35
 #: src/reference/manifest-types/helmfile.md:217
-#: src/reference/manifest-types/oras.md:136
-#: src/reference/manifest-types/oras.md:152
+#: src/reference/manifest-types/oras.md:137
+#: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/genesissecret.md:17
 #: src/reference/manifest-types/genesissecret.md:31
 msgid "manifests"
@@ -1592,8 +1592,8 @@ msgstr "manifests"
 #: src/reference/manifest-types/helmfile.md:37
 #: src/reference/manifest-types/helmfile.md:44
 #: src/reference/manifest-types/helmfile.md:218
-#: src/reference/manifest-types/oras.md:137
-#: src/reference/manifest-types/oras.md:153
+#: src/reference/manifest-types/oras.md:138
+#: src/reference/manifest-types/oras.md:154
 #: src/reference/manifest-types/genesissecret.md:18
 #: src/reference/manifest-types/genesissecret.md:32
 #: src/reference/cli/build.md:42
@@ -1637,10 +1637,10 @@ msgstr "cni"
 #: src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/helmfile.md:219
-#: src/reference/manifest-types/oras.md:138
-#: src/reference/manifest-types/oras.md:143
-#: src/reference/manifest-types/oras.md:154
-#: src/reference/manifest-types/oras.md:162
+#: src/reference/manifest-types/oras.md:139
+#: src/reference/manifest-types/oras.md:144
+#: src/reference/manifest-types/oras.md:155
+#: src/reference/manifest-types/oras.md:163
 #: src/reference/manifest-types/genesissecret.md:19
 #: src/reference/manifest-types/genesissecret.md:33
 #: src/reference/cli/build.md:48
@@ -1658,8 +1658,8 @@ msgstr "type"
 #: src/reference/tfstate.md:247 src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/kustomize.md:45
-#: src/reference/manifest-types/oras.md:162
 #: src/reference/manifest-types/oras.md:163
+#: src/reference/manifest-types/oras.md:164
 msgid "kustomize"
 msgstr "kustomize"
 
@@ -1705,8 +1705,8 @@ msgstr "ingress"
 #: src/reference/tfstate.md:203 src/reference/tfstate.md:205
 #: src/reference/manifest-types/helmfile.md:219
 #: src/reference/manifest-types/helmfile.md:221
-#: src/reference/manifest-types/oras.md:143
 #: src/reference/manifest-types/oras.md:144
+#: src/reference/manifest-types/oras.md:145
 msgid "helmfile"
 msgstr "helmfile"
 
@@ -1748,7 +1748,7 @@ msgstr ""
 #: src/concepts/depends-on.md:38 src/concepts/depends-on.md:49
 #: src/reference/tazuna-yaml.md:356 src/reference/tazuna-yaml.md:367
 #: src/reference/manifest-types/helmfile.md:218
-#: src/reference/manifest-types/oras.md:137
+#: src/reference/manifest-types/oras.md:138
 msgid "cert-manager"
 msgstr "cert-manager"
 
@@ -1999,7 +1999,7 @@ msgstr ""
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:345 src/reference/manifest-types/kustomize.md:49
 #: src/reference/manifest-types/helmfile.md:248
-#: src/reference/manifest-types/oras.md:167
+#: src/reference/manifest-types/oras.md:168
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:108
 #: src/reference/cli/build.md:98 src/reference/cli/check.md:39
@@ -4174,7 +4174,7 @@ msgstr "./kustomize/app"
 
 #: src/guides/terraform-values.md:190 src/reference/tfstate.md:248
 #: src/reference/manifest-types/kustomize.md:46
-#: src/reference/manifest-types/oras.md:164
+#: src/reference/manifest-types/oras.md:165
 msgid "defaultNamespace"
 msgstr "defaultNamespace"
 
@@ -5962,9 +5962,9 @@ msgid ""
 "（ホストのルート CA で検証）で送る。平文の collector（ローカルの Jaeger な"
 "ど）に送るときだけ付ける。"
 msgstr ""
-"Use plaintext gRPC for the OTLP exporter (no TLS). Without it, spans are sent "
-"over TLS (verified against the host's root CAs). Set it only when sending to "
-"a plaintext collector (such as a local Jaeger)."
+"Use plaintext gRPC for the OTLP exporter (no TLS). Without it, spans are "
+"sent over TLS (verified against the host's root CAs). Set it only when "
+"sending to a plaintext collector (such as a local Jaeger)."
 
 #: src/operations/observability.md:19
 msgid ""
@@ -5985,9 +5985,9 @@ msgid ""
 msgstr ""
 "Spans carry error messages, so they are sent over TLS by default. If you "
 "send to a collector listening in plaintext without `--otlp-insecure`, only "
-"sending the traces fails and a warning is logged (the command itself does not "
-"fail). When `--otlp-insecure` is not set, OpenTelemetry environment variables "
-"such as `OTEL_EXPORTER_OTLP_INSECURE` also take effect."
+"sending the traces fails and a warning is logged (the command itself does "
+"not fail). When `--otlp-insecure` is not set, OpenTelemetry environment "
+"variables such as `OTEL_EXPORTER_OTLP_INSECURE` also take effect."
 
 #: src/operations/observability.md:27
 msgid ""
@@ -8323,7 +8323,7 @@ msgstr ""
 
 #: src/reference/tazuna-hint-yaml.md:79 src/reference/state.md:17
 #: src/reference/state.md:40 src/reference/state.md:288
-#: src/reference/manifest-types/oras.md:84 src/reference/cli/index.md:98
+#: src/reference/manifest-types/oras.md:85 src/reference/cli/index.md:98
 #: src/reference/cli/destroy.md:71 src/contributing/testing.md:50
 #: src/contributing/releases.md:23
 msgid "値"
@@ -9238,7 +9238,7 @@ msgstr ""
 #: src/reference/genesis-secret.md:217 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
 #: src/reference/manifest-types/helmfile.md:214
-#: src/reference/manifest-types/oras.md:131 src/reference/cli/init.md:66
+#: src/reference/manifest-types/oras.md:132 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:69 src/reference/cli/build.md:90
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:75
 #: src/reference/cli/plan.md:139 src/reference/cli/status.md:80
@@ -9275,8 +9275,8 @@ msgstr "tls.key"
 
 #: src/reference/genesis-secret.md:255 src/reference/test-plugin.md:103
 #: src/reference/manifest-types/kustomize.md:36
-#: src/reference/manifest-types/oras.md:153
-#: src/reference/manifest-types/oras.md:164
+#: src/reference/manifest-types/oras.md:154
+#: src/reference/manifest-types/oras.md:165
 msgid "ingress-nginx"
 msgstr "ingress-nginx"
 
@@ -13386,12 +13386,12 @@ msgid "./helmfile/cert-manager"
 msgstr "./helmfile/cert-manager"
 
 #: src/reference/manifest-types/helmfile.md:222
-#: src/reference/manifest-types/oras.md:145
+#: src/reference/manifest-types/oras.md:146
 msgid "includeCRDs"
 msgstr "includeCRDs"
 
 #: src/reference/manifest-types/helmfile.md:223
-#: src/reference/manifest-types/oras.md:146
+#: src/reference/manifest-types/oras.md:147
 msgid "wait"
 msgstr "wait"
 
@@ -13743,12 +13743,25 @@ msgstr ""
 #: src/reference/manifest-types/oras.md:75
 msgid ""
 "`--no-cache` を `apply` / `build` / `destroy` に指定するとキャッシュを無視し"
-"て常に registry から再取得します。"
+"て常に registry から再取得します。同じ実行の中で同じ digest を参照する "
+"Manifest が複数あっても、取り直すのは 1 回だけです（並列に適用中の Manifest "
+"が使っている展開結果を消さないため）。"
 msgstr ""
 "Specifying `--no-cache` to `apply` / `build` / `destroy` bypasses the cache "
-"and always refetches from the registry."
+"and always refetches from the registry. Even if several Manifests in the "
+"same run reference the same digest, it is refetched only once (so that the "
+"extracted files a Manifest being applied in parallel is using are not "
+"removed)."
 
 #: src/reference/manifest-types/oras.md:76
+msgid ""
+"同じ実行の中で、同じ digest の取得・展開が同時に走った場合は 1 回にまとめま"
+"す。"
+msgstr ""
+"Within the same run, concurrent fetches and extractions of the same digest "
+"are combined into one."
+
+#: src/reference/manifest-types/oras.md:77
 msgid ""
 "`--offline` を指定すると registry へのアクセスを禁止します。tag 指定の "
 "reference は、最後に online で解決した digest を使います。キャッシュにヒット"
@@ -13757,11 +13770,11 @@ msgstr ""
 "Specifying `--offline` forbids registry access. A tag reference uses the "
 "digest it last resolved to online. If the cache misses, it is an error."
 
-#: src/reference/manifest-types/oras.md:77
+#: src/reference/manifest-types/oras.md:78
 msgid "`--no-cache` と `--offline` は同時には指定できません。"
 msgstr "`--no-cache` and `--offline` cannot be specified together."
 
-#: src/reference/manifest-types/oras.md:78
+#: src/reference/manifest-types/oras.md:79
 msgid ""
 "CLI フラグは [`apply` / `build` / `destroy`](../cli/index.md#サブコマンド一"
 "覧) のページを参照。"
@@ -13769,65 +13782,65 @@ msgstr ""
 "See the [`apply` / `build` / `destroy`](../cli/index.md#サブコマンド一覧) "
 "pages for CLI flags."
 
-#: src/reference/manifest-types/oras.md:80
+#: src/reference/manifest-types/oras.md:81
 msgid "展開時の制約"
 msgstr "Constraints at Extraction Time"
 
-#: src/reference/manifest-types/oras.md:82
+#: src/reference/manifest-types/oras.md:83
 msgid "artifact 内の tar 展開には **以下の上限** が適用されます。"
 msgstr ""
 "Tar extraction inside the artifact applies the **following upper bounds**."
 
-#: src/reference/manifest-types/oras.md:84
+#: src/reference/manifest-types/oras.md:85
 msgid "上限"
 msgstr "Limit"
 
-#: src/reference/manifest-types/oras.md:86
+#: src/reference/manifest-types/oras.md:87
 msgid "展開後合計サイズ"
 msgstr "Total size after extraction"
 
-#: src/reference/manifest-types/oras.md:86
+#: src/reference/manifest-types/oras.md:87
 msgid "1 GiB"
 msgstr "1 GiB"
 
-#: src/reference/manifest-types/oras.md:87
+#: src/reference/manifest-types/oras.md:88
 msgid "tar entry 数"
 msgstr "Number of tar entries"
 
-#: src/reference/manifest-types/oras.md:87
+#: src/reference/manifest-types/oras.md:88
 msgid "10000"
 msgstr "10000"
 
-#: src/reference/manifest-types/oras.md:89
+#: src/reference/manifest-types/oras.md:90
 msgid "以下の不正な entry は拒否されます。"
 msgstr "The following invalid entries are rejected."
 
-#: src/reference/manifest-types/oras.md:91
+#: src/reference/manifest-types/oras.md:92
 msgid "絶対パスを含む entry"
 msgstr "Entries containing absolute paths"
 
-#: src/reference/manifest-types/oras.md:92
+#: src/reference/manifest-types/oras.md:93
 msgid "`..` で展開先ディレクトリを脱出する entry（zip slip）"
 msgstr "Entries that escape the extraction directory via `..` (zip slip)"
 
-#: src/reference/manifest-types/oras.md:93
+#: src/reference/manifest-types/oras.md:94
 msgid ""
 "展開先を脱出する symlink / hardlink（他の symlink を経由した脱出も含む）"
 msgstr ""
 "Symlinks / hardlinks that escape the extraction directory (including escapes "
 "via other symlinks)"
 
-#: src/reference/manifest-types/oras.md:94
+#: src/reference/manifest-types/oras.md:95
 msgid "展開先の中で解決できない（リンク先が存在しない）symlink"
 msgstr ""
 "Symlinks that cannot be resolved within the extraction directory (dangling "
 "links)"
 
-#: src/reference/manifest-types/oras.md:95
+#: src/reference/manifest-types/oras.md:96
 msgid "サポート外の type（character device / block device / FIFO 等）"
 msgstr "Unsupported types (character device / block device / FIFO, etc.)"
 
-#: src/reference/manifest-types/oras.md:97
+#: src/reference/manifest-types/oras.md:98
 msgid ""
 "artifact の OCI manifest は **layer が 1 つだけ** であることが前提です。複数 "
 "layer の artifact は受け付けません。"
@@ -13835,7 +13848,7 @@ msgstr ""
 "The artifact's OCI manifest is required to have **only one layer**. Multi-"
 "layer artifacts are not accepted."
 
-#: src/reference/manifest-types/oras.md:99
+#: src/reference/manifest-types/oras.md:100
 msgid ""
 "layer は展開する前に、manifest に記載された digest と size で検証されます。一"
 "致しない layer は展開もキャッシュもせずにエラーになります。展開後合計サイズの"
@@ -13847,31 +13860,31 @@ msgstr ""
 "nor cached, and the pull fails. A layer whose size in the manifest exceeds "
 "the total extracted size limit is rejected before it is fetched."
 
-#: src/reference/manifest-types/oras.md:101
+#: src/reference/manifest-types/oras.md:102
 msgid "認証の解決"
 msgstr "Credential Resolution"
 
-#: src/reference/manifest-types/oras.md:103
+#: src/reference/manifest-types/oras.md:104
 msgid "registry に対する credential は次の優先順位で解決されます。"
 msgstr "Credentials for the registry are resolved in the following priority."
 
-#: src/reference/manifest-types/oras.md:105
+#: src/reference/manifest-types/oras.md:106
 msgid ""
 "`oras.auth` の override（`username` / `password` の少なくとも一方が非空）"
 msgstr ""
 "`oras.auth` override (at least one of `username` / `password` is non-empty)"
 
-#: src/reference/manifest-types/oras.md:106
+#: src/reference/manifest-types/oras.md:107
 msgid ""
 "docker の credential store（`$DOCKER_CONFIG` または `~/.docker/config.json`）"
 msgstr ""
 "docker's credential store (`$DOCKER_CONFIG` or `~/.docker/config.json`)"
 
-#: src/reference/manifest-types/oras.md:107
+#: src/reference/manifest-types/oras.md:108
 msgid "anonymous（認証なし）"
 msgstr "anonymous (no authentication)"
 
-#: src/reference/manifest-types/oras.md:109
+#: src/reference/manifest-types/oras.md:110
 msgid ""
 "`oras.auth` を書いていても両フィールドが空のときは override 扱いされず、 "
 "docker 側へフォールバックします（意図しない anonymous 化を避けるため）。"
@@ -13880,7 +13893,7 @@ msgstr ""
 "an override and falls back to the docker side (to avoid unintended "
 "anonymization)."
 
-#: src/reference/manifest-types/oras.md:112
+#: src/reference/manifest-types/oras.md:113
 msgid ""
 "同一プロセス内では token のキャッシュが共有されるため、同じ registry に対する"
 "複数の pull で token を取り直すコストはかかりません。"
@@ -13888,11 +13901,11 @@ msgstr ""
 "Within the same process, token caching is shared, so multiple pulls against "
 "the same registry do not pay the cost of re-acquiring tokens."
 
-#: src/reference/manifest-types/oras.md:115
+#: src/reference/manifest-types/oras.md:116
 msgid "セキュリティ上の注意"
 msgstr "Security notes"
 
-#: src/reference/manifest-types/oras.md:117
+#: src/reference/manifest-types/oras.md:118
 msgid ""
 "ORAS artifact 内の helmfile / kustomize は **ローカルに書いた manifest と同じ"
 "信頼 レベルで実行されます**。artifact のレンダリング結果はそのままクラスタへ"
@@ -13908,7 +13921,7 @@ msgstr ""
 "`expandenv` are disabled in helmfile templates, so templates inside the "
 "artifact cannot read the tazuna executor's environment variables."
 
-#: src/reference/manifest-types/oras.md:124
+#: src/reference/manifest-types/oras.md:125
 msgid ""
 "同じ理由で、artifact 内の `helmfile.yaml` に書かれた release の `values:` の "
 "ファイルパスとローカルチャートの `chart:` パスは **artifact root 配下の相対パ"
@@ -13926,17 +13939,17 @@ msgstr ""
 "values. `delegate.helmfile.extraValueFiles` in tazuna.yaml is written by the "
 "user running tazuna and is therefore not subject to this restriction."
 
-#: src/reference/manifest-types/oras.md:133
+#: src/reference/manifest-types/oras.md:134
 msgid "tag 指定 + helmfile 委譲:"
 msgstr "Tag-based + helmfile delegation:"
 
-#: src/reference/manifest-types/oras.md:138
-#: src/reference/manifest-types/oras.md:154
+#: src/reference/manifest-types/oras.md:139
 #: src/reference/manifest-types/oras.md:155
+#: src/reference/manifest-types/oras.md:156
 msgid "oras"
 msgstr "oras"
 
-#: src/reference/manifest-types/oras.md:139
+#: src/reference/manifest-types/oras.md:140
 msgid ""
 "# path は不要（ORAS では省略可能）\n"
 "    oras"
@@ -13944,57 +13957,57 @@ msgstr ""
 "# path is not needed (optional for ORAS)\n"
 "    oras"
 
-#: src/reference/manifest-types/oras.md:141
-#: src/reference/manifest-types/oras.md:156
+#: src/reference/manifest-types/oras.md:142
+#: src/reference/manifest-types/oras.md:157
 msgid "reference"
 msgstr "reference"
 
-#: src/reference/manifest-types/oras.md:141
+#: src/reference/manifest-types/oras.md:142
 msgid "ghcr.io/example/cert-manager-helmfile:v1.14.0"
 msgstr "ghcr.io/example/cert-manager-helmfile:v1.14.0"
 
-#: src/reference/manifest-types/oras.md:142
-#: src/reference/manifest-types/oras.md:161
+#: src/reference/manifest-types/oras.md:143
+#: src/reference/manifest-types/oras.md:162
 msgid "delegate"
 msgstr "delegate"
 
-#: src/reference/manifest-types/oras.md:149
+#: src/reference/manifest-types/oras.md:150
 msgid "digest 指定 + kustomize 委譲 + サブパス:"
 msgstr "Digest-based + kustomize delegation + sub-path:"
 
-#: src/reference/manifest-types/oras.md:156
+#: src/reference/manifest-types/oras.md:157
 msgid "registry.example.com/platform/ingress-bundle@sha256:abc123..."
 msgstr "registry.example.com/platform/ingress-bundle@sha256:abc123..."
 
-#: src/reference/manifest-types/oras.md:157
+#: src/reference/manifest-types/oras.md:158
 msgid "target"
 msgstr "target"
 
-#: src/reference/manifest-types/oras.md:157
+#: src/reference/manifest-types/oras.md:158
 msgid "kustomize/ingress-nginx"
 msgstr "kustomize/ingress-nginx"
 
-#: src/reference/manifest-types/oras.md:158
+#: src/reference/manifest-types/oras.md:159
 msgid "auth"
 msgstr "auth"
 
-#: src/reference/manifest-types/oras.md:159
+#: src/reference/manifest-types/oras.md:160
 msgid "username"
 msgstr "username"
 
-#: src/reference/manifest-types/oras.md:159
+#: src/reference/manifest-types/oras.md:160
 msgid "ci-bot"
 msgstr "ci-bot"
 
-#: src/reference/manifest-types/oras.md:160
+#: src/reference/manifest-types/oras.md:161
 msgid "password"
 msgstr "password"
 
-#: src/reference/manifest-types/oras.md:160
+#: src/reference/manifest-types/oras.md:161
 msgid "${REGISTRY_TOKEN}"
 msgstr "${REGISTRY_TOKEN}"
 
-#: src/reference/manifest-types/oras.md:169
+#: src/reference/manifest-types/oras.md:170
 msgid ""
 "委譲先: [`type: helmfile`](./helmfile.md) / [`type: kustomize`](./"
 "kustomize.md)"
@@ -14002,7 +14015,7 @@ msgstr ""
 "Delegate targets: [`type: helmfile`](./helmfile.md) / [`type: kustomize`](./"
 "kustomize.md)"
 
-#: src/reference/manifest-types/oras.md:170
+#: src/reference/manifest-types/oras.md:171
 msgid ""
 "CLI: [`tazuna apply`](../cli/apply.md) / [`tazuna build`](../cli/build.md) / "
 "[`tazuna destroy`](../cli/destroy.md)"
@@ -14010,7 +14023,7 @@ msgstr ""
 "CLI: [`tazuna apply`](../cli/apply.md) / [`tazuna build`](../cli/build.md) / "
 "[`tazuna destroy`](../cli/destroy.md)"
 
-#: src/reference/manifest-types/oras.md:171
+#: src/reference/manifest-types/oras.md:172
 msgid ""
 "用語: [ORAS / OCI artifact](../../concepts/glossary.md#oras--oci-artifact)"
 msgstr ""
@@ -18188,6 +18201,13 @@ msgstr ""
 "The documentation site is published by a separate workflow ([`docs.yaml`]"
 "(https://github.com/pepabo/tazuna/blob/main/.github/workflows/docs.yaml)), "
 "triggered by pushes to `main`. It is independent of release cutting."
+
+#~ msgid ""
+#~ "`--no-cache` を `apply` / `build` / `destroy` に指定するとキャッシュを無視"
+#~ "して常に registry から再取得します。"
+#~ msgstr ""
+#~ "Specifying `--no-cache` to `apply` / `build` / `destroy` bypasses the "
+#~ "cache and always refetches from the registry."
 
 #~ msgid "OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。"
 #~ msgstr "Use plaintext gRPC for the OTLP exporter (no TLS)."

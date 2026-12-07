@@ -12,8 +12,10 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/opencontainers/go-digest"
 	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
@@ -112,6 +114,8 @@ type spyFactory struct {
 	calls   int32
 	fetches int32
 	err     error
+	// fetchDelay は Fetch ごとに入れる遅延。並列 Pull の取得を重ならせるために使う。
+	fetchDelay time.Duration
 }
 
 func (s *spyFactory) factory() RepositoryFactory {
@@ -120,7 +124,7 @@ func (s *spyFactory) factory() RepositoryFactory {
 		if s.err != nil {
 			return nil, s.err
 		}
-		return &fetchCountingTarget{ReadOnlyTarget: s.store, fetches: &s.fetches}, nil
+		return &fetchCountingTarget{ReadOnlyTarget: s.store, fetches: &s.fetches, delay: s.fetchDelay}, nil
 	}
 }
 
@@ -134,10 +138,14 @@ func (s *spyFactory) fetchCount() int { return int(atomic.LoadInt32(&s.fetches))
 type fetchCountingTarget struct {
 	oras.ReadOnlyTarget
 	fetches *int32
+	delay   time.Duration
 }
 
 func (t *fetchCountingTarget) Fetch(ctx context.Context, desc ocispec.Descriptor) (io.ReadCloser, error) {
 	atomic.AddInt32(t.fetches, 1)
+	if t.delay > 0 {
+		time.Sleep(t.delay)
+	}
 	return t.ReadOnlyTarget.Fetch(ctx, desc)
 }
 
@@ -349,6 +357,140 @@ func TestCachingPuller_NoCacheBypassesCache(t *testing.T) {
 	}
 	if spy.callCount() != 2 {
 		t.Errorf("factory calls = %d, want 2", spy.callCount())
+	}
+}
+
+// pullConcurrently は同じ Puller で spec を n 並列に Pull し、結果を返す。
+func pullConcurrently(t *testing.T, p Puller, specs []v1.ManifestORAS, opts PullOptions) []PullResult {
+	t.Helper()
+	results := make([]PullResult, len(specs))
+	errs := make([]error, len(specs))
+	var wg sync.WaitGroup
+	for i, spec := range specs {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			results[i], errs[i] = p.Pull(context.Background(), nil, spec, opts)
+		}()
+	}
+	wg.Wait()
+	for i, err := range errs {
+		if err != nil {
+			t.Fatalf("pull %d: %v", i, err)
+		}
+	}
+	return results
+}
+
+// TestCachingPuller_ConcurrentPullsShareFetch は、並列 manifest が同じ artifact を同時に
+// Pull しても manifest / layer の取得と展開が 1 回にまとまることを検証する。
+// tag 指定と digest 指定が混ざっていても、同じ digest なら同じ取得を共有する。
+func TestCachingPuller_ConcurrentPullsShareFetch(t *testing.T) {
+	store := memory.New()
+	dig := pushTarGzArtifact(t, store, "v1", newFixtureFiles())
+
+	spy, p := newTestPuller(t, store)
+	spy.fetchDelay = 50 * time.Millisecond
+	cacheDir := t.TempDir()
+
+	var specs []v1.ManifestORAS
+	for i := range 8 {
+		ref := testRegistry + ":v1"
+		if i%2 == 1 {
+			ref = testRegistry + "@" + dig
+		}
+		specs = append(specs, v1.ManifestORAS{Reference: ref})
+	}
+	results := pullConcurrently(t, p, specs, PullOptions{CacheDir: cacheDir})
+
+	// manifest 1 回 + layer 1 回。
+	if got := spy.fetchCount(); got != 2 {
+		t.Errorf("fetch calls = %d, want 2 (concurrent pulls of the same digest must share one fetch)", got)
+	}
+	for i, r := range results {
+		if r.LocalPath != results[0].LocalPath || r.Digest != dig {
+			t.Errorf("result %d = %+v, want path %q digest %q", i, r, results[0].LocalPath, dig)
+		}
+	}
+	assertNoTempEntries(t, filepath.Join(cacheDir, "blobs"))
+}
+
+// TestCachingPuller_NoCacheRefetchesOncePerPuller は、--no-cache で同じ artifact を参照する
+// manifest が複数あっても、1 つの Puller (= 1 回の実行) の中では 1 回だけ取り直し、
+// 先に Pull した側が使っているディレクトリを後の Pull が消さないことを検証する。
+func TestCachingPuller_NoCacheRefetchesOncePerPuller(t *testing.T) {
+	store := memory.New()
+	files := newFixtureFiles()
+	pushTarGzArtifact(t, store, "v1", files)
+
+	spy, p := newTestPuller(t, store)
+	cacheDir := t.TempDir()
+	spec := v1.ManifestORAS{Reference: testRegistry + ":v1"}
+	opts := PullOptions{CacheDir: cacheDir, NoCache: true}
+
+	first, err := p.Pull(context.Background(), nil, spec, opts)
+	if err != nil {
+		t.Fatalf("first pull: %v", err)
+	}
+	if got := spy.fetchCount(); got != 2 {
+		t.Fatalf("after first pull fetch calls = %d, want 2", got)
+	}
+	// 先に Pull した manifest が render 中に開いているファイルを模す。
+	f, err := os.Open(filepath.Join(first.LocalPath, "kustomization.yaml"))
+	if err != nil {
+		t.Fatalf("open: %v", err)
+	}
+	defer func() { _ = f.Close() }()
+	// 同じ inode を指していることを後で確かめる。
+	before, err := f.Stat()
+	if err != nil {
+		t.Fatalf("stat: %v", err)
+	}
+
+	second, err := p.Pull(context.Background(), nil, spec, opts)
+	if err != nil {
+		t.Fatalf("second pull: %v", err)
+	}
+	if got := spy.fetchCount(); got != 2 {
+		t.Errorf("after second pull fetch calls = %d, want 2 (no-cache must refetch once per puller)", got)
+	}
+	if second.LocalPath != first.LocalPath {
+		t.Errorf("second LocalPath = %q, want %q", second.LocalPath, first.LocalPath)
+	}
+	after, err := os.Stat(filepath.Join(first.LocalPath, "kustomization.yaml"))
+	if err != nil {
+		t.Fatalf("file used by the first pull was removed: %v", err)
+	}
+	if !os.SameFile(before, after) {
+		t.Errorf("file used by the first pull was replaced by the second pull")
+	}
+
+	// 並列でも同じ (別の Puller = 別の実行では取り直す)。
+	spy2, p2 := newTestPuller(t, store)
+	spy2.fetchDelay = 50 * time.Millisecond
+	results := pullConcurrently(t, p2, []v1.ManifestORAS{spec, spec, spec, spec}, opts)
+	if got := spy2.fetchCount(); got != 2 {
+		t.Errorf("concurrent no-cache fetch calls = %d, want 2", got)
+	}
+	for i, r := range results {
+		if got := mustReadFile(t, filepath.Join(r.LocalPath, "kustomization.yaml")); !bytes.Equal(got, files["kustomization.yaml"]) {
+			t.Errorf("result %d: kustomization.yaml content mismatch", i)
+		}
+	}
+	assertNoTempEntries(t, filepath.Join(cacheDir, "blobs"))
+}
+
+// assertNoTempEntries は blobsDir に展開途中の一時ディレクトリ / layer ファイルが残っていないことを確かめる。
+func assertNoTempEntries(t *testing.T, blobsDir string) {
+	t.Helper()
+	entries, err := os.ReadDir(blobsDir)
+	if err != nil {
+		t.Fatalf("read blobs dir: %v", err)
+	}
+	for _, e := range entries {
+		if strings.HasPrefix(e.Name(), "extract-") || strings.HasPrefix(e.Name(), "layer-") {
+			t.Errorf("temporary entry left in blobs dir: %s", e.Name())
+		}
 	}
 }
 

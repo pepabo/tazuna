@@ -23,6 +23,7 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 	"golang.org/x/sync/errgroup"
+	"golang.org/x/sync/singleflight"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	"github.com/Masterminds/sprig/v3"
@@ -93,6 +94,12 @@ type Helmfile struct {
 	// false (デフォルト) の場合は render をエラーにする。cluster を変更しない
 	// オフライン用途の build でのみ true にする。
 	allowCapabilitiesFallback bool
+
+	// chartFetches は同じ remote chart (HTTP(S) repository / OCI) の同時取得を 1 回に
+	// まとめる。release の並列 render と manifest の並列 apply が同じ chart を参照すると、
+	// helm の repository cache の同じパスへ同時にダウンロード・書き込みが走るため。
+	// 同時でない後続の取得は従来どおり毎回行う (version 未指定時の解決結果を変えない)。
+	chartFetches singleflight.Group
 }
 
 // DestroyTargets implements Manager.
@@ -815,7 +822,9 @@ func (h *Helmfile) resolveChartPath(inst *action.Install, artifactRoot, baseDir,
 	if registry.IsOCI(chartRef) {
 		// LocateChart は OCI 参照を pull し、HELM_REPOSITORY_CACHE 配下の
 		// .tgz への絶対パスを返す。version は inst.ChartPathOptions.Version を参照する。
-		cp, err := inst.LocateChart(chartRef, cli.New())
+		cp, err := h.fetchChart(chartFetchKey("oci", chartRef, inst.Version), func() (string, error) {
+			return inst.LocateChart(chartRef, cli.New())
+		})
 		if err != nil {
 			return "", errors.Wrapf(err, "failed to pull oci chart %s", chartRef)
 		}
@@ -898,18 +907,44 @@ func (h *Helmfile) resolveRepoChart(inst *action.Install, hfRepo helmfileReposit
 			return "", errors.Errorf("repository %q is an OCI registry but no registry client is available", hfRepo.Name)
 		}
 		ref := ociChartRef(hfRepo.URL, chartName)
-		cp, err := inst.LocateChart(ref, cli.New())
+		cp, err := h.fetchChart(chartFetchKey("oci", ref, inst.Version), func() (string, error) {
+			return inst.LocateChart(ref, cli.New())
+		})
 		if err != nil {
 			return "", errors.Wrapf(err, "failed to pull oci chart %s from repository %q", chartName, hfRepo.Name)
 		}
 		return cp, nil
 	}
 
-	cp, err := findAndDownloadRepoChart(hfRepo, chartName, inst.Version, cli.New())
+	key := chartFetchKey("http", hfRepo.URL, chartName, strings.TrimSpace(inst.Version), hfRepo.Username, hfRepo.Password)
+	cp, err := h.fetchChart(key, func() (string, error) {
+		return findAndDownloadRepoChart(hfRepo, chartName, inst.Version, cli.New())
+	})
 	if err != nil {
 		return "", errors.Wrapf(err, "failed to pull chart %s from repository %q (%s)", chartName, hfRepo.Name, hfRepo.URL)
 	}
 	return cp, nil
+}
+
+// fetchChart は同じ key の chart 取得が同時に走っている場合、それを待って結果を共有します。
+// fn は helm の repository cache へ chart を書き出し、そのパスを返す関数です。
+// 待っている側も取得した側と同じパスを受け取ります (helm は temp file + rename で
+// 書き出すため、後から別の取得で上書きされても読み途中のファイルは壊れません)。
+func (h *Helmfile) fetchChart(key string, fn func() (string, error)) (string, error) {
+	v, err, _ := h.chartFetches.Do(key, func() (any, error) {
+		return fn()
+	})
+	if err != nil {
+		return "", err
+	}
+	return v.(string), nil
+}
+
+// chartFetchKey は fetchChart の key を組み立てます。取得結果を決める要素
+// (取得方式・参照先・chart 名・version・認証情報) をすべて含め、認証の異なる
+// 呼び出しが同じ取得に相乗りしないようにします。key はメモリ上でのみ使います。
+func chartFetchKey(parts ...string) string {
+	return strings.Join(parts, "\x00")
 }
 
 // findAndDownloadRepoChart は HTTP(S) repository の index.yaml から chartName の

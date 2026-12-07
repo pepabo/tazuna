@@ -7,6 +7,11 @@
 // tag 指定の reference は可変なので、online では毎回 registry で digest を解決し
 // (manifest の resolve のみ)、その digest の展開済みキャッシュがあれば layer は取り直さない。
 // tag → digest の記録 (refs/) は --offline のときだけ使う。
+//
+// 1 つの Puller は 1 回の実行の中で並列 manifest から共有される。同じ digest の取得・展開が
+// 同時に走った場合は 1 回にまとめ、NoCache でも同じ digest は 1 つの Puller につき 1 回だけ
+// 取り直す (2 回目以降も消して取り直すと、先に pull した manifest が render 中の
+// ディレクトリを消してしまうため)。
 package oras
 
 import (
@@ -21,8 +26,10 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 
 	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
+	"golang.org/x/sync/singleflight"
 	"oras.land/oras-go/v2"
 	"oras.land/oras-go/v2/content"
 	"oras.land/oras-go/v2/registry"
@@ -35,6 +42,8 @@ import (
 // PullOptions は Pull の挙動を制御するオプションです。
 type PullOptions struct {
 	// NoCache は true の場合、キャッシュを無視して必ず registry から再取得します。
+	// ただし同じ Puller (= 同じ実行) の中では、同じ digest は 1 回だけ取り直し、
+	// 以降はその結果を使います。
 	NoCache bool
 	// Offline は true の場合、registry へのアクセスを禁止し、
 	// キャッシュミス時はエラーを返します。
@@ -67,6 +76,14 @@ type RepositoryFactory func(ctx context.Context, spec v1.ManifestORAS) (oras.Rea
 type cachingPuller struct {
 	factory RepositoryFactory
 	limits  Limits
+
+	// fetches は同じ展開先 (blobDir) への取得・展開の同時実行を 1 回にまとめる。
+	fetches singleflight.Group
+	// refreshedMu は refreshed を保護する。
+	refreshedMu sync.Mutex
+	// refreshed は NoCache で取り直し済みの blobDir。この Puller の中では
+	// 2 回目以降の NoCache でも消さずにそのまま使う。
+	refreshed map[string]struct{}
 }
 
 // NewCachingPuller は cachingPuller を返します。
@@ -155,82 +172,9 @@ func (p *cachingPuller) Pull(ctx context.Context, logger *slog.Logger, spec v1.M
 		}
 	}
 
-	if opts.NoCache {
-		if err := os.RemoveAll(blobDir); err != nil {
-			return PullResult{}, fmt.Errorf("oras pull: clear cache dir: %w", err)
-		}
-	} else if dirExists(blobDir) {
-		// tag → digest 解決後にキャッシュヒットしたケース。
-		logger.Debug("oras pull cache hit after resolve",
-			"ref", spec.Reference, "digest", resolvedDigest, "path", blobDir)
-		if !isDigest {
-			if err := writeRefMapping(refsDir, refKey, resolvedDigest); err != nil {
-				return PullResult{}, err
-			}
-		}
-		return PullResult{LocalPath: blobDir, Digest: resolvedDigest}, nil
-	}
-
-	manifestRC, err := src.Fetch(ctx, manifestDesc)
-	if err != nil {
-		return PullResult{}, fmt.Errorf("oras pull: fetch manifest: %w", err)
-	}
-	// リモートレジストリの場合、Close しないと HTTP response body がリークする
-	manifestBytes, err := content.ReadAll(manifestRC, manifestDesc)
-	closeErr := manifestRC.Close()
-	if err != nil {
-		return PullResult{}, fmt.Errorf("oras pull: read manifest: %w", err)
-	}
-	if closeErr != nil {
-		return PullResult{}, fmt.Errorf("oras pull: close manifest reader: %w", closeErr)
-	}
-
-	var manifest ocispec.Manifest
-	if err := json.Unmarshal(manifestBytes, &manifest); err != nil {
-		return PullResult{}, fmt.Errorf("oras pull: parse manifest: %w", err)
-	}
-	if len(manifest.Layers) != 1 {
-		return PullResult{}, fmt.Errorf("oras pull: expected exactly 1 layer, got %d", len(manifest.Layers))
-	}
-
-	layerDesc := manifest.Layers[0]
-	if err := p.checkLayerDescriptor(layerDesc); err != nil {
-		return PullResult{}, err
-	}
-
-	if err := os.MkdirAll(blobsDir, 0o755); err != nil {
-		return PullResult{}, fmt.Errorf("oras pull: mkdir blobs: %w", err)
-	}
-
-	// layer は一時ファイルに落としながら digest / size を検証し、
-	// 検証を通ったものだけを展開する。未検証のバイト列を tar / gzip の
-	// パーサに通さないため、また tar reader が stream の末尾まで読まずに
-	// 終わっても検証漏れが起きないようにするため、展開と検証を分けている。
-	layerPath, err := fetchVerifiedLayer(ctx, src, layerDesc, blobsDir)
+	fetched, err := p.materialize(ctx, src, manifestDesc, blobsDir, blobDir, opts.NoCache)
 	if err != nil {
 		return PullResult{}, err
-	}
-	defer func() { _ = os.Remove(layerPath) }()
-
-	tmpDir, err := os.MkdirTemp(blobsDir, "extract-*")
-	if err != nil {
-		return PullResult{}, fmt.Errorf("oras pull: mkdir tmp: %w", err)
-	}
-	cleanup := func() { _ = os.RemoveAll(tmpDir) }
-
-	if err := extractLayerFile(layerPath, tmpDir, p.limits); err != nil {
-		cleanup()
-		return PullResult{}, err
-	}
-
-	if err := os.Rename(tmpDir, blobDir); err != nil {
-		// 別プロセスが先に展開を完了している (or NoCache 削除後の race) ケースを許容。
-		if dirExists(blobDir) {
-			cleanup()
-		} else {
-			cleanup()
-			return PullResult{}, fmt.Errorf("oras pull: finalize cache dir: %w", err)
-		}
 	}
 
 	if !isDigest {
@@ -239,9 +183,128 @@ func (p *cachingPuller) Pull(ctx context.Context, logger *slog.Logger, spec v1.M
 		}
 	}
 
-	logger.Debug("oras pull complete",
-		"ref", spec.Reference, "digest", resolvedDigest, "path", blobDir)
+	if fetched {
+		logger.Debug("oras pull complete",
+			"ref", spec.Reference, "digest", resolvedDigest, "path", blobDir)
+	} else {
+		// tag → digest 解決後にキャッシュヒットしたケース。
+		logger.Debug("oras pull cache hit after resolve",
+			"ref", spec.Reference, "digest", resolvedDigest, "path", blobDir)
+	}
 	return PullResult{LocalPath: blobDir, Digest: resolvedDigest}, nil
+}
+
+// materialize は manifestDesc の artifact を blobDir に展開済みの状態にします。
+// registry から取得して展開した場合は fetched=true、既存の展開結果を使った場合は false を返します。
+//
+// 同じ blobDir に対する呼び出しが同時に走った場合は 1 回の取得にまとめ、待っていた側は
+// その結果を共有します。noCache のときは、この Puller でまだ取り直していない blobDir に
+// 限り削除してから取り直します。取り直し済みの blobDir は、並列に走る別の manifest が
+// render に使っている可能性があるため消しません。
+func (p *cachingPuller) materialize(ctx context.Context, src oras.ReadOnlyTarget, manifestDesc ocispec.Descriptor, blobsDir, blobDir string, noCache bool) (fetched bool, err error) {
+	v, err, _ := p.fetches.Do(blobDir, func() (any, error) {
+		if noCache && !p.isRefreshed(blobDir) {
+			if err := os.RemoveAll(blobDir); err != nil {
+				return false, fmt.Errorf("oras pull: clear cache dir: %w", err)
+			}
+		} else if dirExists(blobDir) {
+			return false, nil
+		}
+		if err := p.fetchAndExtract(ctx, src, manifestDesc, blobsDir, blobDir); err != nil {
+			return false, err
+		}
+		if noCache {
+			p.markRefreshed(blobDir)
+		}
+		return true, nil
+	})
+	if err != nil {
+		return false, err
+	}
+	return v.(bool), nil
+}
+
+func (p *cachingPuller) isRefreshed(blobDir string) bool {
+	p.refreshedMu.Lock()
+	defer p.refreshedMu.Unlock()
+	_, ok := p.refreshed[blobDir]
+	return ok
+}
+
+func (p *cachingPuller) markRefreshed(blobDir string) {
+	p.refreshedMu.Lock()
+	defer p.refreshedMu.Unlock()
+	if p.refreshed == nil {
+		p.refreshed = make(map[string]struct{})
+	}
+	p.refreshed[blobDir] = struct{}{}
+}
+
+// fetchAndExtract は manifest と layer を取得・検証し、blobDir に展開します。
+// 展開は blobsDir 配下の一時ディレクトリで行い、最後に rename で blobDir に置きます。
+func (p *cachingPuller) fetchAndExtract(ctx context.Context, src oras.ReadOnlyTarget, manifestDesc ocispec.Descriptor, blobsDir, blobDir string) error {
+	manifestRC, err := src.Fetch(ctx, manifestDesc)
+	if err != nil {
+		return fmt.Errorf("oras pull: fetch manifest: %w", err)
+	}
+	// リモートレジストリの場合、Close しないと HTTP response body がリークする
+	manifestBytes, err := content.ReadAll(manifestRC, manifestDesc)
+	closeErr := manifestRC.Close()
+	if err != nil {
+		return fmt.Errorf("oras pull: read manifest: %w", err)
+	}
+	if closeErr != nil {
+		return fmt.Errorf("oras pull: close manifest reader: %w", closeErr)
+	}
+
+	var manifest ocispec.Manifest
+	if err := json.Unmarshal(manifestBytes, &manifest); err != nil {
+		return fmt.Errorf("oras pull: parse manifest: %w", err)
+	}
+	if len(manifest.Layers) != 1 {
+		return fmt.Errorf("oras pull: expected exactly 1 layer, got %d", len(manifest.Layers))
+	}
+
+	layerDesc := manifest.Layers[0]
+	if err := p.checkLayerDescriptor(layerDesc); err != nil {
+		return err
+	}
+
+	if err := os.MkdirAll(blobsDir, 0o755); err != nil {
+		return fmt.Errorf("oras pull: mkdir blobs: %w", err)
+	}
+
+	// layer は一時ファイルに落としながら digest / size を検証し、
+	// 検証を通ったものだけを展開する。未検証のバイト列を tar / gzip の
+	// パーサに通さないため、また tar reader が stream の末尾まで読まずに
+	// 終わっても検証漏れが起きないようにするため、展開と検証を分けている。
+	layerPath, err := fetchVerifiedLayer(ctx, src, layerDesc, blobsDir)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = os.Remove(layerPath) }()
+
+	tmpDir, err := os.MkdirTemp(blobsDir, "extract-*")
+	if err != nil {
+		return fmt.Errorf("oras pull: mkdir tmp: %w", err)
+	}
+	cleanup := func() { _ = os.RemoveAll(tmpDir) }
+
+	if err := extractLayerFile(layerPath, tmpDir, p.limits); err != nil {
+		cleanup()
+		return err
+	}
+
+	if err := os.Rename(tmpDir, blobDir); err != nil {
+		// 別プロセスが先に展開を完了している (or NoCache 削除後の race) ケースを許容。
+		if dirExists(blobDir) {
+			cleanup()
+		} else {
+			cleanup()
+			return fmt.Errorf("oras pull: finalize cache dir: %w", err)
+		}
+	}
+	return nil
 }
 
 // checkLayerDescriptor は layer を取得する前に、manifest が宣言する size を検査します。

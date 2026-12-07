@@ -72,7 +72,8 @@ tag 指定の reference は registry 側で付け替えられることがある�
 - キャッシュ構造:
   - `blobs/<sanitized digest>/` 配下に artifact を展開する
   - `refs/<sanitized reference>` に tag → digest のマッピングを記録する（`--offline` のときだけ使う）
-- `--no-cache` を `apply` / `build` / `destroy` に指定するとキャッシュを無視して常に registry から再取得します。
+- `--no-cache` を `apply` / `build` / `destroy` に指定するとキャッシュを無視して常に registry から再取得します。同じ実行の中で同じ digest を参照する Manifest が複数あっても、取り直すのは 1 回だけです（並列に適用中の Manifest が使っている展開結果を消さないため）。
+- 同じ実行の中で、同じ digest の取得・展開が同時に走った場合は 1 回にまとめます。
 - `--offline` を指定すると registry へのアクセスを禁止します。tag 指定の reference は、最後に online で解決した digest を使います。キャッシュにヒットしなければエラーになります。
 - `--no-cache` と `--offline` は同時には指定できません。
 - CLI フラグは [`apply` / `build` / `destroy`](../cli/index.md#サブコマンド一覧) のページを参照。
