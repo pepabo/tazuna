@@ -30,7 +30,7 @@ func TestLoadHashKey_CreatesWhenMissing(t *testing.T) {
 	ctx := context.Background()
 	c := fake.NewClientBuilder().Build()
 
-	key, found, err := state.LoadHashKey(ctx, c, true)
+	key, found, err := state.LoadHashKey(ctx, c, nil, true)
 	require.NoError(t, err)
 	assert.True(t, found)
 	assert.Len(t, key, state.HashKeyBytes)
@@ -38,7 +38,7 @@ func TestLoadHashKey_CreatesWhenMissing(t *testing.T) {
 
 	// namespace と Secret ができていて、読み直すと同じ鍵が返る
 	require.NoError(t, c.Get(ctx, client.ObjectKey{Name: state.TazunaNamespace}, &corev1.Namespace{}))
-	again, found, err := state.LoadHashKey(ctx, c, true)
+	again, found, err := state.LoadHashKey(ctx, c, nil, true)
 	require.NoError(t, err)
 	assert.True(t, found)
 	assert.Equal(t, key, again)
@@ -48,7 +48,7 @@ func TestLoadHashKey_ReadOnlyDoesNotCreate(t *testing.T) {
 	ctx := context.Background()
 	c := fake.NewClientBuilder().Build()
 
-	key, found, err := state.LoadHashKey(ctx, c, false)
+	key, found, err := state.LoadHashKey(ctx, c, nil, false)
 	require.NoError(t, err)
 	assert.False(t, found)
 	assert.Nil(t, key)
@@ -60,7 +60,7 @@ func TestLoadHashKey_ReadsExisting(t *testing.T) {
 	want := bytes.Repeat([]byte{7}, state.HashKeyBytes)
 	c := fake.NewClientBuilder().WithObjects(hashKeySecret(want)).Build()
 	for _, create := range []bool{true, false} {
-		key, found, err := state.LoadHashKey(context.Background(), c, create)
+		key, found, err := state.LoadHashKey(context.Background(), c, nil, create)
 		require.NoError(t, err)
 		assert.True(t, found)
 		assert.Equal(t, want, key)
@@ -69,7 +69,7 @@ func TestLoadHashKey_ReadsExisting(t *testing.T) {
 
 func TestLoadHashKey_RejectsShortKey(t *testing.T) {
 	c := fake.NewClientBuilder().WithObjects(hashKeySecret([]byte("short"))).Build()
-	_, _, err := state.LoadHashKey(context.Background(), c, true)
+	_, _, err := state.LoadHashKey(context.Background(), c, nil, true)
 	assert.Error(t, err)
 }
 
@@ -91,7 +91,7 @@ func TestLoadHashKey_CreateRace(t *testing.T) {
 		},
 	}).Build()
 
-	key, found, err := state.LoadHashKey(ctx, c, true)
+	key, found, err := state.LoadHashKey(ctx, c, nil, true)
 	require.NoError(t, err)
 	assert.True(t, found)
 	assert.Equal(t, winner, key)
@@ -106,7 +106,7 @@ func TestLoadHashKey_GetErrorIsReturned(t *testing.T) {
 			return cl.Get(ctx, key, obj, opts...)
 		},
 	}).Build()
-	_, _, err := state.LoadHashKey(context.Background(), c, true)
+	_, _, err := state.LoadHashKey(context.Background(), c, nil, true)
 	require.Error(t, err)
 	assert.True(t, apierrors.IsForbidden(err))
 }

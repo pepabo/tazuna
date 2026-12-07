@@ -15,6 +15,7 @@ import (
 
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/hint"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"github.com/pepabo/tazuna/pkg/op"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/tfstate"
@@ -107,7 +108,7 @@ func (h *Helmfile) DestroyTargets(ctx context.Context, logger *slog.Logger, m v1
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Helmfile.DestroyTargets",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -125,7 +126,7 @@ func (h *Helmfile) Render(ctx context.Context, logger *slog.Logger, m v1.Manifes
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Helmfile.Render",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -143,7 +144,7 @@ func (h *Helmfile) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Helmfile.Apply",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -164,7 +165,7 @@ func (h *Helmfile) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest
 
 	for _, obj := range objects {
 		logger.DebugContext(ctx, "trying to create or update an object", slog.String("namespace", obj.GetNamespace()), slog.String("name", obj.GetName()), slog.String("kind", obj.GetObjectKind().GroupVersionKind().Kind))
-		if err := resource.CreateOrUpdateForObject(ctx, h.client, obj); err != nil {
+		if err := resource.CreateOrUpdateForObject(ctx, h.client, logger, obj); err != nil {
 			return nil, errors.WithStack(err)
 		}
 	}
@@ -342,7 +343,7 @@ func (h *Helmfile) Build(ctx context.Context, logger *slog.Logger, m v1.Manifest
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Helmfile.Build",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 

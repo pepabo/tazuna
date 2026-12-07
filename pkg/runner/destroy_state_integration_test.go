@@ -120,7 +120,7 @@ func saveTestState(t *testing.T, c client.Client, manifestName string, keys ...s
 	for _, k := range keys {
 		entries[k] = state.StateEntry{ContentHash: "sha256:dummy"}
 	}
-	require.NoError(t, state.NewConfigMapStateStore(c).Save(context.Background(), manifestName, &state.StateData{Entries: entries}))
+	require.NoError(t, state.NewConfigMapStateStore(c, nil).Save(context.Background(), manifestName, &state.StateData{Entries: entries}))
 }
 
 func getStateConfigMap(c client.Client, manifestName string) error {

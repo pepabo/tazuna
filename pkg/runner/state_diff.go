@@ -9,6 +9,7 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"github.com/pepabo/tazuna/pkg/state"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -28,7 +29,7 @@ func (t *TazunaRunner) StateDiff(
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
 		))
 	defer func() {
-		recordRunnerSpanErr(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -44,7 +45,7 @@ func (t *TazunaRunner) StateDiff(
 	if err != nil {
 		return false, errors.Wrap(err, "failed to setup managers")
 	}
-	store := state.NewConfigMapStateStore(t.k8sClient)
+	store := state.NewConfigMapStateStore(t.k8sClient, t.logger)
 	// state diff はクラスタを変更しないので、鍵の Secret が無くても作らない。
 	hasher, err := t.stateHasher(ctx, false)
 	if err != nil {

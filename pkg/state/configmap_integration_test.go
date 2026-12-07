@@ -17,7 +17,7 @@ import (
 func TestConfigMapStateStore_Get_NotFound(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	data, err := store.Get(context.Background(), "prometheus")
 	assert.NoError(t, err)
@@ -42,7 +42,7 @@ func TestConfigMapStateStore_Get_Existing(t *testing.T) {
 	}
 
 	c := fake.NewClientBuilder().WithObjects(cm).Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	data, err := store.Get(context.Background(), "prometheus")
 	assert.NoError(t, err)
@@ -64,7 +64,7 @@ func TestConfigMapStateStore_Save_Create(t *testing.T) {
 		},
 	}
 	c := fake.NewClientBuilder().WithObjects(ns).Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	data := &state.StateData{
 		Metadata: state.StateMetadata{
@@ -105,7 +105,7 @@ func TestConfigMapStateStore_Save_Update(t *testing.T) {
 	}
 
 	c := fake.NewClientBuilder().WithObjects(existing).Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	newData := &state.StateData{
 		Metadata: state.StateMetadata{
@@ -150,7 +150,7 @@ func TestConfigMapStateStore_SaveAndGet_RoundTrip(t *testing.T) {
 		},
 	}
 	c := fake.NewClientBuilder().WithObjects(ns).Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	original := &state.StateData{
 		Metadata: state.StateMetadata{

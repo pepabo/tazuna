@@ -10,6 +10,7 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
 	"go.opentelemetry.io/otel"
@@ -51,7 +52,7 @@ func (t *TazunaRunner) StateDrift(
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
 		))
 	defer func() {
-		recordRunnerSpanErr(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -62,7 +63,7 @@ func (t *TazunaRunner) StateDrift(
 	baseDir := filepath.Dir(tazunaYAMLPath)
 	t.ConvertManifestPathFromCwd(baseDir, &tazuna)
 
-	store := state.NewConfigMapStateStore(t.k8sClient)
+	store := state.NewConfigMapStateStore(t.k8sClient, t.logger)
 
 	for i, m := range tazuna.Spec.Manifests {
 		if m.Name == "" {

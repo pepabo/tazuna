@@ -1,7 +1,10 @@
 package resource
 
 import (
+	"bytes"
 	"context"
+	"io"
+	"log/slog"
 	"slices"
 	"testing"
 	"time"
@@ -19,6 +22,11 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/interceptor"
 )
 
+// discardLogger はログを捨てる logger を返す。
+func discardLogger() *slog.Logger {
+	return slog.New(slog.NewTextHandler(io.Discard, nil))
+}
+
 func newTestConfigMapObject(namespace, name string) *unstructured.Unstructured {
 	obj := &unstructured.Unstructured{}
 	obj.SetAPIVersion("v1")
@@ -32,7 +40,7 @@ func TestWaitForDeletion_AlreadyDeleted(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
 
-	err := WaitForDeletion(context.Background(), c, newTestConfigMapObject("default", "gone"))
+	err := WaitForDeletion(context.Background(), c, discardLogger(), newTestConfigMapObject("default", "gone"))
 	assert.NoError(t, err)
 }
 
@@ -46,7 +54,7 @@ func TestWaitForDeletion_TimesOutOnStuckResource(t *testing.T) {
 	c := fake.NewClientBuilder().WithObjects(cm).Build()
 
 	start := time.Now()
-	err := waitForDeletion(context.Background(), c, newTestConfigMapObject("default", "stuck"), 2*time.Second)
+	err := waitForDeletion(context.Background(), c, discardLogger(), newTestConfigMapObject("default", "stuck"), 2*time.Second)
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), "giving up waiting for deletion")
 	assert.Less(t, time.Since(start), 10*time.Second)
@@ -120,7 +128,7 @@ func TestCreateOrUpdateForObject_JobCreatedWithContentHash(t *testing.T) {
 	c := fake.NewClientBuilder().WithScheme(newImmutableTestScheme(t)).Build()
 	desired := newTestJobObject("migrate:v1")
 
-	require.NoError(t, CreateOrUpdateForObject(context.Background(), c, desired))
+	require.NoError(t, CreateOrUpdateForObject(context.Background(), c, discardLogger(), desired))
 
 	wantHash, err := state.ComputeContentHash(desired)
 	require.NoError(t, err)
@@ -136,15 +144,29 @@ func TestCreateOrUpdateForObject_JobUnchangedIsNotRecreated(t *testing.T) {
 	c := fake.NewClientBuilder().WithScheme(newImmutableTestScheme(t)).WithInterceptorFuncs(rec.funcs()).Build()
 	ctx := context.Background()
 
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestJobObject("migrate:v1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestJobObject("migrate:v1")))
 	before := getLive(t, c, newTestJobObject("migrate:v1"))
 
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestJobObject("migrate:v1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestJobObject("migrate:v1")))
 	after := getLive(t, c, newTestJobObject("migrate:v1"))
 
 	assert.Empty(t, rec.calls, "unchanged Job must not be deleted")
 	assert.Equal(t, before.GetUID(), after.GetUID())
 	assert.Equal(t, before.GetResourceVersion(), after.GetResourceVersion())
+}
+
+// TestCreateOrUpdateForObject_LogsToInjectedLogger は再作成の判定ログが
+// グローバルの slog ではなく、渡した logger に出ることを確認する。
+func TestCreateOrUpdateForObject_LogsToInjectedLogger(t *testing.T) {
+	t.Parallel()
+	c := fake.NewClientBuilder().WithScheme(newImmutableTestScheme(t)).Build()
+	ctx := context.Background()
+
+	var buf bytes.Buffer
+	logger := slog.New(slog.NewTextHandler(&buf, nil))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, logger, newTestJobObject("migrate:v1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, logger, newTestJobObject("migrate:v1")))
+	assert.Contains(t, buf.String(), "immutable resource is unchanged, skipping recreate")
 }
 
 func TestCreateOrUpdateForObject_JobChangedIsRecreatedWithBackgroundPropagation(t *testing.T) {
@@ -153,10 +175,10 @@ func TestCreateOrUpdateForObject_JobChangedIsRecreatedWithBackgroundPropagation(
 	c := fake.NewClientBuilder().WithScheme(newImmutableTestScheme(t)).WithInterceptorFuncs(rec.funcs()).Build()
 	ctx := context.Background()
 
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestJobObject("migrate:v1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestJobObject("migrate:v1")))
 
 	desired := newTestJobObject("migrate:v2")
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, desired))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), desired))
 	after := getLive(t, c, desired)
 
 	require.Len(t, rec.calls, 1)
@@ -185,7 +207,7 @@ func TestCreateOrUpdateForObject_JobWithoutAnnotationIsRecreated(t *testing.T) {
 	c := fake.NewClientBuilder().WithScheme(newImmutableTestScheme(t)).WithObjects(existing).WithInterceptorFuncs(rec.funcs()).Build()
 
 	desired := newTestJobObject("migrate:v1")
-	require.NoError(t, CreateOrUpdateForObject(context.Background(), c, desired))
+	require.NoError(t, CreateOrUpdateForObject(context.Background(), c, discardLogger(), desired))
 
 	require.Len(t, rec.calls, 1)
 	live := getLive(t, c, desired)
@@ -199,11 +221,11 @@ func TestCreateOrUpdateForObject_PodUnchangedIsNotRecreated(t *testing.T) {
 	c := fake.NewClientBuilder().WithScheme(newImmutableTestScheme(t)).WithInterceptorFuncs(rec.funcs()).Build()
 	ctx := context.Background()
 
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestPodObject("busybox:1")))
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestPodObject("busybox:1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestPodObject("busybox:1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestPodObject("busybox:1")))
 	assert.Empty(t, rec.calls, "unchanged Pod must not be deleted")
 
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestPodObject("busybox:2")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestPodObject("busybox:2")))
 	assert.Len(t, rec.calls, 1, "changed Pod must be recreated")
 }
 
@@ -255,7 +277,7 @@ func TestCreateOrUpdateForObject_ApplyIsNotDryRun(t *testing.T) {
 	rec := &applyRecorder{}
 	c := fake.NewClientBuilder().WithInterceptorFuncs(rec.funcs()).Build()
 
-	require.NoError(t, CreateOrUpdateForObject(context.Background(), c, newTestConfigMapObject("default", "real")))
+	require.NoError(t, CreateOrUpdateForObject(context.Background(), c, discardLogger(), newTestConfigMapObject("default", "real")))
 
 	require.Len(t, rec.calls, 1)
 	assert.Empty(t, rec.calls[0].DryRun)
@@ -276,8 +298,8 @@ func TestCreateOrUpdateForObject_JobIsCreatedWithFieldOwner(t *testing.T) {
 	}).Build()
 	ctx := context.Background()
 
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestJobObject("migrate:v1")))
-	require.NoError(t, CreateOrUpdateForObject(ctx, c, newTestJobObject("migrate:v2")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestJobObject("migrate:v1")))
+	require.NoError(t, CreateOrUpdateForObject(ctx, c, discardLogger(), newTestJobObject("migrate:v2")))
 
 	assert.Equal(t, []string{FieldManager, FieldManager}, owners)
 }

@@ -3,6 +3,7 @@ package state
 import (
 	"context"
 	"crypto/rand"
+	"log/slog"
 
 	"github.com/cockroachdb/errors"
 	corev1 "k8s.io/api/core/v1"
@@ -27,13 +28,14 @@ const (
 // コマンド用。鍵は apply でしか作らない)。
 //
 // 鍵が HashKeyBytes より短いときはエラーにする。
-func LoadHashKey(ctx context.Context, c client.Client, create bool) (key []byte, found bool, err error) {
+// logger は tazuna namespace の作成などのログに使う (nil ならログを捨てる)。
+func LoadHashKey(ctx context.Context, c client.Client, logger *slog.Logger, create bool) (key []byte, found bool, err error) {
 	key, found, err = getHashKey(ctx, c)
 	if err != nil || found || !create {
 		return key, found, err
 	}
 
-	if err := EnsureNamespace(ctx, c); err != nil {
+	if err := EnsureNamespace(ctx, c, logger); err != nil {
 		return nil, false, errors.Wrapf(err, "failed to ensure %s namespace before creating the state hash key", TazunaNamespace)
 	}
 	key = make([]byte, HashKeyBytes)

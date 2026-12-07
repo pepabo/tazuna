@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
+	"log/slog"
 	"os"
 	"sort"
 	"sync"
@@ -54,6 +55,7 @@ func LockLeaseName(manifestName string) string {
 // 同じ manifest に対する同時 apply が state ConfigMap を後勝ちで上書きするのを防ぐ。
 type Locker struct {
 	client   client.Client
+	logger   *slog.Logger
 	holder   string
 	duration time.Duration
 	now      func() time.Time
@@ -78,9 +80,11 @@ func WithLockClock(now func() time.Time) LockerOption {
 }
 
 // NewLocker は Locker を生成する。holder identity は <hostname>/<pid>/<乱数> になる。
-func NewLocker(c client.Client, opts ...LockerOption) *Locker {
+// logger は tazuna namespace の作成などのログに使う (nil ならログを捨てる)。
+func NewLocker(c client.Client, logger *slog.Logger, opts ...LockerOption) *Locker {
 	l := &Locker{
 		client:   c,
+		logger:   orDiscard(logger),
 		holder:   defaultHolderIdentity(),
 		duration: DefaultLockDuration,
 		now:      time.Now,
@@ -134,7 +138,7 @@ func (l *Locker) Acquire(ctx context.Context, manifestNames []string) (*Lock, co
 	}
 
 	if len(names) > 0 {
-		if err := EnsureNamespace(ctx, l.client); err != nil {
+		if err := EnsureNamespace(ctx, l.client, l.logger); err != nil {
 			cancel(nil)
 			return nil, nil, errors.Wrapf(err, "failed to ensure %s namespace before locking state", TazunaNamespace)
 		}

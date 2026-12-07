@@ -41,12 +41,13 @@ func IsRecreatedKind(gvk schema.GroupVersionKind) bool {
 func CreateOrUpdateForObject(
 	ctx context.Context,
 	c client.Client,
+	logger *slog.Logger,
 	obj client.Object,
 ) error {
 	// JobはimmutableなフィールドがありSSAでも衝突するため、変更時のみDelete→Createで対応する。
 	// Podもspec内のほとんどのフィールドがimmutableなため同様に対応する。
 	if IsRecreatedKind(obj.GetObjectKind().GroupVersionKind()) {
-		return recreateImmutableObject(ctx, c, obj)
+		return recreateImmutableObject(ctx, c, logger, obj)
 	}
 
 	_, err := serverSideApply(ctx, c, obj)
@@ -105,7 +106,7 @@ func NeedsRecreate(live, desired *unstructured.Unstructured) (bool, error) {
 //
 // 削除時は propagationPolicy=Background を明示する。batch/v1 Job は API の既定が
 // orphan のため、指定しないと旧 Job の Pod が孤児として残る。
-func recreateImmutableObject(ctx context.Context, c client.Client, obj client.Object) error {
+func recreateImmutableObject(ctx context.Context, c client.Client, logger *slog.Logger, obj client.Object) error {
 	u, ok := obj.(*unstructured.Unstructured)
 	if !ok {
 		return errors.Errorf("recreating immutable object requires *unstructured.Unstructured, got %T", obj)
@@ -155,15 +156,15 @@ func recreateImmutableObject(ctx context.Context, c client.Client, obj client.Ob
 		return err
 	}
 	if !recreate {
-		slog.InfoContext(ctx, "immutable resource is unchanged, skipping recreate", logAttrs...)
+		logger.InfoContext(ctx, "immutable resource is unchanged, skipping recreate", logAttrs...)
 		return nil
 	}
 
 	if err := c.Delete(ctx, live, client.PropagationPolicy(metav1.DeletePropagationBackground)); err != nil && !apierrors.IsNotFound(err) {
 		return errors.WithStack(err)
 	}
-	slog.InfoContext(ctx, "immutable resource changed, waiting for deletion to complete before recreate", logAttrs...)
-	if err := WaitForDeletion(ctx, c, live); err != nil {
+	logger.InfoContext(ctx, "immutable resource changed, waiting for deletion to complete before recreate", logAttrs...)
+	if err := WaitForDeletion(ctx, c, logger, live); err != nil {
 		return errors.WithStack(err)
 	}
 	return errors.WithStack(c.Create(ctx, desired, client.FieldOwner(FieldManager)))
@@ -175,11 +176,11 @@ const deletionTimeout = 5 * time.Minute
 
 // WaitForDeletion はリソースが削除されるまでポーリングして待機する。
 // 上限タイムアウト (5 分) を超えるとエラーを返す。
-func WaitForDeletion(ctx context.Context, c client.Client, obj client.Object) error {
-	return waitForDeletion(ctx, c, obj, deletionTimeout)
+func WaitForDeletion(ctx context.Context, c client.Client, logger *slog.Logger, obj client.Object) error {
+	return waitForDeletion(ctx, c, logger, obj, deletionTimeout)
 }
 
-func waitForDeletion(ctx context.Context, c client.Client, obj client.Object, timeout time.Duration) error {
+func waitForDeletion(ctx context.Context, c client.Client, logger *slog.Logger, obj client.Object, timeout time.Duration) error {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
@@ -206,7 +207,7 @@ func waitForDeletion(ctx context.Context, c client.Client, obj client.Object, ti
 			if err != nil {
 				return errors.WithStack(err)
 			}
-			slog.InfoContext(ctx, "resource still exists, waiting for deletion",
+			logger.InfoContext(ctx, "resource still exists, waiting for deletion",
 				slog.String("namespace", obj.GetNamespace()),
 				slog.String("name", obj.GetName()))
 		}

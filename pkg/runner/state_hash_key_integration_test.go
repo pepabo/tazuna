@@ -85,14 +85,14 @@ func applySecretTazuna(t *testing.T, c client.Client, path string, opts ...runne
 
 func getState(t *testing.T, c client.Client) *state.StateData {
 	t.Helper()
-	data, err := state.NewConfigMapStateStore(c).Get(context.Background(), hashKeyTestManifest)
+	data, err := state.NewConfigMapStateStore(c, nil).Get(context.Background(), hashKeyTestManifest)
 	require.NoError(t, err)
 	return data
 }
 
 func loadHasher(t *testing.T, c client.Client) *state.Hasher {
 	t.Helper()
-	key, found, err := state.LoadHashKey(context.Background(), c, false)
+	key, found, err := state.LoadHashKey(context.Background(), c, nil, false)
 	require.NoError(t, err)
 	require.True(t, found, "apply must create the state hash key Secret")
 	h, err := state.NewHasher(key)
@@ -155,7 +155,7 @@ func TestApplySync_MigratesLegacySecretHashes(t *testing.T) {
 	require.NoError(t, err)
 	legacyConfig, err := state.ComputeContentHash(parseObject(t, hashKeyTestConfigMap))
 	require.NoError(t, err)
-	require.NoError(t, state.NewConfigMapStateStore(c).Save(ctx, hashKeyTestManifest, &state.StateData{
+	require.NoError(t, state.NewConfigMapStateStore(c, nil).Save(ctx, hashKeyTestManifest, &state.StateData{
 		Entries: map[string]state.StateEntry{
 			hashKeySecretKey:  {ContentHash: legacySecret, LiveHash: legacySecret},
 			hashKeyConfigKey:  {ContentHash: legacyConfig},
@@ -235,7 +235,7 @@ func TestStateDrift_SecretKeyedHash(t *testing.T) {
 		applySecretTazuna(t, c, path)
 
 		// 鍵を入れる前の tazuna が保存した LiveHash (無塩の SHA-256) に置き換える
-		store := state.NewConfigMapStateStore(c)
+		store := state.NewConfigMapStateStore(c, nil)
 		data := getState(t, c)
 		entry := data.Entries[hashKeySecretKey]
 		entry.LiveHash = strings.Repeat("a", 64)

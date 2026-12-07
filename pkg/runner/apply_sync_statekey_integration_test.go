@@ -84,7 +84,7 @@ func TestApply_SyncPrune_DefaultNamespaceChangeKeepsClusterScoped(t *testing.T) 
 	require.NoError(t, c.Get(ctx, types.NamespacedName{Name: "statekey-admin"}, &rbacv1.ClusterRole{}))
 	require.NoError(t, c.Get(ctx, types.NamespacedName{Namespace: "ns-a", Name: "app-config"}, &corev1.ConfigMap{}))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	first, err := store.Get(ctx, "statekey")
 	require.NoError(t, err)
 	assert.Contains(t, first.Entries, "statekey/rbac.authorization.k8s.io/ClusterRole/statekey-admin",
@@ -127,7 +127,7 @@ func TestApply_SyncPrune_MigratesLegacyState(t *testing.T) {
 	r1 := runner.NewTazunaRunner(discardLogger(), c, nil,
 		runner.WithApplyOptions(runner.ApplyOptions{Sync: true}))
 	require.NoError(t, r1.ApplyToCluster(ctx, tazuna))
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	current, err := store.Get(ctx, "legacy")
 	require.NoError(t, err)
 	crHash := current.Entries["legacy/rbac.authorization.k8s.io/ClusterRole/statekey-admin"].ContentHash

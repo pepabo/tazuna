@@ -79,7 +79,7 @@ func TestStateDrift_NoDrift(t *testing.T) {
 	c := newDriftFakeClient()
 	tazuna := applyForDrift(t, c, "kustomize")
 
-	stored, err := state.NewConfigMapStateStore(c).Get(context.Background(), "kustomize")
+	stored, err := state.NewConfigMapStateStore(c, nil).Get(context.Background(), "kustomize")
 	require.NoError(t, err)
 	require.Len(t, stored.Entries, 2)
 	for key, entry := range stored.Entries {
@@ -172,7 +172,7 @@ func TestStateDrift_NoBaselineIsNotDrift(t *testing.T) {
 	c := newDriftFakeClient()
 	tazuna := applyForDrift(t, c, "kustomize")
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	stored, err := store.Get(context.Background(), "kustomize")
 	require.NoError(t, err)
 	for key, entry := range stored.Entries {
@@ -296,7 +296,7 @@ func TestStateDrift_SyncKeepsBaselineOfSkippedResources(t *testing.T) {
 	r1 := runner.NewTazunaRunner(discardLogger(), c, nil)
 	require.NoError(t, r1.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	before, err := store.Get(context.Background(), "kustomize")
 	require.NoError(t, err)
 

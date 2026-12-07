@@ -54,7 +54,7 @@ func TestApplyToCluster_StateSaved_HappyPath_Kustomize(t *testing.T) {
 
 	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	data, err := store.Get(context.Background(), "kustomize")
 	require.NoError(t, err, "state for manifest %q should be retrievable", "kustomize")
 
@@ -106,7 +106,7 @@ func TestApplyToCluster_StateSaved_EmptyManifestName(t *testing.T) {
 	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
 
 	// 名前なしなので "" で Get しても空であること
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	data, err := store.Get(context.Background(), "")
 	require.NoError(t, err)
 	assert.Empty(t, data.Entries, "no state must be saved when manifest.Name is empty")
@@ -151,7 +151,7 @@ func TestApplyToCluster_StateSaved_MultipleManifestsIndependent(t *testing.T) {
 
 	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	a, err := store.Get(context.Background(), "manifest-a")
 	require.NoError(t, err)
@@ -194,7 +194,7 @@ func TestApplyToCluster_StateSaved_IdempotentOnReapply(t *testing.T) {
 
 	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	first, err := store.Get(context.Background(), "kustomize")
 	require.NoError(t, err)
 	require.NotEmpty(t, first.Entries)
@@ -235,7 +235,7 @@ func TestApplyToCluster_StateSaved_ApplyFailureNoState(t *testing.T) {
 	assert.Error(t, err, "ApplyToCluster must fail when manifest path does not exist")
 
 	// state ConfigMap が作られていないこと (NotFound 相当 = empty StateData)
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	data, gerr := store.Get(context.Background(), "broken-manifest")
 	require.NoError(t, gerr)
 	assert.Empty(t, data.Entries, "no state must be saved when apply fails")
@@ -274,7 +274,7 @@ func TestApplyToCluster_StateSaved_GenesisSecret(t *testing.T) {
 
 	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	data, err := store.Get(context.Background(), "genesis-secret-manifest")
 	require.NoError(t, err)
 	require.NotEmpty(t, data.Entries, "GenesisSecret manifest must produce at least one state entry")
@@ -325,7 +325,7 @@ func TestApplyToCluster_StateSaved_KeepsRemovedEntries(t *testing.T) {
 
 	c := newFakeClientBuilder().Build()
 	tazuna := makeSyncTazuna("keep-removed", kustomizeDir)
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	r := runner.NewTazunaRunner(discardLogger(), c, nil)
 	require.NoError(t, r.ApplyToCluster(context.Background(), tazuna))
@@ -381,7 +381,7 @@ func TestApplyToCluster_NonSyncThenSyncPrune_DeletesRemoved(t *testing.T) {
 	assert.True(t, apierrors.IsNotFound(err),
 		"service removed via non-sync apply must be pruned by apply --sync --prune, got err=%v", err)
 
-	after, err := state.NewConfigMapStateStore(c).Get(context.Background(), "nonsync-then-prune")
+	after, err := state.NewConfigMapStateStore(c, nil).Get(context.Background(), "nonsync-then-prune")
 	require.NoError(t, err)
 	for key := range after.Entries {
 		assert.NotContains(t, key, "/Service/", "pruned service must be dropped from state: %s", key)

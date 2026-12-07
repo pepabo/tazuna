@@ -42,7 +42,7 @@ func makeStatusTazuna(name string) v1.Tazuna {
 func seedConfigMapState(t *testing.T, c client.Client, manifestName string) {
 	t.Helper()
 	ctx := context.Background()
-	require.NoError(t, state.EnsureNamespace(ctx, c))
+	require.NoError(t, state.EnsureNamespace(ctx, c, nil))
 
 	cm1 := &corev1.ConfigMap{
 		ObjectMeta: metav1.ObjectMeta{Name: "cm-one", Namespace: "default"},
@@ -55,7 +55,7 @@ func seedConfigMapState(t *testing.T, c client.Client, manifestName string) {
 	require.NoError(t, c.Create(ctx, cm1))
 	require.NoError(t, c.Create(ctx, cm2))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	entries := map[string]state.StateEntry{}
 	for _, name := range []string{"cm-one", "cm-two"} {
 		key := state.StateKey{
@@ -134,7 +134,7 @@ func TestStatus_NotReady(t *testing.T) {
 
 	c := newFakeClientBuilder().Build()
 	ctx := context.Background()
-	require.NoError(t, state.EnsureNamespace(ctx, c))
+	require.NoError(t, state.EnsureNamespace(ctx, c, nil))
 
 	// spec.replicas=3 だが readyReplicas は 0 のままなので NotReady
 	replicas := int32(3)
@@ -146,7 +146,7 @@ func TestStatus_NotReady(t *testing.T) {
 	}
 	require.NoError(t, c.Create(ctx, dep))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	key := state.StateKey{
 		ManifestName: "dep-manifest",
 		Group:        "apps",

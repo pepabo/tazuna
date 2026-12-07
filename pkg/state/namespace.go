@@ -2,6 +2,7 @@ package state
 
 import (
 	"context"
+	"io"
 	"log/slog"
 
 	"github.com/cockroachdb/errors"
@@ -15,11 +16,13 @@ import (
 // 存在しない場合は新規作成し、既に存在する場合は何もしない。
 // 並列applyでは複数goroutineが同時にここへ到達するため、Createの
 // AlreadyExistsはレースの敗者として成功扱いにする。
-func EnsureNamespace(ctx context.Context, c client.Client) error {
+// logger が nil の場合はログを捨てる。
+func EnsureNamespace(ctx context.Context, c client.Client, logger *slog.Logger) error {
+	logger = orDiscard(logger)
 	ns := &corev1.Namespace{}
 	err := c.Get(ctx, client.ObjectKey{Name: TazunaNamespace}, ns)
 	if err == nil {
-		slog.Debug("namespace already exists", "namespace", TazunaNamespace)
+		logger.DebugContext(ctx, "namespace already exists", "namespace", TazunaNamespace)
 		return nil
 	}
 
@@ -34,12 +37,20 @@ func EnsureNamespace(ctx context.Context, c client.Client) error {
 	}
 	if err := c.Create(ctx, ns); err != nil {
 		if apierrors.IsAlreadyExists(err) {
-			slog.Debug("namespace was created concurrently", "namespace", TazunaNamespace)
+			logger.DebugContext(ctx, "namespace was created concurrently", "namespace", TazunaNamespace)
 			return nil
 		}
 		return errors.Wrapf(err, "failed to create namespace %s", TazunaNamespace)
 	}
 
-	slog.Info("created namespace", "namespace", TazunaNamespace)
+	logger.InfoContext(ctx, "created namespace", "namespace", TazunaNamespace)
 	return nil
+}
+
+// orDiscard は logger が nil ならログを捨てる logger を返す。
+func orDiscard(logger *slog.Logger) *slog.Logger {
+	if logger == nil {
+		return slog.New(slog.NewTextHandler(io.Discard, nil))
+	}
+	return logger
 }

@@ -25,7 +25,7 @@ func (t *TazunaRunner) stateHasher(ctx context.Context, create bool) (*state.Has
 		return t.hasher, nil
 	}
 
-	key, found, err := state.LoadHashKey(ctx, t.k8sClient, create)
+	key, found, err := state.LoadHashKey(ctx, t.k8sClient, t.logger, create)
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to load the state hash key")
 	}

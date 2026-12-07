@@ -12,6 +12,7 @@ import (
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/genesissecret"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
@@ -115,7 +116,7 @@ func (g *GenesisSecret) Apply(ctx context.Context, logger *slog.Logger, m v1.Man
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.Apply",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -249,7 +250,7 @@ func (g *GenesisSecret) DestroyTargets(ctx context.Context, logger *slog.Logger,
 	_, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.DestroyTargets",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -292,7 +293,7 @@ func (g *GenesisSecret) Build(ctx context.Context, logger *slog.Logger, m v1.Man
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.Build",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -317,7 +318,7 @@ func (g *GenesisSecret) Render(ctx context.Context, logger *slog.Logger, m v1.Ma
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.Render",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
