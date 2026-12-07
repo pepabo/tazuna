@@ -238,6 +238,22 @@ Job は完了まで待つため、時間のかかる Job があるとその分 `
 `Apply` / `Destroy` / `Build` のいずれも render の段階で `vars` を解決します。
 解決に失敗した場合（環境変数未設定、1Password の Item にフィールドが無い等）はクラスタには触れずに失敗します。
 
+## discovery のキャッシュ
+
+render で使う `.Capabilities.KubeVersion` / `.Capabilities.APIVersions` は、cluster の discovery から取得します。
+`build` だけは、discovery の結果を `$XDG_CACHE_HOME/tazuna`（未設定なら `~/.cache/tazuna`）の下の `discovery/` と `http/` にキャッシュします。
+
+キャッシュに有効期限はなく、実行のたびに ETag で API server に問い合わせ直します。
+cluster 側が変わっていなければ本文を受け取らずにキャッシュを使い、CRD の追加などで変わっていれば新しい内容を取得します。
+
+`plan` / `apply` / `destroy` / `state diff` はキャッシュを使わず、毎回 discovery します。
+キャッシュのディレクトリに書き込める人は、キャッシュを書き換えて render に使う Capabilities を変えられるためです（ETag による問い合わせでは書き換えを検出できません）。
+cluster を変更するコマンドや、その判断に使うコマンドには、検証できないキャッシュを使いません。
+`build` の出力を CI の判定に使う場合は、キャッシュのディレクトリを他のジョブと共有しないでください。
+
+`build` に `--no-cache` を付けると、キャッシュを読み書きせずに discovery します。
+キャッシュの置き場所を決められない場合（`HOME` が無いなど）や、キャッシュの書き込みに失敗した場合も、キャッシュなしで続行します。
+
 ## 例
 
 ```yaml

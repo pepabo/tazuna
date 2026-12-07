@@ -39,6 +39,7 @@ import (
 	"helm.sh/helm/v3/pkg/release"
 	"helm.sh/helm/v3/pkg/repo"
 	"k8s.io/client-go/discovery"
+	"k8s.io/client-go/discovery/cached/disk"
 	"k8s.io/client-go/rest"
 	"sigs.k8s.io/yaml"
 )
@@ -95,6 +96,11 @@ type Helmfile struct {
 	// false (デフォルト) の場合は render をエラーにする。cluster を変更しない
 	// オフライン用途の build でのみ true にする。
 	allowCapabilitiesFallback bool
+	// discoveryCacheRoot は discovery の結果を置くディスクキャッシュのルート
+	// ($XDG_CACHE_HOME/tazuna など)。空の場合はキャッシュを使わない。
+	// キャッシュは改ざんを検出できないため、cluster を変更しない build でのみ設定する
+	// (newDiscoveryClient を参照)。
+	discoveryCacheRoot string
 
 	// chartFetches は同じ remote chart (HTTP(S) repository / OCI) の同時取得を 1 回に
 	// まとめる。release の並列 render と manifest の並列 apply が同じ chart を参照すると、
@@ -243,6 +249,20 @@ func (h *Helmfile) WithRESTConfig(cfg *rest.Config) *Helmfile {
 	return h
 }
 
+// WithDiscoveryCacheRoot は discovery のディスクキャッシュを置くルートディレクトリを
+// 設定します。discovery の結果は <root>/discovery/<host> に、HTTP レスポンスは
+// <root>/http に置きます。空文字 (デフォルト) の場合はキャッシュを使いません。
+// キャッシュの有効期限は 0 で、毎回 ETag で API server に再検証します。
+//
+// ローカルのキャッシュは、そのディレクトリに書き込める人なら改ざんでき、render に
+// 使う Capabilities を変えられます (ETag を残して本文だけ書き換えると API server は
+// 304 を返すため、再検証では防げない)。cluster を変更しない build でのみ設定し、
+// plan / apply / destroy / state diff では設定しないでください。
+func (h *Helmfile) WithDiscoveryCacheRoot(root string) *Helmfile {
+	h.discoveryCacheRoot = root
+	return h
+}
+
 // WithCapabilitiesFallback は discovery 失敗時に helm SDK の DefaultCapabilities で
 // render を続けるかどうかを設定します。デフォルト (false) では、restConfig が
 // 設定されているのに discovery に失敗すると render をエラーにします。一時的な API
@@ -286,7 +306,7 @@ func (h *Helmfile) clusterCapabilities() (*chartutil.KubeVersion, chartutil.Vers
 		if h.restConfig == nil {
 			return
 		}
-		dc, err := discovery.NewDiscoveryClientForConfig(h.restConfig)
+		dc, err := h.newDiscoveryClient()
 		if err != nil {
 			h.discoveryErr = errors.Wrap(err, "failed to create discovery client")
 			return
@@ -336,6 +356,57 @@ func (h *Helmfile) clusterCapabilities() (*chartutil.KubeVersion, chartutil.Vers
 		h.cachedAPIs = apis
 	})
 	return h.cachedKubeVer, h.cachedAPIs, h.discoveryErr
+}
+
+// newDiscoveryClient は Capabilities の取得に使う discovery client を返します。
+// discoveryCacheRoot が設定されていれば、ディスクキャッシュ付きの client を返します。
+//
+// client-go のキャッシュは 2 層あり、どちらもキャッシュをそのまま返さないようにしています。
+//   - discovery の結果のファイル (<root>/discovery/<host>): ファイルの mtime + TTL で
+//     新しさを判定するので、TTL を 0 にしても mtime が未来 (時計のずれ、mtime を保った
+//     キャッシュの復元、改ざん) なら API server に問い合わせずに使われてしまう。
+//     作成直後に Invalidate し、この実行で書いたもの以外は読まないようにする。
+//   - HTTP レスポンス (<root>/http): 毎回 ETag (If-None-Match) を付けて問い合わせ、
+//     変更が無ければ 304 で本文の転送と parse を省く。
+//
+// キャッシュの読み書きに失敗した場合、client-go は API server から取り直すだけで
+// エラーにはしません。
+func (h *Helmfile) newDiscoveryClient() (discovery.DiscoveryInterface, error) {
+	if h.discoveryCacheRoot == "" {
+		return discovery.NewDiscoveryClientForConfig(h.restConfig)
+	}
+	dc, err := disk.NewCachedDiscoveryClientForConfig(
+		h.restConfig,
+		discoveryCacheDir(h.discoveryCacheRoot, h.restConfig.Host),
+		filepath.Join(h.discoveryCacheRoot, "http"),
+		0,
+	)
+	if err != nil {
+		return nil, err
+	}
+	dc.Invalidate()
+	return dc, nil
+}
+
+// discoveryCacheDir は API server ごとの discovery キャッシュのディレクトリを返します。
+// kubectl の ~/.kube/cache/discovery/<host> と同じく host ごとに分けますが、host の
+// scheme 以外の部分 (Rancher のようなプロキシ経由の path を含む) を 1 つのディレクトリ名に
+// 平坦化し、英数字と '.' '-' '_' 以外は '_' に置き換えます。".." などで root の外を
+// 指さないよう、'.' だけからなる名前も '_' にします。
+func discoveryCacheDir(root, host string) string {
+	h := strings.TrimPrefix(strings.TrimPrefix(host, "https://"), "http://")
+	safe := strings.Map(func(r rune) rune {
+		switch {
+		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r >= '0' && r <= '9', r == '.', r == '-', r == '_':
+			return r
+		default:
+			return '_'
+		}
+	}, h)
+	if strings.Trim(safe, ".") == "" {
+		safe = "_" + safe
+	}
+	return filepath.Join(root, "discovery", safe)
 }
 
 // Build implements Manager.

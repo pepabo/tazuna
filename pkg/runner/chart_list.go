@@ -59,7 +59,8 @@ func (t *TazunaRunner) ChartList(
 	helmfileMgr := manager.NewHelmfile(t.k8sClient, t.opClient).
 		WithEnvironment(t.environment).
 		WithRESTConfig(t.restConfig).
-		WithCapabilitiesFallback(t.allowCapabilitiesFallback)
+		WithCapabilitiesFallback(t.allowCapabilitiesFallback).
+		WithDiscoveryCacheRoot(t.discoveryCacheRoot)
 
 	// helmfile 型 manifest を集める。
 	type mEntry struct {

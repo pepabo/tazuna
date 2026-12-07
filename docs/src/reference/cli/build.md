@@ -81,7 +81,7 @@ CI のログやアーティファクトに残さないでください。
 | フラグ        | エイリアス | 型       | デフォルト | 説明 |
 |---------------|------------|----------|------------|------|
 | `--tags`      | `-t`       | []string | `[]`       | 指定したタグのいずれかが付いている Manifest だけを処理対象にします（OR 評価）。 |
-| `--no-cache`  | -          | bool     | `false`    | `type: oras` の Manifest で、キャッシュを使わずに常に registry から再取得します。 |
+| `--no-cache`  | -          | bool     | `false`    | キャッシュを使いません。`type: oras` の Manifest は常に registry から再取得し、helmfile の描画に使う cluster の discovery もキャッシュなしで取得します（[discovery のキャッシュ](../manifest-types/helmfile.md#discovery-のキャッシュ)）。 |
 | `--offline`   | -          | bool     | `false`    | `type: oras` の Manifest で、registry へのアクセスを禁止します。キャッシュにヒットしなければエラーになります。 |
 | `--show-secrets` | -       | bool     | `false`    | Secret の値を伏せずに平文で出力します。出力を `kubectl` などに渡すときは必須です。 |
 
