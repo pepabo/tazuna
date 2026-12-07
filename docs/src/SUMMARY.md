@@ -16,6 +16,8 @@
   - [Drift モニタリング](./operations/drift-monitoring.md)
   - [CI パイプライン](./operations/ci-pipeline.md)
   - [オブザーバビリティ](./operations/observability.md)
+- [アップグレードガイド](./upgrading/index.md)
+  - [v0 から v1 へ](./upgrading/v0-to-v1.md)
 - [リファレンス](./reference/index.md)
   - [`tazuna.yaml` スキーマ](./reference/tazuna-yaml.md)
   - [`tazuna.hint.yaml` スキーマ](./reference/tazuna-hint-yaml.md)
