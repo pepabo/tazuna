@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	v1 "github.com/pepabo/tazuna/api/v1"
+	corev1 "k8s.io/api/core/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -40,6 +41,7 @@ type mockDelegate struct {
 	destroyErr error
 	buildOut   string
 	buildErr   error
+	objects    []client.Object
 
 	applyCalls   int
 	destroyCalls int
@@ -53,10 +55,10 @@ func (m *mockDelegate) Apply(_ context.Context, _ *slog.Logger, mf v1.Manifest) 
 	return nil, m.applyErr
 }
 
-func (m *mockDelegate) Destroy(_ context.Context, _ *slog.Logger, mf v1.Manifest) error {
+func (m *mockDelegate) DestroyTargets(_ context.Context, _ *slog.Logger, mf v1.Manifest) ([]client.Object, error) {
 	m.destroyCalls++
 	m.lastManifest = mf
-	return m.destroyErr
+	return m.objects, m.destroyErr
 }
 
 func (m *mockDelegate) Build(_ context.Context, _ *slog.Logger, mf v1.Manifest) (string, error) {
@@ -272,9 +274,9 @@ func TestORAS_Build_DelegatesAndReturnsString(t *testing.T) {
 	}
 }
 
-func TestORAS_Destroy_Delegates(t *testing.T) {
+func TestORAS_DestroyTargets_Delegates(t *testing.T) {
 	tmp := t.TempDir()
-	km := &mockDelegate{}
+	km := &mockDelegate{objects: []client.Object{&corev1.ConfigMap{}}}
 	o := New(&mockPuller{result: PullResult{LocalPath: tmp}}, &mockDelegate{}, km)
 
 	m := v1.Manifest{
@@ -284,8 +286,12 @@ func TestORAS_Destroy_Delegates(t *testing.T) {
 			Delegate:  v1.ORASDelegate{Type: v1.ORASDelegateTypeKustomize, Kustomize: &v1.ManifestKustomize{}},
 		},
 	}
-	if err := o.Destroy(context.Background(), nil, m); err != nil {
-		t.Fatalf("Destroy: %v", err)
+	objs, err := o.DestroyTargets(context.Background(), nil, m)
+	if err != nil {
+		t.Fatalf("DestroyTargets: %v", err)
+	}
+	if len(objs) != len(km.objects) {
+		t.Errorf("DestroyTargets returned %d objects, want %d", len(objs), len(km.objects))
 	}
 	if km.destroyCalls != 1 {
 		t.Errorf("destroyCalls = %d, want 1", km.destroyCalls)

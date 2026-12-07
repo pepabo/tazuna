@@ -3,11 +3,13 @@ package resource
 import (
 	"context"
 	"log/slog"
+	"strings"
 	"time"
 
 	"github.com/cockroachdb/errors"
 	"github.com/pepabo/tazuna/pkg/state"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime/schema"
@@ -209,6 +211,86 @@ func waitForDeletion(ctx context.Context, c client.Client, obj client.Object, ti
 				slog.String("name", obj.GetName()))
 		}
 	}
+}
+
+// WaitForDeletionAll は objs がすべて消えるまで待つ。最初の確認はすぐに行い、
+// 残っていれば 1 秒ごとに確認し直す。種類ごとクラスタに無いもの (CRD ごと消えた CR など)
+// は消えたものとして扱う。timeout を過ぎても残っていれば、残っているオブジェクトを
+// 挙げてエラーを返す。
+func WaitForDeletionAll(ctx context.Context, c client.Client, logger *slog.Logger, objs []client.Object, timeout time.Duration) error {
+	if timeout <= 0 {
+		timeout = deletionTimeout
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+
+	remaining := objs
+	ticker := time.NewTicker(1 * time.Second)
+	defer ticker.Stop()
+	for {
+		next := remaining[:0:0]
+		for _, obj := range remaining {
+			gone, err := isDeleted(ctx, c, obj)
+			if err != nil {
+				if ctx.Err() != nil {
+					// タイムアウト。確認できなかったものは残っている扱いにする
+					next = append(next, obj)
+					continue
+				}
+				return err
+			}
+			if !gone {
+				next = append(next, obj)
+			}
+		}
+		remaining = next
+		if len(remaining) == 0 {
+			return nil
+		}
+		if ctx.Err() == nil && logger != nil {
+			for _, obj := range remaining {
+				logger.InfoContext(ctx, "resource still exists, waiting for deletion",
+					slog.String("kind", obj.GetObjectKind().GroupVersionKind().Kind),
+					slog.String("namespace", obj.GetNamespace()),
+					slog.String("name", obj.GetName()))
+			}
+		}
+
+		select {
+		case <-ctx.Done():
+			names := make([]string, 0, len(remaining))
+			for _, obj := range remaining {
+				names = append(names, describeObject(obj))
+			}
+			return errors.Wrapf(ctx.Err(), "giving up waiting for deletion of %s (a stuck finalizer may be blocking it)",
+				strings.Join(names, ", "))
+		case <-ticker.C:
+		}
+	}
+}
+
+// isDeleted は obj がクラスタから消えているかを返す。種類ごと無い場合も消えているとみなす。
+func isDeleted(ctx context.Context, c client.Client, obj client.Object) (bool, error) {
+	probe := &unstructured.Unstructured{}
+	probe.SetGroupVersionKind(obj.GetObjectKind().GroupVersionKind())
+	err := c.Get(ctx, types.NamespacedName{Namespace: obj.GetNamespace(), Name: obj.GetName()}, probe)
+	switch {
+	case err == nil:
+		return false, nil
+	case apierrors.IsNotFound(err), meta.IsNoMatchError(err):
+		return true, nil
+	default:
+		return false, errors.Wrapf(err, "failed to get %s", describeObject(obj))
+	}
+}
+
+// describeObject はログ・エラー用に Kind namespace/name を返す。
+func describeObject(obj client.Object) string {
+	kind := obj.GetObjectKind().GroupVersionKind().Kind
+	if obj.GetNamespace() == "" {
+		return kind + " " + obj.GetName()
+	}
+	return kind + " " + obj.GetNamespace() + "/" + obj.GetName()
 }
 
 // DeleteObject はリソースを削除する。NotFoundの場合は無視する。

@@ -263,9 +263,12 @@ func newSecretForOutput(o v1.GenesisSecretOutput, items map[string]string) corev
 	return secret
 }
 
-// Destroy implements Manager.
-func (g *GenesisSecret) Destroy(ctx context.Context, logger *slog.Logger, m v1.Manifest) (retErr error) {
-	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.Destroy",
+// DestroyTargets implements Manager.
+//
+// 削除には名前さえあればよく秘匿情報の値は要らないため、provider からの Fetch は
+// 行わない (1Password に届かなくても destroy できる)。
+func (g *GenesisSecret) DestroyTargets(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
+	_, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.DestroyTargets",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
 		recordSpanError(span, retErr)
@@ -274,23 +277,21 @@ func (g *GenesisSecret) Destroy(ctx context.Context, logger *slog.Logger, m v1.M
 
 	genesisSecret, err := loadGenesisSecret(m.Path)
 	if err != nil {
-		return errors.WithStack(err)
+		return nil, errors.WithStack(err)
 	}
 
-	// Destroy は Secret を削除するだけで秘匿情報の値を必要としないため、
-	// provider からの Fetch は行わない (1Password 不達時でも destroy できる)。
 	for _, o := range genesisSecret.Spec.Outputs {
 		kind, err := classifyOutput(o)
 		if err != nil {
-			return errors.WithStack(err)
+			return nil, errors.WithStack(err)
 		}
 
 		switch kind {
 		case "stdout":
-			// stdout 出力にはクラスタリソースが対応しないため Destroy では何もしない
+			// stdout 出力にはクラスタリソースが対応しない
 			continue
 		case "kubernetesSecret":
-			secret := corev1.Secret{
+			objects = append(objects, &corev1.Secret{
 				TypeMeta: metav1.TypeMeta{
 					Kind:       "Secret",
 					APIVersion: "v1",
@@ -299,17 +300,11 @@ func (g *GenesisSecret) Destroy(ctx context.Context, logger *slog.Logger, m v1.M
 					Namespace: o.KubernetesSecret.Namespace,
 					Name:      o.KubernetesSecret.Name,
 				},
-			}
-
-			if err := g.client.Delete(ctx, &secret); err != nil {
-				if client.IgnoreNotFound(err) != nil {
-					return errors.WithStack(err)
-				}
-			}
+			})
 		}
 	}
 
-	return nil
+	return objects, nil
 }
 
 var _ Manager = &GenesisSecret{}

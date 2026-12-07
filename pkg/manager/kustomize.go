@@ -84,9 +84,9 @@ func (k *Kustomize) renderObjects(m *v1.Manifest) ([]client.Object, error) {
 	return manifest.ConvertManifestsToObjects(out, m.Kustomize.DefaultNamespace)
 }
 
-// Destroy implements Manager.
-func (k *Kustomize) Destroy(ctx context.Context, logger *slog.Logger, m v1.Manifest) (retErr error) {
-	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.Destroy",
+// DestroyTargets implements Manager.
+func (k *Kustomize) DestroyTargets(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
+	_, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.DestroyTargets",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
 		recordSpanError(span, retErr)
@@ -95,18 +95,10 @@ func (k *Kustomize) Destroy(ctx context.Context, logger *slog.Logger, m v1.Manif
 
 	objects, err := k.renderObjects(&m)
 	if err != nil {
-		return errors.WithStack(err)
+		return nil, errors.WithStack(err)
 	}
-	logger.DebugContext(ctx, "successfully converted manifests to objects", slog.Int("count", len(objects)))
-
-	for _, obj := range objects {
-		logger.DebugContext(ctx, "trying to delete an object", slog.String("namespace", obj.GetNamespace()), slog.String("name", obj.GetName()), slog.String("kind", obj.GetObjectKind().GroupVersionKind().Kind))
-		if err := resource.DeleteObject(ctx, k.client, obj); err != nil {
-			return errors.WithStack(err)
-		}
-	}
-
-	return nil
+	span.SetAttributes(attribute.Int("manifest.objects", len(objects)))
+	return objects, nil
 }
 
 // Apply implements Manager.

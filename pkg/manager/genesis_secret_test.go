@@ -269,7 +269,8 @@ spec:
 			assert.ErrorContains(t, err, "unknown field")
 			_, err = g.Build(context.Background(), logger, m)
 			assert.ErrorContains(t, err, "unknown field")
-			assert.ErrorContains(t, g.Destroy(context.Background(), logger, m), "unknown field")
+			_, err = g.DestroyTargets(context.Background(), logger, m)
+			assert.ErrorContains(t, err, "unknown field")
 
 			// エラーで止まり、Secret は作られていないこと
 			secret := corev1.Secret{}
@@ -306,4 +307,49 @@ spec:
 
 	_, err := g.Build(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), v1.Manifest{Path: path})
 	assert.NoError(t, err)
+}
+
+// failingSecretProvider は Fetch が呼ばれたらエラーを返す provider。
+type failingSecretProvider struct{}
+
+func (failingSecretProvider) Fetch(_ context.Context, _ v1.GenesisSecretGenerate) (map[string]string, error) {
+	return nil, assert.AnError
+}
+
+// TestGenesisSecret_DestroyTargets は、provider を呼ばずに (1Password に届かなくても)
+// kubernetesSecret 出力の Secret をすべて削除対象として返すことを確認する。
+func TestGenesisSecret_DestroyTargets(t *testing.T) {
+	t.Parallel()
+
+	path := filepath.Join(t.TempDir(), "genesis_secret.yaml")
+	assert.NoError(t, os.WriteFile(path, []byte(`
+spec:
+  secrets:
+    - uri: op://example.1password.com/vault/item
+      items:
+        password:
+          mapTo: PASSWORD
+  outputs:
+    - stdout: {}
+    - kubernetesSecret:
+        namespace: default
+        name: first-secret
+    - kubernetesSecret:
+        namespace: other
+        name: second-secret
+`), 0o644))
+
+	registry := genesissecret.NewProviderRegistry()
+	assert.NoError(t, registry.Register(v1.DefaultOnePasswordProviderName, failingSecretProvider{}))
+	g := manager.NewGenesisSecret(fake.NewFakeClient(), registry).WithStdout(io.Discard)
+
+	objects, err := g.DestroyTargets(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), v1.Manifest{Path: path})
+	assert.NoError(t, err)
+
+	var got []string
+	for _, obj := range objects {
+		assert.Equal(t, "Secret", obj.GetObjectKind().GroupVersionKind().Kind)
+		got = append(got, obj.GetNamespace()+"/"+obj.GetName())
+	}
+	assert.Equal(t, []string{"default/first-secret", "other/second-secret"}, got)
 }

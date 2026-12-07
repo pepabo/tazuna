@@ -106,3 +106,38 @@ func TestConfigMapStateStore_Save_RetriesWhenCreatedConcurrently(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, data.Entries, loaded.Entries)
 }
+
+func TestConfigMapStateStore_Delete(t *testing.T) {
+	t.Parallel()
+	c := fake.NewClientBuilder().Build()
+	store := state.NewConfigMapStateStore(c)
+	ctx := context.Background()
+
+	require.NoError(t, store.Save(ctx, "app", &state.StateData{Entries: map[string]state.StateEntry{
+		"app/apps/Deployment/default/web": {ContentHash: "sha256:x"},
+	}}))
+	require.NoError(t, store.Delete(ctx, "app"))
+
+	err := c.Get(ctx, types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("app")}, &corev1.ConfigMap{})
+	assert.True(t, apierrors.IsNotFound(err), "ConfigMap should be deleted, got %v", err)
+
+	// 既に無い場合もエラーにしない
+	require.NoError(t, store.Delete(ctx, "app"))
+}
+
+func TestConfigMapStateStore_Delete_RefusesCanceledContext(t *testing.T) {
+	t.Parallel()
+	c := fake.NewClientBuilder().Build()
+	store := state.NewConfigMapStateStore(c)
+
+	require.NoError(t, store.Save(context.Background(), "app", &state.StateData{Entries: map[string]state.StateEntry{}}))
+
+	ctx, cancel := context.WithCancelCause(context.Background())
+	cancel(state.ErrLockLost)
+	err := store.Delete(ctx, "app")
+	require.Error(t, err)
+	assert.ErrorIs(t, err, state.ErrLockLost)
+
+	assert.NoError(t, c.Get(context.Background(), types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("app")}, &corev1.ConfigMap{}),
+		"ConfigMap must not be deleted after the lock is lost")
+}

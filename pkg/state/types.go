@@ -45,4 +45,6 @@ type StateStore interface {
 	Get(ctx context.Context, manifestName string) (*StateData, error)
 	// Save はmanifest名に対応するステートを保存する。
 	Save(ctx context.Context, manifestName string, data *StateData) error
+	// Delete はmanifest名に対応するステートを削除する。存在しない場合は何もしない。
+	Delete(ctx context.Context, manifestName string) error
 }
