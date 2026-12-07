@@ -109,10 +109,9 @@ func (g *GenesisSecret) resolveProvider(name string) (genesissecret.SecretProvid
 
 // Apply implements Manager.
 //
-// 戻り値の objects は state hash 計算用に Build() と同一の経路 (outputs[0] の Secret を
-// yaml.Marshal -> ConvertManifestsToObjects) で生成したものを返します。これにより
-// apply 後に Build() を再度呼んで render し直す二重 render を回避しつつ、state diff/sync
-// 側 (Build 経由) とのハッシュ整合性を保ちます。
+// 戻り値の objects は Render() と同一の経路 (stateObjects) で生成したものを返します。
+// これにより apply 後に render し直す二重 render を回避しつつ、state diff/sync
+// 側 (Render 経由) とのハッシュ整合性を保ちます。
 func (g *GenesisSecret) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.Apply",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
@@ -121,28 +120,13 @@ func (g *GenesisSecret) Apply(ctx context.Context, logger *slog.Logger, m v1.Man
 		span.End()
 	}()
 
-	genesisSecret, err := loadGenesisSecret(m.Path)
-	if err != nil {
-		return nil, errors.WithStack(err)
-	}
-
-	provider, err := g.resolveProvider(genesisSecret.Spec.Provider)
+	// provider からの fetch は 1 度だけ行い、side-effect と state object 生成の双方で
+	// 同じ items を使う。
+	genesisSecret, items, err := g.loadItems(ctx, m)
 	if err != nil {
 		return nil, errors.WithStack(err)
 	}
 	span.SetAttributes(attribute.String("genesissecret.provider", genesisSecret.Spec.Provider))
-
-	// provider からの fetch は 1 度だけ行い、side-effect と state object 生成の双方で
-	// 同じ items を使う。
-	items := map[string]string{}
-	for _, s := range genesisSecret.Spec.Secrets {
-		i, err := provider.Fetch(ctx, s)
-		if err != nil {
-			return nil, errors.WithStack(err)
-		}
-		items = merge(items, i)
-	}
-	items = merge(items, genesisSecret.Spec.Static)
 
 	for _, o := range genesisSecret.Spec.Outputs {
 		kind, err := classifyOutput(o)
@@ -182,7 +166,7 @@ func (g *GenesisSecret) Apply(ctx context.Context, logger *slog.Logger, m v1.Man
 		}
 	}
 
-	// state hash 用のオブジェクトを Build() と同一経路で生成して返す。
+	// state hash 用のオブジェクトを Render() と同一経路で生成して返す。
 	objects, err = g.stateObjects(items, genesisSecret)
 	if err != nil {
 		return nil, errors.WithStack(err)
@@ -232,7 +216,8 @@ func renderKubernetesSecretOutputs(genesisSecret v1.GenesisSecret, items map[str
 	return strings.Join(docs, "---\n"), nil
 }
 
-// stateObjects は Build() と完全に同一の経路で state hash 用の client.Object 群を返します。
+// stateObjects は Build() と同じ YAML を経由して state hash 用の client.Object 群を返します。
+// Apply / Render の双方がこれを使います。
 // stdout 出力のみの場合は空を返します。
 func (g *GenesisSecret) stateObjects(items map[string]string, genesisSecret v1.GenesisSecret) ([]client.Object, error) {
 	out, err := renderKubernetesSecretOutputs(genesisSecret, items)
@@ -243,7 +228,7 @@ func (g *GenesisSecret) stateObjects(items map[string]string, genesisSecret v1.G
 		// stdout 出力にはクラスタリソースが対応しないため state object も無し。
 		return nil, nil
 	}
-	// getDefaultNamespace(genesissecret) は "" を返すため、namespace は補完しない。
+	// Secret の namespace は outputs で明示するため、namespace は補完しない。
 	return manifest.ConvertManifestsToObjects([]byte(out), "")
 }
 
@@ -318,33 +303,64 @@ func (g *GenesisSecret) Build(ctx context.Context, logger *slog.Logger, m v1.Man
 		span.End()
 	}()
 
-	genesisSecret, err := loadGenesisSecret(m.Path)
+	genesisSecret, items, err := g.loadItems(ctx, m)
 	if err != nil {
 		return "", errors.WithStack(err)
+	}
+	if len(genesisSecret.Spec.Outputs) == 0 {
+		return "", fmt.Errorf("no outputs defined")
+	}
+
+	// 全 kubernetesSecret outputs を render する。stdout 出力のみの場合は空文字を返す。
+	return renderKubernetesSecretOutputs(genesisSecret, items)
+}
+
+// Render implements Manager.
+//
+// Apply と同じ経路 (loadItems -> stateObjects) で、Apply が書き込む Secret に対応する
+// オブジェクトを返します。stdout 出力のみの場合は空を返します。
+// Build と同じく outputs が 1 件も無い場合はエラーにします。
+func (g *GenesisSecret) Render(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
+	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "GenesisSecret.Render",
+		trace.WithAttributes(manifestSpanAttrs(m)...))
+	defer func() {
+		recordSpanError(span, retErr)
+		span.End()
+	}()
+
+	genesisSecret, items, err := g.loadItems(ctx, m)
+	if err != nil {
+		return nil, errors.WithStack(err)
+	}
+	if len(genesisSecret.Spec.Outputs) == 0 {
+		return nil, fmt.Errorf("no outputs defined")
+	}
+	return g.stateObjects(items, genesisSecret)
+}
+
+// loadItems は GenesisSecret を読み込み、provider から取得した値と static の値を
+// マージした items を返します。Apply / Build / Render で共通利用します。
+func (g *GenesisSecret) loadItems(ctx context.Context, m v1.Manifest) (v1.GenesisSecret, map[string]string, error) {
+	genesisSecret, err := loadGenesisSecret(m.Path)
+	if err != nil {
+		return v1.GenesisSecret{}, nil, errors.WithStack(err)
 	}
 
 	provider, err := g.resolveProvider(genesisSecret.Spec.Provider)
 	if err != nil {
-		return "", errors.WithStack(err)
+		return v1.GenesisSecret{}, nil, errors.WithStack(err)
 	}
 
 	items := map[string]string{}
 	for _, s := range genesisSecret.Spec.Secrets {
 		i, err := provider.Fetch(ctx, s)
 		if err != nil {
-			return "", errors.WithStack(err)
+			return v1.GenesisSecret{}, nil, errors.WithStack(err)
 		}
 		items = merge(items, i)
 	}
 	items = merge(items, genesisSecret.Spec.Static)
-
-	if len(genesisSecret.Spec.Outputs) == 0 {
-		return "", fmt.Errorf("no outputs defined")
-	}
-
-	// 全 kubernetesSecret outputs を render する。stdout 出力のみの場合は
-	// 空文字を返し、state save 経路でも 0 entries となり state が書き込まれない。
-	return renderKubernetesSecretOutputs(genesisSecret, items)
+	return genesisSecret, items, nil
 }
 
 // loadGenesisSecret は path の GenesisSecret YAML を strict にパースします。

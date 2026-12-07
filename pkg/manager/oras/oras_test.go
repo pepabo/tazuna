@@ -43,7 +43,10 @@ type mockDelegate struct {
 	buildErr   error
 	objects    []client.Object
 
+	renderErr error
+
 	applyCalls   int
+	renderCalls  int
 	destroyCalls int
 	buildCalls   int
 	lastManifest v1.Manifest
@@ -53,6 +56,12 @@ func (m *mockDelegate) Apply(_ context.Context, _ *slog.Logger, mf v1.Manifest) 
 	m.applyCalls++
 	m.lastManifest = mf
 	return nil, m.applyErr
+}
+
+func (m *mockDelegate) Render(_ context.Context, _ *slog.Logger, mf v1.Manifest) ([]client.Object, error) {
+	m.renderCalls++
+	m.lastManifest = mf
+	return m.objects, m.renderErr
 }
 
 func (m *mockDelegate) DestroyTargets(_ context.Context, _ *slog.Logger, mf v1.Manifest) ([]client.Object, error) {
@@ -298,6 +307,72 @@ func TestORAS_DestroyTargets_Delegates(t *testing.T) {
 	}
 	if km.lastManifest.Path != tmp {
 		t.Errorf("delegated.Path = %q, want %q", km.lastManifest.Path, tmp)
+	}
+}
+
+// TestORAS_Render_Delegates は Render が委譲先の Render を呼び、delegate 側の設定
+// (default namespace など) を含む委譲先 manifest を渡すことを確認する。
+// runner は Render の結果から state key を作るので、namespace の補完は
+// 委譲先 manager だけが行う。
+func TestORAS_Render_Delegates(t *testing.T) {
+	tmp := t.TempDir()
+	kustSpec := &v1.ManifestKustomize{DefaultNamespace: "oras-kust-ns"}
+	km := &mockDelegate{objects: []client.Object{&corev1.ConfigMap{}}}
+	hm := &mockDelegate{}
+	puller := &mockPuller{result: PullResult{LocalPath: tmp}}
+	o := New(puller, hm, km)
+
+	m := v1.Manifest{
+		Name: "render",
+		Type: v1.ManifestTypeORAS,
+		ORAS: &v1.ManifestORAS{
+			Reference: "ghcr.io/example/bar:v2",
+			Delegate:  v1.ORASDelegate{Type: v1.ORASDelegateTypeKustomize, Kustomize: kustSpec},
+		},
+	}
+	objs, err := o.Render(context.Background(), nil, m)
+	if err != nil {
+		t.Fatalf("Render: %v", err)
+	}
+	if len(objs) != len(km.objects) {
+		t.Errorf("Render returned %d objects, want %d", len(objs), len(km.objects))
+	}
+	if puller.calls != 1 {
+		t.Errorf("puller.calls = %d, want 1", puller.calls)
+	}
+	if km.renderCalls != 1 || km.applyCalls != 0 || km.buildCalls != 0 {
+		t.Errorf("kustomize calls render=%d apply=%d build=%d, want 1/0/0", km.renderCalls, km.applyCalls, km.buildCalls)
+	}
+	if hm.renderCalls != 0 {
+		t.Errorf("helmfile.renderCalls = %d, want 0", hm.renderCalls)
+	}
+	got := km.lastManifest
+	if got.Type != v1.ManifestTypeKustomize {
+		t.Errorf("delegated.Type = %q, want kustomize", got.Type)
+	}
+	if got.Kustomize != kustSpec {
+		t.Errorf("delegated.Kustomize pointer not propagated")
+	}
+	if got.Path != tmp {
+		t.Errorf("delegated.Path = %q, want %q", got.Path, tmp)
+	}
+}
+
+func TestORAS_Render_DelegateErrorPropagates(t *testing.T) {
+	tmp := t.TempDir()
+	want := errors.New("render failed")
+	hm := &mockDelegate{renderErr: want}
+	o := New(&mockPuller{result: PullResult{LocalPath: tmp}}, hm, &mockDelegate{})
+
+	m := v1.Manifest{
+		Type: v1.ManifestTypeORAS,
+		ORAS: &v1.ManifestORAS{
+			Reference: "ghcr.io/example/foo:v1",
+			Delegate:  v1.ORASDelegate{Type: v1.ORASDelegateTypeHelmfile, Helmfile: &v1.ManifestHelmfile{}},
+		},
+	}
+	if _, err := o.Render(context.Background(), nil, m); !errors.Is(err, want) {
+		t.Fatalf("Render error = %v, want %v", err, want)
 	}
 }
 

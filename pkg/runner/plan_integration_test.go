@@ -345,7 +345,8 @@ func TestPlan_JobChangedIsReplaced(t *testing.T) {
 	assert.Zero(t, c.dryRunApplies.Load())
 }
 
-// planBuildManager は plan のテスト専用の manager で、Build() が任意の YAML を返す。
+// planBuildManager は plan のテスト専用の manager で、Build() が任意の YAML を返し、
+// Render() はその YAML をオブジェクト化して返す。
 // kustomize 等の本物の manager を介さず、レンダリング結果を直接固定するため、
 // fake client 経由で確認したい diff の挙動だけを孤立して検証できる。
 type planBuildManager struct {
@@ -362,6 +363,10 @@ func (f *planBuildManager) DestroyTargets(_ context.Context, _ *slog.Logger, _ v
 
 func (f *planBuildManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {
 	return f.buildOut, nil
+}
+
+func (f *planBuildManager) Render(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return manifest.ConvertManifestsToObjects([]byte(f.buildOut), "")
 }
 
 // makePlanKustomizeTazuna は plan テスト用に kustomize 型 manifest 1 件のみを持つ

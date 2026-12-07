@@ -14,7 +14,6 @@ import (
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/manager"
-	"github.com/pepabo/tazuna/pkg/manifest"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
 	"github.com/pepabo/tazuna/pkg/testplugin"
@@ -24,7 +23,6 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 	"golang.org/x/sync/errgroup"
-	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/yaml"
 )
@@ -323,7 +321,7 @@ func (t *TazunaRunner) ApplyManifest(
 	}
 	t.logger.InfoContext(ctx, startMsg)
 	// Apply は適用対象となった render 済みオブジェクトを返す。これを state hash 計算に
-	// 再利用することで、saveManifestState 内で Build() を再度呼ぶ二重 render を避ける。
+	// 再利用することで、saveManifestState 内で再度 render する二重 render を避ける。
 	objects, err := mgr.Apply(ctx, t.logger, m)
 	if err != nil {
 		return errors.WithStack(err)
@@ -352,7 +350,7 @@ func (t *TazunaRunner) ApplyManifest(
 }
 
 // SyncManifest は --sync モードでの manifest 適用処理。
-// Build() で生成したマニフェストと既存 state を比較し、差分のあるリソースのみを
+// Render() で生成したオブジェクトと既存 state を比較し、差分のあるリソースのみを
 // CreateOrUpdate する。Prune が有効ならば removed リソースを Delete する。
 // テストは差分の有無に関わらず実行する (旧 state sync の挙動を維持)。
 // Atomic が有効な場合、state 保存は pendingSaves に詰めるだけにし、
@@ -378,15 +376,10 @@ func (t *TazunaRunner) SyncManifest(
 		return fmt.Errorf("manager %s not found", m.Type)
 	}
 
-	out, err := mgr.Build(ctx, t.logger, m)
+	// 通常 apply (mgr.Apply) と同じオブジェクト群を、クラスタを変更せずに得る。
+	objects, err := mgr.Render(ctx, t.logger, m)
 	if err != nil {
-		return errors.Wrapf(err, "failed to build manifest %q", m.Name)
-	}
-
-	defaultNs := getDefaultNamespace(m)
-	objects, err := manifest.ConvertManifestsToObjects([]byte(out), defaultNs)
-	if err != nil {
-		return errors.Wrapf(err, "failed to convert manifests to objects for %q", m.Name)
+		return errors.Wrapf(err, "failed to render manifest %q", m.Name)
 	}
 
 	hasher, err := t.stateHasher(ctx, true)
@@ -395,25 +388,11 @@ func (t *TazunaRunner) SyncManifest(
 	}
 
 	// 現在のエントリとオブジェクトのマッピングを構築
-	scoper := newKeyScoper(t.restMapper(), t.logger, objects)
-	currentEntries := make(map[string]state.StateEntry, len(objects))
-	objectsByKey := make(map[string]client.Object, len(objects))
-	for _, obj := range objects {
-		key, err := scoper.stateKeyFor(ctx, m.Name, obj)
-		if err != nil {
-			return errors.Wrapf(err, "failed to build state key for manifest %q", m.Name)
-		}
-		uns, ok := obj.(*unstructured.Unstructured)
-		if !ok {
-			continue
-		}
-		hash, err := hasher.ContentHash(uns)
-		if err != nil {
-			return errors.Wrapf(err, "failed to compute content hash for %s", key.String())
-		}
-		currentEntries[key.String()] = state.StateEntry{ContentHash: hash}
-		objectsByKey[key.String()] = obj
+	rendered, err := t.newRenderedState(ctx, m.Name, objects, hasher)
+	if err != nil {
+		return err
 	}
+	scoper, currentEntries, objectsByKey := rendered.scoper, rendered.entries, rendered.objects
 
 	// 既存ステートを取得
 	stateData, err := store.Get(ctx, m.Name)
@@ -606,24 +585,11 @@ func (t *TazunaRunner) saveManifestState(
 		return err
 	}
 
-	scoper := newKeyScoper(t.restMapper(), t.logger, objects)
-	currentEntries := make(map[string]state.StateEntry, len(objects))
-	for _, obj := range objects {
-		key, err := scoper.stateKeyFor(ctx, m.Name, obj)
-		if err != nil {
-			return errors.Wrapf(err, "failed to build state key for manifest %q", m.Name)
-		}
-		uns, ok := obj.(*unstructured.Unstructured)
-		if !ok {
-			continue
-		}
-		hash, err := hasher.ContentHash(uns)
-		if err != nil {
-			t.logger.WarnContext(ctx, "failed to compute content hash for state save", slog.String("key", key.String()), slog.String("error", err.Error()))
-			return errors.Wrapf(err, "failed to compute content hash for %s", key.String())
-		}
-		currentEntries[key.String()] = state.StateEntry{ContentHash: hash}
+	rendered, err := t.newRenderedState(ctx, m.Name, objects, hasher)
+	if err != nil {
+		return err
 	}
+	scoper, currentEntries := rendered.scoper, rendered.entries
 
 	// 描画したリソースはすべて適用済みなので、live drift の基準 (LiveHash) を取り直す。
 	// GenesisSecret は state drift の対象外なので基準を取らない。

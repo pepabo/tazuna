@@ -197,3 +197,43 @@ func (t *TazunaRunner) restMapper() meta.RESTMapper {
 	}
 	return t.k8sClient.RESTMapper()
 }
+
+// renderedState は manifest の描画結果 (Manager.Render / Apply の戻り値) を
+// state key で引けるようにしたもの。
+type renderedState struct {
+	// scoper は描画結果の CRD 定義を踏まえたスコープ判定器。保存済み state の
+	// キーの正規化 (normalizeStoredEntries) にも同じものを使う。
+	scoper *keyScoper
+	// entries は state key → 描画結果の content hash。
+	entries map[string]state.StateEntry
+	// objects は state key → 描画したオブジェクト。
+	objects map[string]client.Object
+}
+
+// newRenderedState は描画結果の各オブジェクトに state key と content hash を付ける。
+// 通常 apply の state 保存 / apply --sync / state diff が同じ経路でキーを作るために使う。
+// hash は *unstructured.Unstructured に対してのみ計算し、それ以外は entries に含めない。
+func (t *TazunaRunner) newRenderedState(ctx context.Context, manifestName string, objects []client.Object, hasher *state.Hasher) (*renderedState, error) {
+	rs := &renderedState{
+		scoper:  newKeyScoper(t.restMapper(), t.logger, objects),
+		entries: make(map[string]state.StateEntry, len(objects)),
+		objects: make(map[string]client.Object, len(objects)),
+	}
+	for _, obj := range objects {
+		key, err := rs.scoper.stateKeyFor(ctx, manifestName, obj)
+		if err != nil {
+			return nil, errors.Wrapf(err, "failed to build state key for manifest %q", manifestName)
+		}
+		uns, ok := obj.(*unstructured.Unstructured)
+		if !ok {
+			continue
+		}
+		hash, err := hasher.ContentHash(uns)
+		if err != nil {
+			return nil, errors.Wrapf(err, "failed to compute content hash for %s", key.String())
+		}
+		rs.entries[key.String()] = state.StateEntry{ContentHash: hash}
+		rs.objects[key.String()] = obj
+	}
+	return rs, nil
+}

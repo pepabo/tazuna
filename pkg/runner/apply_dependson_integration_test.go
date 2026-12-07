@@ -51,9 +51,13 @@ func (f *fakeDAGManager) DestroyTargets(_ context.Context, _ *slog.Logger, _ v1.
 }
 
 func (f *fakeDAGManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {
-	// state 保存用に Build() が呼ばれるが、空文字列なら 0 オブジェクトに変換され
-	// state は空エントリで保存される (副作用なし)。
 	return "", nil
+}
+
+func (f *fakeDAGManager) Render(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	// --sync では Render() が呼ばれるが、0 オブジェクトなら state は空エントリで
+	// 保存される (副作用なし)。
+	return nil, nil
 }
 
 func discardLoggerForDAG() *slog.Logger {
@@ -189,6 +193,10 @@ func (f *fakeDAGManagerStartObs) Build(_ context.Context, _ *slog.Logger, _ v1.M
 	return "", nil
 }
 
+func (f *fakeDAGManagerStartObs) Render(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return nil, nil
+}
+
 // TestApply_DependsOn_LayerFailureStopsNextLayer は層 N のマニフェスト適用で
 // エラーが発生したとき、層 N+1 に属するマニフェストは適用されないことを縛る。
 func TestApply_DependsOn_LayerFailureStopsNextLayer(t *testing.T) {
@@ -256,6 +264,10 @@ func (f *fakeCtxManager) DestroyTargets(_ context.Context, _ *slog.Logger, _ v1.
 
 func (f *fakeCtxManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {
 	return "", nil
+}
+
+func (f *fakeCtxManager) Render(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return nil, nil
 }
 
 // TestApply_Parallelism_LimitsConcurrency は同一層の manifest が Parallelism 件までしか

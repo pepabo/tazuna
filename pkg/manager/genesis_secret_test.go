@@ -32,7 +32,7 @@ var _ genesissecret.SecretProvider = &fakeUnitSecretProvider{}
 
 // TestGenesisSecret_Build_MultipleOutputs は Build が outputs[0] だけでなく
 // 全 kubernetesSecret outputs を render することを確認する。--sync モードは
-// Build の出力を直接適用するため、2 個目以降の output が失われると
+// Render (Build と同じ YAML 経由) の結果を直接適用するため、2 個目以降の output が失われると
 // 通常 apply と適用結果が変わってしまう。
 func TestGenesisSecret_Build_MultipleOutputs(t *testing.T) {
 	t.Parallel()

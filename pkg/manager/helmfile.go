@@ -120,6 +120,24 @@ func (h *Helmfile) DestroyTargets(ctx context.Context, logger *slog.Logger, m v1
 	return objects, nil
 }
 
+// Render implements Manager.
+func (h *Helmfile) Render(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
+	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Helmfile.Render",
+		trace.WithAttributes(manifestSpanAttrs(m)...))
+	defer func() {
+		recordSpanError(span, retErr)
+		span.End()
+	}()
+
+	h.warnDiscoveryProblems(logger)
+	objects, err := h.renderObjects(ctx, logger, &m)
+	if err != nil {
+		return nil, errors.WithStack(err)
+	}
+	span.SetAttributes(attribute.Int("manifest.objects", len(objects)))
+	return objects, nil
+}
+
 // Apply implements Manager.
 func (h *Helmfile) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Helmfile.Apply",
@@ -426,7 +444,7 @@ func (h *Helmfile) Build(ctx context.Context, logger *slog.Logger, m v1.Manifest
 }
 
 // renderObjects は helmfile をレンダリングして client.Object 群へ変換します。
-// Apply / Destroy が共通で利用します。
+// Apply / Render / DestroyTargets が共通で利用します。
 func (h *Helmfile) renderObjects(ctx context.Context, logger *slog.Logger, m *v1.Manifest) ([]client.Object, error) {
 	// m.Helmfile の nil デフォルト補完は render が行うため、render 後は非 nil。
 	out, err := h.render(ctx, logger, m)
