@@ -35,7 +35,7 @@ func (t *TazunaRunner) Build(
 	t.ConvertManifestPathFromCwd(baseDir, &tazuna)
 	t.providersBaseDir = baseDir
 
-	managers, err := setupManagers(t.k8sClient, t.opClient, t.orasPullOpts, tazuna.Spec.Providers, t.providersBaseDir, t.environment, t.restConfig, t.allowCapabilitiesFallback, t.tfstateResolver)
+	managers, err := setupManagers(t.k8sClient, t.opClient, t.orasPullOpts, tazuna.Spec.Providers, t.providersBaseDir, t.environment, t.restConfig, t.allowCapabilitiesFallback, t.discoveryCacheRoot, t.tfstateResolver)
 	if err != nil {
 		return "", errors.Wrap(err, "failed to setup managers")
 	}

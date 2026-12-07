@@ -5,7 +5,7 @@
 既存のリソースは server-side dry-run で比較します。クラスタは何も変更しません。
 
 ```text
-tazuna plan [-f tazuna.yaml] [--tags ...]
+tazuna plan [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 ```
 
 ## 振る舞い
@@ -132,9 +132,13 @@ Manifest: db
 
 [グローバルフラグ](./index.md#グローバルフラグ) に加えて次を受け付けます。
 
-| フラグ    | エイリアス | 型       | デフォルト | 説明 |
-|-----------|------------|----------|------------|------|
-| `--tags`  | `-t`       | []string | `[]`       | 指定タグのいずれかが付いている Manifest だけを plan 対象にします（OR 評価）。 |
+| フラグ        | エイリアス | 型       | デフォルト | 説明 |
+|---------------|------------|----------|------------|------|
+| `--tags`      | `-t`       | []string | `[]`       | 指定タグのいずれかが付いている Manifest だけを plan 対象にします（OR 評価）。 |
+| `--no-cache`  | -          | bool     | `false`    | `type: oras` の Manifest で、キャッシュを使わずに常に registry から再取得します。 |
+| `--offline`   | -          | bool     | `false`    | `type: oras` の Manifest で、registry へのアクセスを禁止します。キャッシュにヒットしなければエラーになります。 |
+
+`--no-cache` と `--offline` は同時に指定できません。
 
 ## 例
 

@@ -162,7 +162,7 @@ func (t *TazunaRunner) resolvePlanManagers(tazuna v1.Tazuna) (map[string]manager
 		}
 		return out, nil
 	}
-	return setupManagers(t.k8sClient, t.opClient, t.orasPullOpts, tazuna.Spec.Providers, t.providersBaseDir, t.environment, t.restConfig, t.allowCapabilitiesFallback, t.tfstateResolver)
+	return setupManagers(t.k8sClient, t.opClient, t.orasPullOpts, tazuna.Spec.Providers, t.providersBaseDir, t.environment, t.restConfig, t.allowCapabilitiesFallback, t.discoveryCacheRoot, t.tfstateResolver)
 }
 
 // computePlanChanges は desired (Render() 由来) オブジェクト群とライブクラスタの状態を

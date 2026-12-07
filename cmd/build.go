@@ -78,7 +78,7 @@ Examples:
 		if err != nil {
 			return err
 		}
-		opts := []runner.RunnerOption{runner.WithTags(tags), runner.WithORASPullOptions(orasOpts), runner.WithEnvironment(environment), runner.WithRESTConfig(restConfig), runner.WithCapabilitiesFallback(), runner.WithTFStateResolver(tfstates)}
+		opts := []runner.RunnerOption{runner.WithTags(tags), runner.WithORASPullOptions(orasOpts), runner.WithEnvironment(environment), runner.WithRESTConfig(restConfig), runner.WithDiscoveryCacheRoot(discoveryCacheRoot(cmd)), runner.WithCapabilitiesFallback(), runner.WithTFStateResolver(tfstates)}
 		if showSecrets {
 			opts = append(opts, runner.WithShowSecrets())
 		}

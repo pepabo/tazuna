@@ -89,6 +89,10 @@ type TazunaRunner struct {
 	// ではエラーにする。cluster を変更しない build でのみ WithCapabilitiesFallback で
 	// 有効にする。
 	allowCapabilitiesFallback bool
+	// discoveryCacheRoot は helmfile manager が discovery の結果を置くディスクキャッシュの
+	// ルート。空ならキャッシュを使わない。cluster を変更しない build でのみ、cmd 層から
+	// WithDiscoveryCacheRoot で渡す。
+	discoveryCacheRoot string
 	// colorMode は plan 出力への ANSI カラー付与モード。未設定 (空文字列) は auto 相当。
 	colorMode ColorMode
 	// tfstateResolver は spec.tfstates[] の名前付き tfstate ソースを解決する。
@@ -147,6 +151,7 @@ func setupManagers(
 	environment string,
 	restConfig *rest.Config,
 	allowCapabilitiesFallback bool,
+	discoveryCacheRoot string,
 	tfstates *tfstate.Resolver,
 ) (map[string]manager.Manager, error) {
 	registry, err := buildProviderRegistry(opClient, providers, providersBaseDir, tfstates)
@@ -158,7 +163,7 @@ func setupManagers(
 	m[string(v1.ManifestTypeGenesisSecret)] = manager.NewGenesisSecret(k8sClient, registry)
 	kustomizeManager := manager.NewKustomize(k8sClient)
 	m[string(v1.ManifestTypeKustomize)] = kustomizeManager
-	helmfileManager := manager.NewHelmfile(k8sClient, opClient).WithEnvironment(environment).WithRESTConfig(restConfig).WithCapabilitiesFallback(allowCapabilitiesFallback).WithTFStateResolver(tfstates)
+	helmfileManager := manager.NewHelmfile(k8sClient, opClient).WithEnvironment(environment).WithRESTConfig(restConfig).WithCapabilitiesFallback(allowCapabilitiesFallback).WithDiscoveryCacheRoot(discoveryCacheRoot).WithTFStateResolver(tfstates)
 	m[string(v1.ManifestTypeHelmfile)] = helmfileManager
 	// ORAS managerはartifact pull後にhelmfile/kustomize managerへ委譲する
 	m[string(v1.ManifestTypeORAS)] = newORASManager(helmfileManager, kustomizeManager, orasOpts, varsource.Resolver{Op: opClient, TFStates: tfstates})
@@ -307,6 +312,17 @@ func WithRESTConfig(cfg *rest.Config) RunnerOption {
 func WithCapabilitiesFallback() RunnerOption {
 	return func(r *TazunaRunner) {
 		r.allowCapabilitiesFallback = true
+	}
+}
+
+// WithDiscoveryCacheRoot は helmfile manager が cluster の discovery の結果を置く
+// ディスクキャッシュのルートディレクトリを設定します。未設定 (空文字) の場合は
+// キャッシュを使いません。ローカルのキャッシュは書き込める人なら改ざんでき、render に
+// 使う Capabilities を変えられるため、cluster を変更しない build でのみ指定し、
+// plan / apply / destroy / state diff では指定しないでください。
+func WithDiscoveryCacheRoot(root string) RunnerOption {
+	return func(r *TazunaRunner) {
+		r.discoveryCacheRoot = root
 	}
 }
 

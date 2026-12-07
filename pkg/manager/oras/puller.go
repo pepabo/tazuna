@@ -37,6 +37,7 @@ import (
 	"oras.land/oras-go/v2/registry/remote/auth"
 
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/cachedir"
 )
 
 // PullOptions は Pull の挙動を制御するオプションです。
@@ -382,14 +383,11 @@ func resolveCacheDir(override string) (string, error) {
 		}
 		return abs, nil
 	}
-	if v := os.Getenv("XDG_CACHE_HOME"); v != "" {
-		return filepath.Join(v, "tazuna", "oras"), nil
-	}
-	home, err := os.UserHomeDir()
+	root, err := cachedir.Root()
 	if err != nil {
-		return "", fmt.Errorf("oras pull: resolve home dir: %w", err)
+		return "", fmt.Errorf("oras pull: %w", err)
 	}
-	return filepath.Join(home, ".cache", "tazuna", "oras"), nil
+	return filepath.Join(root, "oras"), nil
 }
 
 // refSanitizer は reference をフラットなファイル名に変換します。

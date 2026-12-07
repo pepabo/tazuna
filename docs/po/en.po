@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-07T16:42:00+09:00\n"
+"POT-Creation-Date: 2026-12-07T18:41:07+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -1336,17 +1336,17 @@ msgstr "Context guard"
 
 #: src/concepts/architecture.md:105
 msgid ""
-"`tazuna.yaml` の `contextMatches` / `serverMatches` / `clusterUID` を読"
-"み、 接続先の kubeconfig context 名・API サーバ URL・`kube-system` Namespace "
-"の UID が それに合致しているかを検証します。context 名と URL は、接続に使うク"
-"ライアントと 同じ kubeconfig の読み込みから取ります。 合致しなければ plan / "
+"`tazuna.yaml` の `contextMatches` / `serverMatches` / `clusterUID` を読み、 "
+"接続先の kubeconfig context 名・API サーバ URL・`kube-system` Namespace の "
+"UID が それに合致しているかを検証します。context 名と URL は、接続に使うクラ"
+"イアントと 同じ kubeconfig の読み込みから取ります。 合致しなければ plan / "
 "apply / destroy はここで終了し、クラスタには一切触れません。"
 msgstr ""
-"Reads `contextMatches` / `serverMatches` / `clusterUID` from "
-"`tazuna.yaml` and verifies that the target's kubeconfig context name, API "
-"server URL, and `kube-system` Namespace UID match them. The context name and "
-"URL are taken from the same kubeconfig load that builds the client used for "
-"the connection. If they do not match, plan / apply / destroy stops here and "
+"Reads `contextMatches` / `serverMatches` / `clusterUID` from `tazuna.yaml` "
+"and verifies that the target's kubeconfig context name, API server URL, and "
+"`kube-system` Namespace UID match them. The context name and URL are taken "
+"from the same kubeconfig load that builds the client used for the "
+"connection. If they do not match, plan / apply / destroy stops here and "
 "never touches the cluster."
 
 #: src/concepts/architecture.md:111
@@ -1570,7 +1570,7 @@ msgstr "spec"
 #: src/reference/tfstate.md:32 src/reference/tfstate.md:201
 #: src/reference/tfstate.md:243 src/reference/manifest-types/kustomize.md:35
 #: src/reference/manifest-types/helmfile.md:67
-#: src/reference/manifest-types/helmfile.md:244
+#: src/reference/manifest-types/helmfile.md:260
 #: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/oras.md:169
 #: src/reference/manifest-types/genesissecret.md:17
@@ -1616,7 +1616,7 @@ msgstr "manifests"
 #: src/reference/manifest-types/helmfile.md:44
 #: src/reference/manifest-types/helmfile.md:68
 #: src/reference/manifest-types/helmfile.md:81
-#: src/reference/manifest-types/helmfile.md:245
+#: src/reference/manifest-types/helmfile.md:261
 #: src/reference/manifest-types/oras.md:154
 #: src/reference/manifest-types/oras.md:170
 #: src/reference/manifest-types/genesissecret.md:18
@@ -1662,7 +1662,7 @@ msgstr "cni"
 #: src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/helmfile.md:69
-#: src/reference/manifest-types/helmfile.md:246
+#: src/reference/manifest-types/helmfile.md:262
 #: src/reference/manifest-types/oras.md:155
 #: src/reference/manifest-types/oras.md:160
 #: src/reference/manifest-types/oras.md:171
@@ -1707,7 +1707,7 @@ msgstr "kustomize"
 #: src/reference/tfstate.md:246 src/reference/manifest-types/kustomize.md:38
 #: src/reference/manifest-types/kustomize.md:44
 #: src/reference/manifest-types/helmfile.md:70
-#: src/reference/manifest-types/helmfile.md:247
+#: src/reference/manifest-types/helmfile.md:263
 #: src/reference/manifest-types/genesissecret.md:20
 #: src/reference/manifest-types/genesissecret.md:34
 msgid "path"
@@ -1732,8 +1732,8 @@ msgstr "ingress"
 #: src/reference/tfstate.md:203 src/reference/tfstate.md:205
 #: src/reference/manifest-types/helmfile.md:69
 #: src/reference/manifest-types/helmfile.md:71
-#: src/reference/manifest-types/helmfile.md:246
-#: src/reference/manifest-types/helmfile.md:248
+#: src/reference/manifest-types/helmfile.md:262
+#: src/reference/manifest-types/helmfile.md:264
 #: src/reference/manifest-types/oras.md:160
 #: src/reference/manifest-types/oras.md:161
 msgid "helmfile"
@@ -1776,7 +1776,7 @@ msgstr ""
 
 #: src/concepts/depends-on.md:38 src/concepts/depends-on.md:49
 #: src/reference/tazuna-yaml.md:356 src/reference/tazuna-yaml.md:367
-#: src/reference/manifest-types/helmfile.md:245
+#: src/reference/manifest-types/helmfile.md:261
 #: src/reference/manifest-types/oras.md:154
 msgid "cert-manager"
 msgstr "cert-manager"
@@ -2027,12 +2027,12 @@ msgstr ""
 #: src/reference/genesis-secret.md:262 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:345 src/reference/manifest-types/kustomize.md:49
-#: src/reference/manifest-types/helmfile.md:275
+#: src/reference/manifest-types/helmfile.md:291
 #: src/reference/manifest-types/oras.md:186
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:108
 #: src/reference/cli/build.md:98 src/reference/cli/check.md:39
-#: src/reference/cli/destroy.md:83 src/reference/cli/plan.md:148
+#: src/reference/cli/destroy.md:83 src/reference/cli/plan.md:152
 #: src/reference/cli/status.md:88 src/reference/cli/state-list.md:32
 #: src/reference/cli/state-diff.md:65 src/reference/cli/state-drift.md:140
 #: src/reference/cli/secret-to-genesissecret.md:61 src/reference/cli/tags.md:43
@@ -2351,8 +2351,8 @@ msgstr "`contextMatches`"
 
 #: src/concepts/glossary.md:105
 msgid ""
-"`tazuna.yaml` の `spec.contextMatches`。 現在の kubeconfig context 名がマッ"
-"チすべき正規表現の配列で、 誤クラスタへの apply を防ぐためのガード。"
+"`tazuna.yaml` の `spec.contextMatches`。 現在の kubeconfig context 名がマッチ"
+"すべき正規表現の配列で、 誤クラスタへの apply を防ぐためのガード。"
 msgstr ""
 "`spec.contextMatches` in `tazuna.yaml`. An array of regular expressions the "
 "current kubeconfig context name must match — a guard against applying to the "
@@ -2365,8 +2365,7 @@ msgstr "`contextMatchMode`"
 
 #: src/concepts/glossary.md:110
 msgid "`contextMatches` の評価方式。`or`（デフォルト）または `and`。"
-msgstr ""
-"The evaluation mode for `contextMatches`: `or` (the default) or `and`."
+msgstr "The evaluation mode for `contextMatches`: `or` (the default) or `and`."
 
 #: src/concepts/glossary.md:112 src/reference/tazuna-yaml.md:45
 #: src/reference/tazuna-yaml.md:109 src/reference/tazuna-yaml.md:163
@@ -2789,9 +2788,8 @@ msgstr ""
 #: src/guides/first-tazuna-yaml.md:48
 msgid ""
 "複数クラスタを行き来する環境では、これを取り違えるのが最も典型的な事故の入口"
-"です。 context を取り違えても気付けるようにする仕組みとして "
-"`contextMatches` がありますが、 最初の 1 枚では使わずに進めます（後続のガイ"
-"ドで扱います）。"
+"です。 context を取り違えても気付けるようにする仕組みとして `contextMatches` "
+"がありますが、 最初の 1 枚では使わずに進めます（後続のガイドで扱います）。"
 msgstr ""
 "In environments where you switch between multiple clusters, mistaking this "
 "is the most typical entry point for incidents. `contextMatches` is a "
@@ -3307,14 +3305,13 @@ msgstr "Next Steps"
 msgid ""
 "次のガイドでは、ここで作った `tazuna.yaml` に Manifest を増やし、 **複数のア"
 "ドオンを順序付きでクラスタに入れる** ところを扱う予定です。 そこから先で `--"
-"tags` による絞り込み、`includes` による分割、`contextMatches` による 誤クラ"
-"スタ事故の防止といった話に段階的に踏み込んでいきます。"
+"tags` による絞り込み、`includes` による分割、`contextMatches` による 誤クラス"
+"タ事故の防止といった話に段階的に踏み込んでいきます。"
 msgstr ""
 "The next guide will add more Manifests to the `tazuna.yaml` you built here, "
 "covering **installing multiple add-ons into a cluster in order**. From there "
 "we will gradually move into `--tags`-based filtering, splitting via "
-"`includes`, and preventing the-wrong-cluster accidents with "
-"`contextMatches`."
+"`includes`, and preventing the-wrong-cluster accidents with `contextMatches`."
 
 #: src/guides/environments.md:3
 msgid ""
@@ -3495,8 +3492,8 @@ msgstr "Pin the cluster itself"
 #: src/guides/environments.md:78
 msgid ""
 "context 名は手元の kubeconfig で付けた **別名** です。別のクラスタに同じ名前"
-"を付けて しまうと `contextMatches` では防げません。本番系では、クラスタごと"
-"に変わらない値で 接続先を固定しておくと確実です。"
+"を付けて しまうと `contextMatches` では防げません。本番系では、クラスタごとに"
+"変わらない値で 接続先を固定しておくと確実です。"
 msgstr ""
 "A context name is an **alias** you gave in your local kubeconfig. If a "
 "different cluster is given the same name, `contextMatches` cannot stop it. "
@@ -3504,16 +3501,16 @@ msgstr ""
 
 #: src/guides/environments.md:82
 msgid ""
-"`serverMatches` — API サーバ URL（kubeconfig の "
-"`clusters[].cluster.server`）の正規表現。"
+"`serverMatches` — API サーバ URL（kubeconfig の `clusters[].cluster.server`）"
+"の正規表現。"
 msgstr ""
 "`serverMatches` — regular expressions for the API server URL "
 "(`clusters[].cluster.server` in kubeconfig)."
 
 #: src/guides/environments.md:83
 msgid ""
-"`clusterUID` — `kube-system` Namespace の UID。クラスタを作り直さない限り変"
-"わりません。"
+"`clusterUID` — `kube-system` Namespace の UID。クラスタを作り直さない限り変わ"
+"りません。"
 msgstr ""
 "`clusterUID` — the UID of the `kube-system` Namespace. It does not change "
 "unless the cluster is recreated."
@@ -3536,8 +3533,8 @@ msgstr "8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f"
 
 #: src/guides/environments.md:101
 msgid ""
-"設定したものはすべて満たす必要があります。`clusterUID` を使う場合、実行主体"
-"には `kube-system` Namespace への `get` 権限が必要です。"
+"設定したものはすべて満たす必要があります。`clusterUID` を使う場合、実行主体に"
+"は `kube-system` Namespace への `get` 権限が必要です。"
 msgstr ""
 "Every configured guard must be satisfied. When you use `clusterUID`, the "
 "executing identity needs `get` permission on the `kube-system` Namespace."
@@ -3550,13 +3547,12 @@ msgid ""
 msgstr ""
 "When tazuna runs inside a Pod (with `KUBECONFIG` unset), it connects with "
 "the in-cluster config, which has no context name. In that case "
-"`contextMatches` is an error, so use `serverMatches` / `clusterUID` "
-"instead."
+"`contextMatches` is an error, so use `serverMatches` / `clusterUID` instead."
 
 #: src/guides/environments.md:108
 msgid ""
-"環境の `serverMatches` / `clusterUID` も `contextMatches` と同じく、ルート"
-"直下の値を **置き換え** ます（継承しません）。"
+"環境の `serverMatches` / `clusterUID` も `contextMatches` と同じく、ルート直"
+"下の値を **置き換え** ます（継承しません）。"
 msgstr ""
 "Like `contextMatches`, an environment's `serverMatches` / `clusterUID` "
 "**replace** the top-level values (they are not inherited)."
@@ -3598,14 +3594,14 @@ msgstr "When You Do Not Pass `-e` (Local Development)"
 #: src/guides/environments.md:125
 msgid ""
 "`-e` を省略すると、`environments` は無視され、ルート直下の "
-"`contextMatches` / `contextMatchMode` が使われます。ローカルの kind クラス"
-"タ向けの設定を ルート直下に、staging / production を `environments` に置く、"
-"という使い分けが可能です。"
+"`contextMatches` / `contextMatchMode` が使われます。ローカルの kind クラスタ"
+"向けの設定を ルート直下に、staging / production を `environments` に置く、と"
+"いう使い分けが可能です。"
 msgstr ""
 "If you omit `-e`, `environments` is ignored and the top-level "
-"`contextMatches` / `contextMatchMode` are used. You can, for example, "
-"keep settings for a local kind cluster at the top level while placing "
-"staging / production under `environments`."
+"`contextMatches` / `contextMatchMode` are used. You can, for example, keep "
+"settings for a local kind cluster at the top level while placing staging / "
+"production under `environments`."
 
 #: src/guides/environments.md:132
 msgid ""
@@ -3815,7 +3811,7 @@ msgstr "example-tfstate"
 #: src/guides/terraform-values.md:175 src/reference/tazuna-yaml.md:412
 #: src/reference/secret-providers.md:135 src/reference/tfstate.md:22
 #: src/reference/tfstate.md:111 src/reference/tfstate.md:140
-#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:259
+#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:275
 msgid "key"
 msgstr "key"
 
@@ -3885,7 +3881,7 @@ msgstr "./helmfile/aws-load-balancer-controller"
 #: src/guides/terraform-values.md:75 src/reference/tazuna-hint-yaml.md:36
 #: src/reference/tazuna-hint-yaml.md:110 src/reference/tfstate.md:37
 #: src/reference/tfstate.md:206 src/reference/manifest-types/helmfile.md:72
-#: src/reference/manifest-types/helmfile.md:252
+#: src/reference/manifest-types/helmfile.md:268
 msgid "vars"
 msgstr "vars"
 
@@ -3898,10 +3894,10 @@ msgstr "vpcId"
 #: src/reference/tfstate.md:40 src/reference/tfstate.md:208
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:218
 #: src/reference/manifest-types/helmfile.md:74
-#: src/reference/manifest-types/helmfile.md:254
-#: src/reference/manifest-types/helmfile.md:257
-#: src/reference/manifest-types/helmfile.md:264
-#: src/reference/manifest-types/helmfile.md:269
+#: src/reference/manifest-types/helmfile.md:270
+#: src/reference/manifest-types/helmfile.md:273
+#: src/reference/manifest-types/helmfile.md:280
+#: src/reference/manifest-types/helmfile.md:285
 #: src/reference/manifest-types/oras.md:178
 msgid "from"
 msgstr "from"
@@ -3916,8 +3912,8 @@ msgstr "from"
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:214
 #: src/reference/tfstate.md:218 src/reference/tfstate.md:219
 #: src/reference/tfstate.md:276 src/reference/tfstate.md:277
-#: src/reference/manifest-types/helmfile.md:269
-#: src/reference/manifest-types/helmfile.md:270
+#: src/reference/manifest-types/helmfile.md:285
+#: src/reference/manifest-types/helmfile.md:286
 msgid "tfstate"
 msgstr "tfstate"
 
@@ -3926,7 +3922,7 @@ msgstr "tfstate"
 #: src/reference/tfstate.md:30 src/reference/tfstate.md:42
 #: src/reference/tfstate.md:210 src/reference/tfstate.md:215
 #: src/reference/tfstate.md:220 src/reference/tfstate.md:278
-#: src/reference/manifest-types/helmfile.md:271
+#: src/reference/manifest-types/helmfile.md:287
 msgid "source"
 msgstr "source"
 
@@ -4352,8 +4348,7 @@ msgid ""
 "**`spec.contextMatches` を入れておく** ことを強く推奨します。"
 msgstr ""
 "If there is any possibility you will run destroy against the cluster, we "
-"strongly recommend **including `spec.contextMatches`** in that "
-"`tazuna.yaml`."
+"strongly recommend **including `spec.contextMatches`** in that `tazuna.yaml`."
 
 #: src/operations/destroy-runbook.md:26 src/reference/test-plugin.md:58
 msgid "# ...\n"
@@ -4380,9 +4375,8 @@ msgid ""
 msgstr ""
 "A context name is an alias given in your local kubeconfig, so it cannot "
 "catch the case where the same name points to a different cluster. For "
-"production, also add [`clusterUID`](../reference/tazuna-"
-"yaml.md#clusteruid) (the UID of the `kube-system` Namespace) to pin the "
-"cluster itself."
+"production, also add [`clusterUID`](../reference/tazuna-yaml.md#clusteruid) "
+"(the UID of the `kube-system` Namespace) to pin the cluster itself."
 
 #: src/operations/destroy-runbook.md:37
 msgid "標準フロー"
@@ -4440,8 +4434,8 @@ msgstr "Load and validate `tazuna.yaml`."
 
 #: src/operations/destroy-runbook.md:61
 msgid ""
-"`contextMatches` / `serverMatches` / `clusterUID` を評価する。不一致なら即"
-"終了。"
+"`contextMatches` / `serverMatches` / `clusterUID` を評価する。不一致なら即終"
+"了。"
 msgstr ""
 "Evaluate `contextMatches` / `serverMatches` / `clusterUID`. Abort "
 "immediately on mismatch."
@@ -4541,8 +4535,8 @@ msgstr ""
 
 #: src/operations/destroy-runbook.md:91
 msgid ""
-"本番系の `tazuna.yaml` には必ず `contextMatches` を入れる。プロンプトで止ま"
-"れるよう `--force` は付けない。"
+"本番系の `tazuna.yaml` には必ず `contextMatches` を入れる。プロンプトで止まれ"
+"るよう `--force` は付けない。"
 msgstr ""
 "Always include `contextMatches` in production-tier `tazuna.yaml`. Avoid `--"
 "force` so that the prompt remains as a stop."
@@ -5527,9 +5521,9 @@ msgid ""
 "`tazuna.yaml` に [`spec.contextMatches`](../reference/tazuna-"
 "yaml.md#contextmatches) を 入れておけば、誤って違うクラスタを向いた "
 "kubeconfig で apply しようとしても 即終了します。CI でも有効な保険になりま"
-"す。CI の kubeconfig は context 名が 毎回同じになりがちなので、"
-"[`clusterUID`](../reference/tazuna-yaml.md#clusteruid) で クラスタそのもの"
-"を固定しておくとより確実です。"
+"す。CI の kubeconfig は context 名が 毎回同じになりがちなので、[`clusterUID`]"
+"(../reference/tazuna-yaml.md#clusteruid) で クラスタそのものを固定しておくと"
+"より確実です。"
 msgstr ""
 "Including [`spec.contextMatches`](../reference/tazuna-"
 "yaml.md#contextmatches) in `tazuna.yaml` makes the system fail fast if it "
@@ -5963,7 +5957,8 @@ msgstr "`--otlp-insecure`"
 #: src/reference/cli/build.md:84 src/reference/cli/build.md:85
 #: src/reference/cli/build.md:86 src/reference/cli/check.md:27
 #: src/reference/cli/destroy.md:62 src/reference/cli/destroy.md:64
-#: src/reference/cli/destroy.md:65 src/reference/cli/state-diff.md:52
+#: src/reference/cli/destroy.md:65 src/reference/cli/plan.md:138
+#: src/reference/cli/plan.md:139 src/reference/cli/state-diff.md:52
 #: src/reference/cli/state-drift.md:109
 #: src/reference/cli/secret-to-genesissecret.md:43
 msgid "bool"
@@ -5981,7 +5976,8 @@ msgstr "bool"
 #: src/reference/cli/build.md:84 src/reference/cli/build.md:85
 #: src/reference/cli/build.md:86 src/reference/cli/check.md:27
 #: src/reference/cli/destroy.md:62 src/reference/cli/destroy.md:64
-#: src/reference/cli/destroy.md:65 src/reference/cli/state-diff.md:52
+#: src/reference/cli/destroy.md:65 src/reference/cli/plan.md:138
+#: src/reference/cli/plan.md:139 src/reference/cli/state-diff.md:52
 #: src/reference/cli/state-drift.md:109
 #: src/reference/cli/secret-to-genesissecret.md:43
 msgid "`false`"
@@ -6201,8 +6197,8 @@ msgstr "tazuna apply (with tracing)"
 #: src/operations/observability.md:79
 #: src/reference/manifest-types/helmfile.md:74
 #: src/reference/manifest-types/helmfile.md:75
-#: src/reference/manifest-types/helmfile.md:254
-#: src/reference/manifest-types/helmfile.md:255
+#: src/reference/manifest-types/helmfile.md:270
+#: src/reference/manifest-types/helmfile.md:271
 #: src/reference/manifest-types/oras.md:178
 #: src/reference/manifest-types/oras.md:179
 msgid "env"
@@ -6553,6 +6549,7 @@ msgstr "`apiVersion`"
 #: src/reference/cli/build.md:85 src/reference/cli/build.md:86
 #: src/reference/cli/check.md:27 src/reference/cli/destroy.md:62
 #: src/reference/cli/destroy.md:64 src/reference/cli/destroy.md:65
+#: src/reference/cli/plan.md:138 src/reference/cli/plan.md:139
 #: src/reference/cli/state-diff.md:52 src/reference/cli/state-drift.md:109
 #: src/reference/cli/secret-to-genesissecret.md:36
 #: src/reference/cli/secret-to-genesissecret.md:37
@@ -6723,8 +6720,8 @@ msgstr "`or`"
 
 #: src/reference/tazuna-yaml.md:44
 msgid ""
-"`contextMatches` の評価モード。`or`（いずれかに一致）または `and`（すべてに"
-"一致）。"
+"`contextMatches` の評価モード。`or`（いずれかに一致）または `and`（すべてに一"
+"致）。"
 msgstr ""
 "Evaluation mode for `contextMatches`. Either `or` (match any) or `and` "
 "(match all)."
@@ -6896,16 +6893,15 @@ msgstr ""
 msgid ""
 "`KUBECONFIG` が未設定の Pod 内で動かすと、tazuna は in-cluster config"
 "（ServiceAccount）で 接続します（[kubeconfig](./cli/index.md#kubeconfig) 参"
-"照）。in-cluster config には context 名が 無いので、`contextMatches` を設定"
-"しているとエラーになります。Pod 内で使う場合は [`serverMatches`]"
-"(#servermatches) か [`clusterUID`](#clusteruid) で接続先を固定してくださ"
-"い。"
+"照）。in-cluster config には context 名が 無いので、`contextMatches` を設定し"
+"ているとエラーになります。Pod 内で使う場合は [`serverMatches`]"
+"(#servermatches) か [`clusterUID`](#clusteruid) で接続先を固定してください。"
 msgstr ""
 "When run inside a Pod with `KUBECONFIG` unset, tazuna connects with the in-"
 "cluster config (ServiceAccount) (see [kubeconfig](./cli/"
 "index.md#kubeconfig)). The in-cluster config has no context name, so setting "
-"`contextMatches` is an error. When running inside a Pod, pin the target "
-"with [`serverMatches`](#servermatches) or [`clusterUID`](#clusteruid)."
+"`contextMatches` is an error. When running inside a Pod, pin the target with "
+"[`serverMatches`](#servermatches) or [`clusterUID`](#clusteruid)."
 
 #: src/reference/tazuna-yaml.md:88
 msgid ""
@@ -6953,9 +6949,9 @@ msgstr ""
 
 #: src/reference/tazuna-yaml.md:113
 msgid ""
-"`contextMatches` と同じく **完全一致** で評価し、いずれか 1 つにマッチすれ"
-"ば OK です （`contextMatchMode` の影響は受けません）。URL 中の `.` は "
-"`\\.` とエスケープしてください。"
+"`contextMatches` と同じく **完全一致** で評価し、いずれか 1 つにマッチすれば "
+"OK です （`contextMatchMode` の影響は受けません）。URL 中の `.` は `\\.` とエ"
+"スケープしてください。"
 msgstr ""
 "Like `contextMatches`, patterns are evaluated as a **full match**, and "
 "matching any one of them is OK (`contextMatchMode` does not apply). Escape "
@@ -7015,27 +7011,27 @@ msgstr ""
 
 #: src/reference/tazuna-yaml.md:135
 msgid ""
-"`contextMatches` → `serverMatches` → `clusterUID` の順に評価し、設定したも"
-"のは **すべて** 満たす必要があります。API サーバへの問い合わせが要る "
+"`contextMatches` → `serverMatches` → `clusterUID` の順に評価し、設定したもの"
+"は **すべて** 満たす必要があります。API サーバへの問い合わせが要る "
 "`clusterUID` は最後に評価します。"
 msgstr ""
 "Guards are evaluated in the order `contextMatches` → `serverMatches` → "
-"`clusterUID`, and **all** configured guards must be satisfied. "
-"`clusterUID`, which requires a request to the API server, is evaluated last."
+"`clusterUID`, and **all** configured guards must be satisfied. `clusterUID`, "
+"which requires a request to the API server, is evaluated last."
 
 #: src/reference/tazuna-yaml.md:152
 msgid ""
 "`environments` は **環境名をキーとするマップ** です。`-e/--environment "
 "<name>` フラグで環境を選択すると、ルート直下の `contextMatches` / "
-"`contextMatchMode` / `serverMatches` / `clusterUID` の代わりに、選択した"
-"環境のものが使われます。同じ `tazuna.yaml` を staging / production など複数の"
-"クラスタに向けて安全に使い回すための仕組みです。"
+"`contextMatchMode` / `serverMatches` / `clusterUID` の代わりに、選択した環境"
+"のものが使われます。同じ `tazuna.yaml` を staging / production など複数のクラ"
+"スタに向けて安全に使い回すための仕組みです。"
 msgstr ""
 "`environments` is a **map keyed by environment name**. When you select an "
 "environment with the `-e/--environment <name>` flag, the selected "
 "environment's values are used instead of the top-level `contextMatches` / "
-"`contextMatchMode` / `serverMatches` / `clusterUID`. It is the mechanism "
-"for safely reusing the same `tazuna.yaml` across multiple clusters such as "
+"`contextMatchMode` / `serverMatches` / `clusterUID`. It is the mechanism for "
+"safely reusing the same `tazuna.yaml` across multiple clusters such as "
 "staging / production."
 
 #: src/reference/tazuna-yaml.md:157
@@ -7056,25 +7052,25 @@ msgstr "Root value"
 
 #: src/reference/tazuna-yaml.md:162
 msgid ""
-"この環境における評価モード。空ならルート直下の `contextMatchMode` を継承"
-"し、それも空なら `or` になります。"
+"この環境における評価モード。空ならルート直下の `contextMatchMode` を継承し、"
+"それも空なら `or` になります。"
 msgstr ""
 "The evaluation mode for this environment. If empty, it inherits the top-"
 "level `contextMatchMode`; if that is also empty, it defaults to `or`."
 
 #: src/reference/tazuna-yaml.md:163
 msgid ""
-"この環境で有効にする `serverMatches` パターン。ルート直下の "
-"`serverMatches` を **完全に置き換えます**（継承しません）。"
+"この環境で有効にする `serverMatches` パターン。ルート直下の `serverMatches` "
+"を **完全に置き換えます**（継承しません）。"
 msgstr ""
-"The `serverMatches` patterns to enable for this environment. It "
-"**completely replaces** the top-level `serverMatches` (it is not inherited)."
+"The `serverMatches` patterns to enable for this environment. It **completely "
+"replaces** the top-level `serverMatches` (it is not inherited)."
 
 #: src/reference/tazuna-yaml.md:164
 msgid ""
 "この環境で接続を許可するクラスタの `kube-system` Namespace の UID。ルート直下"
-"の `clusterUID` を **完全に置き換えます**（空なら継承せず、UID の照合をしま"
-"せん）。"
+"の `clusterUID` を **完全に置き換えます**（空なら継承せず、UID の照合をしませ"
+"ん）。"
 msgstr ""
 "The UID of the `kube-system` Namespace of the cluster allowed for this "
 "environment. It **completely replaces** the top-level `clusterUID` (if "
@@ -7087,12 +7083,12 @@ msgstr "Resolution rules:"
 #: src/reference/tazuna-yaml.md:168
 msgid ""
 "`-e` を **渡さない** 場合、`environments` は無視され、ルート直下の "
-"`contextMatches` / `contextMatchMode` / `serverMatches` / `clusterUID` "
-"が使われます。"
+"`contextMatches` / `contextMatchMode` / `serverMatches` / `clusterUID` が使わ"
+"れます。"
 msgstr ""
 "If you do **not** pass `-e`, `environments` is ignored and the top-level "
-"`contextMatches` / `contextMatchMode` / `serverMatches` / `clusterUID` "
-"are used."
+"`contextMatches` / `contextMatchMode` / `serverMatches` / `clusterUID` are "
+"used."
 
 #: src/reference/tazuna-yaml.md:170
 msgid ""
@@ -7101,9 +7097,8 @@ msgid ""
 "（`contextMatchMode` だけは環境側が空なら継承します）。"
 msgstr ""
 "If you pass `-e <name>`, `environments.<name>` is used. The top-level "
-"`contextMatches` / `serverMatches` / `clusterUID` are not referenced "
-"(only `contextMatchMode` is inherited when the environment leaves it "
-"empty)."
+"`contextMatches` / `serverMatches` / `clusterUID` are not referenced (only "
+"`contextMatchMode` is inherited when the environment leaves it empty)."
 
 #: src/reference/tazuna-yaml.md:173
 msgid ""
@@ -8074,8 +8069,7 @@ msgid "`spec.contextMatches` が正規表現としてコンパイル可能であ
 msgstr "`spec.contextMatches` must be compilable as regular expressions."
 
 #: src/reference/tazuna-yaml.md:499
-msgid ""
-"`spec.contextMatchMode` が `or` / `and` / 未設定のいずれかであること。"
+msgid "`spec.contextMatchMode` が `or` / `and` / 未設定のいずれかであること。"
 msgstr "`spec.contextMatchMode` must be one of `or` / `and` / unset."
 
 #: src/reference/tazuna-yaml.md:500
@@ -8333,13 +8327,13 @@ msgstr ""
 
 #: src/reference/tazuna-hint-yaml.md:69
 msgid ""
-"条件付き必須（`requiredWith` / `requiredWithout`）の判定は、上記のゼロ値注"
-"入の結果ではなく、 **ユーザーから明示的に提供された値の集合** に対して行われ"
-"ます。 ゼロ値が入った var が「提供済み」と誤判定されないようにするための実装"
-"です。"
+"条件付き必須（`requiredWith` / `requiredWithout`）の判定は、上記のゼロ値注入"
+"の結果ではなく、 **ユーザーから明示的に提供された値の集合** に対して行われま"
+"す。 ゼロ値が入った var が「提供済み」と誤判定されないようにするための実装で"
+"す。"
 msgstr ""
-"Conditional-required (`requiredWith` / `requiredWithout`) evaluation is "
-"done against **the set of values explicitly provided by the user**, not the "
+"Conditional-required (`requiredWith` / `requiredWithout`) evaluation is done "
+"against **the set of values explicitly provided by the user**, not the "
 "result after zero-value injection. This is to prevent vars with injected "
 "zero values from being mistakenly treated as \"provided.\""
 
@@ -8549,19 +8543,19 @@ msgstr "`vars[*].format` must be a known value (see [format](#format))."
 
 #: src/reference/tazuna-hint-yaml.md:127
 msgid ""
-"`vars[*].requiredWith` / `vars[*].requiredWithout` の参照先が `vars` に存在"
-"すること。"
+"`vars[*].requiredWith` / `vars[*].requiredWithout` の参照先が `vars` に存在す"
+"ること。"
 msgstr ""
-"References of `vars[*].requiredWith` / `vars[*].requiredWithout` must "
-"exist in `vars`."
+"References of `vars[*].requiredWith` / `vars[*].requiredWithout` must exist "
+"in `vars`."
 
 #: src/reference/tazuna-hint-yaml.md:128
 msgid ""
-"`vars[*].required: true` と `requiredWith` / `requiredWithout` を併用してい"
-"ないこと。"
+"`vars[*].required: true` と `requiredWith` / `requiredWithout` を併用していな"
+"いこと。"
 msgstr ""
-"`vars[*].required: true` and `requiredWith` / `requiredWithout` must not "
-"be combined."
+"`vars[*].required: true` and `requiredWith` / `requiredWithout` must not be "
+"combined."
 
 #: src/reference/tazuna-hint-yaml.md:129
 msgid "`rules[*].type` が既知の値であること（現状は `oneof_required` のみ）。"
@@ -8990,7 +8984,7 @@ msgid "sshPrivateKey"
 msgstr "sshPrivateKey"
 
 #: src/reference/genesis-secret.md:123
-#: src/reference/manifest-types/helmfile.md:264
+#: src/reference/manifest-types/helmfile.md:280
 msgid "static"
 msgstr "static"
 
@@ -9274,11 +9268,11 @@ msgstr ""
 
 #: src/reference/genesis-secret.md:217 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
-#: src/reference/manifest-types/helmfile.md:241
+#: src/reference/manifest-types/helmfile.md:257
 #: src/reference/manifest-types/oras.md:148 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:69 src/reference/cli/build.md:90
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:75
-#: src/reference/cli/plan.md:139 src/reference/cli/status.md:80
+#: src/reference/cli/plan.md:143 src/reference/cli/status.md:80
 #: src/reference/cli/state-list.md:25 src/reference/cli/state-diff.md:57
 #: src/reference/cli/state-drift.md:111
 #: src/reference/cli/secret-to-genesissecret.md:45 src/reference/cli/tags.md:35
@@ -9326,12 +9320,12 @@ msgid "kubernetes.io/tls"
 msgstr "kubernetes.io/tls"
 
 #: src/reference/genesis-secret.md:259
-#: src/reference/manifest-types/helmfile.md:266
+#: src/reference/manifest-types/helmfile.md:282
 msgid "managed-by"
 msgstr "managed-by"
 
 #: src/reference/genesis-secret.md:259 src/reference/state.md:68
-#: src/reference/manifest-types/helmfile.md:266
+#: src/reference/manifest-types/helmfile.md:282
 msgid "tazuna"
 msgstr "tazuna"
 
@@ -10966,7 +10960,7 @@ msgstr "WaitUntil"
 
 #: src/reference/test-plugin.md:55 src/reference/test-plugin.md:97
 #: src/reference/test-plugin.md:140
-#: src/reference/manifest-types/helmfile.md:251
+#: src/reference/manifest-types/helmfile.md:267
 msgid "timeoutSeconds"
 msgstr "timeoutSeconds"
 
@@ -12741,8 +12735,10 @@ msgid ""
 msgstr ""
 "<repository URL>        # https://... or oci://...\n"
 "    # username: <basic auth user>  # optional (HTTP(S) repositories only)\n"
-"    # password: {{ .Values.<var name> }}  # plain text is not allowed; see below\n"
-"    # oci: true                    # to treat a registry whose url is not oci:// as OCI\n"
+"    # password: {{ .Values.<var name> }}  # plain text is not allowed; see "
+"below\n"
+"    # oci: true                    # to treat a registry whose url is not "
+"oci:// as OCI\n"
 
 #: src/reference/manifest-types/helmfile.md:42
 msgid "releases"
@@ -12811,7 +12807,12 @@ msgid ""
 "`tazuna.hint.yaml` の `default`、var の値を加工したもの) は、chart を取得する"
 "前にエラーになります。"
 msgstr ""
-"`repositories[].password` cannot be written in plain text. Reference a [`vars`](#vars) entry with `from: env` / `op` / `tfstate` **as-is** in the template (`password: {{ .Values.repoPassword }}`). If the rendered `password` does not match the value of any of those vars (written directly, a `from: static` var, a `default` from `tazuna.hint.yaml`, or a modified var value), an error is raised before the chart is fetched."
+"`repositories[].password` cannot be written in plain text. Reference a "
+"[`vars`](#vars) entry with `from: env` / `op` / `tfstate` **as-is** in the "
+"template (`password: {{ .Values.repoPassword }}`). If the rendered "
+"`password` does not match the value of any of those vars (written directly, "
+"a `from: static` var, a `default` from `tazuna.hint.yaml`, or a modified var "
+"value), an error is raised before the chart is fetched."
 
 #: src/reference/manifest-types/helmfile.md:66
 msgid "# tazuna.yaml\n"
@@ -13475,86 +13476,141 @@ msgstr ""
 "resolution fails (environment variable unset, field missing in the 1Password "
 "item, etc.), it fails without touching the cluster."
 
-#: src/reference/manifest-types/helmfile.md:247
+#: src/reference/manifest-types/helmfile.md:241
+msgid "discovery のキャッシュ"
+msgstr "Discovery Cache"
+
+#: src/reference/manifest-types/helmfile.md:243
+msgid ""
+"render で使う `.Capabilities.KubeVersion` / `.Capabilities.APIVersions` は、"
+"cluster の discovery から取得します。 `build` だけは、discovery の結果を "
+"`$XDG_CACHE_HOME/tazuna`（未設定なら `~/.cache/tazuna`）の下の `discovery/` "
+"と `http/` にキャッシュします。"
+msgstr ""
+"The `.Capabilities.KubeVersion` / `.Capabilities.APIVersions` used for "
+"rendering are obtained from cluster discovery. Only `build` caches the "
+"discovery results under `discovery/` and `http/` in `$XDG_CACHE_HOME/tazuna`"
+" (or `~/.cache/tazuna` if unset)."
+
+#: src/reference/manifest-types/helmfile.md:246
+msgid ""
+"キャッシュに有効期限はなく、実行のたびに ETag で API server に問い合わせ直し"
+"ます。 cluster 側が変わっていなければ本文を受け取らずにキャッシュを使い、CRD "
+"の追加などで変わっていれば新しい内容を取得します。"
+msgstr ""
+"The cache has no expiry: every run asks the API server again using the ETag."
+" If nothing has changed on the cluster, the cached content is used without "
+"receiving the body; if something has changed, such as a CRD being added, the"
+" new content is fetched."
+
+#: src/reference/manifest-types/helmfile.md:249
+msgid ""
+"`plan` / `apply` / `destroy` / `state diff` はキャッシュを使わず、毎回 "
+"discovery します。 キャッシュのディレクトリに書き込める人は、キャッシュを書き"
+"換えて render に使う Capabilities を変えられるためです（ETag による問い合わせ"
+"では書き換えを検出できません）。 cluster を変更するコマンドや、その判断に使う"
+"コマンドには、検証できないキャッシュを使いません。 `build` の出力を CI の判定"
+"に使う場合は、キャッシュのディレクトリを他のジョブと共有しないでください。"
+msgstr ""
+"`plan` / `apply` / `destroy` / `state diff` do not use the cache and perform"
+" discovery every time. Anyone who can write to the cache directory can "
+"rewrite the cache and change the Capabilities used for rendering (asking "
+"with the ETag cannot detect such rewrites). Commands that change the "
+"cluster, or that are used to decide such changes, do not use a cache that "
+"cannot be verified. If you use the output of `build` for decisions in CI, do"
+" not share the cache directory with other jobs."
+
+#: src/reference/manifest-types/helmfile.md:254
+msgid ""
+"`build` に `--no-cache` を付けると、キャッシュを読み書きせずに discovery しま"
+"す。 キャッシュの置き場所を決められない場合（`HOME` が無いなど）や、キャッ"
+"シュの書き込みに失敗した場合も、キャッシュなしで続行します。"
+msgstr ""
+"Passing `--no-cache` to `build` performs discovery without reading or "
+"writing the cache. If the cache location cannot be determined (e.g. `HOME` "
+"is not set) or writing the cache fails, tazuna also continues without the "
+"cache."
+
+#: src/reference/manifest-types/helmfile.md:263
 msgid "./helmfile/cert-manager"
 msgstr "./helmfile/cert-manager"
 
-#: src/reference/manifest-types/helmfile.md:249
+#: src/reference/manifest-types/helmfile.md:265
 #: src/reference/manifest-types/oras.md:162
 msgid "includeCRDs"
 msgstr "includeCRDs"
 
-#: src/reference/manifest-types/helmfile.md:250
+#: src/reference/manifest-types/helmfile.md:266
 #: src/reference/manifest-types/oras.md:163
 msgid "wait"
 msgstr "wait"
 
-#: src/reference/manifest-types/helmfile.md:253
+#: src/reference/manifest-types/helmfile.md:269
 msgid "clusterIssuerEmail"
 msgstr "clusterIssuerEmail"
 
-#: src/reference/manifest-types/helmfile.md:255
+#: src/reference/manifest-types/helmfile.md:271
 msgid "CLUSTER_ISSUER_EMAIL"
 msgstr "CLUSTER_ISSUER_EMAIL"
 
-#: src/reference/manifest-types/helmfile.md:256
+#: src/reference/manifest-types/helmfile.md:272
 msgid "dnsProviderApiToken"
 msgstr "dnsProviderApiToken"
 
-#: src/reference/manifest-types/helmfile.md:257
-#: src/reference/manifest-types/helmfile.md:258
+#: src/reference/manifest-types/helmfile.md:273
+#: src/reference/manifest-types/helmfile.md:274
 msgid "op"
 msgstr "op"
 
-#: src/reference/manifest-types/helmfile.md:259
+#: src/reference/manifest-types/helmfile.md:275
 msgid "label"
 msgstr "label"
 
-#: src/reference/manifest-types/helmfile.md:260
+#: src/reference/manifest-types/helmfile.md:276
 msgid "vault"
 msgstr "vault"
 
-#: src/reference/manifest-types/helmfile.md:260
+#: src/reference/manifest-types/helmfile.md:276
 msgid "example-vault"
 msgstr "example-vault"
 
-#: src/reference/manifest-types/helmfile.md:261
+#: src/reference/manifest-types/helmfile.md:277
 msgid "item"
 msgstr "item"
 
-#: src/reference/manifest-types/helmfile.md:261
+#: src/reference/manifest-types/helmfile.md:277
 msgid "dns-provider"
 msgstr "dns-provider"
 
-#: src/reference/manifest-types/helmfile.md:262
+#: src/reference/manifest-types/helmfile.md:278
 msgid "field"
 msgstr "field"
 
-#: src/reference/manifest-types/helmfile.md:262
+#: src/reference/manifest-types/helmfile.md:278
 msgid "dns-provider-api-token"
 msgstr "dns-provider-api-token"
 
-#: src/reference/manifest-types/helmfile.md:263
+#: src/reference/manifest-types/helmfile.md:279
 msgid "extraLabels"
 msgstr "extraLabels"
 
-#: src/reference/manifest-types/helmfile.md:265
+#: src/reference/manifest-types/helmfile.md:281
 msgid "staticMap"
 msgstr "staticMap"
 
-#: src/reference/manifest-types/helmfile.md:267
+#: src/reference/manifest-types/helmfile.md:283
 msgid "tier"
 msgstr "tier"
 
-#: src/reference/manifest-types/helmfile.md:267 src/reference/cli/build.md:43
+#: src/reference/manifest-types/helmfile.md:283 src/reference/cli/build.md:43
 msgid "platform"
 msgstr "platform"
 
-#: src/reference/manifest-types/helmfile.md:268
+#: src/reference/manifest-types/helmfile.md:284
 msgid "hostedZoneId"
 msgstr "hostedZoneId"
 
-#: src/reference/manifest-types/helmfile.md:271
+#: src/reference/manifest-types/helmfile.md:287
 msgid ""
 "dns            # spec.tfstates[].name\n"
 "            address"
@@ -13562,22 +13618,22 @@ msgstr ""
 "dns            # spec.tfstates[].name\n"
 "            address"
 
-#: src/reference/manifest-types/helmfile.md:272
+#: src/reference/manifest-types/helmfile.md:288
 msgid "output.hosted_zone_id"
 msgstr "output.hosted_zone_id"
 
-#: src/reference/manifest-types/helmfile.md:277
+#: src/reference/manifest-types/helmfile.md:293
 msgid ""
 "helmfile.vars の制約: [`tazuna.hint.yaml` スキーマ](../tazuna-hint-yaml.md)"
 msgstr ""
 "helmfile.vars constraints: [`tazuna.hint.yaml` schema](../tazuna-hint-"
 "yaml.md)"
 
-#: src/reference/manifest-types/helmfile.md:278
+#: src/reference/manifest-types/helmfile.md:294
 msgid "`from: tfstate`: [tfstate 参照](../tfstate.md)"
 msgstr "`from: tfstate`: [tfstate References](../tfstate.md)"
 
-#: src/reference/manifest-types/helmfile.md:279
+#: src/reference/manifest-types/helmfile.md:295
 msgid ""
 "用語: [helmfile](../../concepts/glossary.md#helmfile) / [Helm](../../"
 "concepts/glossary.md#helm) / [1Password](../../concepts/"
@@ -13737,7 +13793,8 @@ msgid ""
 "registry のパスワード（token）の取得元。`from: env` / `op` / `tfstate` のいず"
 "れか。"
 msgstr ""
-"Where to fetch the registry password (token) from: `from: env`, `op`, or `tfstate`."
+"Where to fetch the registry password (token) from: `from: env`, `op`, or "
+"`tfstate`."
 
 #: src/reference/manifest-types/oras.md:38
 msgid ""
@@ -13745,7 +13802,10 @@ msgid ""
 "と同じ形式で書きます。 資格情報をリポジトリに平文で残さないため、次の書き方"
 "は `check` / `plan` / `apply` などの バリデーションでエラーになります。"
 msgstr ""
-"`usernameFrom` / `passwordFrom` use the same format as helmfile [`vars`](./helmfile.md#vars). To keep credentials out of the repository in plain text, the following are rejected by validation in `check` / `plan` / `apply` and other commands."
+"`usernameFrom` / `passwordFrom` use the same format as helmfile [`vars`](./"
+"helmfile.md#vars). To keep credentials out of the repository in plain text, "
+"the following are rejected by validation in `check` / `plan` / `apply` and "
+"other commands."
 
 #: src/reference/manifest-types/oras.md:42
 msgid "`password` に値を直接書く（`passwordFrom` を使ってください）"
@@ -13765,14 +13825,17 @@ msgid ""
 "があります。 解決した値が文字列でない（object / list など）場合はエラーになり"
 "ます。"
 msgstr ""
-"For `from: tfstate`, `tfstate.source` must be declared in `spec.tfstates[]`. An error is raised if the resolved value is not a string (an object, list, etc.)."
+"For `from: tfstate`, `tfstate.source` must be declared in `spec.tfstates[]`. "
+"An error is raised if the resolved value is not a string (an object, list, "
+"etc.)."
 
 #: src/reference/manifest-types/oras.md:49
 msgid ""
 "`username` / `usernameFrom` / `passwordFrom` がすべて空のときは override 扱い"
 "になりません（[認証の解決](#認証の解決) 参照）。"
 msgstr ""
-"If `username`, `usernameFrom`, and `passwordFrom` are all empty, this is not treated as an override (see [Credential resolution](#認証の解決))."
+"If `username`, `usernameFrom`, and `passwordFrom` are all empty, this is not "
+"treated as an override (see [Credential resolution](#認証の解決))."
 
 #: src/reference/manifest-types/oras.md:51
 msgid "ORASDelegate"
@@ -14014,7 +14077,8 @@ msgid ""
 "`oras.auth` の override（`username` / `usernameFrom` / `passwordFrom` のいず"
 "れかを指定）"
 msgstr ""
-"`oras.auth` override (any of `username` / `usernameFrom` / `passwordFrom` is set)"
+"`oras.auth` override (any of `username` / `usernameFrom` / `passwordFrom` is "
+"set)"
 
 #: src/reference/manifest-types/oras.md:119
 msgid ""
@@ -14031,7 +14095,9 @@ msgid ""
 "`oras.auth` を書いていてもこれらがすべて空のときは override 扱いされず、 "
 "docker 側へフォールバックします（意図しない anonymous 化を避けるため）。"
 msgstr ""
-"Even if you write `oras.auth`, if all of these are empty it is not treated as an override and falls back to the docker side (to avoid unintended anonymization)."
+"Even if you write `oras.auth`, if all of these are empty it is not treated "
+"as an override and falls back to the docker side (to avoid unintended "
+"anonymization)."
 
 #: src/reference/manifest-types/oras.md:125
 msgid ""
@@ -14039,7 +14105,10 @@ msgid ""
 "れます。 digest 指定でキャッシュ済みの artifact を使う場合や `--offline` のと"
 "きは、環境変数の 参照や 1Password へのアクセスは行われません。"
 msgstr ""
-"`usernameFrom` / `passwordFrom` are resolved only when the registry asks for authentication. When a cached artifact is used via a digest reference, or with `--offline`, no environment variables are read and 1Password is not accessed."
+"`usernameFrom` / `passwordFrom` are resolved only when the registry asks for "
+"authentication. When a cached artifact is used via a digest reference, or "
+"with `--offline`, no environment variables are read and 1Password is not "
+"accessed."
 
 #: src/reference/manifest-types/oras.md:129
 msgid ""
@@ -14561,10 +14630,10 @@ msgid ""
 "接続先を照合します。 照合する context 名と API サーバ URL は、接続に使うクラ"
 "イアントと同じ kubeconfig の 読み込みから取ります。"
 msgstr ""
-"If any of `spec.contextMatches` / `spec.serverMatches` / "
-"`spec.clusterUID` is set in `tazuna.yaml`, the target is verified **right "
-"before touching the cluster**. The context name and API server URL are taken "
-"from the same kubeconfig load as the client used for the connection."
+"If any of `spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` "
+"is set in `tazuna.yaml`, the target is verified **right before touching the "
+"cluster**. The context name and API server URL are taken from the same "
+"kubeconfig load as the client used for the connection."
 
 #: src/reference/cli/index.md:58
 msgid "評価が走るコマンド: `plan` / `apply` / `destroy`"
@@ -14581,15 +14650,14 @@ msgstr ""
 
 #: src/reference/cli/index.md:62
 msgid ""
-"`contextMatches` の評価モードは `spec.contextMatchMode`（`or` / `and`、デ"
-"フォルト `or`）に従います。 詳細は [`tazuna.yaml` スキーマ - contextMatches]"
-"(../tazuna-yaml.md#contextmatches) / [serverMatches](../tazuna-"
-"yaml.md#servermatches) / [clusterUID](../tazuna-yaml.md#clusteruid) を参"
-"照。"
+"`contextMatches` の評価モードは `spec.contextMatchMode`（`or` / `and`、デフォ"
+"ルト `or`）に従います。 詳細は [`tazuna.yaml` スキーマ - contextMatches](../"
+"tazuna-yaml.md#contextmatches) / [serverMatches](../tazuna-"
+"yaml.md#servermatches) / [clusterUID](../tazuna-yaml.md#clusteruid) を参照。"
 msgstr ""
 "The evaluation mode of `contextMatches` follows `spec.contextMatchMode` "
-"(`or` / `and`, default `or`). See [`tazuna.yaml` schema - contextMatches]"
-"(../tazuna-yaml.md#contextmatches) / [serverMatches](../tazuna-"
+"(`or` / `and`, default `or`). See [`tazuna.yaml` schema - contextMatches](../"
+"tazuna-yaml.md#contextmatches) / [serverMatches](../tazuna-"
 "yaml.md#servermatches) / [clusterUID](../tazuna-yaml.md#clusteruid) for "
 "details."
 
@@ -14914,13 +14982,13 @@ msgstr "Load and validate `tazuna.yaml`."
 
 #: src/reference/cli/apply.md:16 src/reference/cli/destroy.md:17
 msgid ""
-"`spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` が設定さ"
-"れていれば、 接続先の context 名 / API サーバ URL / `kube-system` の UID と照"
-"合する。合致しなければ即終了する。"
+"`spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` が設定されて"
+"いれば、 接続先の context 名 / API サーバ URL / `kube-system` の UID と照合す"
+"る。合致しなければ即終了する。"
 msgstr ""
-"If `spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` is "
-"set, match against the target's context name / API server URL / `kube-"
-"system` UID. Abort immediately on mismatch."
+"If `spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` is set, "
+"match against the target's context name / API server URL / `kube-system` "
+"UID. Abort immediately on mismatch."
 
 #: src/reference/cli/apply.md:18
 msgid ""
@@ -15103,12 +15171,12 @@ msgstr ""
 "tags (OR evaluation)."
 
 #: src/reference/cli/apply.md:60 src/reference/cli/build.md:84
-#: src/reference/cli/destroy.md:64
+#: src/reference/cli/destroy.md:64 src/reference/cli/plan.md:138
 msgid "`--no-cache`"
 msgstr "`--no-cache`"
 
-#: src/reference/cli/apply.md:60 src/reference/cli/build.md:84
-#: src/reference/cli/destroy.md:64
+#: src/reference/cli/apply.md:60 src/reference/cli/destroy.md:64
+#: src/reference/cli/plan.md:138
 msgid ""
 "`type: oras` の Manifest で、キャッシュを使わずに常に registry から再取得しま"
 "す。"
@@ -15117,11 +15185,12 @@ msgstr ""
 "the cache."
 
 #: src/reference/cli/apply.md:61 src/reference/cli/build.md:85
-#: src/reference/cli/destroy.md:65
+#: src/reference/cli/destroy.md:65 src/reference/cli/plan.md:139
 msgid "`--offline`"
 msgstr "`--offline`"
 
 #: src/reference/cli/apply.md:61 src/reference/cli/build.md:85
+#: src/reference/cli/plan.md:139
 msgid ""
 "`type: oras` の Manifest で、registry へのアクセスを禁止します。キャッシュに"
 "ヒットしなければエラーになります。"
@@ -15171,7 +15240,7 @@ msgstr ""
 "layer. Must be at least 1."
 
 #: src/reference/cli/apply.md:67 src/reference/cli/build.md:88
-#: src/reference/cli/destroy.md:67
+#: src/reference/cli/destroy.md:67 src/reference/cli/plan.md:141
 msgid "`--no-cache` と `--offline` は同時に指定できません。"
 msgstr "`--no-cache` and `--offline` cannot be specified together."
 
@@ -15336,9 +15405,9 @@ msgstr "Writes the result to stdout."
 
 #: src/reference/cli/build.md:21
 msgid ""
-"`contextMatches` の評価は行いません。 クラスタへの reach も Manager の "
-"Build 実装次第ですが、 組み込みの Manager は基本的に kubeconfig を要求しませ"
-"ん （ORAS の registry pull は別途ネットワークアクセスを行います）。"
+"`contextMatches` の評価は行いません。 クラスタへの reach も Manager の Build "
+"実装次第ですが、 組み込みの Manager は基本的に kubeconfig を要求しません "
+"（ORAS の registry pull は別途ネットワークアクセスを行います）。"
 msgstr ""
 "Does not evaluate `contextMatches`. Whether the cluster is reached depends "
 "on the Manager's Build implementation, but the built-in Managers basically "
@@ -15468,6 +15537,18 @@ msgstr ""
 "The output of `--show-secrets` contains Secret values in plain text. Do not "
 "leave it in CI logs or artifacts. To keep the diff against the cluster for "
 "review, use [`tazuna plan`](./plan.md), which masks Secret values."
+
+#: src/reference/cli/build.md:84
+msgid ""
+"キャッシュを使いません。`type: oras` の Manifest は常に registry から再取得"
+"し、helmfile の描画に使う cluster の discovery もキャッシュなしで取得します"
+"（[discovery のキャッシュ](../manifest-types/helmfile.md#discovery-のキャッ"
+"シュ)）。"
+msgstr ""
+"Do not use caches. `type: oras` Manifests are always re-fetched from the "
+"registry, and the cluster discovery used for rendering helmfiles is fetched "
+"without the cache (see [Discovery Cache](../manifest-types/"
+"helmfile.md#discovery-cache))."
 
 #: src/reference/cli/build.md:86
 msgid "`--show-secrets`"
@@ -16023,15 +16104,15 @@ msgstr ""
 "Limits the plan target to Manifests carrying at least one of the specified "
 "tags (OR evaluation)."
 
-#: src/reference/cli/plan.md:150
+#: src/reference/cli/plan.md:154
 msgid "実際に反映するときは [`tazuna apply`](./apply.md)"
 msgstr "To actually apply, see [`tazuna apply`](./apply.md)"
 
-#: src/reference/cli/plan.md:151
+#: src/reference/cli/plan.md:155
 msgid "State 起点の差分は [`tazuna state diff`](./state-diff.md)"
 msgstr "For State-based diffs, see [`tazuna state diff`](./state-diff.md)"
 
-#: src/reference/cli/plan.md:152 src/reference/cli/status.md:91
+#: src/reference/cli/plan.md:156 src/reference/cli/status.md:91
 msgid "手動変更の検知は [`tazuna state drift`](./state-drift.md)"
 msgstr ""
 "For detecting manual changes, see [`tazuna state drift`](./state-drift.md)"
@@ -16527,9 +16608,9 @@ msgid ""
 "結果は使いません**。State に記録された ハッシュとライブの実体を比較するだけで"
 "す。"
 msgstr ""
-"It does not evaluate `contextMatches`. Unlike `tazuna state diff`, it "
-"**does not use the Build result**. It only compares the hash recorded in "
-"State against the live object."
+"It does not evaluate `contextMatches`. Unlike `tazuna state diff`, it **does "
+"not use the Build result**. It only compares the hash recorded in State "
+"against the live object."
 
 #: src/reference/cli/state-drift.md:27
 msgid "何を drift とみなすか"
@@ -17493,8 +17574,8 @@ msgstr "`pkg/kubecontext/`"
 
 #: src/contributing/development.md:73
 msgid ""
-"kubeconfig の読み込みと、`contextMatches` / `serverMatches` / "
-"`clusterUID` の評価。"
+"kubeconfig の読み込みと、`contextMatches` / `serverMatches` / `clusterUID` の"
+"評価。"
 msgstr ""
 "Loading kubeconfig and evaluating `contextMatches` / `serverMatches` / "
 "`clusterUID`."
@@ -18399,8 +18480,8 @@ msgstr ""
 #~ msgstr "Evaluating `contextMatches`"
 
 #~ msgid ""
-#~ "`tazuna.yaml` の `spec.contextMatches` が設定されている場合、 **クラスタ"
-#~ "に触る直前** に current-context 名と照合します。"
+#~ "`tazuna.yaml` の `spec.contextMatches` が設定されている場合、 **クラスタに"
+#~ "触る直前** に current-context 名と照合します。"
 #~ msgstr ""
 #~ "When `spec.contextMatches` is set in `tazuna.yaml`, the current-context "
 #~ "name is matched against it **immediately before touching the cluster**."
