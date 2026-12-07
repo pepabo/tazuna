@@ -12,7 +12,6 @@ import (
 	"helm.sh/helm/v3/pkg/getter"
 	"helm.sh/helm/v3/pkg/registry"
 	"helm.sh/helm/v3/pkg/repo"
-	"sigs.k8s.io/yaml"
 )
 
 // ReleaseInfo は helmfile.yaml で宣言された 1 つの release の要約情報です。
@@ -85,9 +84,9 @@ func (h *Helmfile) ListReleases(ctx context.Context, m v1.Manifest) ([]ReleaseIn
 		return nil, errors.Wrapf(err, "failed to render helmfile template %s", helmfilePath)
 	}
 
-	var spec helmfileSpec
-	if err := yaml.Unmarshal(rendered, &spec); err != nil {
-		return nil, errors.Wrapf(err, "failed to parse helmfile %s", helmfilePath)
+	spec, err := parseHelmfileSpec(helmfilePath, rendered)
+	if err != nil {
+		return nil, err
 	}
 
 	repos := make(map[string]helmfileRepository, len(spec.Repositories))
