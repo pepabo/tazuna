@@ -142,7 +142,7 @@ Manifest: db
 tazuna plan
 tazuna plan -f tazuna.yaml
 tazuna plan -f tazuna.yaml --tags web,batch
-tazuna plan -f tazuna.yaml --otlp-endpoint=localhost:4317
+tazuna plan -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
 ```
 
 ## 関連

@@ -114,7 +114,7 @@ GenesisSecret の Manifest は、`apply` でも `liveHash` を記録しません
 tazuna state drift
 tazuna state drift -f tazuna.yaml
 tazuna state drift -f tazuna.yaml --exit-code
-tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317
+tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
 ```
 
 ## KinD での再現手順

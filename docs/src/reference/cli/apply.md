@@ -85,7 +85,7 @@ tazuna apply -f tazuna.yaml --sync --prune
 tazuna apply -f tazuna.yaml --sync --atomic
 
 # OTLP/gRPC エンドポイントに trace を流す
-tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317
+tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
 ```
 
 ## 移行: 旧 `tazuna state sync` からの置き換え

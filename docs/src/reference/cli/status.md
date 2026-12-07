@@ -82,7 +82,7 @@ State がまだ作られていない（一度も apply / sync されていない
 ```bash
 tazuna status
 tazuna status -f tazuna.yaml
-tazuna status -f tazuna.yaml --otlp-endpoint=localhost:4317
+tazuna status -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
 ```
 
 ## 関連

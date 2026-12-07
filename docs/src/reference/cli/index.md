@@ -32,7 +32,7 @@
 | `--file-path`       | `-f`       | string | `tazuna.yaml` | `tazuna.yaml` のパス。 |
 | `--log-level`       | `-l`       | string | `info`        | ログレベル。`debug` / `info` / `warn` / `error` のいずれか。 |
 | `--otlp-endpoint`   | -          | string | `""`          | OpenTelemetry の OTLP/gRPC エンドポイント（例: `localhost:4317`）。空文字なら no-op tracer が使われ外部依存ゼロのまま動く。 |
-| `--otlp-insecure`   | -          | bool   | `true`        | OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。 |
+| `--otlp-insecure`   | -          | bool   | `false`       | OTLP exporter でプレーンテキスト gRPC を使う（TLS 無し）。付けなければ TLS（ホストのルート CA で検証）で送る。平文の collector（ローカルの Jaeger など）に送るときだけ付ける。 |
 | `--version`         | -          | -      | -             | ルートコマンドにのみ付くフラグ。バージョン情報を出して終了する。`tazuna version` と等価。 |
 
 ## 共通の振る舞い
