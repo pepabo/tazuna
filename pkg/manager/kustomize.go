@@ -6,7 +6,6 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
-	"github.com/pepabo/tazuna/pkg/manifest"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -53,7 +52,7 @@ func NewKustomize(client client.Client) *Kustomize {
 }
 
 // renderKustomizeYAML は kustomize build を実行して YAML を返す。
-// Apply / Render / DestroyTargets / Build で共通利用するレンダリング部分。
+// render からのみ呼ぶ。
 func renderKustomizeYAML(path string) ([]byte, error) {
 	fs := filesys.MakeFsOnDisk()
 	kustomizer := krusty.MakeKustomizer(krusty.MakeDefaultOptions())
@@ -69,19 +68,28 @@ func renderKustomizeYAML(path string) ([]byte, error) {
 	return out, nil
 }
 
-// renderObjects は kustomize build の結果を client.Object 群に変換する。
-// m.Kustomize の nil デフォルト補完もここで行う。
-func (k *Kustomize) renderObjects(m *v1.Manifest) ([]client.Object, error) {
+// render は kustomize build を実行し、Apply / Render / DestroyTargets / Build で
+// 共通に使う描画結果を返す。m.Kustomize の nil デフォルト補完もここで行う。
+func (k *Kustomize) render(m *v1.Manifest) (renderedManifest, error) {
 	out, err := renderKustomizeYAML(m.Path)
 	if err != nil {
-		return nil, err
+		return renderedManifest{}, err
 	}
 
 	if m.Kustomize == nil {
 		m.Kustomize = &v1.ManifestKustomize{}
 	}
 
-	return manifest.ConvertManifestsToObjects(out, m.Kustomize.DefaultNamespace)
+	return renderedManifest{yaml: string(out), defaultNamespace: m.Kustomize.DefaultNamespace}, nil
+}
+
+// renderObjects は render の結果を client.Object 群に変換する。
+func (k *Kustomize) renderObjects(m *v1.Manifest) ([]client.Object, error) {
+	rendered, err := k.render(m)
+	if err != nil {
+		return nil, err
+	}
+	return rendered.Objects()
 }
 
 // DestroyTargets implements Manager.
@@ -155,10 +163,10 @@ func (k *Kustomize) Build(ctx context.Context, logger *slog.Logger, m v1.Manifes
 		span.End()
 	}()
 
-	raw, err := renderKustomizeYAML(m.Path)
+	rendered, err := k.render(&m)
 	if err != nil {
 		return "", errors.WithStack(err)
 	}
 
-	return string(raw), nil
+	return rendered.YAML(), nil
 }
