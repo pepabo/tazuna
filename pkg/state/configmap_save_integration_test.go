@@ -141,3 +141,82 @@ func TestConfigMapStateStore_Delete_RefusesCanceledContext(t *testing.T) {
 	assert.NoError(t, c.Get(context.Background(), types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("app")}, &corev1.ConfigMap{}),
 		"ConfigMap must not be deleted after the lock is lost")
 }
+
+func TestConfigMapStateStore_SnapshotRestore_Existing(t *testing.T) {
+	t.Parallel()
+	ns := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: state.TazunaNamespace}}
+	// 旧形式のキー (schemaVersion なし) を含む data でも、加工せずに戻ることを確かめる
+	original := map[string]string{
+		"_metadata":                          `{"gitCommitHash":"abc","lastSyncedAt":"2026-01-01T00:00:00Z"}`,
+		"app.apps.v1.Deployment.default.web": `{"contentHash":"sha256:old"}`,
+	}
+	existing := &corev1.ConfigMap{
+		ObjectMeta: metav1.ObjectMeta{Name: state.ConfigMapName("app"), Namespace: state.TazunaNamespace},
+		Data:       original,
+	}
+	c := fake.NewClientBuilder().WithObjects(ns, existing).Build()
+	store := state.NewConfigMapStateStore(c)
+	ctx := context.Background()
+	key := types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("app")}
+
+	snap, err := store.Snapshot(ctx, "app")
+	require.NoError(t, err)
+	assert.Equal(t, "app", snap.ManifestName())
+
+	require.NoError(t, store.Save(ctx, "app", &state.StateData{Entries: map[string]state.StateEntry{
+		"app/apps/Deployment/default/web": {ContentHash: "sha256:new"},
+	}}))
+	cm := &corev1.ConfigMap{}
+	require.NoError(t, c.Get(ctx, key, cm))
+	require.NotEqual(t, original, cm.Data)
+
+	require.NoError(t, store.Restore(ctx, snap))
+	require.NoError(t, c.Get(ctx, key, cm))
+	assert.Equal(t, original, cm.Data)
+
+	// 何度戻しても同じ
+	require.NoError(t, store.Restore(ctx, snap))
+	require.NoError(t, c.Get(ctx, key, cm))
+	assert.Equal(t, original, cm.Data)
+}
+
+func TestConfigMapStateStore_SnapshotRestore_Missing(t *testing.T) {
+	t.Parallel()
+	c := fake.NewClientBuilder().Build()
+	store := state.NewConfigMapStateStore(c)
+	ctx := context.Background()
+
+	snap, err := store.Snapshot(ctx, "app")
+	require.NoError(t, err)
+
+	require.NoError(t, store.Save(ctx, "app", &state.StateData{Entries: map[string]state.StateEntry{
+		"app/apps/Deployment/default/web": {ContentHash: "sha256:new"},
+	}}))
+	require.NoError(t, store.Restore(ctx, snap))
+
+	err = c.Get(ctx, types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("app")}, &corev1.ConfigMap{})
+	assert.True(t, apierrors.IsNotFound(err), "ConfigMap created after the snapshot must be deleted, got %v", err)
+
+	// 既に無い場合もエラーにしない
+	require.NoError(t, store.Restore(ctx, snap))
+}
+
+func TestConfigMapStateStore_Restore_RefusesCanceledContext(t *testing.T) {
+	t.Parallel()
+	c := fake.NewClientBuilder().Build()
+	store := state.NewConfigMapStateStore(c)
+	ctx := context.Background()
+
+	snap, err := store.Snapshot(ctx, "app")
+	require.NoError(t, err)
+	require.NoError(t, store.Save(ctx, "app", &state.StateData{Entries: map[string]state.StateEntry{}}))
+
+	canceled, cancel := context.WithCancelCause(ctx)
+	cancel(state.ErrLockLost)
+	err = store.Restore(canceled, snap)
+	require.Error(t, err)
+	assert.ErrorIs(t, err, state.ErrLockLost)
+
+	assert.NoError(t, c.Get(ctx, types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("app")}, &corev1.ConfigMap{}),
+		"ConfigMap must not be touched after the lock is lost")
+}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"sort"
 	"strconv"
 	"strings"
@@ -157,6 +158,12 @@ func (s *ConfigMapStateStore) Save(ctx context.Context, manifestName string, dat
 			manifestName, size, len(data.Entries), maxConfigMapDataBytes)
 	}
 
+	return s.writeConfigMapData(ctx, manifestName, cmData)
+}
+
+// writeConfigMapData は manifest の state ConfigMap の data を cmData で置き換える
+// (無ければ作る)。Save と Restore が共有する。
+func (s *ConfigMapStateStore) writeConfigMapData(ctx context.Context, manifestName string, cmData map[string]string) error {
 	if err := s.ensureNamespaceOnce(ctx); err != nil {
 		return errors.Wrapf(err, "failed to ensure %s namespace before saving state", TazunaNamespace)
 	}
@@ -217,6 +224,66 @@ func (s *ConfigMapStateStore) Delete(ctx context.Context, manifestName string) e
 		return errors.Wrapf(err, "failed to delete state ConfigMap %s", cm.Name)
 	}
 	return nil
+}
+
+// Snapshot は state ConfigMap のある時点の中身です。Restore でそのまま書き戻せます。
+type Snapshot struct {
+	manifestName string
+	// exists は Snapshot を取った時点で ConfigMap が存在したかどうか。
+	exists bool
+	// data は ConfigMap の data の複製 (exists のときだけ意味を持つ)。
+	data map[string]string
+}
+
+// ManifestName は Snapshot を取った manifest 名を返す。
+func (s *Snapshot) ManifestName() string { return s.manifestName }
+
+// Snapshot は manifest の state ConfigMap の今の中身を取る。
+//
+// Get + Save で戻すと「ConfigMap が無い」と「エントリが空」を区別できず、キー形式の移行や
+// metadata の書き直しも起きるため、ConfigMap の data を加工せずに複製して持つ。
+// apply --atomic の一括保存が途中で失敗したときに、保存済みの manifest を元に戻すために使う。
+func (s *ConfigMapStateStore) Snapshot(ctx context.Context, manifestName string) (*Snapshot, error) {
+	cm := &corev1.ConfigMap{}
+	key := types.NamespacedName{
+		Namespace: TazunaNamespace,
+		Name:      ConfigMapName(manifestName),
+	}
+	if err := s.client.Get(ctx, key, cm); err != nil {
+		if apierrors.IsNotFound(err) {
+			return &Snapshot{manifestName: manifestName}, nil
+		}
+		return nil, errors.Wrapf(err, "failed to get state ConfigMap %s for snapshot", key.Name)
+	}
+	return &Snapshot{manifestName: manifestName, exists: true, data: maps.Clone(cm.Data)}, nil
+}
+
+// Restore は state ConfigMap を snap の時点の中身に戻す。snap の時点で ConfigMap が
+// 無かった場合は削除する。何度呼んでも結果は同じ。
+func (s *ConfigMapStateStore) Restore(ctx context.Context, snap *Snapshot) error {
+	// ロックを失って cancel された context で state を書かないよう、先に確かめる
+	if ctx.Err() != nil {
+		return errors.Wrapf(context.Cause(ctx), "refusing to restore state for manifest %q", snap.manifestName)
+	}
+	// 既に snap と同じ中身なら書かない。Save が書き込む前に失敗した manifest では、
+	// Save と同じ原因で書き込みが失敗し続けていても巻き戻しを成功として扱える。
+	current := &corev1.ConfigMap{}
+	key := types.NamespacedName{Namespace: TazunaNamespace, Name: ConfigMapName(snap.manifestName)}
+	switch err := s.client.Get(ctx, key, current); {
+	case apierrors.IsNotFound(err):
+		if !snap.exists {
+			return nil
+		}
+	case err != nil:
+		return errors.Wrapf(err, "failed to get state ConfigMap %s for restore", key.Name)
+	case snap.exists && maps.Equal(current.Data, snap.data):
+		return nil
+	}
+
+	if !snap.exists {
+		return s.Delete(ctx, snap.manifestName)
+	}
+	return s.writeConfigMapData(ctx, snap.manifestName, maps.Clone(snap.data))
 }
 
 // maxConfigMapDataBytes は ConfigMap の data に入れられる合計バイト数の上限
