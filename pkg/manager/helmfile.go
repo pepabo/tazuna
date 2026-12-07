@@ -56,7 +56,8 @@ import (
 //   - helmfile.app は logger 未設定で segv するハックが必要だったが、helm では不要。
 //
 // インスピレーション元として helmfile をクレジットします。本実装が解釈する helmfile.yaml
-// は以下のサブセットです (差分は docs/src/reference/manifest-types/helmfile.md を参照):
+// は以下のサブセットです。受け付けるキーの schema は helmfile_spec.go の helmfileSpec で、
+// それ以外のキーはエラーになります (差分は docs/src/reference/manifest-types/helmfile.md を参照):
 //   - repositories[].{name,url,username,password,oci}
 //   - releases[].{name,namespace,chart,version,values}
 //   - chart はローカルチャートへの相対パス、oci:// で始まる OCI チャート参照、または
@@ -485,9 +486,9 @@ func (h *Helmfile) renderYAML(ctx context.Context, logger *slog.Logger, m *v1.Ma
 		return "", errors.Wrapf(err, "failed to render helmfile template %s", helmfilePath)
 	}
 
-	var spec helmfileSpec
-	if err := yaml.Unmarshal(rendered, &spec); err != nil {
-		return "", errors.Wrapf(err, "failed to parse helmfile %s", helmfilePath)
+	spec, err := parseHelmfileSpec(helmfilePath, rendered)
+	if err != nil {
+		return "", err
 	}
 
 	baseDir := filepath.Dir(helmfilePath)
@@ -610,26 +611,6 @@ func resolveHelmfilePath(path string) (string, error) {
 	return "", errors.Errorf("no helmfile found in directory %s (looked for %v)", path, defaultHelmfileNames)
 }
 
-// helmfileSpec は解釈可能な helmfile.yaml のサブセットです。
-type helmfileSpec struct {
-	Repositories []helmfileRepository `json:"repositories"`
-	Releases     []helmfileRelease    `json:"releases"`
-}
-
-// helmfileRepository は helmfile.yaml の repositories[] エントリ (サブセット) です。
-// release の chart が `<name>/<chart>` 形式のとき、name に一致する repository の
-// url から chart を pull します。HTTP(S) と OCI (oci:// もしくは oci: true) の
-// 双方に対応します。
-type helmfileRepository struct {
-	Name     string `json:"name"`
-	URL      string `json:"url"`
-	Username string `json:"username"`
-	Password string `json:"password"`
-	// OCI は url が oci スキームでない場合でも OCI registry として扱うためのフラグです
-	// (helmfile 互換)。url が oci:// で始まる場合は自動的に OCI と判定します。
-	OCI bool `json:"oci"`
-}
-
 // validateRepositoryPasswords は repositories[].password が平文で書かれていないことを検査します。
 //
 // password を書く場合は、`from: env` / `op` / `tfstate` の helmfile var をテンプレートで
@@ -655,16 +636,6 @@ func validateRepositoryPasswords(repos []helmfileRepository, declared map[string
 			"pass it from a helmfile var with from: env, op or tfstate (e.g. password: {{ .Values.repoPassword }})", r.Name)
 	}
 	return nil
-}
-
-// helmfileRelease は 1 つの helm release 宣言です。
-type helmfileRelease struct {
-	Name      string `json:"name"`
-	Namespace string `json:"namespace"`
-	Chart     string `json:"chart"`
-	Version   string `json:"version"`
-	// Values はファイルパス文字列、またはインライン map のリストです。
-	Values []any `json:"values"`
 }
 
 // renderedRelease は renderRelease の結果です。

@@ -106,12 +106,36 @@ releases:
   絶対パスや artifact root の外を指すパスはエラーになります
   ([セキュリティ上の注意](./oras.md#セキュリティ上の注意) を参照)。
 
-helmfile 本体の以下の機能は **未対応** です: environments /
-`bases` / release 間の `needs` / helmfile の `hooks:` (release の前後でコマンドを実行する機能) /
-`--selector` 等。これらが必要な場合は
-helmfile でレンダリングした結果を [`type: kustomize`](./kustomize.md) などで取り込んでください。
-ただしテンプレート内の `{{ .Environment.Name }}` は参照でき、tazuna の
-`-e/--environment` フラグの値が注入されます (未指定時は `"default"`)。
+### サブセット外の記述はエラーになる
+
+`helmfile.yaml` はテンプレートを評価したあと **strict** にパースします。次の場合は、chart を取得・render する前に
+エラーで終わります (`build` / `plan` / `apply` / `destroy` / `state diff` / `chart list` など helmfile を読むすべてのコマンド。
+[`type: oras`](./oras.md) で取得した helmfile も同じです)。
+
+- 上の構造に無いキーを書いた。helmfile 本体にあって tazuna が対応していないキーは
+  `helmfile keys not supported by tazuna: releases[0].set (...)` のように、それ以外 (typo など) は
+  `unknown helmfile keys: releases[0].namspace` のように、位置付きで示します。
+- 同じキーを 2 回書いた。
+- `---` で区切った YAML ドキュメントが 2 つ以上ある (helmfile の多段構成は未対応。中身が空のドキュメントは数えません)。
+- `releases[].name` / `releases[].chart` / `repositories[].name` / `repositories[].url` が無い。
+- `repositories[].name` が重複している。
+
+helmfile 本体の主な未対応キーと、tazuna での代わりの書き方は次のとおりです。
+
+| helmfile のキー | tazuna での代わり |
+|-----------------|-------------------|
+| `environments` / トップレベルの `values` | [`vars`](#vars) で値を渡し、`{{ .Values.<name> }}` で参照する。環境名は `{{ .Environment.Name }}` で参照でき、tazuna の `-e/--environment` フラグの値が入る (未指定時は `"default"`) |
+| `helmfiles` | helmfile ごとに `tazuna.yaml` の manifest を分ける |
+| `kubeVersion` / `apiVersions` | [`kubeVersion`](#固有フィールド)。API versions は cluster から discover する |
+| `releases[].needs` | `tazuna.yaml` の `dependsOn` で manifest の順序を決める |
+| `releases[].set` / `setString` | `values` にインラインの map で書く |
+| `releases[].wait` / `waitForJobs` / `timeout` | [`wait` / `timeoutSeconds`](#固有フィールド) |
+| `releases[].installed` | release を helmfile から消す |
+
+このほか `helmDefaults` / `bases` / `hooks` (release の前後でコマンドを実行する機能) / `commonLabels` /
+`releases[].{secrets,labels,condition,createNamespace,kubeContext,strategicMergePatches,jsonPatches,transformers,postRenderer}` /
+`repositories[].{caFile,certFile,keyFile,skipTLSVerify,passCredentials}` なども未対応です。
+これらが必要な場合は helmfile でレンダリングした結果を [`type: kustomize`](./kustomize.md) などで取り込んでください。
 chart 側の helm hook (`helm.sh/hook` アノテーション) の扱いは
 [chart の helm hook](#chart-の-helm-hook) を参照してください。
 
