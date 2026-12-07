@@ -60,6 +60,7 @@ func orasRecordSpanError(span trace.Span, err error) {
 // 循環依存を避ける目的でローカルに interface を再定義している。
 type DelegateManager interface {
 	Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error)
+	Render(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error)
 	DestroyTargets(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error)
 	Build(ctx context.Context, logger *slog.Logger, m v1.Manifest) (string, error)
 }
@@ -104,6 +105,24 @@ func (o *ORAS) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) (o
 		return nil, err
 	}
 	return delegate.Apply(ctx, logger, delegated)
+}
+
+// Render は artifact を pull し、委譲先 manager の Render を呼びます。
+// 委譲先 manifest (default namespace など delegate 側の設定込み) で描画するため、
+// Apply と同じオブジェクト群が返ります。
+func (o *ORAS) Render(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
+	ctx, span := otel.Tracer(orasTracerName).Start(ctx, "ORAS.Render",
+		trace.WithAttributes(orasManifestSpanAttrs(m)...))
+	defer func() {
+		orasRecordSpanError(span, retErr)
+		span.End()
+	}()
+
+	delegate, delegated, err := o.prepareDelegate(ctx, logger, m)
+	if err != nil {
+		return nil, err
+	}
+	return delegate.Render(ctx, logger, delegated)
 }
 
 // DestroyTargets は artifact を pull し、委譲先 manager の DestroyTargets を呼びます。

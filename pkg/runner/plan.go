@@ -13,7 +13,6 @@ import (
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/manager"
-	"github.com/pepabo/tazuna/pkg/manifest"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
 	"go.opentelemetry.io/otel"
@@ -52,7 +51,7 @@ type planChange struct {
 	diff string
 }
 
-// Plan は tazuna.yaml で宣言された manifest を Build() でレンダリングし、apply した場合に
+// Plan は tazuna.yaml で宣言された manifest を Render() でレンダリングし、apply した場合に
 // ライブクラスタがどう変わるかをフィールド単位で出力する。
 //
 // 既存のリソースは apply と同じ Server-Side Apply を dry-run (DryRunAll) で送り、
@@ -114,15 +113,10 @@ func (t *TazunaRunner) Plan(
 			return fmt.Errorf("manager %s not found", m.Type)
 		}
 
-		out, err := mgr.Build(ctx, t.logger, m)
+		// 通常 apply (mgr.Apply) と同じオブジェクト群を、クラスタを変更せずに得る。
+		objects, err := mgr.Render(ctx, t.logger, m)
 		if err != nil {
-			return errors.Wrapf(err, "failed to build manifest %q", m.Name)
-		}
-
-		defaultNs := getDefaultNamespace(m)
-		objects, err := manifest.ConvertManifestsToObjects([]byte(out), defaultNs)
-		if err != nil {
-			return errors.Wrapf(err, "failed to convert manifests to objects for %q", m.Name)
+			return errors.Wrapf(err, "failed to render manifest %q", m.Name)
 		}
 
 		changes, err := t.computePlanChanges(ctx, objects)
@@ -170,7 +164,7 @@ func (t *TazunaRunner) resolvePlanManagers(tazuna v1.Tazuna) (map[string]manager
 	return setupManagers(t.k8sClient, t.opClient, t.orasPullOpts, tazuna.Spec.Providers, t.providersBaseDir, t.environment, t.restConfig, t.allowCapabilitiesFallback, t.tfstateResolver)
 }
 
-// computePlanChanges は desired (Build() 由来) オブジェクト群とライブクラスタの状態を
+// computePlanChanges は desired (Render() 由来) オブジェクト群とライブクラスタの状態を
 // 比較し、planChange のスライスとして返す。差分なしのものは含めない。
 // ライブ GET は read-only なので errgroup で並列化する。
 // 安定した出力のため resourceKey でソートする。

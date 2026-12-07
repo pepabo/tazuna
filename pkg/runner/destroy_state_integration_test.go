@@ -45,6 +45,10 @@ func (f *fakeDestroyManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manif
 	return "", nil
 }
 
+func (f *fakeDestroyManager) Render(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return nil, nil
+}
+
 func (f *fakeDestroyManager) DestroyTargets(_ context.Context, _ *slog.Logger, m v1.Manifest) ([]client.Object, error) {
 	out := make([]client.Object, 0, len(f.objects[m.Name]))
 	for _, obj := range f.objects[m.Name] {

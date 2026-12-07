@@ -53,7 +53,7 @@ func NewKustomize(client client.Client) *Kustomize {
 }
 
 // renderKustomizeYAML は kustomize build を実行して YAML を返す。
-// Apply / Destroy / Build で共通利用するレンダリング部分。
+// Apply / Render / DestroyTargets / Build で共通利用するレンダリング部分。
 func renderKustomizeYAML(path string) ([]byte, error) {
 	fs := filesys.MakeFsOnDisk()
 	kustomizer := krusty.MakeKustomizer(krusty.MakeDefaultOptions())
@@ -87,6 +87,23 @@ func (k *Kustomize) renderObjects(m *v1.Manifest) ([]client.Object, error) {
 // DestroyTargets implements Manager.
 func (k *Kustomize) DestroyTargets(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
 	_, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.DestroyTargets",
+		trace.WithAttributes(manifestSpanAttrs(m)...))
+	defer func() {
+		recordSpanError(span, retErr)
+		span.End()
+	}()
+
+	objects, err := k.renderObjects(&m)
+	if err != nil {
+		return nil, errors.WithStack(err)
+	}
+	span.SetAttributes(attribute.Int("manifest.objects", len(objects)))
+	return objects, nil
+}
+
+// Render implements Manager.
+func (k *Kustomize) Render(ctx context.Context, logger *slog.Logger, m v1.Manifest) (objects []client.Object, retErr error) {
+	_, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.Render",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
 		recordSpanError(span, retErr)
