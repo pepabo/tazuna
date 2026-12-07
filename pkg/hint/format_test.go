@@ -60,7 +60,7 @@ func TestFormatHuman(t *testing.T) {
 		assert.Contains(t, out, "format:hostname")
 	})
 
-	t.Run("with required_with", func(t *testing.T) {
+	t.Run("with requiredWith", func(t *testing.T) {
 		h := &v1.TazunaHint{
 			Vars: map[string]v1.HintVar{
 				"apiKey": {
@@ -73,10 +73,10 @@ func TestFormatHuman(t *testing.T) {
 			},
 		}
 		out := hint.FormatHuman(h, "test")
-		assert.Contains(t, out, "required_with: [secretKey]")
+		assert.Contains(t, out, "requiredWith: [secretKey]")
 	})
 
-	t.Run("with required_without", func(t *testing.T) {
+	t.Run("with requiredWithout", func(t *testing.T) {
 		h := &v1.TazunaHint{
 			Vars: map[string]v1.HintVar{
 				"fallback": {
@@ -89,7 +89,7 @@ func TestFormatHuman(t *testing.T) {
 			},
 		}
 		out := hint.FormatHuman(h, "test")
-		assert.Contains(t, out, "required_without: [primary]")
+		assert.Contains(t, out, "requiredWithout: [primary]")
 	})
 
 	t.Run("with rules", func(t *testing.T) {

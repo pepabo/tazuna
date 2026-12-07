@@ -63,10 +63,10 @@ func TestValidate(t *testing.T) {
 			name:        "context does not match",
 			guard:       Guard{ContextMatches: []string{"^staging-.*$"}},
 			target:      kubeconfigTarget,
-			errContains: "does not match any of context_matches patterns",
+			errContains: "does not match any of contextMatches patterns",
 		},
 		{
-			name:        "context_matches is rejected for in-cluster config",
+			name:        "contextMatches is rejected for in-cluster config",
 			guard:       Guard{ContextMatches: []string{".*"}},
 			target:      inClusterTarget,
 			errContains: "in-cluster config, which has no context name",
@@ -77,7 +77,7 @@ func TestValidate(t *testing.T) {
 			target: kubeconfigTarget,
 		},
 		{
-			name:   "server_matches works with in-cluster config",
+			name:   "serverMatches works with in-cluster config",
 			guard:  Guard{ServerMatches: []string{`https://10\.96\.0\.1:443`}},
 			target: inClusterTarget,
 		},
@@ -85,13 +85,13 @@ func TestValidate(t *testing.T) {
 			name:        "server pattern must match the whole URL",
 			guard:       Guard{ServerMatches: []string{`prod\.example\.com`}},
 			target:      kubeconfigTarget,
-			errContains: `API server "https://prod.example.com:6443" does not match any of server_matches patterns`,
+			errContains: `API server "https://prod.example.com:6443" does not match any of serverMatches patterns`,
 		},
 		{
 			name:        "server does not match",
 			guard:       Guard{ServerMatches: []string{`https://staging\.example\.com:6443`}},
 			target:      kubeconfigTarget,
-			errContains: "does not match any of server_matches patterns",
+			errContains: "does not match any of serverMatches patterns",
 		},
 		{
 			name:   "cluster uid matches",
@@ -104,14 +104,14 @@ func TestValidate(t *testing.T) {
 			guard:       Guard{ClusterUID: "another-uid"},
 			target:      kubeconfigTarget,
 			reader:      withKubeSystem(),
-			errContains: `cluster UID "` + uid + `" (uid of namespace kube-system) does not match cluster_uid "another-uid"`,
+			errContains: `cluster UID "` + uid + `" (uid of namespace kube-system) does not match clusterUID "another-uid"`,
 		},
 		{
 			name:        "cluster uid fails closed when kube-system cannot be read",
 			guard:       Guard{ClusterUID: uid},
 			target:      kubeconfigTarget,
 			reader:      fake.NewClientBuilder().Build(),
-			errContains: "failed to get namespace kube-system to verify cluster_uid",
+			errContains: "failed to get namespace kube-system to verify clusterUID",
 		},
 		{
 			name:        "cluster uid without a client is an error",
@@ -124,7 +124,7 @@ func TestValidate(t *testing.T) {
 			guard:       Guard{ContextMatches: []string{"^prod-.*$"}, ServerMatches: []string{`https://prod\.example\.com:6443`}, ClusterUID: "another-uid"},
 			target:      kubeconfigTarget,
 			reader:      withKubeSystem(),
-			errContains: "does not match cluster_uid",
+			errContains: "does not match clusterUID",
 		},
 	}
 

@@ -483,7 +483,7 @@ func TestValidateTazunaSpec_ContextMatches(t *testing.T) {
 			expectErr: false,
 		},
 		{
-			name: "empty context_matches (skip validation)",
+			name: "empty contextMatches (skip validation)",
 			spec: &v1.TazunaSpec{
 				ContextMatches: nil,
 			},
@@ -495,7 +495,7 @@ func TestValidateTazunaSpec_ContextMatches(t *testing.T) {
 				ContextMatches: []string{"[invalid"},
 			},
 			expectErr: true,
-			errMsg:    "context_matches[0] is not a valid regex",
+			errMsg:    "contextMatches[0] is not a valid regex",
 		},
 		{
 			name: "second pattern invalid",
@@ -503,10 +503,10 @@ func TestValidateTazunaSpec_ContextMatches(t *testing.T) {
 				ContextMatches: []string{"^valid$", "[invalid"},
 			},
 			expectErr: true,
-			errMsg:    "context_matches[1] is not a valid regex",
+			errMsg:    "contextMatches[1] is not a valid regex",
 		},
 		{
-			name: "valid context_match_mode or",
+			name: "valid contextMatchMode or",
 			spec: &v1.TazunaSpec{
 				ContextMatches:   []string{"^kind-.*$"},
 				ContextMatchMode: v1.ContextMatchModeOR,
@@ -514,7 +514,7 @@ func TestValidateTazunaSpec_ContextMatches(t *testing.T) {
 			expectErr: false,
 		},
 		{
-			name: "valid context_match_mode and",
+			name: "valid contextMatchMode and",
 			spec: &v1.TazunaSpec{
 				ContextMatches:   []string{"^kind-.*$"},
 				ContextMatchMode: v1.ContextMatchModeAND,
@@ -522,13 +522,13 @@ func TestValidateTazunaSpec_ContextMatches(t *testing.T) {
 			expectErr: false,
 		},
 		{
-			name: "invalid context_match_mode",
+			name: "invalid contextMatchMode",
 			spec: &v1.TazunaSpec{
 				ContextMatches:   []string{"^kind-.*$"},
 				ContextMatchMode: "xor",
 			},
 			expectErr: true,
-			errMsg:    "context_match_mode must be 'or' or 'and'",
+			errMsg:    "contextMatchMode must be 'or' or 'and'",
 		},
 	}
 
@@ -589,7 +589,7 @@ func TestValidateTazunaSpec_Environments(t *testing.T) {
 				},
 			},
 			expectErr: true,
-			errMsg:    `environments["prod"].context_matches[0] is not a valid regex`,
+			errMsg:    `environments["prod"].contextMatches[0] is not a valid regex`,
 		},
 		{
 			name: "environment with invalid mode",
@@ -599,7 +599,7 @@ func TestValidateTazunaSpec_Environments(t *testing.T) {
 				},
 			},
 			expectErr: true,
-			errMsg:    `environments["prod"].context_match_mode must be 'or' or 'and'`,
+			errMsg:    `environments["prod"].contextMatchMode must be 'or' or 'and'`,
 		},
 	}
 
@@ -640,28 +640,28 @@ func TestValidateTazunaSpec_ClusterPin(t *testing.T) {
 			},
 		},
 		{
-			name:   "root server_matches with invalid regex",
+			name:   "root serverMatches with invalid regex",
 			spec:   &v1.TazunaSpec{ServerMatches: []string{"ok", "[invalid"}},
-			errMsg: "server_matches[1] is not a valid regex",
+			errMsg: "serverMatches[1] is not a valid regex",
 		},
 		{
-			name: "environment server_matches with invalid regex",
+			name: "environment serverMatches with invalid regex",
 			spec: &v1.TazunaSpec{Environments: map[string]v1.EnvironmentSpec{
 				"prod": {ServerMatches: []string{"[invalid"}},
 			}},
-			errMsg: `environments["prod"].server_matches[0] is not a valid regex`,
+			errMsg: `environments["prod"].serverMatches[0] is not a valid regex`,
 		},
 		{
-			name:   "root cluster_uid that is blank",
+			name:   "root clusterUID that is blank",
 			spec:   &v1.TazunaSpec{ClusterUID: "  "},
-			errMsg: "cluster_uid must not be blank or have leading/trailing spaces",
+			errMsg: "clusterUID must not be blank or have leading/trailing spaces",
 		},
 		{
-			name: "environment cluster_uid with trailing space",
+			name: "environment clusterUID with trailing space",
 			spec: &v1.TazunaSpec{Environments: map[string]v1.EnvironmentSpec{
 				"prod": {ClusterUID: "uid "},
 			}},
-			errMsg: `environments["prod"].cluster_uid must not be blank or have leading/trailing spaces`,
+			errMsg: `environments["prod"].clusterUID must not be blank or have leading/trailing spaces`,
 		},
 	}
 

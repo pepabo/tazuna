@@ -18,7 +18,7 @@ tazuna build [-f tazuna.yaml] [--tags ...] [--no-cache | --offline] [--show-secr
 4. `--show-secrets` が無ければ Secret の値を伏せる。
 5. 標準出力に書き出す。
 
-`context_matches` の評価は行いません。
+`contextMatches` の評価は行いません。
 クラスタへの reach も Manager の Build 実装次第ですが、
 組み込みの Manager は基本的に kubeconfig を要求しません
 （ORAS の registry pull は別途ネットワークアクセスを行います）。

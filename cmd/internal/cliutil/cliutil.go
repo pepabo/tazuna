@@ -113,6 +113,10 @@ func LoadTazunaYAML(ctx context.Context, path, environment string, logger *slog.
 		return nil, nil, errors.WithStack(err)
 	}
 	// pass 2 は strict にデコードし、未知フィールド (typo) や重複キーをエラーにする。
+	// camelCase に改名した旧キーは、unknown field より分かりやすいエラーを先に返す。
+	if err := v1.CheckRenamedTazunaKeys(rendered); err != nil {
+		return nil, nil, errors.Wrapf(err, "failed to parse %s", path)
+	}
 	tazuna := v1.Tazuna{}
 	if err := yaml.UnmarshalStrict(rendered, &tazuna); err != nil {
 		return nil, nil, errors.Wrapf(err, "failed to parse %s", path)
@@ -120,13 +124,13 @@ func LoadTazunaYAML(ctx context.Context, path, environment string, logger *slog.
 	return &tazuna, resolver, nil
 }
 
-// ResolveClusterGuard は environment に応じて有効な接続先の制限 (context_matches /
-// context_match_mode / server_matches / cluster_uid) を返します。
+// ResolveClusterGuard は environment に応じて有効な接続先の制限 (contextMatches /
+// contextMatchMode / serverMatches / clusterUID) を返します。
 //
 //   - environment が空文字列の場合、ルート直下の値をそのまま返します。
 //   - environment が指定された場合、spec.environments[environment] の値を使います。
 //     該当する環境が宣言されていなければエラーになります。環境の値はルート直下の値を
-//     完全に置き換えます。ただし context_match_mode だけは、環境側が空ならルート直下の
+//     完全に置き換えます。ただし contextMatchMode だけは、環境側が空ならルート直下の
 //     値を継承します。
 func ResolveClusterGuard(spec v1.TazunaSpec, environment string) (kubecontext.Guard, error) {
 	if environment == "" {
@@ -231,7 +235,7 @@ func NewK8sClient() (client.Client, error) {
 // NewK8sClientAndConfig は controller-runtime client と、それを組み立てた
 // *rest.Config、および接続先を表す kubecontext.Target を同時に返します。
 // helmfile manager が cluster から Capabilities (KubeVersion / APIVersions) を
-// discover するために rest.Config を要求し、context_matches などの検証
+// discover するために rest.Config を要求し、contextMatches などの検証
 // (GuardCluster) が接続先の情報を要求するため、plan/apply/destroy/build のように
 // 実 cluster を触るコマンドではこちらを使います。
 //

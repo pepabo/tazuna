@@ -24,7 +24,7 @@ tazuna plan [-f tazuna.yaml] [--tags ...]
    作り直す場合は `-/+` で出力する。
 
 ライブクラスタへ問い合わせる前に、`apply` と同じく
-[`context_matches` / `server_matches` / `cluster_uid`](./index.md#接続先の検証)
+[`contextMatches` / `serverMatches` / `clusterUID`](./index.md#接続先の検証)
 で接続先を検証します。合致しなければクラスタには触れずに終了します。
 
 ## server-side dry-run で比較する理由

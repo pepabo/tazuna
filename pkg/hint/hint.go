@@ -56,6 +56,12 @@ func LoadHintFile(dir string) (*v1.TazunaHint, error) {
 		return nil, errors.Wrapf(err, "failed to read hint file %s", path)
 	}
 
+	// hint ファイルは strict にパースしないため、改名した旧キー (required_with など) を
+	// ここで検出しないと黙って無視されてしまう。
+	if err := v1.CheckRenamedHintKeys(data); err != nil {
+		return nil, errors.Wrapf(err, "failed to parse hint file %s", path)
+	}
+
 	var hint v1.TazunaHint
 	if err := yaml.Unmarshal(data, &hint); err != nil {
 		return nil, errors.Wrapf(err, "failed to parse hint file %s", path)
@@ -70,9 +76,9 @@ func LoadHintFile(dir string) (*v1.TazunaHint, error) {
 //   - required:trueとdefaultの併用がないこと
 //   - formatがstring型のvarにのみ指定されていること
 //   - formatの値が既知であること
-//   - required_with/required_withoutの参照先がvarsに存在すること
-//   - required:trueとrequired_with/required_withoutの併用がないこと
-//     （required:trueは常に必須、required_with/required_withoutは条件付き必須であり矛盾するため）
+//   - requiredWith/requiredWithoutの参照先がvarsに存在すること
+//   - required:trueとrequiredWith/requiredWithoutの併用がないこと
+//     （required:trueは常に必須、requiredWith/requiredWithoutは条件付き必須であり矛盾するため）
 //   - rulesのtypeが既知であること
 //   - rulesのvarsが2件以上であること
 //   - rulesの参照先がvarsに存在すること
@@ -103,25 +109,25 @@ func ValidateHint(hint *v1.TazunaHint) error {
 			}
 		}
 
-		// required:trueとrequired_with/required_withoutは矛盾する
+		// required:trueとrequiredWith/requiredWithoutは矛盾する
 		if v.Required && len(v.RequiredWith) > 0 {
-			return errors.Errorf("hint var %q has required:true with required_with, which is contradictory (required:true means always required, required_with means conditionally required)", name)
+			return errors.Errorf("hint var %q has required:true with requiredWith, which is contradictory (required:true means always required, requiredWith means conditionally required)", name)
 		}
 		if v.Required && len(v.RequiredWithout) > 0 {
-			return errors.Errorf("hint var %q has required:true with required_without, which is contradictory (required:true means always required, required_without means conditionally required)", name)
+			return errors.Errorf("hint var %q has required:true with requiredWithout, which is contradictory (required:true means always required, requiredWithout means conditionally required)", name)
 		}
 
-		// required_withの参照先がvarsに存在するか検証
+		// requiredWithの参照先がvarsに存在するか検証
 		for _, ref := range v.RequiredWith {
 			if _, ok := hint.Vars[ref]; !ok {
-				return errors.Errorf("hint var %q has required_with referencing non-existent var %q", name, ref)
+				return errors.Errorf("hint var %q has requiredWith referencing non-existent var %q", name, ref)
 			}
 		}
 
-		// required_withoutの参照先がvarsに存在するか検証
+		// requiredWithoutの参照先がvarsに存在するか検証
 		for _, ref := range v.RequiredWithout {
 			if _, ok := hint.Vars[ref]; !ok {
-				return errors.Errorf("hint var %q has required_without referencing non-existent var %q", name, ref)
+				return errors.Errorf("hint var %q has requiredWithout referencing non-existent var %q", name, ref)
 			}
 		}
 	}
@@ -222,7 +228,7 @@ func MergeVarsWithHint(hint *v1.TazunaHint, resolvedVars map[string]any) (map[st
 		}
 	}
 
-	// required_with: 参照先varがユーザーから提供済みなら、このvarも提供必須
+	// requiredWith: 参照先varがユーザーから提供済みなら、このvarも提供必須
 	for name, hv := range hint.Vars {
 		if len(hv.RequiredWith) == 0 {
 			continue
@@ -234,12 +240,12 @@ func MergeVarsWithHint(hint *v1.TazunaHint, resolvedVars map[string]any) (map[st
 		// 参照先のいずれかが提供済みなら、このvarは必須
 		for _, ref := range hv.RequiredWith {
 			if _, ok := resolvedVars[ref]; ok {
-				return nil, errors.Errorf("hint var %q is required because %q is provided (required_with)", name, ref)
+				return nil, errors.Errorf("hint var %q is required because %q is provided (requiredWith)", name, ref)
 			}
 		}
 	}
 
-	// required_without: 参照先varが全て未提供なら、このvarは提供必須
+	// requiredWithout: 参照先varが全て未提供なら、このvarは提供必須
 	for name, hv := range hint.Vars {
 		if len(hv.RequiredWithout) == 0 {
 			continue
@@ -257,7 +263,7 @@ func MergeVarsWithHint(hint *v1.TazunaHint, resolvedVars map[string]any) (map[st
 			}
 		}
 		if allMissing {
-			return nil, errors.Errorf("hint var %q is required because none of %v are provided (required_without)", name, hv.RequiredWithout)
+			return nil, errors.Errorf("hint var %q is required because none of %v are provided (requiredWithout)", name, hv.RequiredWithout)
 		}
 	}
 

@@ -12,7 +12,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
-// clusterUIDNamespace は cluster_uid の照合に使う Namespace です。kube-system は
+// clusterUIDNamespace は clusterUID の照合に使う Namespace です。kube-system は
 // どのクラスタにも存在し、クラスタを作り直さない限り UID が変わりません。
 const clusterUIDNamespace = "kube-system"
 
@@ -43,18 +43,18 @@ func (g Guard) Enabled() bool {
 
 // Validate は target が guard の条件をすべて満たすかを検証します。
 //
-//   - context_matches: target.ContextName を評価します。in-cluster config には
+//   - contextMatches: target.ContextName を評価します。in-cluster config には
 //     コンテキスト名が無いため、指定されていればエラーにします。
-//   - server_matches: target.Server がいずれかのパターンに完全一致するかを見ます。
-//   - cluster_uid: reader で kube-system Namespace を取得し、metadata.uid と比べます。
+//   - serverMatches: target.Server がいずれかのパターンに完全一致するかを見ます。
+//   - clusterUID: reader で kube-system Namespace を取得し、metadata.uid と比べます。
 //     取得に失敗した場合もエラーにします (照合できないまま進めない)。
 //
 // ローカルで完結する検証を先に行い、API サーバへの問い合わせは最後に行います。
 func Validate(ctx context.Context, guard Guard, target Target, reader client.Reader) error {
 	if len(guard.ContextMatches) > 0 {
 		if target.InCluster {
-			return errors.New("context_matches is set, but the client uses the in-cluster config, which has no context name; " +
-				"use server_matches or cluster_uid to pin the target cluster instead")
+			return errors.New("contextMatches is set, but the client uses the in-cluster config, which has no context name; " +
+				"use serverMatches or clusterUID to pin the target cluster instead")
 		}
 		if err := matchContext(target.ContextName, guard.ContextMatches, guard.ContextMatchMode); err != nil {
 			return err
@@ -79,26 +79,26 @@ func matchServer(server string, patterns []string) error {
 	for _, pattern := range patterns {
 		matched, err := matchFull(pattern, server)
 		if err != nil {
-			return errors.Errorf("failed to match server_matches pattern %q: %s", pattern, err)
+			return errors.Errorf("failed to match serverMatches pattern %q: %s", pattern, err)
 		}
 		if matched {
 			return nil
 		}
 	}
-	return errors.Errorf("API server %q does not match any of server_matches patterns [%s]",
+	return errors.Errorf("API server %q does not match any of serverMatches patterns [%s]",
 		server, joinPatterns(patterns))
 }
 
 func matchClusterUID(ctx context.Context, reader client.Reader, want string) error {
 	if reader == nil {
-		return errors.New("cluster_uid is set, but no cluster client is available")
+		return errors.New("clusterUID is set, but no cluster client is available")
 	}
 	ns := &corev1.Namespace{}
 	if err := reader.Get(ctx, client.ObjectKey{Name: clusterUIDNamespace}, ns); err != nil {
-		return errors.Wrapf(err, "failed to get namespace %s to verify cluster_uid", clusterUIDNamespace)
+		return errors.Wrapf(err, "failed to get namespace %s to verify clusterUID", clusterUIDNamespace)
 	}
 	if got := string(ns.UID); got != want {
-		return errors.Errorf("cluster UID %q (uid of namespace %s) does not match cluster_uid %q; "+
+		return errors.Errorf("cluster UID %q (uid of namespace %s) does not match clusterUID %q; "+
 			"check the target cluster with `kubectl get namespace %s -o jsonpath='{.metadata.uid}'`",
 			got, clusterUIDNamespace, want, clusterUIDNamespace)
 	}
@@ -121,7 +121,7 @@ func matchContext(currentContext string, patterns []string, mode v1.ContextMatch
 				return nil
 			}
 		}
-		return errors.Errorf("current context %q does not match any of context_matches patterns [%s]",
+		return errors.Errorf("current context %q does not match any of contextMatches patterns [%s]",
 			currentContext, joinPatterns(patterns))
 	case v1.ContextMatchModeAND:
 		var unmatched []string
@@ -135,12 +135,12 @@ func matchContext(currentContext string, patterns []string, mode v1.ContextMatch
 			}
 		}
 		if len(unmatched) > 0 {
-			return errors.Errorf("current context %q does not match context_matches patterns [%s]",
+			return errors.Errorf("current context %q does not match contextMatches patterns [%s]",
 				currentContext, joinPatterns(unmatched))
 		}
 		return nil
 	default:
-		return errors.Errorf("unsupported context_match_mode: %s", mode)
+		return errors.Errorf("unsupported contextMatchMode: %s", mode)
 	}
 }
 
@@ -151,7 +151,7 @@ func matchContext(currentContext string, patterns []string, mode v1.ContextMatch
 func matchContextPattern(pattern, currentContext string) (bool, error) {
 	matched, err := matchFull(pattern, currentContext)
 	if err != nil {
-		return false, errors.Errorf("failed to match context_matches pattern %q: %s", pattern, err)
+		return false, errors.Errorf("failed to match contextMatches pattern %q: %s", pattern, err)
 	}
 	return matched, nil
 }

@@ -46,7 +46,7 @@ kubectl get nodes
 ```
 
 複数クラスタを行き来する環境では、これを取り違えるのが最も典型的な事故の入口です。
-context を取り違えても気付けるようにする仕組みとして `context_matches` がありますが、
+context を取り違えても気付けるようにする仕組みとして `contextMatches` がありますが、
 最初の 1 枚では使わずに進めます（後続のガイドで扱います）。
 
 ## 作るもの
@@ -245,7 +245,7 @@ tazuna state list
 - **`path` の起点を勘違いする** — `tazuna.yaml` 自身のディレクトリ起点です。
   `cd` した場所からの相対パスのつもりで書くと、CI とローカルで挙動が食い違う原因になります。
 - **クラスタを取り違える** — `kubectl config current-context` の確認を
-  apply の直前に必ず入れる運用にします。`context_matches` を導入すれば仕組みで防げますが、
+  apply の直前に必ず入れる運用にします。`contextMatches` を導入すれば仕組みで防げますが、
   まずは目視確認を習慣にします。
 - **kustomize 側のエラーを Tazuna のエラーだと思う** — `tazuna build` が失敗するときは、
   ほとんどの場合 kustomize 側のエラーがそのまま伝播してきています。
@@ -258,5 +258,5 @@ tazuna state list
 
 次のガイドでは、ここで作った `tazuna.yaml` に Manifest を増やし、
 **複数のアドオンを順序付きでクラスタに入れる** ところを扱う予定です。
-そこから先で `--tags` による絞り込み、`includes` による分割、`context_matches` による
+そこから先で `--tags` による絞り込み、`includes` による分割、`contextMatches` による
 誤クラスタ事故の防止といった話に段階的に踏み込んでいきます。

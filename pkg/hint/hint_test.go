@@ -44,6 +44,13 @@ func TestLoadHintFile(t *testing.T) {
 		assert.NoError(t, err)
 		assert.Nil(t, h)
 	})
+
+	t.Run("renamed snake_case keys are rejected", func(t *testing.T) {
+		h, err := hint.LoadHintFile("testdata/renamed-keys")
+		require.Error(t, err)
+		assert.Nil(t, h)
+		assert.Contains(t, err.Error(), `vars["apiKey"].required_with has been renamed to requiredWith`)
+	})
 }
 
 func TestValidateHint(t *testing.T) {
@@ -103,7 +110,7 @@ func TestValidateHint(t *testing.T) {
 		assert.Contains(t, err.Error(), "unknown format")
 	})
 
-	t.Run("required_with referencing non-existent var", func(t *testing.T) {
+	t.Run("requiredWith referencing non-existent var", func(t *testing.T) {
 		h := &v1.TazunaHint{
 			Vars: map[string]v1.HintVar{
 				"foo": {Type: v1.HintVarTypeString, RequiredWith: []string{"nonexistent"}},
@@ -111,10 +118,10 @@ func TestValidateHint(t *testing.T) {
 		}
 		err := hint.ValidateHint(h)
 		assert.Error(t, err)
-		assert.Contains(t, err.Error(), "required_with referencing non-existent var")
+		assert.Contains(t, err.Error(), "requiredWith referencing non-existent var")
 	})
 
-	t.Run("required_without referencing non-existent var", func(t *testing.T) {
+	t.Run("requiredWithout referencing non-existent var", func(t *testing.T) {
 		h := &v1.TazunaHint{
 			Vars: map[string]v1.HintVar{
 				"foo": {Type: v1.HintVarTypeString, RequiredWithout: []string{"nonexistent"}},
@@ -122,10 +129,10 @@ func TestValidateHint(t *testing.T) {
 		}
 		err := hint.ValidateHint(h)
 		assert.Error(t, err)
-		assert.Contains(t, err.Error(), "required_without referencing non-existent var")
+		assert.Contains(t, err.Error(), "requiredWithout referencing non-existent var")
 	})
 
-	t.Run("required:true with required_with", func(t *testing.T) {
+	t.Run("required:true with requiredWith", func(t *testing.T) {
 		h, err := hint.LoadHintFile("testdata/required-with-and-required")
 		require.NoError(t, err)
 		err = hint.ValidateHint(h)
@@ -133,7 +140,7 @@ func TestValidateHint(t *testing.T) {
 		assert.Contains(t, err.Error(), "contradictory")
 	})
 
-	t.Run("required:true with required_without", func(t *testing.T) {
+	t.Run("required:true with requiredWithout", func(t *testing.T) {
 		h := &v1.TazunaHint{
 			Vars: map[string]v1.HintVar{
 				"foo": {Type: v1.HintVarTypeString, Required: true, RequiredWithout: []string{"bar"}},
@@ -428,9 +435,9 @@ func TestMergeVarsWithHint(t *testing.T) {
 			vars: map[string]any{"extra": "value"},
 			want: map[string]any{"extra": "value", "defined": ""},
 		},
-		// required_with tests
+		// requiredWith tests
 		{
-			name: "required_with: ref provided, self not provided -> error",
+			name: "requiredWith: ref provided, self not provided -> error",
 			hint: &v1.TazunaHint{
 				Vars: map[string]v1.HintVar{
 					"apiKey":    {Type: v1.HintVarTypeString, RequiredWith: []string{"secretKey"}},
@@ -442,7 +449,7 @@ func TestMergeVarsWithHint(t *testing.T) {
 			errMsg:  "required because",
 		},
 		{
-			name: "required_with: ref not provided, self not provided -> ok",
+			name: "requiredWith: ref not provided, self not provided -> ok",
 			hint: &v1.TazunaHint{
 				Vars: map[string]v1.HintVar{
 					"apiKey":    {Type: v1.HintVarTypeString, RequiredWith: []string{"secretKey"}},
@@ -453,7 +460,7 @@ func TestMergeVarsWithHint(t *testing.T) {
 			want: map[string]any{"apiKey": "", "secretKey": ""},
 		},
 		{
-			name: "required_with: ref provided, self provided -> ok",
+			name: "requiredWith: ref provided, self provided -> ok",
 			hint: &v1.TazunaHint{
 				Vars: map[string]v1.HintVar{
 					"apiKey":    {Type: v1.HintVarTypeString, RequiredWith: []string{"secretKey"}},
@@ -463,9 +470,9 @@ func TestMergeVarsWithHint(t *testing.T) {
 			vars: map[string]any{"apiKey": "key", "secretKey": "secret"},
 			want: map[string]any{"apiKey": "key", "secretKey": "secret"},
 		},
-		// required_without tests
+		// requiredWithout tests
 		{
-			name: "required_without: ref not provided, self not provided -> error",
+			name: "requiredWithout: ref not provided, self not provided -> error",
 			hint: &v1.TazunaHint{
 				Vars: map[string]v1.HintVar{
 					"fallback": {Type: v1.HintVarTypeString, RequiredWithout: []string{"primary"}},
@@ -477,7 +484,7 @@ func TestMergeVarsWithHint(t *testing.T) {
 			errMsg:  "required because none of",
 		},
 		{
-			name: "required_without: ref provided, self not provided -> ok",
+			name: "requiredWithout: ref provided, self not provided -> ok",
 			hint: &v1.TazunaHint{
 				Vars: map[string]v1.HintVar{
 					"fallback": {Type: v1.HintVarTypeString, RequiredWithout: []string{"primary"}},
@@ -488,7 +495,7 @@ func TestMergeVarsWithHint(t *testing.T) {
 			want: map[string]any{"primary": "value", "fallback": ""},
 		},
 		{
-			name: "required_without: ref not provided, self provided -> ok",
+			name: "requiredWithout: ref not provided, self provided -> ok",
 			hint: &v1.TazunaHint{
 				Vars: map[string]v1.HintVar{
 					"fallback": {Type: v1.HintVarTypeString, RequiredWithout: []string{"primary"}},

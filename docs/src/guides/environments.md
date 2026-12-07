@@ -5,7 +5,7 @@
 
 - **`{{ .Environment }}` テンプレート変数** — `tazuna.yaml` を Go template として
   描画し、`-e/--environment` で渡した環境名を値として埋め込みます。
-- **`spec.environments`** — 環境ごとに `context_matches` / `server_matches` / `cluster_uid` を
+- **`spec.environments`** — 環境ごとに `contextMatches` / `serverMatches` / `clusterUID` を
   宣言し、`-e` で選んだ環境の値で「どのクラスタへの適用を許すか」を切り替えます。
 
 このガイドでは、この 2 つを組み合わせて「環境ごとにオーバーレイを切り替えつつ、
@@ -43,7 +43,7 @@ $ tazuna build -e production # ./overlays/production をレンダリング
 
 テンプレート変数だけでは「production 用の設定を、間違えて staging クラスタに
 適用してしまう」事故は防げません。そこで `spec.environments` で環境ごとに
-`context_matches`（許可する kubeconfig context 名の正規表現）を宣言します。
+`contextMatches`（許可する kubeconfig context 名の正規表現）を宣言します。
 
 ```yaml
 apiVersion: tazuna.pepabo.com/v1
@@ -51,14 +51,14 @@ kind: Tazuna
 spec:
   environments:
     staging:
-      context_matches:
+      contextMatches:
         - ^staging-tokyo$
         - ^staging-osaka$
-      context_match_mode: or
+      contextMatchMode: or
     production:
-      context_matches:
+      contextMatches:
         - ^prod-tokyo$
-      context_match_mode: and
+      contextMatchMode: and
   manifests:
     - name: app
       type: kustomize
@@ -76,11 +76,11 @@ spec:
 ### クラスタそのものを固定する
 
 context 名は手元の kubeconfig で付けた **別名** です。別のクラスタに同じ名前を付けて
-しまうと `context_matches` では防げません。本番系では、クラスタごとに変わらない値で
+しまうと `contextMatches` では防げません。本番系では、クラスタごとに変わらない値で
 接続先を固定しておくと確実です。
 
-- `server_matches` — API サーバ URL（kubeconfig の `clusters[].cluster.server`）の正規表現。
-- `cluster_uid` — `kube-system` Namespace の UID。クラスタを作り直さない限り変わりません。
+- `serverMatches` — API サーバ URL（kubeconfig の `clusters[].cluster.server`）の正規表現。
+- `clusterUID` — `kube-system` Namespace の UID。クラスタを作り直さない限り変わりません。
 
 ```console
 $ kubectl get namespace kube-system -o jsonpath='{.metadata.uid}'
@@ -91,21 +91,21 @@ $ kubectl get namespace kube-system -o jsonpath='{.metadata.uid}'
 spec:
   environments:
     production:
-      context_matches:
+      contextMatches:
         - ^prod-tokyo$
-      server_matches:
+      serverMatches:
         - https://prod-tokyo\.example\.com:6443
-      cluster_uid: 8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f
+      clusterUID: 8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f
 ```
 
-設定したものはすべて満たす必要があります。`cluster_uid` を使う場合、実行主体には
+設定したものはすべて満たす必要があります。`clusterUID` を使う場合、実行主体には
 `kube-system` Namespace への `get` 権限が必要です。
 
 Pod 内（`KUBECONFIG` 未設定）で動かすと tazuna は in-cluster config で接続するため、
-context 名がありません。この場合 `context_matches` はエラーになるので、
-`server_matches` / `cluster_uid` を使ってください。
+context 名がありません。この場合 `contextMatches` はエラーになるので、
+`serverMatches` / `clusterUID` を使ってください。
 
-環境の `server_matches` / `cluster_uid` も `context_matches` と同じく、ルート直下の値を
+環境の `serverMatches` / `clusterUID` も `contextMatches` と同じく、ルート直下の値を
 **置き換え** ます（継承しません）。
 
 ## 3. `check` で事前検証する
@@ -122,19 +122,19 @@ error: environment "typo-env" is not declared under spec.environments
 
 ## `-e` を渡さないとき（ローカル開発）
 
-`-e` を省略すると、`environments` は無視され、ルート直下の `context_matches` /
-`context_match_mode` が使われます。ローカルの kind クラスタ向けの設定を
+`-e` を省略すると、`environments` は無視され、ルート直下の `contextMatches` /
+`contextMatchMode` が使われます。ローカルの kind クラスタ向けの設定を
 ルート直下に、staging / production を `environments` に置く、という使い分けが可能です。
 
 ```yaml
 spec:
-  context_matches:
+  contextMatches:
     - ^kind-        # -e なしのローカル実行で使われる
   environments:
     staging:
-      context_matches: [^staging-]
+      contextMatches: [^staging-]
     production:
-      context_matches: [^prod-]
+      contextMatches: [^prod-]
   manifests:
     - name: app
       type: kustomize
@@ -146,6 +146,6 @@ spec:
 | やりたいこと                       | 使う仕組み |
 |------------------------------------|------------|
 | 環境名で値・パスを差し替える       | `{{ .Environment }}` |
-| 環境ごとに適用先クラスタを限定する | `spec.environments[].context_matches` |
-| 適用先クラスタそのものを固定する   | `spec.environments[].server_matches` / `cluster_uid` |
+| 環境ごとに適用先クラスタを限定する | `spec.environments[].contextMatches` |
+| 適用先クラスタそのものを固定する   | `spec.environments[].serverMatches` / `clusterUID` |
 | 適用前に環境設定を検証する         | `tazuna check -e <name>` |

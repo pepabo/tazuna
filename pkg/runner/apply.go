@@ -668,6 +668,10 @@ func (t *TazunaRunner) expandIncludes(ctx context.Context, tazuna *v1.Tazuna, ta
 
 				// includeファイルをパースして完全なTazuna構造として読み込む。
 				// tazuna.yaml 本体と同じく strict にデコードし、typo や重複キーをエラーにする。
+				// 改名した旧キーも本体と同じく、unknown field より先に改名先を示すエラーにする。
+				if err := v1.CheckRenamedTazunaKeys(rendered); err != nil {
+					return errors.Wrapf(err, "failed to parse include file: %s", includePath)
+				}
 				var includeTazuna v1.Tazuna
 				if err := yaml.UnmarshalStrict(rendered, &includeTazuna); err != nil {
 					return errors.Wrapf(err, "failed to parse include file: %s", includePath)

@@ -4,6 +4,6 @@ vars:
   apiKey:
     type: string
     required: true
-    required_with: [secretKey]
+    requiredWith: [secretKey]
   secretKey:
     type: string

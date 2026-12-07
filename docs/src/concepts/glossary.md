@@ -101,20 +101,20 @@ apply する。層単位の境界では待ち合わせが入るため、層を�
 ライブクラスタから取った同じハッシュが一致しない（tazuna が所有するフィールドが変わった）リソース、
 `live-missing` は State に記録はあるがライブクラスタから NotFound のリソース。
 
-### `context_matches`
-`tazuna.yaml` の `spec.context_matches`。
+### `contextMatches`
+`tazuna.yaml` の `spec.contextMatches`。
 現在の kubeconfig context 名がマッチすべき正規表現の配列で、
 誤クラスタへの apply を防ぐためのガード。
 
-### `context_match_mode`
-`context_matches` の評価方式。`or`（デフォルト）または `and`。
+### `contextMatchMode`
+`contextMatches` の評価方式。`or`（デフォルト）または `and`。
 
-### `server_matches`
-`tazuna.yaml` の `spec.server_matches`。
+### `serverMatches`
+`tazuna.yaml` の `spec.serverMatches`。
 接続先の API サーバ URL がマッチすべき正規表現の配列。
 
-### `cluster_uid`
-`tazuna.yaml` の `spec.cluster_uid`。
+### `clusterUID`
+`tazuna.yaml` の `spec.clusterUID`。
 接続先クラスタの `kube-system` Namespace の UID で、クラスタそのものを固定するためのガード。
 
 ### includes
@@ -143,7 +143,7 @@ Tazuna はここから `current-context` を読み、そのクラスタへ操作
 
 ### context (kubeconfig context)
 「どの cluster にどの user で繋ぐか」を 1 名前にまとめた kubeconfig の要素。
-`context_matches` が正規表現でチェックするのはこの context 名。
+`contextMatches` が正規表現でチェックするのはこの context 名。
 
 ### GVK (Group/Version/Kind)
 Kubernetes リソースの種別を一意に特定する 3 つ組。

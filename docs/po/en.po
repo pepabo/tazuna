@@ -976,12 +976,12 @@ msgstr ""
 
 #: src/concepts/design-philosophy.md:71
 msgid ""
-"`state` によって「いま何が入っているか」を持ち、`context_matches` で どのクラ"
+"`state` によって「いま何が入っているか」を持ち、`contextMatches` で どのクラ"
 "スタに対する宣言なのかを縛ることで、 **「別のクラスタに間違って適用する」「適"
 "用したかどうか分からない」** を仕組みで防ぎます。"
 msgstr ""
 "By holding \"what is currently installed\" in `state` and pinning down which "
-"cluster a declaration belongs to via `context_matches`, Tazuna structurally "
+"cluster a declaration belongs to via `contextMatches`, Tazuna structurally "
 "prevents **\"applying to the wrong cluster by mistake\"** and **\"not "
 "knowing whether something has been applied.\"**"
 
@@ -1336,13 +1336,13 @@ msgstr "Context guard"
 
 #: src/concepts/architecture.md:105
 msgid ""
-"`tazuna.yaml` の `context_matches` / `server_matches` / `cluster_uid` を読"
+"`tazuna.yaml` の `contextMatches` / `serverMatches` / `clusterUID` を読"
 "み、 接続先の kubeconfig context 名・API サーバ URL・`kube-system` Namespace "
 "の UID が それに合致しているかを検証します。context 名と URL は、接続に使うク"
 "ライアントと 同じ kubeconfig の読み込みから取ります。 合致しなければ plan / "
 "apply / destroy はここで終了し、クラスタには一切触れません。"
 msgstr ""
-"Reads `context_matches` / `server_matches` / `cluster_uid` from "
+"Reads `contextMatches` / `serverMatches` / `clusterUID` from "
 "`tazuna.yaml` and verifies that the target's kubeconfig context name, API "
 "server URL, and `kube-system` Namespace UID match them. The context name and "
 "URL are taken from the same kubeconfig load that builds the client used for "
@@ -1451,10 +1451,10 @@ msgstr ""
 
 #: src/concepts/architecture.md:151
 msgid ""
-"`spec.context_matches` / `server_matches` / `cluster_uid` があれば **Context "
+"`spec.contextMatches` / `serverMatches` / `clusterUID` があれば **Context "
 "guard** が接続先を検証する。"
 msgstr ""
-"If `spec.context_matches` / `server_matches` / `cluster_uid` is present, the "
+"If `spec.contextMatches` / `serverMatches` / `clusterUID` is present, the "
 "**Context guard** verifies the target cluster."
 
 #: src/concepts/architecture.md:152
@@ -2346,52 +2346,52 @@ msgstr ""
 
 #: src/concepts/glossary.md:104 src/reference/tazuna-yaml.md:43
 #: src/reference/tazuna-yaml.md:71 src/reference/tazuna-yaml.md:161
-msgid "`context_matches`"
-msgstr "`context_matches`"
+msgid "`contextMatches`"
+msgstr "`contextMatches`"
 
 #: src/concepts/glossary.md:105
 msgid ""
-"`tazuna.yaml` の `spec.context_matches`。 現在の kubeconfig context 名がマッ"
+"`tazuna.yaml` の `spec.contextMatches`。 現在の kubeconfig context 名がマッ"
 "チすべき正規表現の配列で、 誤クラスタへの apply を防ぐためのガード。"
 msgstr ""
-"`spec.context_matches` in `tazuna.yaml`. An array of regular expressions the "
+"`spec.contextMatches` in `tazuna.yaml`. An array of regular expressions the "
 "current kubeconfig context name must match — a guard against applying to the "
 "wrong cluster."
 
 #: src/concepts/glossary.md:109 src/reference/tazuna-yaml.md:44
 #: src/reference/tazuna-yaml.md:92 src/reference/tazuna-yaml.md:162
-msgid "`context_match_mode`"
-msgstr "`context_match_mode`"
+msgid "`contextMatchMode`"
+msgstr "`contextMatchMode`"
 
 #: src/concepts/glossary.md:110
-msgid "`context_matches` の評価方式。`or`（デフォルト）または `and`。"
+msgid "`contextMatches` の評価方式。`or`（デフォルト）または `and`。"
 msgstr ""
-"The evaluation mode for `context_matches`: `or` (the default) or `and`."
+"The evaluation mode for `contextMatches`: `or` (the default) or `and`."
 
 #: src/concepts/glossary.md:112 src/reference/tazuna-yaml.md:45
 #: src/reference/tazuna-yaml.md:109 src/reference/tazuna-yaml.md:163
-msgid "`server_matches`"
-msgstr "`server_matches`"
+msgid "`serverMatches`"
+msgstr "`serverMatches`"
 
 #: src/concepts/glossary.md:113
 msgid ""
-"`tazuna.yaml` の `spec.server_matches`。 接続先の API サーバ URL がマッチすべ"
+"`tazuna.yaml` の `spec.serverMatches`。 接続先の API サーバ URL がマッチすべ"
 "き正規表現の配列。"
 msgstr ""
-"`spec.server_matches` in `tazuna.yaml`. An array of regular expressions the "
+"`spec.serverMatches` in `tazuna.yaml`. An array of regular expressions the "
 "target API server URL must match."
 
 #: src/concepts/glossary.md:116 src/reference/tazuna-yaml.md:46
 #: src/reference/tazuna-yaml.md:119 src/reference/tazuna-yaml.md:164
-msgid "`cluster_uid`"
-msgstr "`cluster_uid`"
+msgid "`clusterUID`"
+msgstr "`clusterUID`"
 
 #: src/concepts/glossary.md:117
 msgid ""
-"`tazuna.yaml` の `spec.cluster_uid`。 接続先クラスタの `kube-system` "
+"`tazuna.yaml` の `spec.clusterUID`。 接続先クラスタの `kube-system` "
 "Namespace の UID で、クラスタそのものを固定するためのガード。"
 msgstr ""
-"`spec.cluster_uid` in `tazuna.yaml`. The UID of the target cluster's `kube-"
+"`spec.clusterUID` in `tazuna.yaml`. The UID of the target cluster's `kube-"
 "system` Namespace — a guard that pins the cluster itself."
 
 #: src/concepts/glossary.md:120 src/reference/tazuna-yaml.md:443
@@ -2475,10 +2475,10 @@ msgstr "context (kubeconfig context)"
 #: src/concepts/glossary.md:145
 msgid ""
 "「どの cluster にどの user で繋ぐか」を 1 名前にまとめた kubeconfig の要素。 "
-"`context_matches` が正規表現でチェックするのはこの context 名。"
+"`contextMatches` が正規表現でチェックするのはこの context 名。"
 msgstr ""
 "A kubeconfig element that combines \"which user connects to which cluster\" "
-"under a single name. The context name is what `context_matches` checks with "
+"under a single name. The context name is what `contextMatches` checks with "
 "its regular expressions."
 
 #: src/concepts/glossary.md:148
@@ -2790,11 +2790,11 @@ msgstr ""
 msgid ""
 "複数クラスタを行き来する環境では、これを取り違えるのが最も典型的な事故の入口"
 "です。 context を取り違えても気付けるようにする仕組みとして "
-"`context_matches` がありますが、 最初の 1 枚では使わずに進めます（後続のガイ"
+"`contextMatches` がありますが、 最初の 1 枚では使わずに進めます（後続のガイ"
 "ドで扱います）。"
 msgstr ""
 "In environments where you switch between multiple clusters, mistaking this "
-"is the most typical entry point for incidents. `context_matches` is a "
+"is the most typical entry point for incidents. `contextMatches` is a "
 "mechanism to catch such mistakes, but we will not use it in the first walk-"
 "through (later guides cover it)."
 
@@ -3270,11 +3270,11 @@ msgstr ""
 #: src/guides/first-tazuna-yaml.md:247
 msgid ""
 "**クラスタを取り違える** — `kubectl config current-context` の確認を apply の"
-"直前に必ず入れる運用にします。`context_matches` を導入すれば仕組みで防げます"
+"直前に必ず入れる運用にします。`contextMatches` を導入すれば仕組みで防げます"
 "が、 まずは目視確認を習慣にします。"
 msgstr ""
 "**Mistaking which cluster** — make it a habit to check `kubectl config "
-"current-context` immediately before `apply`. `context_matches` lets you "
+"current-context` immediately before `apply`. `contextMatches` lets you "
 "prevent this structurally, but start by making visual confirmation a habit."
 
 #: src/guides/first-tazuna-yaml.md:250
@@ -3307,14 +3307,14 @@ msgstr "Next Steps"
 msgid ""
 "次のガイドでは、ここで作った `tazuna.yaml` に Manifest を増やし、 **複数のア"
 "ドオンを順序付きでクラスタに入れる** ところを扱う予定です。 そこから先で `--"
-"tags` による絞り込み、`includes` による分割、`context_matches` による 誤クラ"
+"tags` による絞り込み、`includes` による分割、`contextMatches` による 誤クラ"
 "スタ事故の防止といった話に段階的に踏み込んでいきます。"
 msgstr ""
 "The next guide will add more Manifests to the `tazuna.yaml` you built here, "
 "covering **installing multiple add-ons into a cluster in order**. From there "
 "we will gradually move into `--tags`-based filtering, splitting via "
 "`includes`, and preventing the-wrong-cluster accidents with "
-"`context_matches`."
+"`contextMatches`."
 
 #: src/guides/environments.md:3
 msgid ""
@@ -3337,12 +3337,12 @@ msgstr ""
 
 #: src/guides/environments.md:8
 msgid ""
-"**`spec.environments`** — 環境ごとに `context_matches` / `server_matches` / "
-"`cluster_uid` を 宣言し、`-e` で選んだ環境の値で「どのクラスタへの適用を許す"
+"**`spec.environments`** — 環境ごとに `contextMatches` / `serverMatches` / "
+"`clusterUID` を 宣言し、`-e` で選んだ環境の値で「どのクラスタへの適用を許す"
 "か」を切り替えます。"
 msgstr ""
-"**`spec.environments`** — declares `context_matches` / `server_matches` / "
-"`cluster_uid` per environment, and switches which clusters may be applied to "
+"**`spec.environments`** — declares `contextMatches` / `serverMatches` / "
+"`clusterUID` per environment, and switches which clusters may be applied to "
 "based on the value of the environment selected with `-e`."
 
 #: src/guides/environments.md:11
@@ -3400,11 +3400,11 @@ msgstr "2. Restrict Target Clusters per Environment"
 msgid ""
 "テンプレート変数だけでは「production 用の設定を、間違えて staging クラスタに "
 "適用してしまう」事故は防げません。そこで `spec.environments` で環境ごとに "
-"`context_matches`（許可する kubeconfig context 名の正規表現）を宣言します。"
+"`contextMatches`（許可する kubeconfig context 名の正規表現）を宣言します。"
 msgstr ""
 "Template variables alone cannot prevent accidents such as applying a "
 "production configuration to the staging cluster by mistake. To handle that, "
-"declare `context_matches` (a regular expression for the allowed kubeconfig "
+"declare `contextMatches` (a regular expression for the allowed kubeconfig "
 "context names) per environment under `spec.environments`."
 
 #: src/guides/environments.md:52 src/guides/environments.md:92
@@ -3424,8 +3424,8 @@ msgstr "staging"
 #: src/operations/destroy-runbook.md:22 src/reference/tazuna-yaml.md:102
 #: src/reference/tazuna-yaml.md:142 src/reference/tazuna-yaml.md:192
 #: src/reference/tazuna-yaml.md:197
-msgid "context_matches"
-msgstr "context_matches"
+msgid "contextMatches"
+msgstr "contextMatches"
 
 #: src/guides/environments.md:55 src/reference/tazuna-yaml.md:193
 msgid "^staging-tokyo$"
@@ -3438,8 +3438,8 @@ msgstr "^staging-osaka$"
 #: src/guides/environments.md:57 src/guides/environments.md:61
 #: src/operations/destroy-runbook.md:24 src/reference/tazuna-yaml.md:105
 #: src/reference/tazuna-yaml.md:195 src/reference/tazuna-yaml.md:199
-msgid "context_match_mode"
-msgstr "context_match_mode"
+msgid "contextMatchMode"
+msgstr "contextMatchMode"
 
 #: src/guides/environments.md:57 src/operations/destroy-runbook.md:24
 #: src/reference/tazuna-yaml.md:195
@@ -3495,40 +3495,40 @@ msgstr "Pin the cluster itself"
 #: src/guides/environments.md:78
 msgid ""
 "context 名は手元の kubeconfig で付けた **別名** です。別のクラスタに同じ名前"
-"を付けて しまうと `context_matches` では防げません。本番系では、クラスタごと"
+"を付けて しまうと `contextMatches` では防げません。本番系では、クラスタごと"
 "に変わらない値で 接続先を固定しておくと確実です。"
 msgstr ""
 "A context name is an **alias** you gave in your local kubeconfig. If a "
-"different cluster is given the same name, `context_matches` cannot stop it. "
+"different cluster is given the same name, `contextMatches` cannot stop it. "
 "For production, pin the target with values that are fixed per cluster."
 
 #: src/guides/environments.md:82
 msgid ""
-"`server_matches` — API サーバ URL（kubeconfig の "
+"`serverMatches` — API サーバ URL（kubeconfig の "
 "`clusters[].cluster.server`）の正規表現。"
 msgstr ""
-"`server_matches` — regular expressions for the API server URL "
+"`serverMatches` — regular expressions for the API server URL "
 "(`clusters[].cluster.server` in kubeconfig)."
 
 #: src/guides/environments.md:83
 msgid ""
-"`cluster_uid` — `kube-system` Namespace の UID。クラスタを作り直さない限り変"
+"`clusterUID` — `kube-system` Namespace の UID。クラスタを作り直さない限り変"
 "わりません。"
 msgstr ""
-"`cluster_uid` — the UID of the `kube-system` Namespace. It does not change "
+"`clusterUID` — the UID of the `kube-system` Namespace. It does not change "
 "unless the cluster is recreated."
 
 #: src/guides/environments.md:96 src/reference/tazuna-yaml.md:144
-msgid "server_matches"
-msgstr "server_matches"
+msgid "serverMatches"
+msgstr "serverMatches"
 
 #: src/guides/environments.md:97 src/reference/tazuna-yaml.md:145
 msgid "https://prod-tokyo\\.example\\.com:6443"
 msgstr "https://prod-tokyo\\.example\\.com:6443"
 
 #: src/guides/environments.md:98 src/reference/tazuna-yaml.md:146
-msgid "cluster_uid"
-msgstr "cluster_uid"
+msgid "clusterUID"
+msgstr "clusterUID"
 
 #: src/guides/environments.md:98 src/reference/tazuna-yaml.md:146
 msgid "8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f"
@@ -3536,29 +3536,29 @@ msgstr "8f2b5c1e-1d2a-4c3b-9e8f-0a1b2c3d4e5f"
 
 #: src/guides/environments.md:101
 msgid ""
-"設定したものはすべて満たす必要があります。`cluster_uid` を使う場合、実行主体"
+"設定したものはすべて満たす必要があります。`clusterUID` を使う場合、実行主体"
 "には `kube-system` Namespace への `get` 権限が必要です。"
 msgstr ""
-"Every configured guard must be satisfied. When you use `cluster_uid`, the "
+"Every configured guard must be satisfied. When you use `clusterUID`, the "
 "executing identity needs `get` permission on the `kube-system` Namespace."
 
 #: src/guides/environments.md:104
 msgid ""
 "Pod 内（`KUBECONFIG` 未設定）で動かすと tazuna は in-cluster config で接続す"
-"るため、 context 名がありません。この場合 `context_matches` はエラーになるの"
-"で、 `server_matches` / `cluster_uid` を使ってください。"
+"るため、 context 名がありません。この場合 `contextMatches` はエラーになるの"
+"で、 `serverMatches` / `clusterUID` を使ってください。"
 msgstr ""
 "When tazuna runs inside a Pod (with `KUBECONFIG` unset), it connects with "
 "the in-cluster config, which has no context name. In that case "
-"`context_matches` is an error, so use `server_matches` / `cluster_uid` "
+"`contextMatches` is an error, so use `serverMatches` / `clusterUID` "
 "instead."
 
 #: src/guides/environments.md:108
 msgid ""
-"環境の `server_matches` / `cluster_uid` も `context_matches` と同じく、ルート"
+"環境の `serverMatches` / `clusterUID` も `contextMatches` と同じく、ルート"
 "直下の値を **置き換え** ます（継承しません）。"
 msgstr ""
-"Like `context_matches`, an environment's `server_matches` / `cluster_uid` "
+"Like `contextMatches`, an environment's `serverMatches` / `clusterUID` "
 "**replace** the top-level values (they are not inherited)."
 
 #: src/guides/environments.md:111
@@ -3598,12 +3598,12 @@ msgstr "When You Do Not Pass `-e` (Local Development)"
 #: src/guides/environments.md:125
 msgid ""
 "`-e` を省略すると、`environments` は無視され、ルート直下の "
-"`context_matches` / `context_match_mode` が使われます。ローカルの kind クラス"
+"`contextMatches` / `contextMatchMode` が使われます。ローカルの kind クラス"
 "タ向けの設定を ルート直下に、staging / production を `environments` に置く、"
 "という使い分けが可能です。"
 msgstr ""
 "If you omit `-e`, `environments` is ignored and the top-level "
-"`context_matches` / `context_match_mode` are used. You can, for example, "
+"`contextMatches` / `contextMatchMode` are used. You can, for example, "
 "keep settings for a local kind cluster at the top level while placing "
 "staging / production under `environments`."
 
@@ -3648,16 +3648,16 @@ msgid "環境ごとに適用先クラスタを限定する"
 msgstr "Restrict target clusters per environment"
 
 #: src/guides/environments.md:149
-msgid "`spec.environments[].context_matches`"
-msgstr "`spec.environments[].context_matches`"
+msgid "`spec.environments[].contextMatches`"
+msgstr "`spec.environments[].contextMatches`"
 
 #: src/guides/environments.md:150
 msgid "適用先クラスタそのものを固定する"
 msgstr "Pin the target cluster itself"
 
 #: src/guides/environments.md:150
-msgid "`spec.environments[].server_matches` / `cluster_uid`"
-msgstr "`spec.environments[].server_matches` / `cluster_uid`"
+msgid "`spec.environments[].serverMatches` / `clusterUID`"
+msgstr "`spec.environments[].serverMatches` / `clusterUID`"
 
 #: src/guides/environments.md:151
 msgid "適用前に環境設定を検証する"
@@ -4268,12 +4268,12 @@ msgstr "Contents"
 #: src/operations/index.md:12
 msgid ""
 "**[`tazuna destroy` の運用](./destroy-runbook.md)** — 本番クラスタで destroy "
-"を打つときに踏むべき手順、`TAZUNA_DESTROY_EXECUTABLE` と `context_matches` の"
+"を打つときに踏むべき手順、`TAZUNA_DESTROY_EXECUTABLE` と `contextMatches` の"
 "二段ガード、事故が起きやすいシナリオ。"
 msgstr ""
 "**[Operating `tazuna destroy`](./destroy-runbook.md)** — the procedure to "
 "follow when running destroy on a production cluster, the two-layer guard of "
-"`TAZUNA_DESTROY_EXECUTABLE` and `context_matches`, and accident-prone "
+"`TAZUNA_DESTROY_EXECUTABLE` and `contextMatches`, and accident-prone "
 "scenarios."
 
 #: src/operations/index.md:15
@@ -4349,10 +4349,10 @@ msgstr "What to Prepare in Advance"
 #: src/operations/destroy-runbook.md:17
 msgid ""
 "destroy をクラスタに対して使う可能性があるなら、その `tazuna.yaml` には "
-"**`spec.context_matches` を入れておく** ことを強く推奨します。"
+"**`spec.contextMatches` を入れておく** ことを強く推奨します。"
 msgstr ""
 "If there is any possibility you will run destroy against the cluster, we "
-"strongly recommend **including `spec.context_matches`** in that "
+"strongly recommend **including `spec.contextMatches`** in that "
 "`tazuna.yaml`."
 
 #: src/operations/destroy-runbook.md:26 src/reference/test-plugin.md:58
@@ -4363,25 +4363,25 @@ msgstr "# ...\n"
 msgid ""
 "これがあると、`destroy` 時に current-context が `prod-tokyo` でなければ クラ"
 "スタには一切触れずに失敗します。手元の context 設定ミスに対する、もっとも安価"
-"な 保険です。詳細は [`tazuna.yaml` - context_matches](../reference/tazuna-"
-"yaml.md#context_matches) を参照。"
+"な 保険です。詳細は [`tazuna.yaml` - contextMatches](../reference/tazuna-"
+"yaml.md#contextmatches) を参照。"
 msgstr ""
 "With this in place, `destroy` will fail without touching the cluster at all "
 "if current-context is not `prod-tokyo`. It is the cheapest possible "
 "insurance against local context misconfiguration. See [`tazuna.yaml` - "
-"context_matches](../reference/tazuna-yaml.md#context_matches) for details."
+"contextMatches](../reference/tazuna-yaml.md#contextmatches) for details."
 
 #: src/operations/destroy-runbook.md:33
 msgid ""
 "context 名は手元の kubeconfig で付けた別名なので、同じ名前で別のクラスタを指"
-"していると 防げません。本番系では [`cluster_uid`](../reference/tazuna-"
-"yaml.md#cluster_uid) （`kube-system` Namespace の UID）も入れて、クラスタその"
+"していると 防げません。本番系では [`clusterUID`](../reference/tazuna-"
+"yaml.md#clusteruid) （`kube-system` Namespace の UID）も入れて、クラスタその"
 "ものを固定しておくと確実です。"
 msgstr ""
 "A context name is an alias given in your local kubeconfig, so it cannot "
 "catch the case where the same name points to a different cluster. For "
-"production, also add [`cluster_uid`](../reference/tazuna-"
-"yaml.md#cluster_uid) (the UID of the `kube-system` Namespace) to pin the "
+"production, also add [`clusterUID`](../reference/tazuna-"
+"yaml.md#clusteruid) (the UID of the `kube-system` Namespace) to pin the "
 "cluster itself."
 
 #: src/operations/destroy-runbook.md:37
@@ -4440,10 +4440,10 @@ msgstr "Load and validate `tazuna.yaml`."
 
 #: src/operations/destroy-runbook.md:61
 msgid ""
-"`context_matches` / `server_matches` / `cluster_uid` を評価する。不一致なら即"
+"`contextMatches` / `serverMatches` / `clusterUID` を評価する。不一致なら即"
 "終了。"
 msgstr ""
-"Evaluate `context_matches` / `server_matches` / `cluster_uid`. Abort "
+"Evaluate `contextMatches` / `serverMatches` / `clusterUID`. Abort "
 "immediately on mismatch."
 
 #: src/operations/destroy-runbook.md:62
@@ -4534,17 +4534,17 @@ msgid "current-context を staging のつもりが production になっていた
 msgstr "Current-context was production when you thought it was staging"
 
 #: src/operations/destroy-runbook.md:91
-msgid "`context_matches` を書いていれば 3 で停止する。書いていないと進む。"
+msgid "`contextMatches` を書いていれば 3 で停止する。書いていないと進む。"
 msgstr ""
-"If `context_matches` is written, it stops at step 3. Without it, execution "
+"If `contextMatches` is written, it stops at step 3. Without it, execution "
 "proceeds."
 
 #: src/operations/destroy-runbook.md:91
 msgid ""
-"本番系の `tazuna.yaml` には必ず `context_matches` を入れる。プロンプトで止ま"
+"本番系の `tazuna.yaml` には必ず `contextMatches` を入れる。プロンプトで止ま"
 "れるよう `--force` は付けない。"
 msgstr ""
-"Always include `context_matches` in production-tier `tazuna.yaml`. Avoid `--"
+"Always include `contextMatches` in production-tier `tazuna.yaml`. Avoid `--"
 "force` so that the prompt remains as a stop."
 
 #: src/operations/destroy-runbook.md:92
@@ -4678,11 +4678,11 @@ msgstr "Command spec: [`tazuna destroy`](../reference/cli/destroy.md)"
 
 #: src/operations/destroy-runbook.md:112
 msgid ""
-"評価される `context_matches`: [`tazuna.yaml`](../reference/tazuna-"
-"yaml.md#context_matches)"
+"評価される `contextMatches`: [`tazuna.yaml`](../reference/tazuna-"
+"yaml.md#contextmatches)"
 msgstr ""
-"Evaluated `context_matches`: [`tazuna.yaml`](../reference/tazuna-"
-"yaml.md#context_matches)"
+"Evaluated `contextMatches`: [`tazuna.yaml`](../reference/tazuna-"
+"yaml.md#contextmatches)"
 
 #: src/operations/destroy-runbook.md:113
 msgid "削除前の確認: [`tazuna state list`](../reference/cli/state-list.md)"
@@ -5524,29 +5524,29 @@ msgstr ""
 
 #: src/operations/ci-pipeline.md:92
 msgid ""
-"`tazuna.yaml` に [`spec.context_matches`](../reference/tazuna-"
-"yaml.md#context_matches) を 入れておけば、誤って違うクラスタを向いた "
+"`tazuna.yaml` に [`spec.contextMatches`](../reference/tazuna-"
+"yaml.md#contextmatches) を 入れておけば、誤って違うクラスタを向いた "
 "kubeconfig で apply しようとしても 即終了します。CI でも有効な保険になりま"
 "す。CI の kubeconfig は context 名が 毎回同じになりがちなので、"
-"[`cluster_uid`](../reference/tazuna-yaml.md#cluster_uid) で クラスタそのもの"
+"[`clusterUID`](../reference/tazuna-yaml.md#clusteruid) で クラスタそのもの"
 "を固定しておくとより確実です。"
 msgstr ""
-"Including [`spec.context_matches`](../reference/tazuna-"
-"yaml.md#context_matches) in `tazuna.yaml` makes the system fail fast if it "
+"Including [`spec.contextMatches`](../reference/tazuna-"
+"yaml.md#contextmatches) in `tazuna.yaml` makes the system fail fast if it "
 "would `apply` against a kubeconfig pointing to the wrong cluster. It is a "
 "useful safety net in CI as well. Since CI kubeconfigs tend to use the same "
-"context name every time, pinning the cluster itself with [`cluster_uid`](../"
-"reference/tazuna-yaml.md#cluster_uid) is even more reliable."
+"context name every time, pinning the cluster itself with [`clusterUID`](../"
+"reference/tazuna-yaml.md#clusteruid) is even more reliable."
 
 #: src/operations/ci-pipeline.md:97
 msgid ""
 "Pod 内（`KUBECONFIG` 未設定）で動かす CI では in-cluster config で接続するた"
-"め、 context 名がありません。`context_matches` ではなく `server_matches` / "
-"`cluster_uid` を使います。"
+"め、 context 名がありません。`contextMatches` ではなく `serverMatches` / "
+"`clusterUID` を使います。"
 msgstr ""
 "CI that runs inside a Pod (with `KUBECONFIG` unset) connects with the in-"
-"cluster config, which has no context name. Use `server_matches` / "
-"`cluster_uid` instead of `context_matches`."
+"cluster config, which has no context name. Use `serverMatches` / "
+"`clusterUID` instead of `contextMatches`."
 
 #: src/operations/ci-pipeline.md:99
 msgid ""
@@ -6283,11 +6283,11 @@ msgstr ""
 msgid ""
 "**[`tazuna.yaml` スキーマ](./tazuna-yaml.md)** — Tazuna への唯一の入力ファイ"
 "ルである `tazuna.yaml` のトップレベル構造と、 `spec.manifests[]` / "
-"`spec.context_matches` / `includes` などの共通フィールドの仕様。"
+"`spec.contextMatches` / `includes` などの共通フィールドの仕様。"
 msgstr ""
 "**[`tazuna.yaml` schema](./tazuna-yaml.md)** — the top-level structure of "
 "`tazuna.yaml`, the only input file to Tazuna, and the common-field "
-"specifications of `spec.manifests[]` / `spec.context_matches` / `includes`, "
+"specifications of `spec.manifests[]` / `spec.contextMatches` / `includes`, "
 "and so on."
 
 #: src/reference/index.md:18
@@ -6723,27 +6723,27 @@ msgstr "`or`"
 
 #: src/reference/tazuna-yaml.md:44
 msgid ""
-"`context_matches` の評価モード。`or`（いずれかに一致）または `and`（すべてに"
+"`contextMatches` の評価モード。`or`（いずれかに一致）または `and`（すべてに"
 "一致）。"
 msgstr ""
-"Evaluation mode for `context_matches`. Either `or` (match any) or `and` "
+"Evaluation mode for `contextMatches`. Either `or` (match any) or `and` "
 "(match all)."
 
 #: src/reference/tazuna-yaml.md:45
 msgid ""
 "接続先の API サーバ URL がマッチすべき正規表現の配列（いずれかに一致すれば "
-"OK）。詳細は [`server_matches`](#server_matches) 参照。"
+"OK）。詳細は [`serverMatches`](#servermatches) 参照。"
 msgstr ""
 "An array of regular expressions that the target API server URL must match "
-"(any match is OK). See [`server_matches`](#server_matches) for details."
+"(any match is OK). See [`serverMatches`](#servermatches) for details."
 
 #: src/reference/tazuna-yaml.md:46
 msgid ""
-"接続先クラスタの `kube-system` Namespace の UID。詳細は [`cluster_uid`]"
-"(#cluster_uid) 参照。"
+"接続先クラスタの `kube-system` Namespace の UID。詳細は [`clusterUID`]"
+"(#clusteruid) 参照。"
 msgstr ""
-"The UID of the target cluster's `kube-system` Namespace. See [`cluster_uid`]"
-"(#cluster_uid) for details."
+"The UID of the target cluster's `kube-system` Namespace. See [`clusterUID`]"
+"(#clusteruid) for details."
 
 #: src/reference/tazuna-yaml.md:47 src/reference/tazuna-yaml.md:150
 msgid "`environments`"
@@ -6896,35 +6896,35 @@ msgstr ""
 msgid ""
 "`KUBECONFIG` が未設定の Pod 内で動かすと、tazuna は in-cluster config"
 "（ServiceAccount）で 接続します（[kubeconfig](./cli/index.md#kubeconfig) 参"
-"照）。in-cluster config には context 名が 無いので、`context_matches` を設定"
-"しているとエラーになります。Pod 内で使う場合は [`server_matches`]"
-"(#server_matches) か [`cluster_uid`](#cluster_uid) で接続先を固定してくださ"
+"照）。in-cluster config には context 名が 無いので、`contextMatches` を設定"
+"しているとエラーになります。Pod 内で使う場合は [`serverMatches`]"
+"(#servermatches) か [`clusterUID`](#clusteruid) で接続先を固定してくださ"
 "い。"
 msgstr ""
 "When run inside a Pod with `KUBECONFIG` unset, tazuna connects with the in-"
 "cluster config (ServiceAccount) (see [kubeconfig](./cli/"
 "index.md#kubeconfig)). The in-cluster config has no context name, so setting "
-"`context_matches` is an error. When running inside a Pod, pin the target "
-"with [`server_matches`](#server_matches) or [`cluster_uid`](#cluster_uid)."
+"`contextMatches` is an error. When running inside a Pod, pin the target "
+"with [`serverMatches`](#servermatches) or [`clusterUID`](#clusteruid)."
 
 #: src/reference/tazuna-yaml.md:88
 msgid ""
 "context 名は手元の kubeconfig で付けた **別名** なので、同じ名前の別クラスタ"
-"を 区別できません。接続先を確実に固定したい場合は `server_matches` / "
-"`cluster_uid` を 併用してください。"
+"を 区別できません。接続先を確実に固定したい場合は `serverMatches` / "
+"`clusterUID` を 併用してください。"
 msgstr ""
 "A context name is an **alias** given in your local kubeconfig, so it cannot "
 "distinguish different clusters with the same name. To reliably pin the "
-"target, also use `server_matches` / `cluster_uid`."
+"target, also use `serverMatches` / `clusterUID`."
 
 #: src/reference/tazuna-yaml.md:94
 msgid ""
-"`or`（デフォルト）: `context_matches` のいずれか 1 つにでもマッチすれば OK。"
-msgstr "`or` (default): matching any one of `context_matches` is enough."
+"`or`（デフォルト）: `contextMatches` のいずれか 1 つにでもマッチすれば OK。"
+msgstr "`or` (default): matching any one of `contextMatches` is enough."
 
 #: src/reference/tazuna-yaml.md:95
-msgid "`and`: `context_matches` の **すべて** にマッチする必要があります。"
-msgstr "`and`: must match **all** of `context_matches`."
+msgid "`and`: `contextMatches` の **すべて** にマッチする必要があります。"
+msgstr "`and`: must match **all** of `contextMatches`."
 
 #: src/reference/tazuna-yaml.md:96
 msgid "それ以外の値を指定するとバリデーションエラーになります。"
@@ -6953,12 +6953,12 @@ msgstr ""
 
 #: src/reference/tazuna-yaml.md:113
 msgid ""
-"`context_matches` と同じく **完全一致** で評価し、いずれか 1 つにマッチすれ"
-"ば OK です （`context_match_mode` の影響は受けません）。URL 中の `.` は "
+"`contextMatches` と同じく **完全一致** で評価し、いずれか 1 つにマッチすれ"
+"ば OK です （`contextMatchMode` の影響は受けません）。URL 中の `.` は "
 "`\\.` とエスケープしてください。"
 msgstr ""
-"Like `context_matches`, patterns are evaluated as a **full match**, and "
-"matching any one of them is OK (`context_match_mode` does not apply). Escape "
+"Like `contextMatches`, patterns are evaluated as a **full match**, and "
+"matching any one of them is OK (`contextMatchMode` does not apply). Escape "
 "`.` in URLs as `\\.`."
 
 #: src/reference/tazuna-yaml.md:115
@@ -7015,26 +7015,26 @@ msgstr ""
 
 #: src/reference/tazuna-yaml.md:135
 msgid ""
-"`context_matches` → `server_matches` → `cluster_uid` の順に評価し、設定したも"
+"`contextMatches` → `serverMatches` → `clusterUID` の順に評価し、設定したも"
 "のは **すべて** 満たす必要があります。API サーバへの問い合わせが要る "
-"`cluster_uid` は最後に評価します。"
+"`clusterUID` は最後に評価します。"
 msgstr ""
-"Guards are evaluated in the order `context_matches` → `server_matches` → "
-"`cluster_uid`, and **all** configured guards must be satisfied. "
-"`cluster_uid`, which requires a request to the API server, is evaluated last."
+"Guards are evaluated in the order `contextMatches` → `serverMatches` → "
+"`clusterUID`, and **all** configured guards must be satisfied. "
+"`clusterUID`, which requires a request to the API server, is evaluated last."
 
 #: src/reference/tazuna-yaml.md:152
 msgid ""
 "`environments` は **環境名をキーとするマップ** です。`-e/--environment "
-"<name>` フラグで環境を選択すると、ルート直下の `context_matches` / "
-"`context_match_mode` / `server_matches` / `cluster_uid` の代わりに、選択した"
+"<name>` フラグで環境を選択すると、ルート直下の `contextMatches` / "
+"`contextMatchMode` / `serverMatches` / `clusterUID` の代わりに、選択した"
 "環境のものが使われます。同じ `tazuna.yaml` を staging / production など複数の"
 "クラスタに向けて安全に使い回すための仕組みです。"
 msgstr ""
 "`environments` is a **map keyed by environment name**. When you select an "
 "environment with the `-e/--environment <name>` flag, the selected "
-"environment's values are used instead of the top-level `context_matches` / "
-"`context_match_mode` / `server_matches` / `cluster_uid`. It is the mechanism "
+"environment's values are used instead of the top-level `contextMatches` / "
+"`contextMatchMode` / `serverMatches` / `clusterUID`. It is the mechanism "
 "for safely reusing the same `tazuna.yaml` across multiple clusters such as "
 "staging / production."
 
@@ -7044,11 +7044,11 @@ msgstr "Each entry (`EnvironmentSpec`) has the following fields."
 
 #: src/reference/tazuna-yaml.md:161
 msgid ""
-"この環境で有効にする `context_matches` パターン。ルート直下の "
-"`context_matches` を **完全に置き換えます**（マージしません）。"
+"この環境で有効にする `contextMatches` パターン。ルート直下の "
+"`contextMatches` を **完全に置き換えます**（マージしません）。"
 msgstr ""
-"The `context_matches` patterns to enable for this environment. It "
-"**completely replaces** the top-level `context_matches` (it does not merge)."
+"The `contextMatches` patterns to enable for this environment. It "
+"**completely replaces** the top-level `contextMatches` (it does not merge)."
 
 #: src/reference/tazuna-yaml.md:162
 msgid "ルートの値"
@@ -7056,28 +7056,28 @@ msgstr "Root value"
 
 #: src/reference/tazuna-yaml.md:162
 msgid ""
-"この環境における評価モード。空ならルート直下の `context_match_mode` を継承"
+"この環境における評価モード。空ならルート直下の `contextMatchMode` を継承"
 "し、それも空なら `or` になります。"
 msgstr ""
 "The evaluation mode for this environment. If empty, it inherits the top-"
-"level `context_match_mode`; if that is also empty, it defaults to `or`."
+"level `contextMatchMode`; if that is also empty, it defaults to `or`."
 
 #: src/reference/tazuna-yaml.md:163
 msgid ""
-"この環境で有効にする `server_matches` パターン。ルート直下の "
-"`server_matches` を **完全に置き換えます**（継承しません）。"
+"この環境で有効にする `serverMatches` パターン。ルート直下の "
+"`serverMatches` を **完全に置き換えます**（継承しません）。"
 msgstr ""
-"The `server_matches` patterns to enable for this environment. It "
-"**completely replaces** the top-level `server_matches` (it is not inherited)."
+"The `serverMatches` patterns to enable for this environment. It "
+"**completely replaces** the top-level `serverMatches` (it is not inherited)."
 
 #: src/reference/tazuna-yaml.md:164
 msgid ""
 "この環境で接続を許可するクラスタの `kube-system` Namespace の UID。ルート直下"
-"の `cluster_uid` を **完全に置き換えます**（空なら継承せず、UID の照合をしま"
+"の `clusterUID` を **完全に置き換えます**（空なら継承せず、UID の照合をしま"
 "せん）。"
 msgstr ""
 "The UID of the `kube-system` Namespace of the cluster allowed for this "
-"environment. It **completely replaces** the top-level `cluster_uid` (if "
+"environment. It **completely replaces** the top-level `clusterUID` (if "
 "empty, it is not inherited and no UID check is performed)."
 
 #: src/reference/tazuna-yaml.md:166
@@ -7087,22 +7087,22 @@ msgstr "Resolution rules:"
 #: src/reference/tazuna-yaml.md:168
 msgid ""
 "`-e` を **渡さない** 場合、`environments` は無視され、ルート直下の "
-"`context_matches` / `context_match_mode` / `server_matches` / `cluster_uid` "
+"`contextMatches` / `contextMatchMode` / `serverMatches` / `clusterUID` "
 "が使われます。"
 msgstr ""
 "If you do **not** pass `-e`, `environments` is ignored and the top-level "
-"`context_matches` / `context_match_mode` / `server_matches` / `cluster_uid` "
+"`contextMatches` / `contextMatchMode` / `serverMatches` / `clusterUID` "
 "are used."
 
 #: src/reference/tazuna-yaml.md:170
 msgid ""
 "`-e <name>` を渡した場合、`environments.<name>` が使われます。ルート直下の "
-"`context_matches` / `server_matches` / `cluster_uid` は参照されません "
-"（`context_match_mode` だけは環境側が空なら継承します）。"
+"`contextMatches` / `serverMatches` / `clusterUID` は参照されません "
+"（`contextMatchMode` だけは環境側が空なら継承します）。"
 msgstr ""
 "If you pass `-e <name>`, `environments.<name>` is used. The top-level "
-"`context_matches` / `server_matches` / `cluster_uid` are not referenced "
-"(only `context_match_mode` is inherited when the environment leaves it "
+"`contextMatches` / `serverMatches` / `clusterUID` are not referenced "
+"(only `contextMatchMode` is inherited when the environment leaves it "
 "empty)."
 
 #: src/reference/tazuna-yaml.md:173
@@ -7115,13 +7115,13 @@ msgstr ""
 
 #: src/reference/tazuna-yaml.md:175
 msgid ""
-"`environments.<name>.context_matches` が空（または未設定）の場合、その環境で"
-"は context チェックは行われません。`server_matches` / `cluster_uid` も同様で"
+"`environments.<name>.contextMatches` が空（または未設定）の場合、その環境で"
+"は context チェックは行われません。`serverMatches` / `clusterUID` も同様で"
 "す。"
 msgstr ""
-"If `environments.<name>.context_matches` is empty (or unset), no context "
+"If `environments.<name>.contextMatches` is empty (or unset), no context "
 "check is performed for that environment. The same applies to "
-"`server_matches` / `cluster_uid`."
+"`serverMatches` / `clusterUID`."
 
 #: src/reference/tazuna-yaml.md:178
 msgid ""
@@ -7139,10 +7139,10 @@ msgstr ""
 #: src/reference/tazuna-yaml.md:187
 msgid ""
 "# -e を渡さないローカル実行ではこちらが使われる\n"
-"  context_matches"
+"  contextMatches"
 msgstr ""
 "# used for local runs where -e is not passed\n"
-"  context_matches"
+"  contextMatches"
 
 #: src/reference/tazuna-yaml.md:189
 msgid "^kind-"
@@ -7311,10 +7311,10 @@ msgstr ""
 #: src/reference/tazuna-yaml.md:262
 msgid ""
 "**`environments` と併用**: `{{ .Environment }}` で値を差し替えつつ、その環境"
-"の `context_matches` で対象クラスタを限定し、誤ったクラスタへの適用を防ぐ。"
+"の `contextMatches` で対象クラスタを限定し、誤ったクラスタへの適用を防ぐ。"
 msgstr ""
 "**Combining with `environments`**: substitute values with `{{ .Environment }}"
-"` while limiting target clusters via that environment's `context_matches`, "
+"` while limiting target clusters via that environment's `contextMatches`, "
 "preventing application to the wrong cluster."
 
 #: src/reference/tazuna-yaml.md:267
@@ -8070,13 +8070,13 @@ msgstr ""
 "contain no self-reference or circular dependency."
 
 #: src/reference/tazuna-yaml.md:498
-msgid "`spec.context_matches` が正規表現としてコンパイル可能であること。"
-msgstr "`spec.context_matches` must be compilable as regular expressions."
+msgid "`spec.contextMatches` が正規表現としてコンパイル可能であること。"
+msgstr "`spec.contextMatches` must be compilable as regular expressions."
 
 #: src/reference/tazuna-yaml.md:499
 msgid ""
-"`spec.context_match_mode` が `or` / `and` / 未設定のいずれかであること。"
-msgstr "`spec.context_match_mode` must be one of `or` / `and` / unset."
+"`spec.contextMatchMode` が `or` / `and` / 未設定のいずれかであること。"
+msgstr "`spec.contextMatchMode` must be one of `or` / `and` / unset."
 
 #: src/reference/tazuna-yaml.md:500
 msgid ""
@@ -8273,8 +8273,8 @@ msgstr ""
 "[format](#format) for details."
 
 #: src/reference/tazuna-hint-yaml.md:57
-msgid "`required_with`"
-msgstr "`required_with`"
+msgid "`requiredWith`"
+msgstr "`requiredWith`"
 
 #: src/reference/tazuna-hint-yaml.md:57
 msgid ""
@@ -8287,8 +8287,8 @@ msgstr ""
 "References must exist in `vars`."
 
 #: src/reference/tazuna-hint-yaml.md:58
-msgid "`required_without`"
-msgstr "`required_without`"
+msgid "`requiredWithout`"
+msgstr "`requiredWithout`"
 
 #: src/reference/tazuna-hint-yaml.md:58
 msgid ""
@@ -8333,12 +8333,12 @@ msgstr ""
 
 #: src/reference/tazuna-hint-yaml.md:69
 msgid ""
-"条件付き必須（`required_with` / `required_without`）の判定は、上記のゼロ値注"
+"条件付き必須（`requiredWith` / `requiredWithout`）の判定は、上記のゼロ値注"
 "入の結果ではなく、 **ユーザーから明示的に提供された値の集合** に対して行われ"
 "ます。 ゼロ値が入った var が「提供済み」と誤判定されないようにするための実装"
 "です。"
 msgstr ""
-"Conditional-required (`required_with` / `required_without`) evaluation is "
+"Conditional-required (`requiredWith` / `requiredWithout`) evaluation is "
 "done against **the set of values explicitly provided by the user**, not the "
 "result after zero-value injection. This is to prevent vars with injected "
 "zero values from being mistakenly treated as \"provided.\""
@@ -8549,18 +8549,18 @@ msgstr "`vars[*].format` must be a known value (see [format](#format))."
 
 #: src/reference/tazuna-hint-yaml.md:127
 msgid ""
-"`vars[*].required_with` / `vars[*].required_without` の参照先が `vars` に存在"
+"`vars[*].requiredWith` / `vars[*].requiredWithout` の参照先が `vars` に存在"
 "すること。"
 msgstr ""
-"References of `vars[*].required_with` / `vars[*].required_without` must "
+"References of `vars[*].requiredWith` / `vars[*].requiredWithout` must "
 "exist in `vars`."
 
 #: src/reference/tazuna-hint-yaml.md:128
 msgid ""
-"`vars[*].required: true` と `required_with` / `required_without` を併用してい"
+"`vars[*].required: true` と `requiredWith` / `requiredWithout` を併用してい"
 "ないこと。"
 msgstr ""
-"`vars[*].required: true` and `required_with` / `required_without` must not "
+"`vars[*].required: true` and `requiredWith` / `requiredWithout` must not "
 "be combined."
 
 #: src/reference/tazuna-hint-yaml.md:129
@@ -8600,8 +8600,8 @@ msgid "`required: true` の var に値が来ていること。"
 msgstr "Required vars (`required: true`) have a value."
 
 #: src/reference/tazuna-hint-yaml.md:140
-msgid "`required_with` / `required_without` の条件を満たしていること。"
-msgstr "`required_with` / `required_without` conditions are satisfied."
+msgid "`requiredWith` / `requiredWithout` の条件を満たしていること。"
+msgstr "`requiredWith` / `requiredWithout` conditions are satisfied."
 
 #: src/reference/tazuna-hint-yaml.md:141
 msgid ""
@@ -14556,13 +14556,13 @@ msgstr "Target cluster verification"
 
 #: src/reference/cli/index.md:53
 msgid ""
-"`tazuna.yaml` に `spec.context_matches` / `spec.server_matches` / "
-"`spec.cluster_uid` の いずれかが設定されている場合、**クラスタに触る直前** に"
+"`tazuna.yaml` に `spec.contextMatches` / `spec.serverMatches` / "
+"`spec.clusterUID` の いずれかが設定されている場合、**クラスタに触る直前** に"
 "接続先を照合します。 照合する context 名と API サーバ URL は、接続に使うクラ"
 "イアントと同じ kubeconfig の 読み込みから取ります。"
 msgstr ""
-"If any of `spec.context_matches` / `spec.server_matches` / "
-"`spec.cluster_uid` is set in `tazuna.yaml`, the target is verified **right "
+"If any of `spec.contextMatches` / `spec.serverMatches` / "
+"`spec.clusterUID` is set in `tazuna.yaml`, the target is verified **right "
 "before touching the cluster**. The context name and API server URL are taken "
 "from the same kubeconfig load as the client used for the connection."
 
@@ -14581,16 +14581,16 @@ msgstr ""
 
 #: src/reference/cli/index.md:62
 msgid ""
-"`context_matches` の評価モードは `spec.context_match_mode`（`or` / `and`、デ"
-"フォルト `or`）に従います。 詳細は [`tazuna.yaml` スキーマ - context_matches]"
-"(../tazuna-yaml.md#context_matches) / [server_matches](../tazuna-"
-"yaml.md#server_matches) / [cluster_uid](../tazuna-yaml.md#cluster_uid) を参"
+"`contextMatches` の評価モードは `spec.contextMatchMode`（`or` / `and`、デ"
+"フォルト `or`）に従います。 詳細は [`tazuna.yaml` スキーマ - contextMatches]"
+"(../tazuna-yaml.md#contextmatches) / [serverMatches](../tazuna-"
+"yaml.md#servermatches) / [clusterUID](../tazuna-yaml.md#clusteruid) を参"
 "照。"
 msgstr ""
-"The evaluation mode of `context_matches` follows `spec.context_match_mode` "
-"(`or` / `and`, default `or`). See [`tazuna.yaml` schema - context_matches]"
-"(../tazuna-yaml.md#context_matches) / [server_matches](../tazuna-"
-"yaml.md#server_matches) / [cluster_uid](../tazuna-yaml.md#cluster_uid) for "
+"The evaluation mode of `contextMatches` follows `spec.contextMatchMode` "
+"(`or` / `and`, default `or`). See [`tazuna.yaml` schema - contextMatches]"
+"(../tazuna-yaml.md#contextmatches) / [serverMatches](../tazuna-"
+"yaml.md#servermatches) / [clusterUID](../tazuna-yaml.md#clusteruid) for "
 "details."
 
 #: src/reference/cli/index.md:66
@@ -14914,11 +14914,11 @@ msgstr "Load and validate `tazuna.yaml`."
 
 #: src/reference/cli/apply.md:16 src/reference/cli/destroy.md:17
 msgid ""
-"`spec.context_matches` / `spec.server_matches` / `spec.cluster_uid` が設定さ"
+"`spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` が設定さ"
 "れていれば、 接続先の context 名 / API サーバ URL / `kube-system` の UID と照"
 "合する。合致しなければ即終了する。"
 msgstr ""
-"If `spec.context_matches` / `spec.server_matches` / `spec.cluster_uid` is "
+"If `spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` is "
 "set, match against the target's context name / API server URL / `kube-"
 "system` UID. Abort immediately on mismatch."
 
@@ -15253,13 +15253,13 @@ msgstr ""
 
 #: src/reference/cli/apply.md:110 src/reference/cli/destroy.md:85
 msgid ""
-"評価される [`context_matches`](../tazuna-yaml.md#context_matches) / "
-"[`server_matches`](../tazuna-yaml.md#server_matches) / [`cluster_uid`](../"
-"tazuna-yaml.md#cluster_uid)"
+"評価される [`contextMatches`](../tazuna-yaml.md#contextmatches) / "
+"[`serverMatches`](../tazuna-yaml.md#servermatches) / [`clusterUID`](../"
+"tazuna-yaml.md#clusteruid)"
 msgstr ""
-"Evaluated [`context_matches`](../tazuna-yaml.md#context_matches) / "
-"[`server_matches`](../tazuna-yaml.md#server_matches) / [`cluster_uid`](../"
-"tazuna-yaml.md#cluster_uid)"
+"Evaluated [`contextMatches`](../tazuna-yaml.md#contextmatches) / "
+"[`serverMatches`](../tazuna-yaml.md#servermatches) / [`clusterUID`](../"
+"tazuna-yaml.md#clusteruid)"
 
 #: src/reference/cli/apply.md:112
 msgid "フィルタの仕様は [`manifests[].tags`](../tazuna-yaml.md#tags)"
@@ -15336,11 +15336,11 @@ msgstr "Writes the result to stdout."
 
 #: src/reference/cli/build.md:21
 msgid ""
-"`context_matches` の評価は行いません。 クラスタへの reach も Manager の "
+"`contextMatches` の評価は行いません。 クラスタへの reach も Manager の "
 "Build 実装次第ですが、 組み込みの Manager は基本的に kubeconfig を要求しませ"
 "ん （ORAS の registry pull は別途ネットワークアクセスを行います）。"
 msgstr ""
-"Does not evaluate `context_matches`. Whether the cluster is reached depends "
+"Does not evaluate `contextMatches`. Whether the cluster is reached depends "
 "on the Manager's Build implementation, but the built-in Managers basically "
 "do not require kubeconfig (ORAS's registry pull does perform network access "
 "separately)."
@@ -15768,12 +15768,12 @@ msgstr ""
 
 #: src/reference/cli/plan.md:26
 msgid ""
-"ライブクラスタへ問い合わせる前に、`apply` と同じく [`context_matches` / "
-"`server_matches` / `cluster_uid`](./index.md#接続先の検証) で接続先を検証しま"
+"ライブクラスタへ問い合わせる前に、`apply` と同じく [`contextMatches` / "
+"`serverMatches` / `clusterUID`](./index.md#接続先の検証) で接続先を検証しま"
 "す。合致しなければクラスタには触れずに終了します。"
 msgstr ""
 "Before querying the live cluster, it verifies the target with "
-"[`context_matches` / `server_matches` / `cluster_uid`](./index.md#target-"
+"[`contextMatches` / `serverMatches` / `clusterUID`](./index.md#target-"
 "cluster-verification), just like `apply`. On mismatch it exits without "
 "touching the cluster."
 
@@ -16064,8 +16064,8 @@ msgstr ""
 "Determine readiness from the fetched results and output in three columns."
 
 #: src/reference/cli/status.md:19
-msgid "`context_matches` の評価は行いません。"
-msgstr "Does not evaluate `context_matches`."
+msgid "`contextMatches` の評価は行いません。"
+msgstr "Does not evaluate `contextMatches`."
 
 #: src/reference/cli/status.md:21 src/reference/cli/status.md:23
 msgid "判定基準"
@@ -16272,10 +16272,10 @@ msgstr ""
 
 #: src/reference/cli/state-list.md:18
 msgid ""
-"`context_matches` の評価は行いません。 クラスタへの read アクセスのみを行い、"
+"`contextMatches` の評価は行いません。 クラスタへの read アクセスのみを行い、"
 "State を含むいかなるリソースも変更しません。"
 msgstr ""
-"Does not evaluate `context_matches`. Only read access to the cluster is "
+"Does not evaluate `contextMatches`. Only read access to the cluster is "
 "performed; no resources, including State, are modified."
 
 #: src/reference/cli/state-list.md:35
@@ -16348,10 +16348,10 @@ msgstr ""
 
 #: src/reference/cli/state-diff.md:24
 msgid ""
-"`context_matches` の評価は行いません。 クラスタへの read アクセスのみを行い、"
+"`contextMatches` の評価は行いません。 クラスタへの read アクセスのみを行い、"
 "何も変更しません。"
 msgstr ""
-"Does not evaluate `context_matches`. Only read access to the cluster is "
+"Does not evaluate `contextMatches`. Only read access to the cluster is "
 "performed; nothing is modified."
 
 #: src/reference/cli/state-diff.md:27
@@ -16523,11 +16523,11 @@ msgstr ""
 
 #: src/reference/cli/state-drift.md:23
 msgid ""
-"`context_matches` の評価は行いません。 `tazuna state diff` と異なり、**Build "
+"`contextMatches` の評価は行いません。 `tazuna state diff` と異なり、**Build "
 "結果は使いません**。State に記録された ハッシュとライブの実体を比較するだけで"
 "す。"
 msgstr ""
-"It does not evaluate `context_matches`. Unlike `tazuna state diff`, it "
+"It does not evaluate `contextMatches`. Unlike `tazuna state diff`, it "
 "**does not use the Build result**. It only compares the hash recorded in "
 "State against the live object."
 
@@ -17493,11 +17493,11 @@ msgstr "`pkg/kubecontext/`"
 
 #: src/contributing/development.md:73
 msgid ""
-"kubeconfig の読み込みと、`context_matches` / `server_matches` / "
-"`cluster_uid` の評価。"
+"kubeconfig の読み込みと、`contextMatches` / `serverMatches` / "
+"`clusterUID` の評価。"
 msgstr ""
-"Loading kubeconfig and evaluating `context_matches` / `server_matches` / "
-"`cluster_uid`."
+"Loading kubeconfig and evaluating `contextMatches` / `serverMatches` / "
+"`clusterUID`."
 
 #: src/contributing/development.md:74
 msgid "`pkg/prompt/`"
@@ -18395,21 +18395,21 @@ msgstr ""
 #~ "each Manager's Destroy in order to delete the corresponding resources "
 #~ "from the cluster."
 
-#~ msgid "`context_matches` の評価"
-#~ msgstr "Evaluating `context_matches`"
+#~ msgid "`contextMatches` の評価"
+#~ msgstr "Evaluating `contextMatches`"
 
 #~ msgid ""
-#~ "`tazuna.yaml` の `spec.context_matches` が設定されている場合、 **クラスタ"
+#~ "`tazuna.yaml` の `spec.contextMatches` が設定されている場合、 **クラスタ"
 #~ "に触る直前** に current-context 名と照合します。"
 #~ msgstr ""
-#~ "When `spec.context_matches` is set in `tazuna.yaml`, the current-context "
+#~ "When `spec.contextMatches` is set in `tazuna.yaml`, the current-context "
 #~ "name is matched against it **immediately before touching the cluster**."
 
-#~ msgid "評価される [`context_matches`](../tazuna-yaml.md#context_matches)"
-#~ msgstr "Evaluated [`context_matches`](../tazuna-yaml.md#context_matches)"
+#~ msgid "評価される [`contextMatches`](../tazuna-yaml.md#contextmatches)"
+#~ msgstr "Evaluated [`contextMatches`](../tazuna-yaml.md#contextmatches)"
 
-#~ msgid "`context_matches` の評価。"
-#~ msgstr "Evaluation of `context_matches`."
+#~ msgid "`contextMatches` の評価。"
+#~ msgstr "Evaluation of `contextMatches`."
 
 #~ msgid "`plan` のみあり（read-only）"
 #~ msgstr "`plan` only (read-only)"

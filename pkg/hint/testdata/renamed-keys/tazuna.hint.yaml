@@ -1,0 +1,8 @@
+apiVersion: tazuna.pepabo.com/v1
+kind: TazunaHint
+vars:
+  apiKey:
+    type: string
+    required_with: [secretKey]
+  secretKey:
+    type: string

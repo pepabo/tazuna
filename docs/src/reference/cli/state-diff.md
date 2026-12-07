@@ -21,7 +21,7 @@ tazuna state diff [-f tazuna.yaml] [--exit-code]
 | `removed`     | State にあるが、Build 結果には存在しない |
 | `always-sync` | 差分計算をスキップし、常に同期する扱いの分類。`type: genesissecret` 由来の Secret はここに入る |
 
-`context_matches` の評価は行いません。
+`contextMatches` の評価は行いません。
 クラスタへの read アクセスのみを行い、何も変更しません。
 
 Secret のハッシュは State に [ハッシュ鍵](../state.md#ハッシュ鍵) 付きで保存されているので、

@@ -39,7 +39,7 @@ func TestMatchContext_OR(t *testing.T) {
 			context:     "staging-cluster",
 			patterns:    []string{"^kind-.*$", "^prod-.*$"},
 			expectErr:   true,
-			errContains: "does not match any of context_matches patterns",
+			errContains: "does not match any of contextMatches patterns",
 		},
 		{
 			name:      "anchorless pattern matches whole name",
@@ -52,7 +52,7 @@ func TestMatchContext_OR(t *testing.T) {
 			context:     "preprod-cluster",
 			patterns:    []string{"prod"},
 			expectErr:   true,
-			errContains: "does not match any of context_matches patterns",
+			errContains: "does not match any of contextMatches patterns",
 		},
 	}
 
@@ -97,14 +97,14 @@ func TestMatchContext_AND(t *testing.T) {
 			context:     "kind-tazuna-dev",
 			patterns:    []string{"^kind-.*$", "^prod-.*$"},
 			expectErr:   true,
-			errContains: "does not match context_matches patterns",
+			errContains: "does not match contextMatches patterns",
 		},
 		{
 			name:        "no patterns match",
 			context:     "staging-cluster",
 			patterns:    []string{"^kind-.*$", "^prod-.*$"},
 			expectErr:   true,
-			errContains: "does not match context_matches patterns",
+			errContains: "does not match contextMatches patterns",
 		},
 	}
 

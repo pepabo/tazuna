@@ -11,14 +11,14 @@ vars:
     description: "Hostname"
   apiKey:
     type: string
-    required_with: [secretKey]
+    requiredWith: [secretKey]
     description: "API key"
   secretKey:
     type: string
     description: "Secret key"
   fallbackEndpoint:
     type: string
-    required_without: [serviceEndpoint]
+    requiredWithout: [serviceEndpoint]
     description: "Fallback endpoint"
   serviceEndpoint:
     type: string
