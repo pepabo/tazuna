@@ -117,7 +117,7 @@ func TestTazunaSpec_RoundTrip_OmitContextFields(t *testing.T) {
 		t.Fatalf("yaml.Marshal: %v", err)
 	}
 	out := string(b)
-	if containsAny(out, "context_matches", "context_match_mode") {
+	if containsAny(out, "contextMatches", "contextMatchMode") {
 		t.Errorf("expected omitempty fields not to appear, got:\n%s", out)
 	}
 }

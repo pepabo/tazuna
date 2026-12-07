@@ -18,7 +18,7 @@ type Tazuna struct {
 	Spec TazunaSpec `json:"spec"`
 }
 
-// ContextMatchMode はcontext_matchesの評価モードを定義します
+// ContextMatchMode はcontextMatchesの評価モードを定義します
 type ContextMatchMode string
 
 const (
@@ -39,27 +39,27 @@ type TazunaSpec struct {
 	// 指定した場合、plan/apply/destroy時にコンテキスト名がパターンにマッチしないとエラーになります。
 	// コンテキスト名はクラスタへ接続するクライアントと同じ kubeconfig の読み込みから取ります。
 	// in-cluster config で接続する場合はコンテキスト名が無いため、指定するとエラーになります。
-	ContextMatches []string `json:"context_matches,omitempty"`
-	// ContextMatchModeはcontext_matchesの評価モードです（"or" または "and"、デフォルトは "or"）
-	ContextMatchMode ContextMatchMode `json:"context_match_mode,omitempty"`
+	ContextMatches []string `json:"contextMatches,omitempty"`
+	// ContextMatchModeはcontextMatchesの評価モードです（"or" または "and"、デフォルトは "or"）
+	ContextMatchMode ContextMatchMode `json:"contextMatchMode,omitempty"`
 	// ServerMatches は接続先の API サーバ URL (kubeconfig の clusters[].cluster.server、
 	// in-cluster では https://<KUBERNETES_SERVICE_HOST>:<KUBERNETES_SERVICE_PORT>) が
 	// マッチすべき正規表現パターンのリストです。いずれかに完全一致すれば OK です。
 	// 指定した場合、plan/apply/destroy時に URL がどれにもマッチしないとエラーになります。
-	ServerMatches []string `json:"server_matches,omitempty"`
+	ServerMatches []string `json:"serverMatches,omitempty"`
 	// ClusterUID は接続先クラスタの kube-system Namespace の metadata.uid です。
 	// 指定した場合、plan/apply/destroy時に実際の UID と一致しないとエラーになります。
 	// kube-system Namespace の get 権限が必要です。
-	ClusterUID string `json:"cluster_uid,omitempty"`
+	ClusterUID string `json:"clusterUID,omitempty"`
 	// Environments は環境ごとの設定を宣言するマップです。キーが環境名になります。
-	// `-e/--environment <name>` が渡されたとき、ルート直下の context_matches /
-	// context_match_mode / server_matches / cluster_uid ではなく、ここで宣言した
+	// `-e/--environment <name>` が渡されたとき、ルート直下の contextMatches /
+	// contextMatchMode / serverMatches / clusterUID ではなく、ここで宣言した
 	// 環境固有の値が使われます。
 	// 未指定または `-e` が渡されない場合はルート直下の設定がそのまま使われます。
 	Environments map[string]EnvironmentSpec `json:"environments,omitempty"`
 	Manifests    []Manifest                 `json:"manifests"`
 	// Testsはすべてのマニフェスト適用が終わったあとに実行されます
-	Tests []TestPluginSpec `json:"tests"`
+	Tests []TestPluginSpec `json:"tests,omitempty"`
 	// Providers は Secret provider の宣言リストです。未指定時は組み込みの "default-op"
 	// (1Password) のみが利用可能であり、これは GenesisSecret の .spec.provider が空文字
 	// だった場合の後方互換フォールバックとして利用されます。
@@ -74,18 +74,18 @@ type TazunaSpec struct {
 // `-e/--environment <name>` が渡されたとき、ルート直下の同名フィールドの代わりに
 // ここで宣言した値が使われます。
 type EnvironmentSpec struct {
-	// ContextMatches はこの環境で有効にする context_matches パターンのリストです。
-	// ルート直下の context_matches を完全に置き換えます (マージはしません)。
-	ContextMatches []string `json:"context_matches,omitempty"`
-	// ContextMatchMode はこの環境における context_matches の評価モードです。
-	// 空の場合はルート直下の context_match_mode を継承し、それも空なら "or" になります。
-	ContextMatchMode ContextMatchMode `json:"context_match_mode,omitempty"`
-	// ServerMatches はこの環境で有効にする server_matches パターンのリストです。
-	// ルート直下の server_matches を完全に置き換えます (マージも継承もしません)。
-	ServerMatches []string `json:"server_matches,omitempty"`
+	// ContextMatches はこの環境で有効にする contextMatches パターンのリストです。
+	// ルート直下の contextMatches を完全に置き換えます (マージはしません)。
+	ContextMatches []string `json:"contextMatches,omitempty"`
+	// ContextMatchMode はこの環境における contextMatches の評価モードです。
+	// 空の場合はルート直下の contextMatchMode を継承し、それも空なら "or" になります。
+	ContextMatchMode ContextMatchMode `json:"contextMatchMode,omitempty"`
+	// ServerMatches はこの環境で有効にする serverMatches パターンのリストです。
+	// ルート直下の serverMatches を完全に置き換えます (マージも継承もしません)。
+	ServerMatches []string `json:"serverMatches,omitempty"`
 	// ClusterUID はこの環境で接続を許可するクラスタの kube-system Namespace の UID です。
-	// ルート直下の cluster_uid を完全に置き換えます (空なら継承せず、UID の照合をしません)。
-	ClusterUID string `json:"cluster_uid,omitempty"`
+	// ルート直下の clusterUID を完全に置き換えます (空なら継承せず、UID の照合をしません)。
+	ClusterUID string `json:"clusterUID,omitempty"`
 }
 
 // IncludeFile はincludeするファイルを定義します
@@ -125,7 +125,7 @@ type Manifest struct {
 	// 自分自身の参照、未知のマニフェスト名、循環依存はいずれもバリデーションエラー。
 	DependsOn []string `json:"dependsOn,omitempty"`
 	// Testsはマニフェストapply後に行われる各種テストを記載します
-	Tests []TestPluginSpec `json:"tests"`
+	Tests []TestPluginSpec `json:"tests,omitempty"`
 
 	// ArtifactRoot は ORAS manager が委譲時に設定する、展開済み artifact の root の
 	// 絶対パスです。空でなければ委譲先は artifact 由来のパス (helmfile release の

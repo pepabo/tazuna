@@ -16,7 +16,7 @@ tazuna status [-f tazuna.yaml]
    クラスタから取得する。
 4. 取得結果から readiness を判定し、3 カラムで出力する。
 
-`context_matches` の評価は行いません。
+`contextMatches` の評価は行いません。
 
 ## 判定基準
 

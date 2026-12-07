@@ -21,7 +21,7 @@ Go パッケージの分割方針は意図的に触れません。
 +--------------------------------------------------+
 |  Runner                                          |
 |   - load tazuna.yaml / expand includes           |
-|   - verify context_matches / filter by tags      |
+|   - verify contextMatches / filter by tags      |
 |   - resolve dependsOn into parallel layers       |
 |   - dispatch each manifest to a Manager          |
 +--------------------------------------------------+
@@ -102,7 +102,7 @@ Runner はこの 4 操作だけを介して manifest type を均一に扱いま�
 
 ### Context guard
 
-`tazuna.yaml` の `context_matches` / `server_matches` / `cluster_uid` を読み、
+`tazuna.yaml` の `contextMatches` / `serverMatches` / `clusterUID` を読み、
 接続先の kubeconfig context 名・API サーバ URL・`kube-system` Namespace の UID が
 それに合致しているかを検証します。context 名と URL は、接続に使うクライアントと
 同じ kubeconfig の読み込みから取ります。
@@ -148,7 +148,7 @@ helmfile の `vars` が取りうる値の型・フォーマット
 
 1. **CLI** がフラグを解釈し、Runner を組み立てる。
 2. **Validator** が `tazuna.yaml` を読み、スキーマと `path` の存在を検証する。
-3. `spec.context_matches` / `server_matches` / `cluster_uid` があれば **Context guard** が接続先を検証する。
+3. `spec.contextMatches` / `serverMatches` / `clusterUID` があれば **Context guard** が接続先を検証する。
 4. **Runner** が `includes` を展開し、`manifests[].path` を実行時パスへ変換する。
 5. `dependsOn` を解析して並列実行可能な層に分割する（未使用なら宣言順 1 件ずつ）。
 6. 各層内の `manifests` について `--tags` で除外されないものを

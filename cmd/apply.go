@@ -34,10 +34,10 @@ untouched. If saving fails partway through, the state of the manifests already s
 is rolled back. Resources already applied to the cluster are not rolled back.
 
 The target cluster is determined by the kubeconfig context.
-When context_matches is configured, the current context name is validated.
+When contextMatches is configured, the current context name is validated.
 
-With -e/--environment <name>, spec.environments.<name>.context_matches is used
-instead of the root context_matches, and {{ .Environment }} in tazuna.yaml is
+With -e/--environment <name>, spec.environments.<name>.contextMatches is used
+instead of the root contextMatches, and {{ .Environment }} in tazuna.yaml is
 rendered to <name>.
 
 Examples:

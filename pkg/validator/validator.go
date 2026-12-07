@@ -67,14 +67,14 @@ func ValidateTazunaSpec(spec *v1.TazunaSpec, basePath string) error {
 
 	for i, pattern := range spec.ContextMatches {
 		if _, err := regexp.Compile(pattern); err != nil {
-			return errors.Errorf("context_matches[%d] is not a valid regex: %s", i, err)
+			return errors.Errorf("contextMatches[%d] is not a valid regex: %s", i, err)
 		}
 	}
 
 	if spec.ContextMatchMode != "" &&
 		spec.ContextMatchMode != v1.ContextMatchModeOR &&
 		spec.ContextMatchMode != v1.ContextMatchModeAND {
-		return errors.Errorf("context_match_mode must be 'or' or 'and', got: %s", spec.ContextMatchMode)
+		return errors.Errorf("contextMatchMode must be 'or' or 'and', got: %s", spec.ContextMatchMode)
 	}
 
 	if err := validateClusterPin("", spec.ServerMatches, spec.ClusterUID); err != nil {
@@ -109,8 +109,8 @@ func ValidateTazunaSpec(spec *v1.TazunaSpec, basePath string) error {
 }
 
 // ValidateEnvironment は spec.environments.<name> の 1 エントリをバリデーションします。
-// 環境名が空でないこと、context_matches / server_matches が有効な正規表現であること、
-// context_match_mode が 'or' / 'and' のいずれかであること、cluster_uid が空白だけで
+// 環境名が空でないこと、contextMatches / serverMatches が有効な正規表現であること、
+// contextMatchMode が 'or' / 'and' のいずれかであること、clusterUID が空白だけで
 // ないことを検証します。
 func ValidateEnvironment(name string, env *v1.EnvironmentSpec) error {
 	if name == "" {
@@ -122,14 +122,14 @@ func ValidateEnvironment(name string, env *v1.EnvironmentSpec) error {
 
 	for i, pattern := range env.ContextMatches {
 		if _, err := regexp.Compile(pattern); err != nil {
-			return errors.Errorf("environments[%q].context_matches[%d] is not a valid regex: %s", name, i, err)
+			return errors.Errorf("environments[%q].contextMatches[%d] is not a valid regex: %s", name, i, err)
 		}
 	}
 
 	if env.ContextMatchMode != "" &&
 		env.ContextMatchMode != v1.ContextMatchModeOR &&
 		env.ContextMatchMode != v1.ContextMatchModeAND {
-		return errors.Errorf("environments[%q].context_match_mode must be 'or' or 'and', got: %s", name, env.ContextMatchMode)
+		return errors.Errorf("environments[%q].contextMatchMode must be 'or' or 'and', got: %s", name, env.ContextMatchMode)
 	}
 
 	if err := validateClusterPin(fmt.Sprintf("environments[%q].", name), env.ServerMatches, env.ClusterUID); err != nil {
@@ -139,17 +139,17 @@ func ValidateEnvironment(name string, env *v1.EnvironmentSpec) error {
 	return nil
 }
 
-// validateClusterPin は server_matches が有効な正規表現であることと、cluster_uid が
+// validateClusterPin は serverMatches が有効な正規表現であることと、clusterUID が
 // 指定されているなら空白だけでも前後に空白を含むものでもないことを検証します。
 // prefix はエラーメッセージ中のフィールド名の前に付けます (例: `environments["prod"].`)。
 func validateClusterPin(prefix string, serverMatches []string, clusterUID string) error {
 	for i, pattern := range serverMatches {
 		if _, err := regexp.Compile(pattern); err != nil {
-			return errors.Errorf("%sserver_matches[%d] is not a valid regex: %s", prefix, i, err)
+			return errors.Errorf("%sserverMatches[%d] is not a valid regex: %s", prefix, i, err)
 		}
 	}
 	if clusterUID != "" && strings.TrimSpace(clusterUID) != clusterUID {
-		return errors.Errorf("%scluster_uid must not be blank or have leading/trailing spaces, got: %q", prefix, clusterUID)
+		return errors.Errorf("%sclusterUID must not be blank or have leading/trailing spaces, got: %q", prefix, clusterUID)
 	}
 	return nil
 }

@@ -23,7 +23,7 @@ import (
 // ctrl.GetConfig が見る --kubeconfig フラグは、tazuna の cobra コマンドに go の
 // flag を繋いでいないので、もともと効いていません。そのため扱いません。
 //
-// context_matches の判定に使うコンテキスト名を、接続に使う rest.Config と同じ
+// contextMatches の判定に使うコンテキスト名を、接続に使う rest.Config と同じ
 // 読み込みから取ることで、検証したコンテキストと実際の接続先がずれないようにします。
 func LoadConfig() (*rest.Config, Target, error) {
 	return loadConfig(rest.InClusterConfig)

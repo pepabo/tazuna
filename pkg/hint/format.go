@@ -46,10 +46,10 @@ func FormatHuman(hint *v1.TazunaHint, target string) string {
 			fmt.Fprintf(&b, "    default: %v\n", v.Default)
 		}
 		if len(v.RequiredWith) > 0 {
-			fmt.Fprintf(&b, "    required_with: %v\n", v.RequiredWith)
+			fmt.Fprintf(&b, "    requiredWith: %v\n", v.RequiredWith)
 		}
 		if len(v.RequiredWithout) > 0 {
-			fmt.Fprintf(&b, "    required_without: %v\n", v.RequiredWithout)
+			fmt.Fprintf(&b, "    requiredWithout: %v\n", v.RequiredWithout)
 		}
 	}
 

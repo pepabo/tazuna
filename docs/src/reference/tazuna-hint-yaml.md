@@ -54,8 +54,8 @@ vars:
 | `default`           | any      | -    | `null`     | 未提供時に注入する値。`required: true` との併用不可。 |
 | `description`       | string   | -    | `""`       | 人間向けの説明。挙動には影響しません。 |
 | `format`            | string   | -    | `""`       | 値のフォーマット検証ルール。`type: string` のときだけ指定可能。詳細は [format](#format) 参照。 |
-| `required_with`     | [string] | -    | `[]`       | 「ここで挙げた var のいずれかが提供されているとき、この var も必須」を意味する条件付き必須。`required: true` との併用不可。参照先は `vars` に存在しなければなりません。 |
-| `required_without`  | [string] | -    | `[]`       | 「ここで挙げた var が **すべて** 未提供のとき、この var が必須」を意味する条件付き必須。`required: true` との併用不可。参照先は `vars` に存在しなければなりません。 |
+| `requiredWith`     | [string] | -    | `[]`       | 「ここで挙げた var のいずれかが提供されているとき、この var も必須」を意味する条件付き必須。`required: true` との併用不可。参照先は `vars` に存在しなければなりません。 |
+| `requiredWithout`  | [string] | -    | `[]`       | 「ここで挙げた var が **すべて** 未提供のとき、この var が必須」を意味する条件付き必須。`required: true` との併用不可。参照先は `vars` に存在しなければなりません。 |
 
 ### 値が未提供のときの振る舞い
 
@@ -66,7 +66,7 @@ helmfile Manifest 側の `vars` 解決後、各 var に対して次の順で処�
 3. `default` があればその値を注入する。
 4. それ以外は **型ごとのゼロ値** を注入する（`string` → `""`、`slice` → `[]`、`map` → `{}`）。
 
-条件付き必須（`required_with` / `required_without`）の判定は、上記のゼロ値注入の結果ではなく、
+条件付き必須（`requiredWith` / `requiredWithout`）の判定は、上記のゼロ値注入の結果ではなく、
 **ユーザーから明示的に提供された値の集合** に対して行われます。
 ゼロ値が入った var が「提供済み」と誤判定されないようにするための実装です。
 
@@ -124,8 +124,8 @@ rules:
 - `vars[*].required: true` と `vars[*].default` を併用していないこと。
 - `vars[*].format` を指定しているときに `type: string` であること。
 - `vars[*].format` が既知の値であること（[format](#format) 参照）。
-- `vars[*].required_with` / `vars[*].required_without` の参照先が `vars` に存在すること。
-- `vars[*].required: true` と `required_with` / `required_without` を併用していないこと。
+- `vars[*].requiredWith` / `vars[*].requiredWithout` の参照先が `vars` に存在すること。
+- `vars[*].required: true` と `requiredWith` / `requiredWithout` を併用していないこと。
 - `rules[*].type` が既知の値であること（現状は `oneof_required` のみ）。
 - `rules[*].vars` の長さが 2 以上であること。
 - `rules[*].vars` の参照先が `vars` に存在すること。
@@ -137,7 +137,7 @@ rules:
 - hint で宣言された型と、helmfile 側に渡された値の型が整合すること
   （例: `type: slice` と宣言した var に `staticMap` が来たらエラー）。
 - `required: true` の var に値が来ていること。
-- `required_with` / `required_without` の条件を満たしていること。
+- `requiredWith` / `requiredWithout` の条件を満たしていること。
 - `format` を持つ string var の値が、空文字列でない場合に format パターンを満たしていること。
 - `rules` を満たしていること（`oneof_required` の少なくとも 1 つが提供されていること）。
 

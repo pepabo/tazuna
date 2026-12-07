@@ -50,7 +50,7 @@
 
 ### 接続先の検証
 
-`tazuna.yaml` に `spec.context_matches` / `spec.server_matches` / `spec.cluster_uid` の
+`tazuna.yaml` に `spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` の
 いずれかが設定されている場合、**クラスタに触る直前** に接続先を照合します。
 照合する context 名と API サーバ URL は、接続に使うクライアントと同じ kubeconfig の
 読み込みから取ります。
@@ -59,9 +59,9 @@
 - 評価が走らないコマンド: `build` / `check` / `status` / `state list` /
   `state diff` / `state drift` / `tags` / `version` / `secret-to-genesissecret`
 
-`context_matches` の評価モードは `spec.context_match_mode`（`or` / `and`、デフォルト `or`）に従います。
-詳細は [`tazuna.yaml` スキーマ - context_matches](../tazuna-yaml.md#context_matches) /
-[server_matches](../tazuna-yaml.md#server_matches) / [cluster_uid](../tazuna-yaml.md#cluster_uid) を参照。
+`contextMatches` の評価モードは `spec.contextMatchMode`（`or` / `and`、デフォルト `or`）に従います。
+詳細は [`tazuna.yaml` スキーマ - contextMatches](../tazuna-yaml.md#contextmatches) /
+[serverMatches](../tazuna-yaml.md#servermatches) / [clusterUID](../tazuna-yaml.md#clusteruid) を参照。
 
 ### tazuna.yaml のバリデーション
 

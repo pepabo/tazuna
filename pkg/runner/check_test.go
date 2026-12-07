@@ -213,3 +213,31 @@ func TestCheck_IncludeFileStrict(t *testing.T) {
 	assert.Error(t, err)
 	assert.Contains(t, err.Error(), `unknown field "pth"`)
 }
+
+// TestCheck_IncludeFileRenamedKeys は include ファイルに camelCase へ改名した旧キーを
+// 書いた場合も、tazuna.yaml 本体と同じく改名先を示すエラーになることを確認します。
+func TestCheck_IncludeFileRenamedKeys(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	include := `spec:
+  server_matches:
+    - ^https://prod\.example\.com$
+  manifests:
+    - name: nginx
+      type: kustomize
+      path: ./nginx
+`
+	assert.NoError(t, os.WriteFile(filepath.Join(dir, "include.yaml"), []byte(include), 0o644))
+
+	logger := slog.New(slog.NewTextHandler(io.Discard, &slog.HandlerOptions{}))
+	r := runner.NewTazunaRunner(logger, nil, nil)
+	err := r.Check(context.Background(), &v1.Tazuna{
+		Spec: v1.TazunaSpec{
+			Manifests: []v1.Manifest{
+				{Name: "included", Includes: []v1.IncludeFile{{Path: "include.yaml"}}},
+			},
+		},
+	}, filepath.Join(dir, "tazuna.yaml"))
+	assert.Error(t, err)
+	assert.Contains(t, err.Error(), "spec.server_matches has been renamed to serverMatches")
+}

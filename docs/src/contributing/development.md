@@ -70,7 +70,7 @@ e2e は KinD クラスタを前提にしているため、`make test-e2e` を初
 | `pkg/hint/`         | `tazuna.hint.yaml` のロードと検証。 |
 | `pkg/op/`           | `op`（1Password CLI）の呼び出し。 |
 | `pkg/validator/`    | `tazuna.yaml` のバリデーション。 |
-| `pkg/kubecontext/`  | kubeconfig の読み込みと、`context_matches` / `server_matches` / `cluster_uid` の評価。 |
+| `pkg/kubecontext/`  | kubeconfig の読み込みと、`contextMatches` / `serverMatches` / `clusterUID` の評価。 |
 | `pkg/prompt/`       | 対話入力の抽象（destroy 時の Yes/No など）。 |
 | `pkg/resource/`     | 反映時に共通で使う Kubernetes リソース操作ヘルパ。 |
 | `test/e2e/`         | E2E テスト本体と fixture (`testdata/`)。 |

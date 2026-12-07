@@ -15,7 +15,7 @@ tazuna state list [-f tazuna.yaml]
 3. State に記録されている各リソースの GVK / namespace / name / content hash を
    標準出力に整形して出力する。
 
-`context_matches` の評価は行いません。
+`contextMatches` の評価は行いません。
 クラスタへの read アクセスのみを行い、State を含むいかなるリソースも変更しません。
 
 ## フラグ

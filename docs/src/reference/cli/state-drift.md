@@ -20,7 +20,7 @@ tazuna state drift [-f tazuna.yaml]
 5. 一致しないものを `live-drifted`、取得自体に失敗（NotFound）したものを
    `live-missing` として出力する。
 
-`context_matches` の評価は行いません。
+`contextMatches` の評価は行いません。
 `tazuna state diff` と異なり、**Build 結果は使いません**。State に記録された
 ハッシュとライブの実体を比較するだけです。
 

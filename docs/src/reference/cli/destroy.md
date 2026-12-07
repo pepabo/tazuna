@@ -14,7 +14,7 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy [-f tazuna.yaml] \
    クラスタには **触れず** に終了コード `1` で終了する。
    `tazuna.yaml` の読み込みやプロンプトより前に判定する。
 2. `tazuna.yaml` をロードしてバリデーションする。
-3. `spec.context_matches` / `spec.server_matches` / `spec.cluster_uid` が設定されていれば、
+3. `spec.contextMatches` / `spec.serverMatches` / `spec.clusterUID` が設定されていれば、
    接続先の context 名 / API サーバ URL / `kube-system` の UID と照合する。合致しなければ即終了する。
 4. `--force` が無ければ、次のプロンプトを出して Y/N の確認を取る。
    No と答えた場合は何もせず終了コード `0` で終了する。
@@ -82,6 +82,6 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --force
 
 ## 関連
 
-- 評価される [`context_matches`](../tazuna-yaml.md#context_matches) /
-  [`server_matches`](../tazuna-yaml.md#server_matches) / [`cluster_uid`](../tazuna-yaml.md#cluster_uid)
+- 評価される [`contextMatches`](../tazuna-yaml.md#contextmatches) /
+  [`serverMatches`](../tazuna-yaml.md#servermatches) / [`clusterUID`](../tazuna-yaml.md#clusteruid)
 - 反映側は [`tazuna apply`](./apply.md)

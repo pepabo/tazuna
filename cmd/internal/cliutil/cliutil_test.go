@@ -83,7 +83,7 @@ func TestLoadTazunaYAML_TemplateEnvironment(t *testing.T) {
 	yaml := `apiVersion: tazuna.pepabo.com/v1
 kind: Tazuna
 spec:
-  context_matches:
+  contextMatches:
     - ^{{ .Environment }}-.*$
   manifests: []
 `
@@ -96,7 +96,32 @@ spec:
 		t.Fatalf("LoadTazunaYAML returned error: %v", err)
 	}
 	if len(got.Spec.ContextMatches) != 1 || got.Spec.ContextMatches[0] != "^staging-.*$" {
-		t.Errorf("context_matches = %v, want [^staging-.*$]", got.Spec.ContextMatches)
+		t.Errorf("contextMatches = %v, want [^staging-.*$]", got.Spec.ContextMatches)
+	}
+}
+
+// TestLoadTazunaYAML_RenamedKeys は camelCase に改名した旧キー (context_matches など) を
+// 書いた tazuna.yaml が、unknown field ではなく改名先を示すエラーになることを確認します。
+func TestLoadTazunaYAML_RenamedKeys(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	path := filepath.Join(dir, "tazuna.yaml")
+	src := `spec:
+  context_matches:
+    - ^prod-.*$
+  manifests: []
+`
+	if err := os.WriteFile(path, []byte(src), 0o644); err != nil {
+		t.Fatalf("write tmp file: %v", err)
+	}
+
+	_, _, err := cliutil.LoadTazunaYAML(context.Background(), path, "", nil)
+	if err == nil {
+		t.Fatal("expected error for renamed key, got nil")
+	}
+	if !strings.Contains(err.Error(), "spec.context_matches has been renamed to contextMatches") {
+		t.Errorf("error = %v, want it to mention the renamed key", err)
 	}
 }
 
@@ -116,8 +141,8 @@ func TestResolveClusterGuard(t *testing.T) {
 				ClusterUID:       "prod-uid",
 			},
 			"staging": {
-				// context_match_mode を省略 → root の mode を継承する。
-				// server_matches / cluster_uid を省略 → 継承せず空になる。
+				// contextMatchMode を省略 → root の mode を継承する。
+				// serverMatches / clusterUID を省略 → 継承せず空になる。
 				ContextMatches: []string{"^staging-.*$"},
 			},
 		},
@@ -208,7 +233,7 @@ func TestGuardCluster(t *testing.T) {
 	}{
 		{name: "no guard does nothing even without a client", spec: v1.TazunaSpec{}},
 		{name: "all guards satisfied", spec: spec, environment: "prod", reader: reader},
-		{name: "cluster uid mismatch", spec: spec, environment: "staging", reader: reader, errContains: "does not match cluster_uid"},
+		{name: "cluster uid mismatch", spec: spec, environment: "staging", reader: reader, errContains: "does not match clusterUID"},
 		{name: "unknown environment", spec: spec, environment: "dev", reader: reader, errContains: "is not declared"},
 	}
 	for _, tt := range tests {
@@ -368,7 +393,7 @@ func TestLoadTazunaYAML_TFStateErrors(t *testing.T) {
 	}{
 		{
 			name:    "undeclared source",
-			src:     "spec:\n  manifests: []\n  context_matches: ['{{ tfstate \"nope\" \"output.x\" }}']\n",
+			src:     "spec:\n  manifests: []\n  contextMatches: ['{{ tfstate \"nope\" \"output.x\" }}']\n",
 			wantErr: `tfstate source "nope" is not declared`,
 		},
 		{
@@ -378,7 +403,7 @@ func TestLoadTazunaYAML_TFStateErrors(t *testing.T) {
 		},
 		{
 			name:    "missing state file",
-			src:     "spec:\n  tfstates:\n    - name: a\n      backend:\n        type: local\n        local:\n          path: ./missing.tfstate\n  manifests: []\n  context_matches: ['{{ tfstate \"a\" \"output.x\" }}']\n",
+			src:     "spec:\n  tfstates:\n    - name: a\n      backend:\n        type: local\n        local:\n          path: ./missing.tfstate\n  manifests: []\n  contextMatches: ['{{ tfstate \"a\" \"output.x\" }}']\n",
 			wantErr: "failed to read tfstate file",
 		},
 	}

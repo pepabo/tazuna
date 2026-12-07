@@ -77,9 +77,9 @@ type HintVar struct {
 	// RequiredWith は、指定されたvarのいずれかがユーザーから提供された場合に、
 	// このvarも必須になることを示します。
 	// required:trueとの併用は矛盾するためValidateHintでエラーになります。
-	RequiredWith []string `json:"required_with,omitempty"`
+	RequiredWith []string `json:"requiredWith,omitempty"`
 	// RequiredWithout は、指定されたvarが全てユーザーから未提供の場合に、
 	// このvarが必須になることを示します。
 	// required:trueとの併用は矛盾するためValidateHintでエラーになります。
-	RequiredWithout []string `json:"required_without,omitempty"`
+	RequiredWithout []string `json:"requiredWithout,omitempty"`
 }

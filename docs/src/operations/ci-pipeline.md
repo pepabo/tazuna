@@ -89,13 +89,13 @@ jobs:
 
 - `tazuna apply` の current-context は kubeconfig の current-context そのものです。
   CI で current-context を切り替えるステップを必ず明示します。
-- `tazuna.yaml` に [`spec.context_matches`](../reference/tazuna-yaml.md#context_matches) を
+- `tazuna.yaml` に [`spec.contextMatches`](../reference/tazuna-yaml.md#contextmatches) を
   入れておけば、誤って違うクラスタを向いた kubeconfig で apply しようとしても
   即終了します。CI でも有効な保険になります。CI の kubeconfig は context 名が
-  毎回同じになりがちなので、[`cluster_uid`](../reference/tazuna-yaml.md#cluster_uid) で
+  毎回同じになりがちなので、[`clusterUID`](../reference/tazuna-yaml.md#clusteruid) で
   クラスタそのものを固定しておくとより確実です。
 - Pod 内（`KUBECONFIG` 未設定）で動かす CI では in-cluster config で接続するため、
-  context 名がありません。`context_matches` ではなく `server_matches` / `cluster_uid` を使います。
+  context 名がありません。`contextMatches` ではなく `serverMatches` / `clusterUID` を使います。
 - Tazuna は失敗時に非ゼロ終了するので、CI 側で特別なエラーハンドリングは不要です
   （[CLI - 終了コード](../reference/cli/index.md#終了コード)）。
 

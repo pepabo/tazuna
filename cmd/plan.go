@@ -98,7 +98,7 @@ Examples:
 		}
 
 		// plan はライブクラスタへ GET / dry-run を行うため、apply / destroy と同様に
-		// context_matches / server_matches / cluster_uid で意図しないクラスタへの実行を防ぐ。
+		// contextMatches / serverMatches / clusterUID で意図しないクラスタへの実行を防ぐ。
 		if err := cliutil.GuardCluster(ctx, tazuna.Spec, environment, target, k8sClient); err != nil {
 			return err
 		}

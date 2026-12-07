@@ -15,23 +15,23 @@
 ## 前提として整える
 
 destroy をクラスタに対して使う可能性があるなら、その `tazuna.yaml` には
-**`spec.context_matches` を入れておく** ことを強く推奨します。
+**`spec.contextMatches` を入れておく** ことを強く推奨します。
 
 ```yaml
 spec:
-  context_matches:
+  contextMatches:
     - ^prod-tokyo$
-  context_match_mode: or
+  contextMatchMode: or
   manifests:
     # ...
 ```
 
 これがあると、`destroy` 時に current-context が `prod-tokyo` でなければ
 クラスタには一切触れずに失敗します。手元の context 設定ミスに対する、もっとも安価な
-保険です。詳細は [`tazuna.yaml` - context_matches](../reference/tazuna-yaml.md#context_matches) を参照。
+保険です。詳細は [`tazuna.yaml` - contextMatches](../reference/tazuna-yaml.md#contextmatches) を参照。
 
 context 名は手元の kubeconfig で付けた別名なので、同じ名前で別のクラスタを指していると
-防げません。本番系では [`cluster_uid`](../reference/tazuna-yaml.md#cluster_uid)
+防げません。本番系では [`clusterUID`](../reference/tazuna-yaml.md#clusteruid)
 （`kube-system` Namespace の UID）も入れて、クラスタそのものを固定しておくと確実です。
 
 ## 標準フロー
@@ -58,7 +58,7 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 
 1. `TAZUNA_DESTROY_EXECUTABLE=true` でなければ、エラー（終了コード `1`）で終了。
 2. `tazuna.yaml` をロード・バリデーションする。
-3. `context_matches` / `server_matches` / `cluster_uid` を評価する。不一致なら即終了。
+3. `contextMatches` / `serverMatches` / `clusterUID` を評価する。不一致なら即終了。
 4. `--force` が無ければ Y/N のプロンプトを出す。
 5. すべて満たしていれば、State ロックを取り、`apply` の逆順で Manifest のリソースを削除する。
    Manifest ごとに、消えきったのを確かめてから State ConfigMap を削除する
@@ -88,7 +88,7 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 
 | シナリオ | どこで止まる / なぜ事故になるか | 推奨対応 |
 |----------|--------------------------------|----------|
-| current-context を staging のつもりが production になっていた | `context_matches` を書いていれば 3 で停止する。書いていないと進む。 | 本番系の `tazuna.yaml` には必ず `context_matches` を入れる。プロンプトで止まれるよう `--force` は付けない。 |
+| current-context を staging のつもりが production になっていた | `contextMatches` を書いていれば 3 で停止する。書いていないと進む。 | 本番系の `tazuna.yaml` には必ず `contextMatches` を入れる。プロンプトで止まれるよう `--force` は付けない。 |
 | CI に destroy を組み込み、誤って `main` で発火 | 環境変数を付けていないなら 1 でエラー終了し、CI ジョブも失敗する。`TAZUNA_DESTROY_EXECUTABLE=true` を CI 全体に常設していると進んでしまう。 | CI には destroy を組み込まない。どうしても必要なら、専用の手動 workflow を作り、その job だけで一時的に環境変数を渡す。 |
 | `--tags` を付け忘れて全消ししてしまう | プロンプトと環境変数の両方を満たすと進む。 | 「絞りなしの destroy」を本番に近いクラスタで打たない運用にする。打つときは事前 `state list` を必ず通す。 |
 | 手作業で `kubectl apply` したものは destroy で消えない | State に無いリソースは Tazuna 管理対象外として扱われ、`destroy` の対象にならない。 | 状態が乖離していると判断したら、`tazuna state diff` で乖離を見える化した上で対応を決める。 |
@@ -109,5 +109,5 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 ## 関連
 
 - コマンド仕様: [`tazuna destroy`](../reference/cli/destroy.md)
-- 評価される `context_matches`: [`tazuna.yaml`](../reference/tazuna-yaml.md#context_matches)
+- 評価される `contextMatches`: [`tazuna.yaml`](../reference/tazuna-yaml.md#contextmatches)
 - 削除前の確認: [`tazuna state list`](../reference/cli/state-list.md)

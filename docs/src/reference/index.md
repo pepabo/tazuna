@@ -14,7 +14,7 @@
 
 - **[`tazuna.yaml` スキーマ](./tazuna-yaml.md)** —
   Tazuna への唯一の入力ファイルである `tazuna.yaml` のトップレベル構造と、
-  `spec.manifests[]` / `spec.context_matches` / `includes` などの共通フィールドの仕様。
+  `spec.manifests[]` / `spec.contextMatches` / `includes` などの共通フィールドの仕様。
 - **[`tazuna.hint.yaml` スキーマ](./tazuna-hint-yaml.md)** —
   helmfile Manifest の `vars` に対する制約を宣言するヒントファイルのスキーマ。
   型・必須・条件付き必須・フォーマット検証ルールと、`oneof_required` などのトップレベルルール。
