@@ -13,6 +13,7 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"github.com/pepabo/tazuna/pkg/manager"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
@@ -20,7 +21,6 @@ import (
 	"github.com/pepabo/tazuna/pkg/tmpl"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
-	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 	"golang.org/x/sync/errgroup"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -31,16 +31,6 @@ import (
 // top-level spans. Combined with managerTracerName ("tazuna/manager") this
 // builds a 3-level trace tree:  tazuna.* (runner) -> Kustomize/Helmfile.* etc.
 const runnerTracerName = "tazuna/runner"
-
-// recordRunnerSpanErr marks span as failed with err and records it.
-// pkg/manager 側の recordSpanError と同一処理だが、循環依存を避けるため別実装。
-func recordRunnerSpanErr(span trace.Span, err error) {
-	if err == nil {
-		return
-	}
-	span.RecordError(err)
-	span.SetStatus(codes.Error, err.Error())
-}
 
 func (t *TazunaRunner) Apply(
 	ctx context.Context,
@@ -57,7 +47,7 @@ func (t *TazunaRunner) Apply(
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
 		))
 	defer func() {
-		recordRunnerSpanErr(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -112,7 +102,7 @@ func (t *TazunaRunner) ApplyToCluster(
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
 		))
 	defer func() {
-		recordRunnerSpanErr(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -141,7 +131,7 @@ func (t *TazunaRunner) ApplyToCluster(
 	// 適用済みリソースを追跡できるようにする。
 	// state ConfigMapはtazuna namespace配下に作成されるが、namespaceの存在保証は
 	// ConfigMapStateStore.Save 側で行うため、ここでは明示的に ensure しない。
-	store := state.NewConfigMapStateStore(t.k8sClient)
+	store := state.NewConfigMapStateStore(t.k8sClient, t.logger)
 	// providersBaseDir は tazuna.yaml のディレクトリ (Apply の入口で設定済み)。
 	// cwd ではなく tazuna.yaml 側のリポジトリの commit hash を記録する。
 	gitCommit := getGitCommitHash(ctx, t.providersBaseDir)
@@ -163,7 +153,7 @@ func (t *TazunaRunner) ApplyToCluster(
 	// 適用対象の manifest すべての state ロックを最初に取り、最後まで保持する。
 	// atomic モードの一括保存もロックの内側で行う。ロックを失うと lockCtx が cancel され、
 	// 以降の適用と state 保存は行われない。
-	lock, lockCtx, err := state.NewLocker(t.k8sClient).Acquire(ctx, lockTargetManifestNames(tazuna.Spec.Manifests, t.tags))
+	lock, lockCtx, err := state.NewLocker(t.k8sClient, t.logger).Acquire(ctx, lockTargetManifestNames(tazuna.Spec.Manifests, t.tags))
 	if err != nil {
 		return errors.Wrap(err, "failed to lock state")
 	}
@@ -435,7 +425,7 @@ func (t *TazunaRunner) SyncManifest(
 				if !ok {
 					return fmt.Errorf("object not found for key %s", entry.Key)
 				}
-				if err := resource.CreateOrUpdateForObject(ctx, t.k8sClient, obj); err != nil {
+				if err := resource.CreateOrUpdateForObject(ctx, t.k8sClient, t.logger, obj); err != nil {
 					return errors.Wrapf(err, "failed to apply resource %s", resourceDisplay)
 				}
 				t.logger.InfoContext(ctx, "synced resource",

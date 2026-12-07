@@ -43,7 +43,7 @@ func TestCreateOrUpdateForObject_Create(t *testing.T) {
 
 	obj := newUnstructuredConfigMap("default", "test-cm", map[string]string{"key": "value"})
 
-	if err := CreateOrUpdateForObject(ctx, c, obj); err != nil {
+	if err := CreateOrUpdateForObject(ctx, c, discardLogger(), obj); err != nil {
 		t.Fatalf("expected nil, got %v", err)
 	}
 
@@ -70,7 +70,7 @@ func TestCreateOrUpdateForObject_Update(t *testing.T) {
 
 	obj := newUnstructuredConfigMap("default", "test-cm", map[string]string{"key": "new"})
 
-	if err := CreateOrUpdateForObject(ctx, c, obj); err != nil {
+	if err := CreateOrUpdateForObject(ctx, c, discardLogger(), obj); err != nil {
 		t.Fatalf("expected nil, got %v", err)
 	}
 

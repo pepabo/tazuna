@@ -27,7 +27,7 @@ func (t *TazunaRunner) StateList(
 	baseDir := filepath.Dir(tazunaYAMLPath)
 	t.ConvertManifestPathFromCwd(baseDir, &tazuna)
 
-	store := state.NewConfigMapStateStore(t.k8sClient)
+	store := state.NewConfigMapStateStore(t.k8sClient, t.logger)
 
 	for i, manifest := range tazuna.Spec.Manifests {
 		if manifest.Name == "" {

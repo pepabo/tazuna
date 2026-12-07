@@ -19,7 +19,7 @@ func TestEnsureNamespace_Create(t *testing.T) {
 
 	c := fake.NewClientBuilder().Build()
 
-	err := state.EnsureNamespace(context.Background(), c)
+	err := state.EnsureNamespace(context.Background(), c, nil)
 	assert.NoError(t, err)
 
 	// namespaceが作成されたことを確認
@@ -39,7 +39,7 @@ func TestEnsureNamespace_AlreadyExists(t *testing.T) {
 	}
 	c := fake.NewClientBuilder().WithObjects(ns).Build()
 
-	err := state.EnsureNamespace(context.Background(), c)
+	err := state.EnsureNamespace(context.Background(), c, nil)
 	assert.NoError(t, err)
 
 	// namespaceが依然として存在することを確認
@@ -55,9 +55,9 @@ func TestEnsureNamespace_Idempotent(t *testing.T) {
 	c := fake.NewClientBuilder().Build()
 
 	// 2回呼んでもエラーにならないことを確認
-	err := state.EnsureNamespace(context.Background(), c)
+	err := state.EnsureNamespace(context.Background(), c, nil)
 	assert.NoError(t, err)
 
-	err = state.EnsureNamespace(context.Background(), c)
+	err = state.EnsureNamespace(context.Background(), c, nil)
 	assert.NoError(t, err)
 }

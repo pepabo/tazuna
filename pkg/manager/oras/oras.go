@@ -12,9 +12,9 @@ import (
 	"strings"
 
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
-	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
@@ -40,16 +40,6 @@ func orasManifestSpanAttrs(m v1.Manifest) []attribute.KeyValue {
 		)
 	}
 	return attrs
-}
-
-// orasRecordSpanError は err != nil なら span に error を記録する。
-// pkg/manager.recordSpanError と同一処理だが、循環依存を避けるため別実装。
-func orasRecordSpanError(span trace.Span, err error) {
-	if err == nil {
-		return
-	}
-	span.RecordError(err)
-	span.SetStatus(codes.Error, err.Error())
 }
 
 // DelegateManager は ORAS が委譲する先のサブマネージャが満たすべき interface。
@@ -96,7 +86,7 @@ func (o *ORAS) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) (o
 	ctx, span := otel.Tracer(orasTracerName).Start(ctx, "ORAS.Apply",
 		trace.WithAttributes(orasManifestSpanAttrs(m)...))
 	defer func() {
-		orasRecordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -114,7 +104,7 @@ func (o *ORAS) Render(ctx context.Context, logger *slog.Logger, m v1.Manifest) (
 	ctx, span := otel.Tracer(orasTracerName).Start(ctx, "ORAS.Render",
 		trace.WithAttributes(orasManifestSpanAttrs(m)...))
 	defer func() {
-		orasRecordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -130,7 +120,7 @@ func (o *ORAS) DestroyTargets(ctx context.Context, logger *slog.Logger, m v1.Man
 	ctx, span := otel.Tracer(orasTracerName).Start(ctx, "ORAS.DestroyTargets",
 		trace.WithAttributes(orasManifestSpanAttrs(m)...))
 	defer func() {
-		orasRecordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -146,7 +136,7 @@ func (o *ORAS) Build(ctx context.Context, logger *slog.Logger, m v1.Manifest) (r
 	ctx, span := otel.Tracer(orasTracerName).Start(ctx, "ORAS.Build",
 		trace.WithAttributes(orasManifestSpanAttrs(m)...))
 	defer func() {
-		orasRecordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 

@@ -69,7 +69,7 @@ func TestApply_SyncMode_DiffOnly(t *testing.T) {
 	r1 := runner.NewTazunaRunner(discardLogger(), c, nil)
 	require.NoError(t, r1.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	first, err := store.Get(context.Background(), "sync-manifest")
 	require.NoError(t, err)
 	require.NotEmpty(t, first.Entries, "first apply must save state entries")
@@ -106,7 +106,7 @@ func TestApply_SyncMode_ModifiedResource(t *testing.T) {
 	r1 := runner.NewTazunaRunner(discardLogger(), c, nil)
 	require.NoError(t, r1.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	first, err := store.Get(context.Background(), "sync-modify")
 	require.NoError(t, err)
 	require.NotEmpty(t, first.Entries)
@@ -208,7 +208,7 @@ func TestApply_SyncMode_PruneRemovedResource(t *testing.T) {
 		"service must be deleted by prune, got err=%v", err)
 
 	// state からも Service エントリが消えていること
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	after, err := store.Get(context.Background(), "sync-prune")
 	require.NoError(t, err)
 	for key := range after.Entries {
@@ -261,7 +261,7 @@ func TestApply_SyncMode_AtomicMode(t *testing.T) {
 	r1 := runner.NewTazunaRunner(discardLogger(), c, nil)
 	require.NoError(t, r1.ApplyToCluster(context.Background(), tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	// 初回の state metadata を控える
 	beforeA, err := store.Get(context.Background(), "atomic-a")
 	require.NoError(t, err)

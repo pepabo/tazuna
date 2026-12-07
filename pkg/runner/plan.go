@@ -12,6 +12,7 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"github.com/pepabo/tazuna/pkg/manager"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
@@ -72,7 +73,7 @@ func (t *TazunaRunner) Plan(
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
 		))
 	defer func() {
-		recordRunnerSpanErr(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 

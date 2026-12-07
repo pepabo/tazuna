@@ -6,10 +6,10 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
-	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -31,16 +31,6 @@ func manifestSpanAttrs(m v1.Manifest) []attribute.KeyValue {
 		attribute.String("manifest.type", string(m.Type)),
 		attribute.String("manifest.path", m.Path),
 	}
-}
-
-// recordSpanError marks span as failed with err and records it. err == nil は
-// no-op で、defer の最後で呼んでも安全に動作する。
-func recordSpanError(span trace.Span, err error) {
-	if err == nil {
-		return
-	}
-	span.RecordError(err)
-	span.SetStatus(codes.Error, err.Error())
 }
 
 type Kustomize struct {
@@ -97,7 +87,7 @@ func (k *Kustomize) DestroyTargets(ctx context.Context, logger *slog.Logger, m v
 	_, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.DestroyTargets",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -114,7 +104,7 @@ func (k *Kustomize) Render(ctx context.Context, logger *slog.Logger, m v1.Manife
 	_, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.Render",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -131,7 +121,7 @@ func (k *Kustomize) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifes
 	ctx, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.Apply",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -144,7 +134,7 @@ func (k *Kustomize) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifes
 
 	for _, obj := range objects {
 		logger.DebugContext(ctx, "trying to create or update an object", slog.String("namespace", obj.GetNamespace()), slog.String("name", obj.GetName()))
-		if err := resource.CreateOrUpdateForObject(ctx, k.client, obj); err != nil {
+		if err := resource.CreateOrUpdateForObject(ctx, k.client, logger, obj); err != nil {
 			return nil, errors.WithStack(err)
 		}
 	}
@@ -159,7 +149,7 @@ func (k *Kustomize) Build(ctx context.Context, logger *slog.Logger, m v1.Manifes
 	_, span := otel.Tracer(managerTracerName).Start(ctx, "Kustomize.Build",
 		trace.WithAttributes(manifestSpanAttrs(m)...))
 	defer func() {
-		recordSpanError(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 

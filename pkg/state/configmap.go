@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"maps"
 	"sort"
 	"strconv"
@@ -96,6 +97,7 @@ func decodeStateKey(k string) string {
 // ConfigMapStateStore はConfigMapベースのStateStore実装
 type ConfigMapStateStore struct {
 	client client.Client
+	logger *slog.Logger
 
 	// nsMu / nsEnsured はSaveごとのnamespace存在確認GETを同一store内で
 	// 1回に抑えるためのフィールド。失敗時はキャッシュせず次回も再試行する。
@@ -103,9 +105,10 @@ type ConfigMapStateStore struct {
 	nsEnsured bool
 }
 
-// NewConfigMapStateStore はConfigMapStateStoreを生成する
-func NewConfigMapStateStore(c client.Client) *ConfigMapStateStore {
-	return &ConfigMapStateStore{client: c}
+// NewConfigMapStateStore はConfigMapStateStoreを生成する。
+// logger は tazuna namespace の作成などのログに使う (nil ならログを捨てる)。
+func NewConfigMapStateStore(c client.Client, logger *slog.Logger) *ConfigMapStateStore {
+	return &ConfigMapStateStore{client: c, logger: orDiscard(logger)}
 }
 
 // ConfigMapName はmanifest名からConfigMap名を生成する
@@ -307,7 +310,7 @@ func (s *ConfigMapStateStore) ensureNamespaceOnce(ctx context.Context) error {
 	if s.nsEnsured {
 		return nil
 	}
-	if err := EnsureNamespace(ctx, s.client); err != nil {
+	if err := EnsureNamespace(ctx, s.client, s.logger); err != nil {
 		return err
 	}
 	s.nsEnsured = true

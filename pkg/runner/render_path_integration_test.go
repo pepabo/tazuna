@@ -96,7 +96,7 @@ func TestApply_SyncUsesManagerRender(t *testing.T) {
 	r1 := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 	require.NoError(t, r1.ApplyToCluster(ctx, tazuna))
 
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	first, err := store.Get(ctx, "render-path")
 	require.NoError(t, err)
 	assert.Equal(t, []string{"render-path//ConfigMap/delegated-ns/render-only"}, keysOf(first.Entries))

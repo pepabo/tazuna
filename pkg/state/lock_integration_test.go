@@ -46,7 +46,7 @@ func heldLease(manifest, holder string, renewedAt time.Time, seconds int32) *coo
 func TestLocker_AcquireAndRelease(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	l := state.NewLocker(c, state.WithLockHolder("me"))
+	l := state.NewLocker(c, nil, state.WithLockHolder("me"))
 
 	lock, ctx, err := l.Acquire(context.Background(), []string{"b", "a", "b", ""})
 	require.NoError(t, err)
@@ -72,7 +72,7 @@ func TestLocker_HeldByOther(t *testing.T) {
 	t.Parallel()
 	now := time.Now()
 	c := fake.NewClientBuilder().WithObjects(heldLease("app", "other", now, 60)).Build()
-	l := state.NewLocker(c, state.WithLockHolder("me"))
+	l := state.NewLocker(c, nil, state.WithLockHolder("me"))
 
 	_, _, err := l.Acquire(context.Background(), []string{"app"})
 	require.Error(t, err)
@@ -90,7 +90,7 @@ func TestLocker_HeldByOther(t *testing.T) {
 func TestLocker_TakesOverExpiredLease(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().WithObjects(heldLease("app", "other", time.Now().Add(-2*time.Minute), 60)).Build()
-	l := state.NewLocker(c, state.WithLockHolder("me"))
+	l := state.NewLocker(c, nil, state.WithLockHolder("me"))
 
 	lock, _, err := l.Acquire(context.Background(), []string{"app"})
 	require.NoError(t, err)
@@ -106,7 +106,7 @@ func TestLocker_ReleasesAcquiredOnPartialFailure(t *testing.T) {
 	t.Parallel()
 	// "a" は取れるが "b" は他者が保持している
 	c := fake.NewClientBuilder().WithObjects(heldLease("b", "other", time.Now(), 60)).Build()
-	l := state.NewLocker(c, state.WithLockHolder("me"))
+	l := state.NewLocker(c, nil, state.WithLockHolder("me"))
 
 	_, _, err := l.Acquire(context.Background(), []string{"a", "b"})
 	var locked *state.LockedError
@@ -120,7 +120,7 @@ func TestLocker_ReleasesAcquiredOnPartialFailure(t *testing.T) {
 func TestLocker_ReleaseDoesNotDeleteOthersLease(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	l := state.NewLocker(c, state.WithLockHolder("me"), state.WithLockDuration(time.Hour))
+	l := state.NewLocker(c, nil, state.WithLockHolder("me"), state.WithLockDuration(time.Hour))
 
 	lock, _, err := l.Acquire(context.Background(), []string{"app"})
 	require.NoError(t, err)
@@ -141,7 +141,7 @@ func TestLocker_ReleaseDoesNotDeleteOthersLease(t *testing.T) {
 func TestLocker_RenewsLease(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	l := state.NewLocker(c, state.WithLockHolder("me"), state.WithLockDuration(300*time.Millisecond))
+	l := state.NewLocker(c, nil, state.WithLockHolder("me"), state.WithLockDuration(300*time.Millisecond))
 
 	lock, ctx, err := l.Acquire(context.Background(), []string{"app"})
 	require.NoError(t, err)
@@ -161,7 +161,7 @@ func TestLocker_RenewsLease(t *testing.T) {
 func TestLocker_CancelsContextWhenLockIsLost(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	l := state.NewLocker(c, state.WithLockHolder("me"), state.WithLockDuration(300*time.Millisecond))
+	l := state.NewLocker(c, nil, state.WithLockHolder("me"), state.WithLockDuration(300*time.Millisecond))
 
 	lock, ctx, err := l.Acquire(context.Background(), []string{"app"})
 	require.NoError(t, err)
@@ -183,7 +183,7 @@ func TestLocker_CancelsContextWhenLockIsLost(t *testing.T) {
 	assert.True(t, crerrors.Is(crerrors.Wrap(context.Cause(ctx), "wrapped"), state.ErrLockLost))
 
 	// ロックを失った context では state を保存しない
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	err = store.Save(ctx, "app", &state.StateData{Entries: map[string]state.StateEntry{}})
 	assert.ErrorIs(t, err, state.ErrLockLost)
 }
@@ -191,7 +191,7 @@ func TestLocker_CancelsContextWhenLockIsLost(t *testing.T) {
 func TestLocker_NoManifests(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	l := state.NewLocker(c)
+	l := state.NewLocker(c, nil)
 
 	lock, ctx, err := l.Acquire(context.Background(), nil)
 	require.NoError(t, err)

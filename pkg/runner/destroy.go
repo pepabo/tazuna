@@ -11,6 +11,7 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/internal/spanutil"
 	"github.com/pepabo/tazuna/pkg/manager"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
@@ -76,7 +77,7 @@ func (t *TazunaRunner) DestroyResourcesOnCluster(
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
 		))
 	defer func() {
-		recordRunnerSpanErr(span, retErr)
+		spanutil.RecordError(span, retErr)
 		span.End()
 	}()
 
@@ -98,7 +99,7 @@ func (t *TazunaRunner) DestroyResourcesOnCluster(
 
 	// 同じ manifest への apply と同時に走って state を書き戻されないよう、apply と同じ
 	// ロックを取る。ロックを失うと lockCtx が cancel され、以降の削除と state 削除は行わない。
-	lock, lockCtx, err := state.NewLocker(t.k8sClient).Acquire(ctx, lockTargetManifestNames(tazuna.Spec.Manifests, t.tags))
+	lock, lockCtx, err := state.NewLocker(t.k8sClient, t.logger).Acquire(ctx, lockTargetManifestNames(tazuna.Spec.Manifests, t.tags))
 	if err != nil {
 		return errors.Wrap(err, "failed to lock state")
 	}
@@ -113,7 +114,7 @@ func (t *TazunaRunner) DestroyResourcesOnCluster(
 	}()
 	ctx = lockCtx
 
-	store := state.NewConfigMapStateStore(t.k8sClient)
+	store := state.NewConfigMapStateStore(t.k8sClient, t.logger)
 	for _, m := range ordered {
 		// タグフィルタリングのチェック
 		if !matchesTags(m, t.tags) {

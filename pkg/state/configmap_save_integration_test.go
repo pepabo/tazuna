@@ -24,7 +24,7 @@ import (
 func TestConfigMapStateStore_Save_TooLarge(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	entries := make(map[string]state.StateEntry)
 	hash := strings.Repeat("a", 64)
@@ -61,7 +61,7 @@ func TestConfigMapStateStore_Save_RetriesOnConflict(t *testing.T) {
 			return c.Update(ctx, obj, opts...)
 		},
 	}).Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	data := &state.StateData{Entries: map[string]state.StateEntry{
 		"app/apps/Deployment/default/app": {ContentHash: "h"},
@@ -95,7 +95,7 @@ func TestConfigMapStateStore_Save_RetriesWhenCreatedConcurrently(t *testing.T) {
 			return c.Create(ctx, obj, opts...)
 		},
 	}).Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	data := &state.StateData{Entries: map[string]state.StateEntry{
 		"app/apps/Deployment/default/app": {ContentHash: "h"},
@@ -110,7 +110,7 @@ func TestConfigMapStateStore_Save_RetriesWhenCreatedConcurrently(t *testing.T) {
 func TestConfigMapStateStore_Delete(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	ctx := context.Background()
 
 	require.NoError(t, store.Save(ctx, "app", &state.StateData{Entries: map[string]state.StateEntry{
@@ -128,7 +128,7 @@ func TestConfigMapStateStore_Delete(t *testing.T) {
 func TestConfigMapStateStore_Delete_RefusesCanceledContext(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 
 	require.NoError(t, store.Save(context.Background(), "app", &state.StateData{Entries: map[string]state.StateEntry{}}))
 
@@ -155,7 +155,7 @@ func TestConfigMapStateStore_SnapshotRestore_Existing(t *testing.T) {
 		Data:       original,
 	}
 	c := fake.NewClientBuilder().WithObjects(ns, existing).Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	ctx := context.Background()
 	key := types.NamespacedName{Namespace: state.TazunaNamespace, Name: state.ConfigMapName("app")}
 
@@ -183,7 +183,7 @@ func TestConfigMapStateStore_SnapshotRestore_Existing(t *testing.T) {
 func TestConfigMapStateStore_SnapshotRestore_Missing(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	ctx := context.Background()
 
 	snap, err := store.Snapshot(ctx, "app")
@@ -204,7 +204,7 @@ func TestConfigMapStateStore_SnapshotRestore_Missing(t *testing.T) {
 func TestConfigMapStateStore_Restore_RefusesCanceledContext(t *testing.T) {
 	t.Parallel()
 	c := fake.NewClientBuilder().Build()
-	store := state.NewConfigMapStateStore(c)
+	store := state.NewConfigMapStateStore(c, nil)
 	ctx := context.Background()
 
 	snap, err := store.Snapshot(ctx, "app")
