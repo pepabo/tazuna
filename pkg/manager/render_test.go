@@ -11,6 +11,7 @@ import (
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/genesissecret"
 	"github.com/pepabo/tazuna/pkg/manager"
+	"github.com/pepabo/tazuna/pkg/manifest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	corev1 "k8s.io/api/core/v1"
@@ -62,6 +63,24 @@ func assertRenderMatchesApply(t *testing.T, mgr manager.Manager, c client.Client
 	return rendered
 }
 
+// assertBuildMatchesRender は Build の YAML を manifest の default namespace で
+// オブジェクト化したものが Render の戻り値と一致することを確かめる (Manager.Build の契約)。
+// ここが食い違うと、`tazuna build` で確認した内容と apply / plan が扱う内容がずれる。
+func assertBuildMatchesRender(t *testing.T, mgr manager.Manager, m v1.Manifest, defaultNamespace string) {
+	t.Helper()
+	ctx := context.Background()
+
+	built, err := mgr.Build(ctx, discardRenderLogger(), m)
+	require.NoError(t, err)
+	fromBuild, err := manifest.ConvertManifestsToObjects([]byte(built), defaultNamespace)
+	require.NoError(t, err)
+	require.NotEmpty(t, fromBuild)
+
+	rendered, err := mgr.Render(ctx, discardRenderLogger(), m)
+	require.NoError(t, err)
+	assert.Equal(t, unstructuredContents(t, fromBuild), unstructuredContents(t, rendered))
+}
+
 func TestKustomize_RenderMatchesApply(t *testing.T) {
 	t.Parallel()
 
@@ -85,6 +104,7 @@ data:
 		Path:      dir,
 		Kustomize: &v1.ManifestKustomize{DefaultNamespace: "render-ns"},
 	}
+	assertBuildMatchesRender(t, manager.NewKustomize(c), m, "render-ns")
 	rendered := assertRenderMatchesApply(t, manager.NewKustomize(c), c, m,
 		&corev1.ConfigMap{}, types.NamespacedName{Namespace: "render-ns", Name: "render-config"})
 
@@ -108,8 +128,67 @@ func TestHelmfile_RenderMatchesApply(t *testing.T) {
 	probe := &unstructured.Unstructured{}
 	probe.SetGroupVersionKind(first.GetObjectKind().GroupVersionKind())
 
+	assertBuildMatchesRender(t, mgr, m, v1.DefaultHelmfile().DefaultNamespace)
 	assertRenderMatchesApply(t, mgr, c, m, probe,
 		types.NamespacedName{Namespace: first.GetNamespace(), Name: first.GetName()})
+}
+
+// Build は namespace を補完せず、CRD を先頭に並べ替えもしない生の描画結果を返すが、
+// オブジェクト化すれば Render と一致する。
+func TestKustomize_BuildMatchesRender_MixedDocuments(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	files := map[string]string{
+		"kustomization.yaml": "resources:\n  - resources.yaml\n",
+		"resources.yaml": `apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: no-namespace
+data:
+  key: value
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: explicit-namespace
+  namespace: other-ns
+data:
+  key: value
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: widgets.example.com
+spec:
+  group: example.com
+  names:
+    kind: Widget
+    plural: widgets
+  scope: Namespaced
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+`,
+	}
+	for name, body := range files {
+		require.NoError(t, os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644))
+	}
+
+	m := v1.Manifest{
+		Path:      dir,
+		Kustomize: &v1.ManifestKustomize{DefaultNamespace: "render-ns"},
+	}
+	mgr := manager.NewKustomize(fake.NewFakeClient())
+	assertBuildMatchesRender(t, mgr, m, "render-ns")
+
+	built, err := mgr.Build(context.Background(), discardRenderLogger(), m)
+	require.NoError(t, err)
+	assert.NotContains(t, built, "render-ns", "Build must not inject the default namespace into the YAML")
 }
 
 func TestGenesisSecret_RenderMatchesApply(t *testing.T) {
@@ -139,6 +218,7 @@ spec:
 
 	c := fake.NewFakeClient()
 	g := manager.NewGenesisSecret(c, registry).WithStdout(io.Discard)
+	assertBuildMatchesRender(t, g, v1.Manifest{Path: path}, "")
 	assertRenderMatchesApply(t, g, c, v1.Manifest{Path: path},
 		&corev1.Secret{}, types.NamespacedName{Namespace: "render-ns", Name: "render-secret"})
 }
@@ -160,4 +240,50 @@ spec:
 	g := manager.NewGenesisSecret(fake.NewFakeClient(), registry).WithStdout(io.Discard)
 	_, err := g.Render(context.Background(), discardRenderLogger(), v1.Manifest{Path: path})
 	assert.ErrorContains(t, err, "no outputs defined")
+}
+
+// namespace を書かないテンプレートでも、Build の YAML を DefaultNamespace で
+// オブジェクト化したものが Render / Apply と一致する (namespace 補完の経路も同じ)。
+func TestHelmfile_BuildMatchesRender_DefaultNamespace(t *testing.T) {
+	t.Parallel()
+
+	dir := t.TempDir()
+	files := map[string]string{
+		"helmfile.yaml": `releases:
+  - name: nsless
+    chart: ./chart
+`,
+		"chart/Chart.yaml": `apiVersion: v2
+name: nsless
+version: 0.1.0
+`,
+		"chart/templates/configmap.yaml": `apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nsless-config
+data:
+  key: value
+`,
+	}
+	for name, body := range files {
+		path := filepath.Join(dir, name)
+		require.NoError(t, os.MkdirAll(filepath.Dir(path), 0o755))
+		require.NoError(t, os.WriteFile(path, []byte(body), 0o644))
+	}
+
+	c := fake.NewFakeClient()
+	helmfileCfg := v1.DefaultHelmfile()
+	helmfileCfg.DefaultNamespace = "render-ns"
+	m := v1.Manifest{Path: filepath.Join(dir, "helmfile.yaml"), Helmfile: helmfileCfg}
+	mgr := manager.NewHelmfile(c, nil)
+
+	assertBuildMatchesRender(t, mgr, m, "render-ns")
+	rendered := assertRenderMatchesApply(t, mgr, c, m,
+		&corev1.ConfigMap{}, types.NamespacedName{Namespace: "render-ns", Name: "nsless-config"})
+	require.Len(t, rendered, 1)
+	assert.Equal(t, "render-ns", rendered[0].GetNamespace())
+
+	built, err := mgr.Build(context.Background(), discardRenderLogger(), m)
+	require.NoError(t, err)
+	assert.NotContains(t, built, "render-ns", "Build must not inject the default namespace into the YAML")
 }

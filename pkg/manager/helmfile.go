@@ -15,7 +15,6 @@ import (
 
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/hint"
-	"github.com/pepabo/tazuna/pkg/manifest"
 	"github.com/pepabo/tazuna/pkg/op"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/tfstate"
@@ -440,29 +439,43 @@ func (h *Helmfile) Build(ctx context.Context, logger *slog.Logger, m v1.Manifest
 	h.warnDiscoveryProblems(logger)
 
 	// m.Helmfile の nil デフォルト補完は render に集約している。
-	return h.render(ctx, logger, &m)
+	rendered, err := h.render(ctx, logger, &m)
+	if err != nil {
+		return "", errors.WithStack(err)
+	}
+	return rendered.YAML(), nil
 }
 
-// renderObjects は helmfile をレンダリングして client.Object 群へ変換します。
+// renderObjects は render の結果を client.Object 群へ変換します。
 // Apply / Render / DestroyTargets が共通で利用します。
 func (h *Helmfile) renderObjects(ctx context.Context, logger *slog.Logger, m *v1.Manifest) ([]client.Object, error) {
-	// m.Helmfile の nil デフォルト補完は render が行うため、render 後は非 nil。
-	out, err := h.render(ctx, logger, m)
+	rendered, err := h.render(ctx, logger, m)
 	if err != nil {
 		return nil, errors.WithStack(err)
 	}
-	objects, err := manifest.ConvertManifestsToObjects([]byte(out), m.Helmfile.DefaultNamespace)
+	objects, err := rendered.Objects()
 	if err != nil {
 		return nil, errors.WithStack(err)
 	}
 	return objects, nil
 }
 
-// render は helmfile.yaml (サブセット) を解釈し、各 release を helm の in-memory
+// render は Apply / Render / DestroyTargets / Build で共通に使う描画結果を返します。
+// m.Helmfile の nil デフォルト補完は renderYAML が行うため、ここで読む
+// m.Helmfile.DefaultNamespace は補完後の値です。
+func (h *Helmfile) render(ctx context.Context, logger *slog.Logger, m *v1.Manifest) (renderedManifest, error) {
+	out, err := h.renderYAML(ctx, logger, m)
+	if err != nil {
+		return renderedManifest{}, err
+	}
+	return renderedManifest{yaml: out, defaultNamespace: m.Helmfile.DefaultNamespace}, nil
+}
+
+// renderYAML は helmfile.yaml (サブセット) を解釈し、各 release を helm の in-memory
 // render に通して結合した manifest YAML 文字列を返します。os.Stdout には一切触れません。
 // chart の helm hook のうち tazuna が適用しないもの (renderRelease 参照) は、
-// logger が非 nil なら Warn ログに出します。
-func (h *Helmfile) render(ctx context.Context, logger *slog.Logger, m *v1.Manifest) (string, error) {
+// logger が非 nil なら Warn ログに出します。render からのみ呼びます。
+func (h *Helmfile) renderYAML(ctx context.Context, logger *slog.Logger, m *v1.Manifest) (string, error) {
 	if m.Helmfile == nil {
 		m.Helmfile = v1.DefaultHelmfile()
 	}

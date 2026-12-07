@@ -80,13 +80,18 @@ Runner は manifest type の種類を知りません。
 ### Manager
 
 manifest type ごとの「実際の適用方法」を実装するコンポーネントです。
-すべての Manager は次の 3 つの操作を提供します。
+すべての Manager は次の 4 つの操作を提供します。
 
 - **Apply** — その manifest をクラスタへ反映する
+- **Render** — クラスタには触らず、Apply が反映するオブジェクト群を返す。plan / state diff / `apply --sync` はこれを使う
 - **Destroy** — その manifest が入れたもの（削除対象）を列挙する。削除の順序・待機・State の掃除は Runner が manifest をまたいで行う
-- **Build** — クラスタには触らず、適用したら何が入るかだけを生成する
+- **Build** — クラスタには触らず、適用したら何が入るかだけを YAML で生成する（`tazuna build` の出力）
 
-Runner はこの 3 操作だけを介して manifest type を均一に扱います。
+組み込みの Manager は、この 4 操作を manifest ごとに 1 つの描画処理から作ります。
+そのため Build の YAML（namespace の無いリソースには default namespace を補って読んだもの）は、
+Render が返し Apply が反映するオブジェクト群と一致します。
+
+Runner はこの 4 操作だけを介して manifest type を均一に扱います。
 個別のバックエンドの責務分担は [リファレンス](../reference/index.md) を参照してください。
 
 ### Validator
@@ -153,6 +158,6 @@ helmfile の `vars` が取りうる値の型・フォーマット
 8. manifest 単位 / 全体の Tests があれば **Test plugin** が走る。
 9. apply とテストが成功した manifest の指紋を **State store** に書き戻す。
 
-`tazuna apply --sync` はこの 1〜5 までを使ったうえで、各 Manager の `Build` 結果から
+`tazuna apply --sync` はこの 1〜5 までを使ったうえで、各 Manager の `Render` 結果から
 **State diff** を組み、追加分・変更分だけを apply します。`--prune` を付けると、
-State にあって Build に無いリソースの削除も行います。
+State にあって Render 結果に無いリソースの削除も行います。

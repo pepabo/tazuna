@@ -15,8 +15,9 @@ type Manager interface {
 	// を避けられます。
 	//
 	// 返すオブジェクトは、同一マニフェストに対する Render() の戻り値と同一になることを
-	// 各実装が保証します (state diff/sync/plan との整合性のため)。各実装は Apply と
-	// Render で同じ内部の描画関数を通すことでこれを守ります。
+	// 各実装が保証します (state diff/sync/plan との整合性のため)。組み込み実装は
+	// Apply / Render / DestroyTargets / Build を 1 本の描画関数 (renderedManifest を返す)
+	// に通すことでこれを守り、render_test.go のテストで確かめています。
 	Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error)
 	// Render は Apply が適用するのと同じオブジェクト群を、クラスタを変更せずに返します。
 	// default namespace の補完などオブジェクト化の詳細は manager だけが知っており、
@@ -28,5 +29,9 @@ type Manager interface {
 	// runner が manifest をまたいで行います。
 	DestroyTargets(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error)
 	// Build は `tazuna build` 向けに描画結果を YAML テキストで返します。
+	// 戻り値を manifest.ConvertManifestsToObjects に manifest の default namespace と
+	// 渡してオブジェクト化したものは、Render() の戻り値と同一になる必要があります
+	// (build の出力が apply で適用されるものと食い違わないようにするため)。
+	// namespace の補完は YAML には行いません。
 	Build(ctx context.Context, logger *slog.Logger, m v1.Manifest) (string, error)
 }

@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-07T11:17:59+09:00\n"
+"POT-Creation-Date: 2026-12-07T12:22:50+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -96,7 +96,7 @@ msgstr "`tazuna.hint.yaml` Schema"
 msgid "GenesisSecret スキーマ"
 msgstr "GenesisSecret Schema"
 
-#: src/SUMMARY.md:23 src/concepts/architecture.md:112
+#: src/SUMMARY.md:23 src/concepts/architecture.md:117
 #: src/reference/secret-providers.md:1
 msgid "Secret provider"
 msgstr "Secret provider"
@@ -105,7 +105,7 @@ msgstr "Secret provider"
 msgid "tfstate 参照"
 msgstr "tfstate References"
 
-#: src/SUMMARY.md:25 src/concepts/architecture.md:121
+#: src/SUMMARY.md:25 src/concepts/architecture.md:126
 #: src/concepts/glossary.md:31 src/reference/test-plugin.md:1
 msgid "Test plugin"
 msgstr "Test plugin"
@@ -1261,10 +1261,10 @@ msgstr "Manager"
 #: src/concepts/architecture.md:82
 msgid ""
 "manifest type ごとの「実際の適用方法」を実装するコンポーネントです。 すべて"
-"の Manager は次の 3 つの操作を提供します。"
+"の Manager は次の 4 つの操作を提供します。"
 msgstr ""
 "A component that implements the \"actual way to apply\" for each manifest "
-"type. Every Manager exposes the following three operations:"
+"type. Every Manager exposes the following four operations:"
 
 #: src/concepts/architecture.md:85
 msgid "**Apply** — その manifest をクラスタへ反映する"
@@ -1272,21 +1272,43 @@ msgstr "**Apply** — reflect that manifest into the cluster"
 
 #: src/concepts/architecture.md:86
 msgid ""
+"**Render** — クラスタには触らず、Apply が反映するオブジェクト群を返す。"
+"plan / state diff / `apply --sync` はこれを使う"
+msgstr ""
+"**Render** — return the objects that Apply would reflect, without touching "
+"the cluster. plan / state diff / `apply --sync` use this"
+
+#: src/concepts/architecture.md:87
+msgid ""
 "**Destroy** — その manifest が入れたもの（削除対象）を列挙する。削除の順序・"
 "待機・State の掃除は Runner が manifest をまたいで行う"
 msgstr ""
 "**Destroy** — list what the manifest installed (the deletion targets). The "
 "Runner handles deletion order, waiting, and State cleanup across manifests"
 
-#: src/concepts/architecture.md:87
-msgid "**Build** — クラスタには触らず、適用したら何が入るかだけを生成する"
-msgstr ""
-"**Build** — generate only what *would* be installed if applied, without "
-"touching the cluster"
-
-#: src/concepts/architecture.md:89
+#: src/concepts/architecture.md:88
 msgid ""
-"Runner はこの 3 操作だけを介して manifest type を均一に扱います。 個別のバッ"
+"**Build** — クラスタには触らず、適用したら何が入るかだけを YAML で生成する"
+"（`tazuna build` の出力）"
+msgstr ""
+"**Build** — generate only what *would* be installed if applied, as YAML, "
+"without touching the cluster (the output of `tazuna build`)"
+
+#: src/concepts/architecture.md:90
+msgid ""
+"組み込みの Manager は、この 4 操作を manifest ごとに 1 つの描画処理から作りま"
+"す。 そのため Build の YAML（namespace の無いリソースには default namespace "
+"を補って読んだもの）は、 Render が返し Apply が反映するオブジェクト群と一致し"
+"ます。"
+msgstr ""
+"The built-in Managers derive these four operations from a single rendering "
+"step per manifest. As a result, the YAML from Build (read with the default "
+"namespace filled in for resources that have none) matches the objects that "
+"Render returns and Apply reflects."
+
+#: src/concepts/architecture.md:94
+msgid ""
+"Runner はこの 4 操作だけを介して manifest type を均一に扱います。 個別のバッ"
 "クエンドの責務分担は [リファレンス](../reference/index.md) を参照してくださ"
 "い。"
 msgstr ""
@@ -1294,11 +1316,11 @@ msgstr ""
 "operations. For the responsibility split of each individual backend, see the "
 "[Reference](../reference/index.md)."
 
-#: src/concepts/architecture.md:92
+#: src/concepts/architecture.md:97
 msgid "Validator"
 msgstr "Validator"
 
-#: src/concepts/architecture.md:94
+#: src/concepts/architecture.md:99
 msgid ""
 "`tazuna.yaml` のロード直後に走るスキーマ・パス整合性検証です。 `apply` も "
 "`check` も最初にここを通り、不正な YAML や 存在しない `path` を **クラスタに"
@@ -1308,11 +1330,11 @@ msgstr ""
 "`tazuna.yaml`. Both `apply` and `check` go through this first, rejecting "
 "malformed YAML or non-existent `path`s **before touching the cluster**."
 
-#: src/concepts/architecture.md:98
+#: src/concepts/architecture.md:103
 msgid "Context guard"
 msgstr "Context guard"
 
-#: src/concepts/architecture.md:100
+#: src/concepts/architecture.md:105
 msgid ""
 "`tazuna.yaml` の `context_matches` / `server_matches` / `cluster_uid` を読"
 "み、 接続先の kubeconfig context 名・API サーバ URL・`kube-system` Namespace "
@@ -1327,11 +1349,11 @@ msgstr ""
 "the connection. If they do not match, plan / apply / destroy stops here and "
 "never touches the cluster."
 
-#: src/concepts/architecture.md:106
+#: src/concepts/architecture.md:111
 msgid "State store"
 msgstr "State store"
 
-#: src/concepts/architecture.md:108
+#: src/concepts/architecture.md:113
 msgid ""
 "Tazuna が「自分が入れたリソースの指紋」をクラスタに記録するための仕組みで"
 "す。 保存先はクラスタ内の ConfigMap で、`apply` の成功時に書き込まれ、 "
@@ -1343,7 +1365,7 @@ msgstr ""
 "written on a successful `apply`; `state list` / `state diff` / `state "
 "drift` / `status` all operate from here."
 
-#: src/concepts/architecture.md:114
+#: src/concepts/architecture.md:119
 msgid ""
 "`GenesisSecret` および helmfile の `vars.op` から参照される、 「シークレット"
 "の取得元」を抽象化したコンポーネントです。 組み込みで 1Password "
@@ -1359,7 +1381,7 @@ msgstr ""
 "name via `spec.provider` on the GenesisSecret side. See [Secret provider](../"
 "reference/secret-providers.md) for details."
 
-#: src/concepts/architecture.md:123
+#: src/concepts/architecture.md:128
 msgid ""
 "manifest 適用後（または `tazuna.yaml` 全体の適用後）に走らせる検証の仕組みで"
 "す。 組み込みで次の 2 種が利用できます。"
@@ -1368,23 +1390,23 @@ msgstr ""
 "entire `tazuna.yaml` is applied). The following two kinds are available out "
 "of the box:"
 
-#: src/concepts/architecture.md:126
+#: src/concepts/architecture.md:131
 msgid "`wait-until` — 指定リソースが存在 / Ready / Available になるまで待つ"
 msgstr ""
 "`wait-until` — wait until the specified resource exists, becomes Ready, or "
 "becomes Available"
 
-#: src/concepts/architecture.md:127
+#: src/concepts/architecture.md:132
 msgid "`exist-nonexist` — 指定リソースが存在 / 非在 であるべきことを表明する"
 msgstr ""
 "`exist-nonexist` — assert that the specified resource should be present or "
 "absent"
 
-#: src/concepts/architecture.md:129
+#: src/concepts/architecture.md:134
 msgid "Hint"
 msgstr "Hint"
 
-#: src/concepts/architecture.md:131
+#: src/concepts/architecture.md:136
 msgid ""
 "helmfile の `vars` が取りうる値の型・フォーマット （hostname / URL / email / "
 "IP / CIDR / UUID / semver / datetime など）を 宣言的に検証するための補助コン"
@@ -1394,11 +1416,11 @@ msgstr ""
 "values that helmfile's `vars` may take — hostname, URL, email, IP, CIDR, "
 "UUID, semver, datetime, and so on."
 
-#: src/concepts/architecture.md:135
+#: src/concepts/architecture.md:140
 msgid "Prompt"
 msgstr "Prompt"
 
-#: src/concepts/architecture.md:137
+#: src/concepts/architecture.md:142
 msgid ""
 "破壊的操作の Yes/No 確認といった対話 I/O を抽象化するコンポーネントです。 非"
 "対話モードやテスト時に振る舞いを差し替えるためのものです。"
@@ -1407,27 +1429,27 @@ msgstr ""
 "destructive operations. It exists so that the behavior can be swapped out in "
 "non-interactive mode or during tests."
 
-#: src/concepts/architecture.md:140
+#: src/concepts/architecture.md:145
 msgid "`tazuna apply` のときの流れ"
 msgstr "Flow during `tazuna apply`"
 
-#: src/concepts/architecture.md:142
+#: src/concepts/architecture.md:147
 msgid "ここでは「どのコンポーネントが何をするか」の観点で並べておきます。"
 msgstr ""
 "Here the steps are laid out from the angle of \"which component does what.\""
 
-#: src/concepts/architecture.md:144
+#: src/concepts/architecture.md:149
 msgid "**CLI** がフラグを解釈し、Runner を組み立てる。"
 msgstr "**CLI** parses flags and wires up the Runner."
 
-#: src/concepts/architecture.md:145
+#: src/concepts/architecture.md:150
 msgid ""
 "**Validator** が `tazuna.yaml` を読み、スキーマと `path` の存在を検証する。"
 msgstr ""
 "**Validator** reads `tazuna.yaml` and verifies the schema and the existence "
 "of `path`s."
 
-#: src/concepts/architecture.md:146
+#: src/concepts/architecture.md:151
 msgid ""
 "`spec.context_matches` / `server_matches` / `cluster_uid` があれば **Context "
 "guard** が接続先を検証する。"
@@ -1435,7 +1457,7 @@ msgstr ""
 "If `spec.context_matches` / `server_matches` / `cluster_uid` is present, the "
 "**Context guard** verifies the target cluster."
 
-#: src/concepts/architecture.md:147
+#: src/concepts/architecture.md:152
 msgid ""
 "**Runner** が `includes` を展開し、`manifests[].path` を実行時パスへ変換す"
 "る。"
@@ -1443,7 +1465,7 @@ msgstr ""
 "**Runner** expands `includes` and converts `manifests[].path` into runtime "
 "paths."
 
-#: src/concepts/architecture.md:148
+#: src/concepts/architecture.md:153
 msgid ""
 "`dependsOn` を解析して並列実行可能な層に分割する（未使用なら宣言順 1 件ず"
 "つ）。"
@@ -1451,7 +1473,7 @@ msgstr ""
 "Analyze `dependsOn` and split into layers that can run in parallel (one "
 "manifest at a time in declaration order if unused)."
 
-#: src/concepts/architecture.md:149
+#: src/concepts/architecture.md:154
 msgid ""
 "各層内の `manifests` について `--tags` で除外されないものを 対応する "
 "**Manager** に goroutine で並列に渡す。"
@@ -1459,7 +1481,7 @@ msgstr ""
 "Within each layer, hand the `manifests` not excluded by `--tags` to their "
 "corresponding **Manager** in parallel via goroutines."
 
-#: src/concepts/architecture.md:151
+#: src/concepts/architecture.md:156
 msgid ""
 "各 Manager は内部で kustomize / helmfile / oras pull / 1Password 取得 などを"
 "呼び出し、 結果をクラスタへ反映する。"
@@ -1467,27 +1489,27 @@ msgstr ""
 "Each Manager internally invokes kustomize / helmfile / `oras pull` / "
 "1Password retrieval and so on, and reflects the result into the cluster."
 
-#: src/concepts/architecture.md:153
+#: src/concepts/architecture.md:158
 msgid "manifest 単位 / 全体の Tests があれば **Test plugin** が走る。"
 msgstr ""
 "If there are per-manifest or whole-file Tests, the **Test plugin** runs."
 
-#: src/concepts/architecture.md:154
+#: src/concepts/architecture.md:159
 msgid "apply とテストが成功した manifest の指紋を **State store** に書き戻す。"
 msgstr ""
 "Write the fingerprints of manifests whose apply and tests succeeded back to "
 "the **State store**."
 
-#: src/concepts/architecture.md:156
+#: src/concepts/architecture.md:161
 msgid ""
-"`tazuna apply --sync` はこの 1〜5 までを使ったうえで、各 Manager の `Build` "
+"`tazuna apply --sync` はこの 1〜5 までを使ったうえで、各 Manager の `Render` "
 "結果から **State diff** を組み、追加分・変更分だけを apply します。`--prune` "
-"を付けると、 State にあって Build に無いリソースの削除も行います。"
+"を付けると、 State にあって Render 結果に無いリソースの削除も行います。"
 msgstr ""
 "`tazuna apply --sync` uses steps 1-5 above, builds a **State diff** from "
-"each Manager's `Build` result, and applies only the added or changed "
+"each Manager's `Render` result, and applies only the added or changed "
 "entries. With `--prune`, it also deletes resources that are in State but "
-"absent from the Build."
+"absent from the Render result."
 
 #: src/concepts/depends-on.md:3
 msgid ""
