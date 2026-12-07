@@ -30,9 +30,19 @@ type ManifestORAS struct {
 }
 
 // ORASAuth はORAS pull時の認証情報のoverrideを表します。
+//
+// 資格情報をリポジトリに平文で書かないよう、password は PasswordFrom で
+// helmfile vars と同じ形式 (`from: env|op|tfstate`) の参照として指定します。
 type ORASAuth struct {
+	// Username は registry のユーザ名を平文で指定します。UsernameFrom と同時には指定できません。
 	Username string `json:"username,omitempty"`
+	// UsernameFrom は registry のユーザ名を env / op / tfstate から取得します。
+	UsernameFrom *HelmFileVar `json:"usernameFrom,omitempty"`
+	// Password は平文のパスワードです。資格情報がリポジトリに載るため指定すると
+	// validation エラーになります。PasswordFrom を使ってください。
 	Password string `json:"password,omitempty"`
+	// PasswordFrom は registry のパスワード (token) を env / op / tfstate から取得します。
+	PasswordFrom *HelmFileVar `json:"passwordFrom,omitempty"`
 }
 
 // ORASDelegate はORAS managerが委譲する先のmanager設定を表します。

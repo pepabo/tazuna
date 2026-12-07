@@ -18,6 +18,7 @@ import (
 	"github.com/pepabo/tazuna/pkg/op"
 	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/tfstate"
+	"github.com/pepabo/tazuna/pkg/varsource"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
@@ -181,104 +182,13 @@ func (h *Helmfile) Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest
 func (h *Helmfile) ConstructHelmfileVars(ctx context.Context, m *v1.Manifest) (map[string]any, error) {
 	vars := make(map[string]any)
 
+	resolver := varsource.Resolver{Op: h.opClient, TFStates: h.tfstates}
 	for k, v := range m.Helmfile.Vars {
-		if v.From == "" {
-			return nil, errors.Errorf("helmfile var %s has no From field, supported From is 'env/static/op/tfstate'", k)
+		val, err := resolver.Resolve(ctx, k, v)
+		if err != nil {
+			return nil, errors.WithStack(err)
 		}
-
-		switch v.From {
-		case v1.HelmFileVarFromEnv:
-			if v.Env == nil {
-				return nil, errors.Errorf("helmfile var %s has From env but no env field", k)
-			}
-			env, ok := os.LookupEnv(*v.Env)
-			if !ok {
-				return nil, errors.Errorf("helmfile var %s has From env but environment variable %s is not set", k, *v.Env)
-			}
-			vars[k] = env
-		case v1.HelmFileVarFromStatic:
-			// 実行時の安全性のためのvalidation（通常は ValidateTazuna() で防がれる）
-			count := 0
-			if v.Static != nil {
-				count++
-			}
-			if v.StaticSlice != nil {
-				count++
-			}
-			if v.StaticMap != nil {
-				count++
-			}
-			if count == 0 {
-				return nil, errors.Errorf("helmfile var %s has From static but no static/staticSlice/staticMap field", k)
-			}
-			if count > 1 {
-				return nil, errors.Errorf("helmfile var %s has From static but multiple static fields are set", k)
-			}
-
-			if v.Static != nil {
-				vars[k] = *v.Static
-			} else if v.StaticSlice != nil {
-				vars[k] = v.StaticSlice
-			} else if v.StaticMap != nil {
-				vars[k] = v.StaticMap
-			}
-		case v1.HelmFileVarFromOp:
-			if h.opClient == nil {
-				return nil, errors.New("helmfile var has From op but OnePassword client is not set")
-			}
-			if v.Op == nil {
-				return nil, errors.Errorf("helmfile var %s has From op but no op field", k)
-			}
-
-			if v.Op.Key == "" || v.Op.Vault == "" || v.Op.Item == "" || v.Op.Field == "" {
-				return nil, errors.Errorf("helmfile var %s has From op but op field is not set properly", k)
-			}
-
-			item, err := h.opClient.GetVaultItem(ctx, v.Op.Vault, v.Op.Item)
-			if err != nil {
-				return nil, errors.Wrapf(err, "failed to get vault item %s from %s", v.Op.Item, v.Op.Vault)
-			}
-
-			found := false
-			for _, field := range item.Fields {
-				if v.Op.Key == v1.HelmFileVarOpKeyID {
-					if field.ID == v.Op.Field {
-						vars[k] = field.Value
-						found = true
-						break
-					}
-				} else if v.Op.Key == v1.HelmFileVarOpKeyLabel {
-					if field.Label == v.Op.Field {
-						vars[k] = field.Value
-						found = true
-						break
-					}
-				}
-			}
-
-			if !found {
-				return nil, errors.Errorf("helmfile var %s has From op but op field %s not found in item %s", k, v.Op.Field, v.Op.Item)
-			}
-		case v1.HelmFileVarFromTFState:
-			if v.TFState == nil || v.TFState.Source == "" || v.TFState.Address == "" {
-				return nil, errors.Errorf("helmfile var %s has From tfstate but tfstate.source / tfstate.address is not set", k)
-			}
-			if h.tfstates == nil {
-				return nil, errors.Errorf("helmfile var %s has From tfstate but tfstate resolver is not set", k)
-			}
-			val, err := h.tfstates.Lookup(ctx, v.TFState.Source, v.TFState.Address)
-			if err != nil {
-				return nil, errors.Wrapf(err, "failed to resolve helmfile var %s from tfstate", k)
-			}
-			if val == nil {
-				return nil, errors.Errorf("helmfile var %s: tfstate value %q in source %q is null", k, v.TFState.Address, v.TFState.Source)
-			}
-			vars[k] = val
-		default:
-			// typo等の未知のFromを黙って無視するとvarが欠落し、テンプレート側で
-			// 原因の分かりにくい未定義キーエラーになるため、ここで明示的にエラーにする
-			return nil, errors.Errorf("helmfile var %s has unsupported From field: %s, supported From is 'env/static/op/tfstate'", k, v.From)
-		}
+		vars[k] = val
 	}
 
 	// hint処理: tazuna.hint.yamlが存在すれば検証・デフォルト注入を行う
@@ -512,6 +422,9 @@ func (h *Helmfile) renderYAML(ctx context.Context, logger *slog.Logger, m *v1.Ma
 
 	// repositories[] を alias→repository の map に変換する。release の chart が
 	// `<alias>/<chart>` 形式のときにリモート chart として解決するために使う。
+	if err := validateRepositoryPasswords(spec.Repositories, m.Helmfile.Vars, vars); err != nil {
+		return "", errors.Wrapf(err, "invalid helmfile %s", helmfilePath)
+	}
 	repos := make(map[string]helmfileRepository, len(spec.Repositories))
 	for _, r := range spec.Repositories {
 		repos[r.Name] = r
@@ -643,6 +556,33 @@ type helmfileRepository struct {
 	// OCI は url が oci スキームでない場合でも OCI registry として扱うためのフラグです
 	// (helmfile 互換)。url が oci:// で始まる場合は自動的に OCI と判定します。
 	OCI bool `json:"oci"`
+}
+
+// validateRepositoryPasswords は repositories[].password が平文で書かれていないことを検査します。
+//
+// password を書く場合は、`from: env` / `op` / `tfstate` の helmfile var をテンプレートで
+// そのまま参照する (`password: {{ .Values.repoPassword }}`) 必要があります。描画後の
+// password が、それらの var のいずれかの解決値と完全に一致しなければエラーにします。
+// helmfile.yaml への直書き、`from: static` の var、hint のデフォルト値は、資格情報が
+// リポジトリに平文で載るため受け付けません。エラーメッセージに値は含めません。
+func validateRepositoryPasswords(repos []helmfileRepository, declared map[string]v1.HelmFileVar, resolved map[string]any) error {
+	secrets := map[string]bool{}
+	for name, v := range declared {
+		if !varsource.IsSecretSource(v.From) {
+			continue
+		}
+		if s, ok := resolved[name].(string); ok && s != "" {
+			secrets[s] = true
+		}
+	}
+	for _, r := range repos {
+		if r.Password == "" || secrets[r.Password] {
+			continue
+		}
+		return errors.Errorf("repository %q: password must not be written in plain text; "+
+			"pass it from a helmfile var with from: env, op or tfstate (e.g. password: {{ .Values.repoPassword }})", r.Name)
+	}
+	return nil
 }
 
 // helmfileRelease は 1 つの helm release 宣言です。

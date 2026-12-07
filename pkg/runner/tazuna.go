@@ -17,6 +17,7 @@ import (
 	"github.com/pepabo/tazuna/pkg/state"
 	"github.com/pepabo/tazuna/pkg/testplugin"
 	"github.com/pepabo/tazuna/pkg/tfstate"
+	"github.com/pepabo/tazuna/pkg/varsource"
 	"k8s.io/client-go/rest"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
@@ -160,7 +161,7 @@ func setupManagers(
 	helmfileManager := manager.NewHelmfile(k8sClient, opClient).WithEnvironment(environment).WithRESTConfig(restConfig).WithCapabilitiesFallback(allowCapabilitiesFallback).WithTFStateResolver(tfstates)
 	m[string(v1.ManifestTypeHelmfile)] = helmfileManager
 	// ORAS managerはartifact pull後にhelmfile/kustomize managerへ委譲する
-	m[string(v1.ManifestTypeORAS)] = newORASManager(helmfileManager, kustomizeManager, orasOpts)
+	m[string(v1.ManifestTypeORAS)] = newORASManager(helmfileManager, kustomizeManager, orasOpts, varsource.Resolver{Op: opClient, TFStates: tfstates})
 
 	return m, nil
 }
@@ -234,13 +235,15 @@ func registerProvider(registry *genesissecret.ProviderRegistry, pc v1.ProviderCo
 
 // newORASManager は ORAS manager を組み立てて返します。
 // docker config.json ベースの credential 解決に失敗した場合は anonymous fallback で続行します。
-func newORASManager(helmfileManager, kustomizeManager orasmanager.DelegateManager, opts orasmanager.PullOptions) *orasmanager.ORAS {
+// secrets は oras.auth の usernameFrom / passwordFrom の解決に使います。
+func newORASManager(helmfileManager, kustomizeManager orasmanager.DelegateManager, opts orasmanager.PullOptions, secrets orasmanager.SecretResolver) *orasmanager.ORAS {
 	resolver, err := orasmanager.NewCredentialResolver()
 	if err != nil {
 		slog.Default().Debug("oras: failed to load docker credential store, falling back to anonymous",
 			slog.String("error", err.Error()))
 		resolver = orasmanager.NewCredentialResolverWithStore(nil)
 	}
+	resolver.WithSecretResolver(secrets)
 	factory := orasmanager.NewRemoteRepositoryFactory(resolver)
 	puller := orasmanager.NewCachingPuller(factory)
 	return orasmanager.NewWithOptions(puller, helmfileManager, kustomizeManager, opts)
