@@ -30,7 +30,7 @@ Examples:
   tazuna build -f tazuna.yaml
   tazuna build -f tazuna.yaml --tags web
   tazuna build -f tazuna.yaml --tags web --show-secrets | kubectl diff -f -
-  tazuna build -f tazuna.yaml --otlp-endpoint=localhost:4317`,
+  tazuna build -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
 		_, shutdownTracer, err := cliutil.SetupTracerFromCmd(ctx, cmd)

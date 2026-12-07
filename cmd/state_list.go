@@ -21,7 +21,7 @@ namespace/name, and content hash of each resource are displayed.
 Examples:
   tazuna state list
   tazuna state list -f tazuna.yaml
-  tazuna state list -f tazuna.yaml --otlp-endpoint=localhost:4317`,
+  tazuna state list -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
 		_, shutdownTracer, err := cliutil.SetupTracerFromCmd(ctx, cmd)

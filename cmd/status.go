@@ -21,7 +21,7 @@ the statuses: Ready / NotReady / Missing / Error.
 Examples:
   tazuna status
   tazuna status -f tazuna.yaml
-  tazuna status -f tazuna.yaml --otlp-endpoint=localhost:4317`,
+  tazuna status -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
 		_, shutdownTracer, err := cliutil.SetupTracerFromCmd(ctx, cmd)
