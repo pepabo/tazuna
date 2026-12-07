@@ -23,8 +23,32 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy [-f tazuna.yaml] \
    !!! All resources managed by Tazuna will be deleted !!!
    Are you sure you want to delete them?
    ```
-5. ガードを通過した場合のみ、`--tags` フィルタを適用したうえで Manager の
-   Destroy を順に呼び出し、対応リソースをクラスタから削除する。
+5. ガードを通過した場合のみ、`--tags` フィルタに合う Manifest の
+   [State ロック](../state.md#ロック) を取り、次の順で削除する。ロックはすべて終わってから解放する。
+   他の `apply` / `destroy` がロックを持っていれば、何も削除せずに終了コード `1` で終わる。
+
+## 削除の順序と対象
+
+- **Manifest の順序**: `apply` の逆順。`dependsOn` があれば依存元を依存先より先に削除し、
+  無ければ宣言の逆順に削除する。operator 本体（依存先）を先に消して、依存元の CR の finalizer が
+  処理されずに残るのを防ぐため。
+- **削除対象**: Manifest を render した結果と、その Manifest の [State](../state.md) に記録されている
+  リソースの和集合。`apply --sync`（`--prune` なし）で Manifest から外して State に残しているリソースも消える。
+  `name` の無い Manifest は State を持たないので、render 結果だけが対象になる。
+  State に無いリソース（手で `kubectl apply` したものなど）は消さない。
+- **Manifest 内の順序**: Kind ごとにまとめ、helm の uninstall と同じ順（workload → RBAC → CRD →
+  ConfigMap / Secret → Namespace など）で削除する。helm が知らない Kind（CR など）は最初に削除する。
+- **削除待ち**: Kind のまとまりごとに、すべて消えたのを確かめてから次へ進む。
+  finalizer などで 5 分経っても消えなければ、残っているリソースを挙げてエラー終了する。
+  そのとき、その Manifest の State は残す（再実行すれば続きから削除できる）。
+  種類ごとクラスタから消えているもの（CRD を手で消した CR など）は、消えたものとして扱う。
+- **State の削除**: Manifest のリソースがすべて消えたら、その Manifest の State ConfigMap
+  （`tazuna-state-<manifest-name>`）を削除する。`tazuna` namespace とハッシュ鍵の Secret は、
+  他の Manifest が使いうるので消さない。
+
+GenesisSecret の Manifest は、Secret の値を取りに行かずに削除する（1Password に届かなくても消せる）。
+
+実行主体に必要な権限は [State - ロック](../state.md#ロック) を参照。
 
 つまり「プロンプトで Yes」「`TAZUNA_DESTROY_EXECUTABLE=true`」の **両方** を満たさない限り、
 リソースは消えません。

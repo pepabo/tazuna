@@ -198,6 +198,27 @@ func (s *ConfigMapStateStore) Save(ctx context.Context, manifestName string, dat
 	})
 }
 
+// Delete はmanifest名に対応するステートConfigMapを削除する。
+// ConfigMapが存在しない場合は何もしない。destroy でリソースを消し終えた manifest の
+// state を残さないために使う (残すと次の apply --sync が適用済みと誤認する)。
+func (s *ConfigMapStateStore) Delete(ctx context.Context, manifestName string) error {
+	// ロックを失って cancel された context で state を書かないよう、先に確かめる
+	if ctx.Err() != nil {
+		return errors.Wrapf(context.Cause(ctx), "refusing to delete state for manifest %q", manifestName)
+	}
+
+	cm := &corev1.ConfigMap{
+		ObjectMeta: metav1.ObjectMeta{
+			Namespace: TazunaNamespace,
+			Name:      ConfigMapName(manifestName),
+		},
+	}
+	if err := s.client.Delete(ctx, cm); client.IgnoreNotFound(err) != nil {
+		return errors.Wrapf(err, "failed to delete state ConfigMap %s", cm.Name)
+	}
+	return nil
+}
+
 // maxConfigMapDataBytes は ConfigMap の data に入れられる合計バイト数の上限
 // (API サーバの ConfigMap validation と同じ 1MiB)。
 const maxConfigMapDataBytes = 1 << 20

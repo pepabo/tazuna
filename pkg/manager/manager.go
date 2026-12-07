@@ -18,6 +18,9 @@ type Manager interface {
 	// 同一マニフェストに対する Build() の出力を ConvertManifestsToObjects したものと
 	// 同一になることを各実装が保証します (state diff/sync との整合性のため)。
 	Apply(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error)
-	Destroy(ctx context.Context, logger *slog.Logger, m v1.Manifest) error
+	// DestroyTargets は destroy で削除するオブジェクト (Apply で作るもの) を列挙して返します。
+	// 削除そのものは行いません。削除順の決定・state との突き合わせ・削除待ちは
+	// runner が manifest をまたいで行います。
+	DestroyTargets(ctx context.Context, logger *slog.Logger, m v1.Manifest) ([]client.Object, error)
 	Build(ctx context.Context, logger *slog.Logger, m v1.Manifest) (string, error)
 }

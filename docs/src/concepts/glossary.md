@@ -21,7 +21,7 @@ Manifest の処理方法を指定する文字列。
 
 ### Manager
 ある Manifest type に対する処理を担うコンポーネント。
-`Apply`（クラスタへの反映）/ `Destroy`（取り外し）/ `Build`（クラスタに触らない生成）の
+`Apply`（クラスタへの反映）/ `Destroy`（取り外す対象の列挙）/ `Build`（クラスタに触らない生成）の
 3 つの操作を提供し、Runner はこの 3 つを介してすべての backend を均一に扱う。
 
 ### Runner

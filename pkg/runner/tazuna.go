@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"path/filepath"
 	"sync"
+	"time"
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
@@ -64,6 +65,9 @@ type TazunaRunner struct {
 	// managersOverride は主にテスト用途で manifest type -> Manager の差し替えを許容する。
 	// nil の場合は setupManagers() で生成した本物のマネージャーが使われる。
 	managersOverride map[string]manager.Manager
+	// destroyWaitTimeout は destroy で削除したリソースが消えきるのを待つ上限
+	// (Kind ごとのグループ単位)。0 のときは resource パッケージの既定値 (5 分) を使う。
+	destroyWaitTimeout time.Duration
 	// providersBaseDir は ProviderConfig 内の相対 path (envfile.path 等) を解決する
 	// ためのディレクトリ。通常は tazuna.yaml のディレクトリで、Apply/Build/Destroy/
 	// StateDiff の入口で設定される。直接 ApplyToCluster 等を呼ぶテストでは空のままで
@@ -356,6 +360,14 @@ func WithColorMode(mode ColorMode) RunnerOption {
 func WithShowSecrets() RunnerOption {
 	return func(r *TazunaRunner) {
 		r.showSecrets = true
+	}
+}
+
+// WithDestroyWaitTimeout は destroy で削除したリソースが消えきるのを待つ上限を設定します。
+// Kind ごとのグループ単位で適用されます。0 以下なら既定値 (5 分) を使います。
+func WithDestroyWaitTimeout(d time.Duration) RunnerOption {
+	return func(r *TazunaRunner) {
+		r.destroyWaitTimeout = d
 	}
 }
 

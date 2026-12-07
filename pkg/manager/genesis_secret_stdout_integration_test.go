@@ -76,15 +76,16 @@ func TestGenesisSecret_Build_StdoutReturnsEmpty(t *testing.T) {
 	assert.Equal(t, "", out)
 }
 
-func TestGenesisSecret_Destroy_StdoutIsNoop(t *testing.T) {
+func TestGenesisSecret_DestroyTargets_StdoutHasNoObjects(t *testing.T) {
 	t.Parallel()
 	client := fake.NewFakeClient()
 	registry := newRegistryWithFake(t, &stdoutFakeProvider{})
 	m := manager.NewGenesisSecret(client, registry)
 
 	manifest := v1.Manifest{Path: "testdata/genesis_secret_stdout.yaml"}
-	err := m.Destroy(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), manifest)
+	objects, err := m.DestroyTargets(context.Background(), slog.New(slog.NewTextHandler(io.Discard, nil)), manifest)
 	assert.NoError(t, err)
+	assert.Empty(t, objects)
 }
 
 func TestGenesisSecret_Apply_StdoutAndK8sBothSetRejected(t *testing.T) {

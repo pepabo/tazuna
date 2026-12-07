@@ -46,8 +46,8 @@ func (f *fakeDAGManager) Apply(ctx context.Context, logger *slog.Logger, m v1.Ma
 	return nil, nil
 }
 
-func (f *fakeDAGManager) Destroy(_ context.Context, _ *slog.Logger, _ v1.Manifest) error {
-	return nil
+func (f *fakeDAGManager) DestroyTargets(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return nil, nil
 }
 
 func (f *fakeDAGManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {
@@ -181,8 +181,8 @@ func (f *fakeDAGManagerStartObs) Apply(_ context.Context, _ *slog.Logger, m v1.M
 	return nil, nil
 }
 
-func (f *fakeDAGManagerStartObs) Destroy(_ context.Context, _ *slog.Logger, _ v1.Manifest) error {
-	return nil
+func (f *fakeDAGManagerStartObs) DestroyTargets(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return nil, nil
 }
 
 func (f *fakeDAGManagerStartObs) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {
@@ -250,8 +250,8 @@ func (f *fakeCtxManager) Apply(ctx context.Context, _ *slog.Logger, m v1.Manifes
 	return nil, f.apply(ctx, m.Name)
 }
 
-func (f *fakeCtxManager) Destroy(_ context.Context, _ *slog.Logger, _ v1.Manifest) error {
-	return nil
+func (f *fakeCtxManager) DestroyTargets(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return nil, nil
 }
 
 func (f *fakeCtxManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {

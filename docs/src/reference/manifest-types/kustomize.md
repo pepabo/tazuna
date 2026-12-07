@@ -24,7 +24,7 @@ Tazuna は内部で kustomize (`sigs.k8s.io/kustomize`) を呼び、`kustomize b
 |-----------|----------|
 | `Build`   | `kustomize build <path>` 相当のレンダリングを行い、結果 YAML を標準出力に書く。 |
 | `Apply`   | レンダリング結果を unstructured オブジェクト群に変換し、`defaultNamespace` を補完したうえで 1 つずつ Server-Side Apply (FieldOwner=`tazuna`) する。Job / Pod は内容に変更があるときだけ Delete → Create する（[Job / Pod の再作成判定](../state.md#job--pod-の再作成判定)）。 |
-| `Destroy` | レンダリング結果を unstructured オブジェクト群に変換し、`defaultNamespace` を補完したうえで 1 つずつ削除する。 |
+| `Destroy` | レンダリング結果を unstructured オブジェクト群に変換し、`defaultNamespace` を補完したうえで削除対象にする。削除の順序・待機・State の扱いは [`tazuna destroy`](../cli/destroy.md#削除の順序と対象) を参照。 |
 
 `kustomize build` 自体はクラスタへの接続を必要としません。
 ローカルファイルだけで完結します。

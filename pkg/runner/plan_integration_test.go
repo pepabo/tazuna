@@ -356,8 +356,8 @@ func (f *planBuildManager) Apply(_ context.Context, _ *slog.Logger, _ v1.Manifes
 	return nil, nil
 }
 
-func (f *planBuildManager) Destroy(_ context.Context, _ *slog.Logger, _ v1.Manifest) error {
-	return nil
+func (f *planBuildManager) DestroyTargets(_ context.Context, _ *slog.Logger, _ v1.Manifest) ([]client.Object, error) {
+	return nil, nil
 }
 
 func (f *planBuildManager) Build(_ context.Context, _ *slog.Logger, _ v1.Manifest) (string, error) {
