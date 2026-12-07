@@ -99,6 +99,27 @@ func ValidateTFStateReferences(spec *v1.TazunaSpec) error {
 		}
 	}
 
+	for i, m := range spec.Manifests {
+		if m.ORAS == nil || m.ORAS.Auth == nil {
+			continue
+		}
+		for _, f := range []struct {
+			name string
+			ref  *v1.HelmFileVar
+		}{
+			{"oras.auth.usernameFrom", m.ORAS.Auth.UsernameFrom},
+			{"oras.auth.passwordFrom", m.ORAS.Auth.PasswordFrom},
+		} {
+			if f.ref == nil || f.ref.From != v1.HelmFileVarFromTFState || f.ref.TFState == nil {
+				continue
+			}
+			if !declared[f.ref.TFState.Source] {
+				return errors.Errorf("manifest[%d] (%q): %s refers to tfstate source %q which is not declared in spec.tfstates",
+					i, m.Name, f.name, f.ref.TFState.Source)
+			}
+		}
+	}
+
 	for i, p := range spec.Providers {
 		if p.Type != v1.ProviderTypeTFState || p.TFState == nil {
 			continue

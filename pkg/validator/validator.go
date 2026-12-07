@@ -9,6 +9,7 @@ import (
 
 	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
+	"github.com/pepabo/tazuna/pkg/varsource"
 )
 
 // ValidateTazuna は Tazuna 構造体全体をバリデーションします
@@ -320,6 +321,9 @@ func ValidateManifestORAS(oras *v1.ManifestORAS) error {
 	if oras.Reference == "" {
 		return errors.New("oras.reference is required")
 	}
+	if err := validateORASAuth(oras.Auth); err != nil {
+		return errors.WithStack(err)
+	}
 	switch oras.Delegate.Type {
 	case v1.ORASDelegateTypeHelmfile:
 		if err := ValidateManifestHelmfile(oras.Delegate.Helmfile); err != nil {
@@ -329,6 +333,39 @@ func ValidateManifestORAS(oras *v1.ManifestORAS) error {
 		// kustomize固有の追加バリデーションは現状なし
 	default:
 		return errors.Errorf("oras.delegate.type must be 'helmfile' or 'kustomize', got: %q", oras.Delegate.Type)
+	}
+	return nil
+}
+
+// validateORASAuth は oras.auth をバリデーションします。
+// password の平文指定と、値を tazuna.yaml に直書きすることになる `from: static` の
+// 参照は、資格情報がリポジトリに平文で載るため拒否します。
+func validateORASAuth(a *v1.ORASAuth) error {
+	if a == nil {
+		return nil
+	}
+	if a.Password != "" {
+		return errors.New("oras.auth.password must not be written in plain text; use oras.auth.passwordFrom (from: env, op or tfstate) instead")
+	}
+	if a.Username != "" && a.UsernameFrom != nil {
+		return errors.New("oras.auth.username and oras.auth.usernameFrom are mutually exclusive")
+	}
+	for _, f := range []struct {
+		name string
+		ref  *v1.HelmFileVar
+	}{
+		{"oras.auth.usernameFrom", a.UsernameFrom},
+		{"oras.auth.passwordFrom", a.PasswordFrom},
+	} {
+		if f.ref == nil {
+			continue
+		}
+		if !varsource.IsSecretSource(f.ref.From) {
+			return errors.Errorf("%s must use from: env, op or tfstate (got %q)", f.name, f.ref.From)
+		}
+		if err := ValidateHelmFileVar(f.ref, f.name); err != nil {
+			return errors.WithStack(err)
+		}
 	}
 	return nil
 }

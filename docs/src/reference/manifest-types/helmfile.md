@@ -37,7 +37,7 @@ repositories:                   # 省略可。chart を <alias>/<chart> 形式�
   - name: <alias>
     url: <リポジトリ URL>        # https://... もしくは oci://...
     # username: <basic 認証ユーザ>  # 省略可 (HTTP(S) リポジトリのみ)
-    # password: <basic 認証パスワード>
+    # password: {{ .Values.<var 名> }}  # 平文は不可。下記参照
     # oci: true                    # url が oci:// でない registry を OCI 扱いにする場合
 
 releases:
@@ -56,6 +56,33 @@ releases:
   ただし `env` / `expandenv` は使えません (ORAS 経由で取得したリモートの
   helmfile が実行者の環境変数を読み取るのを防ぐため)。環境変数は
   [`vars`](#vars) の `from: env` で明示的に渡してください。
+- `repositories[].password` は平文で書けません。`from: env` / `op` / `tfstate` の
+  [`vars`](#vars) をテンプレートで **そのまま** 参照してください
+  (`password: {{ .Values.repoPassword }}`)。描画後の `password` がそれらの var の
+  いずれの値とも一致しない場合 (直書き、`from: static` の var、`tazuna.hint.yaml` の
+  `default`、var の値を加工したもの) は、chart を取得する前にエラーになります。
+
+  ```yaml
+  # tazuna.yaml
+  manifests:
+    - name: app
+      type: helmfile
+      path: ./app/helmfile.yaml.gotmpl
+      helmfile:
+        vars:
+          repoPassword:
+            from: env
+            env: CHART_REPO_PASSWORD
+  ```
+
+  ```yaml
+  # helmfile.yaml.gotmpl
+  repositories:
+    - name: private
+      url: https://charts.example.com
+      username: ci-bot
+      password: {{ .Values.repoPassword }}
+  ```
 - 定義されていない vars (typo を含む) を参照するとエラーになります。
   `<no value>` や空文字のまま描画されることはありません。
   `{{ .Values.foo | default "x" }}` も `foo` が未定義ならエラーになるため、

@@ -29,12 +29,24 @@ ORAS Manifest の `manifests[].path` は **実体としては使用されず、�
 
 ### ORASAuth
 
-| フィールド   | 型     | 必須 | 説明 |
-|--------------|--------|------|------|
-| `username`   | string | -    | registry のユーザー名。 |
-| `password`   | string | -    | registry のパスワード。 |
+| フィールド     | 型                                         | 必須 | 説明 |
+|----------------|--------------------------------------------|------|------|
+| `username`     | string                                     | -    | registry のユーザー名（平文）。`usernameFrom` と同時には指定できません。 |
+| `usernameFrom` | [HelmFileVar](./helmfile.md#helmfilevar)   | -    | registry のユーザー名の取得元。`from: env` / `op` / `tfstate` のいずれか。 |
+| `passwordFrom` | [HelmFileVar](./helmfile.md#helmfilevar)   | -    | registry のパスワード（token）の取得元。`from: env` / `op` / `tfstate` のいずれか。 |
 
-両フィールドが空のときは override 扱いになりません（[認証の解決](#認証の解決) 参照）。
+`usernameFrom` / `passwordFrom` は helmfile の [`vars`](./helmfile.md#vars) と同じ形式で書きます。
+資格情報をリポジトリに平文で残さないため、次の書き方は `check` / `plan` / `apply` などの
+バリデーションでエラーになります。
+
+- `password` に値を直接書く（`passwordFrom` を使ってください）
+- `usernameFrom` / `passwordFrom` に `from: static` を使う
+- `username` と `usernameFrom` を両方書く
+
+`from: tfstate` の `tfstate.source` は `spec.tfstates[]` に宣言されている必要があります。
+解決した値が文字列でない（object / list など）場合はエラーになります。
+
+`username` / `usernameFrom` / `passwordFrom` がすべて空のときは override 扱いになりません（[認証の解決](#認証の解決) 参照）。
 
 ### ORASDelegate
 
@@ -103,12 +115,16 @@ layer は展開する前に、manifest に記載された digest と size で検
 
 registry に対する credential は次の優先順位で解決されます。
 
-1. `oras.auth` の override（`username` / `password` の少なくとも一方が非空）
+1. `oras.auth` の override（`username` / `usernameFrom` / `passwordFrom` のいずれかを指定）
 2. docker の credential store（`$DOCKER_CONFIG` または `~/.docker/config.json`）
 3. anonymous（認証なし）
 
-`oras.auth` を書いていても両フィールドが空のときは override 扱いされず、
+`oras.auth` を書いていてもこれらがすべて空のときは override 扱いされず、
 docker 側へフォールバックします（意図しない anonymous 化を避けるため）。
+
+`usernameFrom` / `passwordFrom` は、registry が認証を求めたときに初めて解決されます。
+digest 指定でキャッシュ済みの artifact を使う場合や `--offline` のときは、環境変数の
+参照や 1Password へのアクセスは行われません。
 
 同一プロセス内では token のキャッシュが共有されるため、同じ registry に対する複数の
 pull で token を取り直すコストはかかりません。
@@ -158,7 +174,9 @@ manifests:
       target: kustomize/ingress-nginx
       auth:
         username: ci-bot
-        password: ${REGISTRY_TOKEN}
+        passwordFrom:
+          from: env
+          env: REGISTRY_TOKEN   # 環境変数 REGISTRY_TOKEN の値を使う
       delegate:
         type: kustomize
         kustomize:
