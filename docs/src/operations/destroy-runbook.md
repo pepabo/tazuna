@@ -60,7 +60,9 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 2. `tazuna.yaml` をロード・バリデーションする。
 3. `context_matches` / `server_matches` / `cluster_uid` を評価する。不一致なら即終了。
 4. `--force` が無ければ Y/N のプロンプトを出す。
-5. すべて満たしていれば、Manager の Destroy を順に呼び出す。
+5. すべて満たしていれば、State ロックを取り、`apply` の逆順で Manifest のリソースを削除する。
+   Manifest ごとに、消えきったのを確かめてから State ConfigMap を削除する
+   （順序と対象の詳細は [`tazuna destroy` - 削除の順序と対象](../reference/cli/destroy.md#削除の順序と対象)）。
 
 「プロンプトに Yes」と「環境変数 `TAZUNA_DESTROY_EXECUTABLE=true`」の **両方** が
 揃わない限り、リソースは消えません。
@@ -90,6 +92,8 @@ TAZUNA_DESTROY_EXECUTABLE=true tazuna destroy --tags experimental
 | CI に destroy を組み込み、誤って `main` で発火 | 環境変数を付けていないなら 1 でエラー終了し、CI ジョブも失敗する。`TAZUNA_DESTROY_EXECUTABLE=true` を CI 全体に常設していると進んでしまう。 | CI には destroy を組み込まない。どうしても必要なら、専用の手動 workflow を作り、その job だけで一時的に環境変数を渡す。 |
 | `--tags` を付け忘れて全消ししてしまう | プロンプトと環境変数の両方を満たすと進む。 | 「絞りなしの destroy」を本番に近いクラスタで打たない運用にする。打つときは事前 `state list` を必ず通す。 |
 | 手作業で `kubectl apply` したものは destroy で消えない | State に無いリソースは Tazuna 管理対象外として扱われ、`destroy` の対象にならない。 | 状態が乖離していると判断したら、`tazuna state diff` で乖離を見える化した上で対応を決める。 |
+| Manifest から外したまま State に残していたリソースまで消える | `destroy` は render 結果に加えて State に残っているリソースも削除する。 | `tazuna state list` で対象を事前に確認する。残したいものがあれば、destroy の前に `tazuna-state-<manifest-name>` ConfigMap から該当エントリを外す。 |
+| finalizer が外れずに destroy が止まる | Kind のまとまりごとに 5 分待ってもリソースが消えなければエラー終了する。その Manifest の State は残る。 | finalizer を処理する controller が動いているか確認し、原因を取り除いてから destroy を再実行する。 |
 
 ## destroy の代わりに使える緩い手段
 

@@ -206,7 +206,7 @@ Job は完了まで待つため、時間のかかる Job があるとその分 `
 |-----------|----------|
 | `Build`   | helm の in-memory render の結果 YAML を返す。 |
 | `Apply`   | render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-Side Apply。Job / Pod は内容に変更があるときだけ Delete → Create（[Job / Pod の再作成判定](../state.md#job--pod-の再作成判定)）。`wait` が `true` なら Ready 待ち。 |
-| `Destroy` | render 結果を unstructured 化し、`defaultNamespace` を補完して順に削除。`wait` は適用されません。 |
+| `Destroy` | render 結果を unstructured 化し、`defaultNamespace` を補完して削除対象にする。削除の順序・待機・State の扱いは [`tazuna destroy`](../cli/destroy.md#削除の順序と対象) を参照（`wait` の設定には関係なく、消えきるまで待つ）。 |
 
 `Apply` / `Destroy` / `Build` のいずれも render の段階で `vars` を解決します。
 解決に失敗した場合（環境変数未設定、1Password の Item にフィールドが無い等）はクラスタには触れずに失敗します。

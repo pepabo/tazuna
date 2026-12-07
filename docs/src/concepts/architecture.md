@@ -83,7 +83,7 @@ manifest type ごとの「実際の適用方法」を実装するコンポーネ
 すべての Manager は次の 3 つの操作を提供します。
 
 - **Apply** — その manifest をクラスタへ反映する
-- **Destroy** — その manifest が入れたものをクラスタから取り除く
+- **Destroy** — その manifest が入れたもの（削除対象）を列挙する。削除の順序・待機・State の掃除は Runner が manifest をまたいで行う
 - **Build** — クラスタには触らず、適用したら何が入るかだけを生成する
 
 Runner はこの 3 操作だけを介して manifest type を均一に扱います。

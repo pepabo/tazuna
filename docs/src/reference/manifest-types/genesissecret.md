@@ -41,7 +41,7 @@ manifests:
 |-----------|----------|
 | `Build`   | GenesisSecret YAML を読み込み、Provider から値を取得し、`outputs[0].kubernetesSecret` 1 件分の Secret YAML を標準出力に書く。値は `--show-secrets` を付けない限り伏せる（[`tazuna build` - Secret の値のマスク](../cli/build.md#secret-の値のマスク)）。 |
 | `Apply`   | GenesisSecret YAML を読み込み、Provider から値を取得し、`outputs[]` の各エントリを処理する。`kubernetesSecret` は `CreateOrUpdate`、`stdout: {}` は dotenv 形式 (`KEY=VALUE` ソート済み) で標準出力に書き出す。 |
-| `Destroy` | GenesisSecret YAML を読み込み（Provider 取得も実行されます）、`outputs[].kubernetesSecret` の `namespace` / `name` に該当する Secret を削除する。`stdout` output は何もしない。 |
+| `Destroy` | GenesisSecret YAML を読み込み、`outputs[].kubernetesSecret` の `namespace` / `name` に該当する Secret を削除対象にする。Provider からの取得は行わない。`stdout` output は対象を持たない。削除の順序・待機・State の扱いは [`tazuna destroy`](../cli/destroy.md#削除の順序と対象) を参照。 |
 
 `Build` は `outputs` の先頭 1 件のみを出力する点が `Apply` と異なります（複数 outputs を
 書いていても、`tazuna build` の出力は 1 件分です）。詳細は

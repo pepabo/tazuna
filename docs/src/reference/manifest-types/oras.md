@@ -50,7 +50,7 @@ ORAS Manifest の `manifests[].path` は **実体としては使用されず、�
 |-----------|----------|
 | `Build`   | artifact を pull → 委譲先の Build を呼ぶ。 |
 | `Apply`   | artifact を pull → 委譲先の Apply を呼ぶ。 |
-| `Destroy` | artifact を pull → 委譲先の Destroy を呼ぶ。 |
+| `Destroy` | artifact を pull → 委譲先の Destroy で削除対象を得る。 |
 
 委譲先には次のように新しい `Manifest` が組み立てられて渡されます。
 

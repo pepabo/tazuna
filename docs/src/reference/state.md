@@ -5,6 +5,7 @@ State は、Tazuna が「自分が入れたリソース」を追跡するため�
 `tazuna state drift` / `tazuna status` / `tazuna plan` の起点になります。
 書き込みは `tazuna apply` の成功時に自動で行われます（`--sync` 有無を問わず）。
 Manifest から消したリソースのエントリは、`--prune` で削除するまで State に残ります（`--sync` 有無を問わず）。
+`tazuna destroy` は、Manifest のリソースを消しきったあとにその Manifest の ConfigMap を削除します。
 
 このページでは State の保存形式と、それを支える State key / ContentHash / Diff type の
 仕様をまとめます。
@@ -44,9 +45,9 @@ State がこれを超える場合、`apply` は ConfigMap を書き込む前に�
 | holder       | `<hostname>/<pid>/<乱数>` |
 | 有効期間     | 60 秒。保持中は 20 秒ごとに更新する |
 
-- 対象は `apply`（`--sync` / `--prune` / `--atomic` の有無を問わない）です。
+- 対象は `apply`（`--sync` / `--prune` / `--atomic` の有無を問わない）と `destroy` です。
   `--tags` で除外した Manifest と、`name` の無い Manifest はロックしません。
-- `plan` / `state list` / `state diff` / `state drift` / `status` / `destroy` は State を書かないので、ロックしません
+- `plan` / `state list` / `state diff` / `state drift` / `status` は State を書かないので、ロックしません
   （`plan` は server-side dry-run の patch を送りますが、クラスタも State も変更しません）。
 - 適用対象の Manifest のロックを最初にすべて取り、`spec.tests` まで終わってから解放します。
   1 つでも別の `apply` が保持していれば、どの Manifest も適用せずに終了コード 1 で終わります。
@@ -84,6 +85,10 @@ rules:
 
 `state diff` / `state drift` を実行する主体には、ConfigMap の get に加えて、
 ハッシュ鍵の Secret（`tazuna-state-hash-key`）の get が必要です。
+
+`destroy` を実行する主体には、`tazuna` namespace の ConfigMap の get / delete と、
+Lease の get / create / update / delete が必要です（ハッシュ鍵は使いません）。
+`tazuna` namespace が無い場合に作成するため、`namespaces` の get / create も必要です。
 
 ## State key
 
