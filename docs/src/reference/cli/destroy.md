@@ -50,6 +50,17 @@ GenesisSecret の Manifest は、Secret の値を取りに行かずに削除す�
 
 実行主体に必要な権限は [State - ロック](../state.md#ロック) を参照。
 
+## 削除保護
+
+削除対象のうち、**クラスタ上のオブジェクト** に `tazuna.pepabo.com/prevent-deletion: "true"` が
+付いているものが 1 つでもあれば、**何も削除せず** に終了コード `1` で終わる。State も消さない。
+判定は削除を始める前に、`--tags` で選んだすべての Manifest の削除対象（render 結果と State にだけあるもの）に
+まとめて行うので、保護に当たるまでに一部の Manifest だけが消えることはない。
+エラーメッセージに保護されたリソースを挙げる。
+
+値の解釈と保護の外し方は [`tazuna apply` - prune の歯止め](./apply.md#prune-の歯止め) と同じ。
+保護したまま残りを消したい場合は、そのリソースを持つ Manifest を `--tags` で外す。
+
 つまり「プロンプトで Yes」「`TAZUNA_DESTROY_EXECUTABLE=true`」の **両方** を満たさない限り、
 リソースは消えません。
 

@@ -4,15 +4,16 @@ package runner
 
 import (
 	"context"
-	"errors"
 	"io"
 	"log/slog"
 	"sync"
 	"testing"
 	"time"
 
+	"github.com/cockroachdb/errors"
 	v1 "github.com/pepabo/tazuna/api/v1"
 	"github.com/pepabo/tazuna/pkg/manager"
+	"github.com/pepabo/tazuna/pkg/resource"
 	"github.com/pepabo/tazuna/pkg/state"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -272,4 +273,52 @@ func TestDestroy_UnnamedManifestHasNoState(t *testing.T) {
 	require.NoError(t, r.DestroyResourcesOnCluster(context.Background(), tazuna))
 	err := c.Get(context.Background(), types.NamespacedName{Namespace: "default", Name: "x"}, &appsv1.Deployment{})
 	assert.True(t, apierrors.IsNotFound(err), "got %v", err)
+}
+
+// TestDestroy_RefusesProtectedResource は、削除対象のどれかのライブに削除保護の
+// アノテーションが付いていると、後で処理する manifest のものであっても何も削除せずに
+// エラーになり、state も残すことを検証する。
+func TestDestroy_RefusesProtectedResource(t *testing.T) {
+	t.Parallel()
+
+	protected := testDeployment("operator-removed")
+	protected.SetAnnotations(map[string]string{resource.PreventDeletionAnnotation: "true"})
+	rec := &deleteRecorder{}
+	c := newDestroyFakeClientBuilder().
+		WithObjects(testDeployment("app"), testDeployment("operator"), protected).
+		WithInterceptorFuncs(rec.funcs()).
+		Build()
+	saveTestState(t, c, "app", "app/apps/Deployment/default/app")
+	// state にだけ残っているリソースも保護の確認対象になる
+	saveTestState(t, c, "operator",
+		"operator/apps/Deployment/default/operator",
+		"operator/apps/Deployment/default/operator-removed",
+	)
+
+	mgr := &fakeDestroyManager{objects: map[string][]client.Object{
+		"operator": {destroyTarget("apps", "v1", "Deployment", "default", "operator")},
+		"app":      {destroyTarget("apps", "v1", "Deployment", "default", "app")},
+	}}
+	r := NewTazunaRunner(discardLogger(), c, nil, WithManagersOverride(map[string]manager.Manager{string(v1.ManifestTypeKustomize): mgr}))
+	// 削除順は app → operator。保護に当たるのは後の operator 側。
+	tazuna := v1.Tazuna{Spec: v1.TazunaSpec{Manifests: []v1.Manifest{
+		{Name: "operator", Type: v1.ManifestTypeKustomize},
+		{Name: "app", Type: v1.ManifestTypeKustomize, DependsOn: []string{"operator"}},
+	}}}
+
+	err := r.DestroyResourcesOnCluster(context.Background(), tazuna)
+	require.Error(t, err)
+	assert.True(t, errors.Is(err, resource.ErrDeletionProtected), "got %v", err)
+	assert.Contains(t, err.Error(), "Deployment default/operator-removed")
+	assert.Contains(t, err.Error(), "no resources were deleted")
+
+	assert.Empty(t, rec.list(), "nothing must be deleted")
+	for _, name := range []string{"app", "operator", "operator-removed"} {
+		assert.NoError(t, c.Get(context.Background(), types.NamespacedName{Namespace: "default", Name: name}, &appsv1.Deployment{}), "%s must remain", name)
+	}
+	assert.NoError(t, getStateConfigMap(c, "app"))
+	assert.NoError(t, getStateConfigMap(c, "operator"))
+	leases := &coordinationv1.LeaseList{}
+	require.NoError(t, c.List(context.Background(), leases))
+	assert.Empty(t, leases.Items, "lease should be released after a refused destroy")
 }

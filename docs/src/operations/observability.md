@@ -59,6 +59,7 @@ service / operation 単位の分析がしやすくなっています。
 | `manifests.count`      | Runner span                   | `12`                            |
 | `apply.sync`           | `tazuna.Apply` span           | `true` / `false`                |
 | `apply.prune`          | `tazuna.Apply` span           | `true` / `false`                |
+| `apply.max_prune`      | `tazuna.Apply` span           | `0`（無制限） / `5`             |
 | `apply.atomic`         | `tazuna.Apply` span           | `true` / `false`                |
 | `manifest.name`        | Manager span                  | `ingress-nginx`                 |
 | `manifest.type`        | Manager span                  | `kustomize` / `helmfile` / `oras` / `genesissecret` |
