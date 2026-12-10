@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Tazuna\n"
-"POT-Creation-Date: 2026-12-10T10:51:41+09:00\n"
+"POT-Creation-Date: 2026-12-10T12:37:35+09:00\n"
 "PO-Revision-Date: 2026-05-20\n"
 "Last-Translator: Pepabo\n"
 "Language-Team: English\n"
@@ -88,136 +88,140 @@ msgstr "Upgrade guides"
 msgid "v0 から v1 へ"
 msgstr "From v0 to v1"
 
-#: src/SUMMARY.md:21 src/reference/index.md:1
+#: src/SUMMARY.md:21 src/upgrading/v1-to-v2.md:1
+msgid "v1 から v2 へ"
+msgstr "From v1 to v2"
+
+#: src/SUMMARY.md:22 src/reference/index.md:1
 msgid "リファレンス"
 msgstr "Reference"
 
-#: src/SUMMARY.md:22 src/reference/tazuna-yaml.md:1
+#: src/SUMMARY.md:23 src/reference/tazuna-yaml.md:1
 msgid "`tazuna.yaml` スキーマ"
 msgstr "`tazuna.yaml` Schema"
 
-#: src/SUMMARY.md:23 src/reference/tazuna-hint-yaml.md:1
+#: src/SUMMARY.md:24 src/reference/tazuna-hint-yaml.md:1
 msgid "`tazuna.hint.yaml` スキーマ"
 msgstr "`tazuna.hint.yaml` Schema"
 
-#: src/SUMMARY.md:24 src/reference/genesis-secret.md:1
+#: src/SUMMARY.md:25 src/reference/genesis-secret.md:1
 msgid "GenesisSecret スキーマ"
 msgstr "GenesisSecret Schema"
 
-#: src/SUMMARY.md:25 src/concepts/architecture.md:117
+#: src/SUMMARY.md:26 src/concepts/architecture.md:117
 #: src/reference/secret-providers.md:1
 msgid "Secret provider"
 msgstr "Secret provider"
 
-#: src/SUMMARY.md:26 src/reference/tfstate.md:1
+#: src/SUMMARY.md:27 src/reference/tfstate.md:1
 msgid "tfstate 参照"
 msgstr "tfstate References"
 
-#: src/SUMMARY.md:27 src/concepts/architecture.md:126
+#: src/SUMMARY.md:28 src/concepts/architecture.md:126
 #: src/concepts/glossary.md:31 src/reference/test-plugin.md:1
 msgid "Test plugin"
 msgstr "Test plugin"
 
-#: src/SUMMARY.md:28 src/reference/state.md:1
+#: src/SUMMARY.md:29 src/reference/state.md:1
 msgid "State の内部構造"
 msgstr "Internal Structure of State"
 
-#: src/SUMMARY.md:29
+#: src/SUMMARY.md:30
 msgid "Manifest type 別"
 msgstr "By Manifest Type"
 
-#: src/SUMMARY.md:30 src/reference/manifest-types/kustomize.md:1
+#: src/SUMMARY.md:31 src/reference/manifest-types/kustomize.md:1
 msgid "`type: kustomize`"
 msgstr "`type: kustomize`"
 
-#: src/SUMMARY.md:31 src/reference/manifest-types/helmfile.md:1
+#: src/SUMMARY.md:32 src/reference/manifest-types/helmfile.md:1
 msgid "`type: helmfile`"
 msgstr "`type: helmfile`"
 
-#: src/SUMMARY.md:32 src/reference/manifest-types/oras.md:1
+#: src/SUMMARY.md:33 src/reference/manifest-types/oras.md:1
 msgid "`type: oras`"
 msgstr "`type: oras`"
 
-#: src/SUMMARY.md:33 src/reference/manifest-types/genesissecret.md:1
+#: src/SUMMARY.md:34 src/reference/manifest-types/genesissecret.md:1
 msgid "`type: genesissecret`"
 msgstr "`type: genesissecret`"
 
-#: src/SUMMARY.md:34 src/concepts/architecture.md:55
+#: src/SUMMARY.md:35 src/concepts/architecture.md:55
 #: src/reference/cli/index.md:1
 msgid "CLI"
 msgstr "CLI"
 
-#: src/SUMMARY.md:35 src/reference/cli/init.md:1
+#: src/SUMMARY.md:36 src/reference/cli/init.md:1
 msgid "`tazuna init`"
 msgstr "`tazuna init`"
 
-#: src/SUMMARY.md:36 src/operations/ci-pipeline.md:109
+#: src/SUMMARY.md:37 src/operations/ci-pipeline.md:109
 #: src/reference/cli/apply.md:1
 msgid "`tazuna apply`"
 msgstr "`tazuna apply`"
 
-#: src/SUMMARY.md:37 src/reference/cli/build.md:1
+#: src/SUMMARY.md:38 src/reference/cli/build.md:1
 msgid "`tazuna build`"
 msgstr "`tazuna build`"
 
-#: src/SUMMARY.md:38 src/reference/cli/check.md:1
+#: src/SUMMARY.md:39 src/reference/cli/check.md:1
 msgid "`tazuna check`"
 msgstr "`tazuna check`"
 
-#: src/SUMMARY.md:39 src/operations/ci-pipeline.md:15
+#: src/SUMMARY.md:40 src/operations/ci-pipeline.md:15
 #: src/reference/cli/destroy.md:1
 msgid "`tazuna destroy`"
 msgstr "`tazuna destroy`"
 
-#: src/SUMMARY.md:40 src/reference/cli/plan.md:1
+#: src/SUMMARY.md:41 src/reference/cli/plan.md:1
 msgid "`tazuna plan`"
 msgstr "`tazuna plan`"
 
-#: src/SUMMARY.md:41 src/reference/cli/status.md:1
+#: src/SUMMARY.md:42 src/reference/cli/status.md:1
 msgid "`tazuna status`"
 msgstr "`tazuna status`"
 
-#: src/SUMMARY.md:42 src/reference/cli/state-list.md:1
+#: src/SUMMARY.md:43 src/reference/cli/state-list.md:1
 msgid "`tazuna state list`"
 msgstr "`tazuna state list`"
 
-#: src/SUMMARY.md:43 src/reference/cli/state-diff.md:1
+#: src/SUMMARY.md:44 src/reference/cli/state-diff.md:1
 msgid "`tazuna state diff`"
 msgstr "`tazuna state diff`"
 
-#: src/SUMMARY.md:44 src/reference/cli/state-drift.md:1
+#: src/SUMMARY.md:45 src/reference/cli/state-drift.md:1
 msgid "`tazuna state drift`"
 msgstr "`tazuna state drift`"
 
-#: src/SUMMARY.md:45 src/reference/cli/secret-to-genesissecret.md:1
+#: src/SUMMARY.md:46 src/reference/cli/secret-to-genesissecret.md:1
 msgid "`tazuna secret-to-genesissecret`"
 msgstr "`tazuna secret-to-genesissecret`"
 
-#: src/SUMMARY.md:46 src/reference/cli/tags.md:1
+#: src/SUMMARY.md:47 src/reference/cli/tags.md:1
 msgid "`tazuna tags`"
 msgstr "`tazuna tags`"
 
-#: src/SUMMARY.md:47 src/reference/cli/version.md:1
+#: src/SUMMARY.md:48 src/reference/cli/version.md:1
 msgid "`tazuna version`"
 msgstr "`tazuna version`"
 
-#: src/SUMMARY.md:48 src/contributing/index.md:1
+#: src/SUMMARY.md:49 src/contributing/index.md:1
 msgid "コントリビュート"
 msgstr "Contributing"
 
-#: src/SUMMARY.md:49 src/contributing/development.md:1
+#: src/SUMMARY.md:50 src/contributing/development.md:1
 msgid "開発環境"
 msgstr "Development Environment"
 
-#: src/SUMMARY.md:50 src/contributing/testing.md:1
+#: src/SUMMARY.md:51 src/contributing/testing.md:1
 msgid "テスト"
 msgstr "Testing"
 
-#: src/SUMMARY.md:51 src/contributing/documentation.md:1
+#: src/SUMMARY.md:52 src/contributing/documentation.md:1
 msgid "ドキュメント"
 msgstr "Documentation"
 
-#: src/SUMMARY.md:52 src/contributing/releases.md:1
+#: src/SUMMARY.md:53 src/contributing/releases.md:1
 msgid "リリース"
 msgstr "Release"
 
@@ -1554,17 +1558,17 @@ msgstr ""
 #: src/guides/terraform-values.md:42 src/guides/terraform-values.md:109
 #: src/guides/terraform-values.md:126 src/operations/destroy-runbook.md:21
 #: src/upgrading/v0-to-v1.md:103 src/upgrading/v0-to-v1.md:307
-#: src/upgrading/v0-to-v1.md:501 src/reference/tazuna-yaml.md:23
-#: src/reference/tazuna-yaml.md:66 src/reference/tazuna-yaml.md:101
-#: src/reference/tazuna-yaml.md:141 src/reference/tazuna-yaml.md:186
-#: src/reference/tazuna-yaml.md:351 src/reference/tazuna-yaml.md:377
-#: src/reference/tazuna-yaml.md:405 src/reference/tazuna-yaml.md:440
-#: src/reference/genesis-secret.md:115 src/reference/genesis-secret.md:223
-#: src/reference/genesis-secret.md:243 src/reference/secret-providers.md:29
-#: src/reference/secret-providers.md:82 src/reference/secret-providers.md:100
-#: src/reference/secret-providers.md:128 src/reference/secret-providers.md:151
-#: src/reference/tfstate.md:14 src/reference/tfstate.md:284
-#: src/reference/cli/init.md:26
+#: src/upgrading/v0-to-v1.md:501 src/upgrading/v1-to-v2.md:64
+#: src/reference/tazuna-yaml.md:23 src/reference/tazuna-yaml.md:66
+#: src/reference/tazuna-yaml.md:101 src/reference/tazuna-yaml.md:141
+#: src/reference/tazuna-yaml.md:186 src/reference/tazuna-yaml.md:351
+#: src/reference/tazuna-yaml.md:377 src/reference/tazuna-yaml.md:405
+#: src/reference/tazuna-yaml.md:440 src/reference/genesis-secret.md:115
+#: src/reference/genesis-secret.md:223 src/reference/genesis-secret.md:243
+#: src/reference/secret-providers.md:29 src/reference/secret-providers.md:82
+#: src/reference/secret-providers.md:100 src/reference/secret-providers.md:128
+#: src/reference/secret-providers.md:151 src/reference/tfstate.md:14
+#: src/reference/tfstate.md:284 src/reference/cli/init.md:26
 msgid "spec"
 msgstr "spec"
 
@@ -1581,7 +1585,7 @@ msgstr "spec"
 #: src/reference/tfstate.md:32 src/reference/tfstate.md:201
 #: src/reference/tfstate.md:243 src/reference/manifest-types/kustomize.md:35
 #: src/reference/manifest-types/helmfile.md:67
-#: src/reference/manifest-types/helmfile.md:284
+#: src/reference/manifest-types/helmfile.md:287
 #: src/reference/manifest-types/oras.md:153
 #: src/reference/manifest-types/oras.md:169
 #: src/reference/manifest-types/genesissecret.md:17
@@ -1628,7 +1632,7 @@ msgstr "manifests"
 #: src/reference/manifest-types/helmfile.md:44
 #: src/reference/manifest-types/helmfile.md:68
 #: src/reference/manifest-types/helmfile.md:81
-#: src/reference/manifest-types/helmfile.md:285
+#: src/reference/manifest-types/helmfile.md:288
 #: src/reference/manifest-types/oras.md:154
 #: src/reference/manifest-types/oras.md:170
 #: src/reference/manifest-types/genesissecret.md:18
@@ -1674,7 +1678,7 @@ msgstr "cni"
 #: src/reference/manifest-types/kustomize.md:37
 #: src/reference/manifest-types/kustomize.md:43
 #: src/reference/manifest-types/helmfile.md:69
-#: src/reference/manifest-types/helmfile.md:286
+#: src/reference/manifest-types/helmfile.md:289
 #: src/reference/manifest-types/oras.md:155
 #: src/reference/manifest-types/oras.md:160
 #: src/reference/manifest-types/oras.md:171
@@ -1719,7 +1723,7 @@ msgstr "kustomize"
 #: src/reference/tfstate.md:246 src/reference/manifest-types/kustomize.md:38
 #: src/reference/manifest-types/kustomize.md:44
 #: src/reference/manifest-types/helmfile.md:70
-#: src/reference/manifest-types/helmfile.md:287
+#: src/reference/manifest-types/helmfile.md:290
 #: src/reference/manifest-types/genesissecret.md:20
 #: src/reference/manifest-types/genesissecret.md:34
 msgid "path"
@@ -1744,8 +1748,8 @@ msgstr "ingress"
 #: src/reference/tfstate.md:203 src/reference/tfstate.md:205
 #: src/reference/manifest-types/helmfile.md:69
 #: src/reference/manifest-types/helmfile.md:71
-#: src/reference/manifest-types/helmfile.md:286
-#: src/reference/manifest-types/helmfile.md:288
+#: src/reference/manifest-types/helmfile.md:289
+#: src/reference/manifest-types/helmfile.md:291
 #: src/reference/manifest-types/oras.md:160
 #: src/reference/manifest-types/oras.md:161
 msgid "helmfile"
@@ -1788,7 +1792,7 @@ msgstr ""
 
 #: src/concepts/depends-on.md:38 src/concepts/depends-on.md:49
 #: src/reference/tazuna-yaml.md:356 src/reference/tazuna-yaml.md:367
-#: src/reference/manifest-types/helmfile.md:285
+#: src/reference/manifest-types/helmfile.md:288
 #: src/reference/manifest-types/oras.md:154
 msgid "cert-manager"
 msgstr "cert-manager"
@@ -2039,13 +2043,13 @@ msgstr ""
 #: src/reference/genesis-secret.md:262 src/reference/secret-providers.md:191
 #: src/reference/tfstate.md:385 src/reference/test-plugin.md:151
 #: src/reference/state.md:345 src/reference/manifest-types/kustomize.md:49
-#: src/reference/manifest-types/helmfile.md:315
+#: src/reference/manifest-types/helmfile.md:318
 #: src/reference/manifest-types/oras.md:186
 #: src/reference/manifest-types/genesissecret.md:65
 #: src/reference/cli/init.md:74 src/reference/cli/apply.md:108
 #: src/reference/cli/build.md:98 src/reference/cli/check.md:39
 #: src/reference/cli/destroy.md:83 src/reference/cli/plan.md:226
-#: src/reference/cli/status.md:88 src/reference/cli/state-list.md:32
+#: src/reference/cli/status.md:101 src/reference/cli/state-list.md:32
 #: src/reference/cli/state-diff.md:109 src/reference/cli/state-drift.md:195
 #: src/reference/cli/secret-to-genesissecret.md:61 src/reference/cli/tags.md:43
 msgid "関連"
@@ -3018,7 +3022,8 @@ msgid "Tazuna"
 msgstr "Tazuna"
 
 #: src/guides/first-tazuna-yaml.md:128 src/guides/first-tazuna-yaml.md:147
-#: src/upgrading/v0-to-v1.md:502 src/reference/tazuna-yaml.md:67
+#: src/upgrading/v0-to-v1.md:502 src/upgrading/v1-to-v2.md:65
+#: src/reference/tazuna-yaml.md:67
 msgid "minimumSupportedTazunaVersion"
 msgstr "minimumSupportedTazunaVersion"
 
@@ -3835,7 +3840,7 @@ msgstr "example-tfstate"
 #: src/guides/terraform-values.md:175 src/reference/tazuna-yaml.md:412
 #: src/reference/secret-providers.md:135 src/reference/tfstate.md:22
 #: src/reference/tfstate.md:111 src/reference/tfstate.md:140
-#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:299
+#: src/reference/tfstate.md:272 src/reference/manifest-types/helmfile.md:302
 msgid "key"
 msgstr "key"
 
@@ -3906,7 +3911,7 @@ msgstr "./helmfile/aws-load-balancer-controller"
 #: src/reference/tazuna-hint-yaml.md:36 src/reference/tazuna-hint-yaml.md:110
 #: src/reference/tfstate.md:37 src/reference/tfstate.md:206
 #: src/reference/manifest-types/helmfile.md:72
-#: src/reference/manifest-types/helmfile.md:292
+#: src/reference/manifest-types/helmfile.md:295
 msgid "vars"
 msgstr "vars"
 
@@ -3920,10 +3925,10 @@ msgstr "vpcId"
 #: src/reference/tfstate.md:40 src/reference/tfstate.md:208
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:218
 #: src/reference/manifest-types/helmfile.md:74
-#: src/reference/manifest-types/helmfile.md:294
 #: src/reference/manifest-types/helmfile.md:297
-#: src/reference/manifest-types/helmfile.md:304
-#: src/reference/manifest-types/helmfile.md:309
+#: src/reference/manifest-types/helmfile.md:300
+#: src/reference/manifest-types/helmfile.md:307
+#: src/reference/manifest-types/helmfile.md:312
 #: src/reference/manifest-types/oras.md:178
 msgid "from"
 msgstr "from"
@@ -3938,8 +3943,8 @@ msgstr "from"
 #: src/reference/tfstate.md:213 src/reference/tfstate.md:214
 #: src/reference/tfstate.md:218 src/reference/tfstate.md:219
 #: src/reference/tfstate.md:276 src/reference/tfstate.md:277
-#: src/reference/manifest-types/helmfile.md:309
-#: src/reference/manifest-types/helmfile.md:310
+#: src/reference/manifest-types/helmfile.md:312
+#: src/reference/manifest-types/helmfile.md:313
 msgid "tfstate"
 msgstr "tfstate"
 
@@ -3948,7 +3953,7 @@ msgstr "tfstate"
 #: src/reference/tfstate.md:30 src/reference/tfstate.md:42
 #: src/reference/tfstate.md:210 src/reference/tfstate.md:215
 #: src/reference/tfstate.md:220 src/reference/tfstate.md:278
-#: src/reference/manifest-types/helmfile.md:311
+#: src/reference/manifest-types/helmfile.md:314
 msgid "source"
 msgstr "source"
 
@@ -4876,7 +4881,7 @@ msgstr ""
 "are not detected here. They are ignored as outside Tazuna's management."
 
 #: src/operations/drift-monitoring.md:39 src/reference/cli/plan.md:50
-#: src/reference/cli/status.md:55 src/reference/cli/state-drift.md:72
+#: src/reference/cli/status.md:68 src/reference/cli/state-drift.md:72
 msgid "出力フォーマット"
 msgstr "Output Format"
 
@@ -5072,7 +5077,11 @@ msgid ""
 "実です。 Manifest・Diff type・リソースがそれぞれフィールドに分かれて出ます "
 "（形式は [`tazuna state diff` の JSON 出力](../reference/cli/state-"
 "diff.md#json-出力) を参照）。"
-msgstr "For machine processing downstream, `--output json` is more reliable than grepping the table. The Manifest, Diff type, and resource each come out as separate fields (see [JSON output of `tazuna state diff`](../reference/cli/state-diff.md#json-出力) for the format)."
+msgstr ""
+"For machine processing downstream, `--output json` is more reliable than "
+"grepping the table. The Manifest, Diff type, and resource each come out as "
+"separate fields (see [JSON output of `tazuna state diff`](../reference/cli/"
+"state-diff.md#json-出力) for the format)."
 
 #: src/operations/drift-monitoring.md:111
 msgid "# removed のエントリだけを State key で列挙する\n"
@@ -5832,7 +5841,7 @@ msgstr "The following global flags have been added to the root command."
 #: src/reference/cli/build.md:81 src/reference/cli/check.md:21
 #: src/reference/cli/check.md:25 src/reference/cli/destroy.md:56
 #: src/reference/cli/destroy.md:60 src/reference/cli/plan.md:200
-#: src/reference/cli/plan.md:204 src/reference/cli/status.md:76
+#: src/reference/cli/plan.md:204 src/reference/cli/status.md:89
 #: src/reference/cli/state-list.md:21 src/reference/cli/state-diff.md:88
 #: src/reference/cli/state-diff.md:92 src/reference/cli/state-drift.md:156
 #: src/reference/cli/state-drift.md:160
@@ -6242,8 +6251,8 @@ msgstr "tazuna apply (with tracing)"
 #: src/upgrading/v0-to-v1.md:194 src/upgrading/v0-to-v1.md:211
 #: src/upgrading/v0-to-v1.md:212 src/reference/manifest-types/helmfile.md:74
 #: src/reference/manifest-types/helmfile.md:75
-#: src/reference/manifest-types/helmfile.md:294
-#: src/reference/manifest-types/helmfile.md:295
+#: src/reference/manifest-types/helmfile.md:297
+#: src/reference/manifest-types/helmfile.md:298
 #: src/reference/manifest-types/oras.md:178
 #: src/reference/manifest-types/oras.md:179
 msgid "env"
@@ -6332,11 +6341,23 @@ msgstr "v1.0.0"
 msgid "[v0 から v1 へ](./v0-to-v1.md)"
 msgstr "[From v0 to v1](./v0-to-v1.md)"
 
-#: src/upgrading/index.md:15
+#: src/upgrading/index.md:14
+msgid "v1.x"
+msgstr "v1.x"
+
+#: src/upgrading/index.md:14
+msgid "v2.0.0"
+msgstr "v2.0.0"
+
+#: src/upgrading/index.md:14
+msgid "[v1 から v2 へ](./v1-to-v2.md)"
+msgstr "[From v1 to v2](./v1-to-v2.md)"
+
+#: src/upgrading/index.md:16
 msgid "読み方"
 msgstr "How to read these guides"
 
-#: src/upgrading/index.md:17
+#: src/upgrading/index.md:18
 msgid ""
 "各ガイドは、移行元のメジャーバージョンの **最後のリリース** から、移行先の **"
 "最初のリリース** までの破壊的変更を扱います。"
@@ -6344,7 +6365,7 @@ msgstr ""
 "Each guide covers the breaking changes from the **last release** of the "
 "source major version to the **first release** of the target major version."
 
-#: src/upgrading/index.md:18
+#: src/upgrading/index.md:19
 msgid ""
 "複数のメジャーバージョンをまたいで上げる場合は、古いほうのガイドから順に読"
 "み、それぞれの対応を済ませてください。"
@@ -6352,27 +6373,29 @@ msgstr ""
 "When upgrading across several major versions, read the guides in order "
 "starting from the oldest, and complete each of them."
 
-#: src/upgrading/index.md:19
+#: src/upgrading/index.md:20
 msgid "各ガイドは同じ構成です。"
 msgstr "Every guide has the same structure:"
 
-#: src/upgrading/index.md:20
+#: src/upgrading/index.md:21
 msgid "アップグレード前のチェックリスト（やることの一覧）"
 msgstr "A pre-upgrade checklist (what to do)"
 
-#: src/upgrading/index.md:21 src/upgrading/v0-to-v1.md:52
+#: src/upgrading/index.md:22 src/upgrading/v0-to-v1.md:52
+#: src/upgrading/v1-to-v2.md:19
 msgid "追加で必要になる権限"
 msgstr "Additional permissions required"
 
-#: src/upgrading/index.md:22
+#: src/upgrading/index.md:23
 msgid "変更点の詳細（変更内容・影響・対応）"
 msgstr "Changes in detail (what changed, impact, action)"
 
-#: src/upgrading/index.md:23 src/upgrading/v0-to-v1.md:487
+#: src/upgrading/index.md:24 src/upgrading/v0-to-v1.md:487
+#: src/upgrading/v1-to-v2.md:55
 msgid "アップグレード手順"
 msgstr "Upgrade steps"
 
-#: src/upgrading/index.md:24
+#: src/upgrading/index.md:25
 msgid ""
 "アップグレード後に `tazuna.yaml` の [`spec.minimumSupportedTazunaVersion`]"
 "(../reference/tazuna-yaml.md#minimumsupportedtazunaversion) を移行先のバー"
@@ -6382,11 +6405,11 @@ msgstr ""
 "tazuna-yaml.md#minimumsupportedtazunaversion) in `tazuna.yaml` to the target "
 "version to prevent an older binary from processing it by mistake."
 
-#: src/upgrading/index.md:27
+#: src/upgrading/index.md:28
 msgid "ダウングレードについて"
 msgstr "About downgrades"
 
-#: src/upgrading/index.md:29
+#: src/upgrading/index.md:30
 msgid ""
 "メジャーバージョンを上げると、クラスタ内の [State](../reference/state.md) が"
 "新しい形式で書き直されることがあります。 その場合、古いバージョンの Tazuna に"
@@ -6422,11 +6445,11 @@ msgstr ""
 "with v0 ([State - Schema version and migrating from the legacy format](../"
 "reference/state.md#schema-version-and-migrating-from-the-legacy-format))."
 
-#: src/upgrading/v0-to-v1.md:13
+#: src/upgrading/v0-to-v1.md:13 src/upgrading/v1-to-v2.md:9
 msgid "アップグレード前のチェックリスト"
 msgstr "Pre-upgrade checklist"
 
-#: src/upgrading/v0-to-v1.md:15
+#: src/upgrading/v0-to-v1.md:15 src/upgrading/v1-to-v2.md:11
 msgid "上から順に確認してください。詳細は各項目のリンク先にあります。"
 msgstr ""
 "Check the items from top to bottom. Details are in the linked sections."
@@ -6684,7 +6707,7 @@ msgstr ""
 "See [State - Locking](../reference/state.md#locking) for the full Role to "
 "place in the `tazuna` namespace."
 
-#: src/upgrading/v0-to-v1.md:67
+#: src/upgrading/v0-to-v1.md:67 src/upgrading/v1-to-v2.md:23
 msgid "変更点の詳細"
 msgstr "Changes in detail"
 
@@ -6958,7 +6981,7 @@ msgstr ""
 msgid "**対応**: `context:` の行を削除してください。"
 msgstr "**Action**: delete the `context:` line."
 
-#: src/upgrading/v0-to-v1.md:162 src/reference/manifest-types/helmfile.md:307
+#: src/upgrading/v0-to-v1.md:162 src/reference/manifest-types/helmfile.md:310
 #: src/reference/cli/build.md:43
 msgid "platform"
 msgstr "platform"
@@ -7389,7 +7412,8 @@ msgstr ""
 "yaml.md#servermatches) / [clusterUID](../reference/tazuna-"
 "yaml.md#clusteruid) for details."
 
-#: src/upgrading/v0-to-v1.md:316
+#: src/upgrading/v0-to-v1.md:316 src/upgrading/v1-to-v2.md:13
+#: src/upgrading/v1-to-v2.md:25
 msgid "apply の挙動"
 msgstr "apply behavior"
 
@@ -8071,6 +8095,145 @@ msgid ""
 msgstr ""
 "If CI uses `apply --sync`, Secrets are reapplied once as `modified` on the "
 "first run in step 5."
+
+#: src/upgrading/v1-to-v2.md:3
+msgid ""
+"このページは、v1 の最後のリリースから v2.0.0 へ上げるときに必要な対応をまとめ"
+"ます。"
+msgstr "This page describes what you need to do when upgrading from the last v1 release to v2.0.0."
+
+#: src/upgrading/v1-to-v2.md:5 src/reference/state.md:141
+msgid "**ダウングレードについて**"
+msgstr "**About downgrading**"
+
+#: src/upgrading/v1-to-v2.md:7
+msgid "v2 は State の形式を変えていないので、v1 に戻せます。"
+msgstr "v2 does not change the State format, so you can go back to v1."
+
+#: src/upgrading/v1-to-v2.md:15
+msgid ""
+"`wait: true` の Manifest に、`Ready` condition が `True` にならない Custom "
+"Resource や、 Bound にならない PersistentVolumeClaim が含まれていないか確かめ"
+"る （[Custom Resource / PVC の Ready 判定](#custom-resource--pvc-を-ready-に"
+"なるまで待つ)）"
+msgstr "Make sure `wait: true` Manifests do not contain Custom Resources whose `Ready` condition never becomes `True`, or PersistentVolumeClaims that never become Bound ([Ready check for Custom Resources / PVCs](#custom-resources--pvcs-are-now-waited-on-until-ready))"
+
+#: src/upgrading/v1-to-v2.md:21
+msgid "ありません。"
+msgstr "None."
+
+#: src/upgrading/v1-to-v2.md:27
+msgid "Custom Resource / PVC を Ready になるまで待つ"
+msgstr "Custom Resources / PVCs are now waited on until Ready"
+
+#: src/upgrading/v1-to-v2.md:29
+msgid ""
+"helmfile の `wait: true` と `tazuna status` の Ready 判定に、"
+"PersistentVolumeClaim と Custom Resource などの汎用判定を追加しました。以前は"
+"これらを取得できた時点で Ready としていました。"
+msgstr "The Ready check used by helmfile `wait: true` and `tazuna status` now covers PersistentVolumeClaims and, through a generic check, Custom Resources and other Kinds. Previously these were treated as Ready as soon as they could be fetched."
+
+#: src/upgrading/v1-to-v2.md:32
+msgid ""
+"PersistentVolumeClaim は `status.phase` が `Bound` になるまで待ちます。 "
+"`Lost` になると、`wait` はタイムアウトを待たずにエラーで終わります（`status` "
+"では `Error` と表示されます）。"
+msgstr "PersistentVolumeClaims are waited on until `status.phase` becomes `Bound`. If a PVC becomes `Lost`, `wait` fails without waiting for the timeout (`status` shows `Error`)."
+
+#: src/upgrading/v1-to-v2.md:34
+msgid ""
+"Deployment などの個別の判定を持たない Kind（Custom Resource を含む）は、 "
+"[kstatus](https://github.com/kubernetes-sigs/cli-utils/tree/master/pkg/"
+"kstatus) 互換の判定をします。"
+msgstr "Kinds without a dedicated check like Deployment has (including Custom Resources) use a check compatible with [kstatus](https://github.com/kubernetes-sigs/cli-utils/tree/master/pkg/kstatus)."
+
+#: src/upgrading/v1-to-v2.md:36
+msgid ""
+"`status.observedGeneration` が `metadata.generation` より古い間、"
+"`Reconciling` condition が `True` の間、 `Ready` condition が `True` でない間"
+"は待ちます。"
+msgstr "They are waited on while `status.observedGeneration` is older than `metadata.generation`, while the `Reconciling` condition is `True`, and while the `Ready` condition is not `True`."
+
+#: src/upgrading/v1-to-v2.md:38
+msgid ""
+"`Stalled` condition が `True` になると、`wait` はタイムアウトを待たずにエラー"
+"で終わります（`status` では `Error` と表示されます）。"
+msgstr "If the `Stalled` condition becomes `True`, `wait` fails without waiting for the timeout (`status` shows `Error`)."
+
+#: src/upgrading/v1-to-v2.md:39
+msgid ""
+"これらの condition や `status` を持たない ConfigMap / Secret / Service など"
+"は、これまでどおり取得できた時点で Ready です。"
+msgstr "ConfigMap / Secret / Service and others that have neither these conditions nor a `status` are still Ready as soon as they can be fetched."
+
+#: src/upgrading/v1-to-v2.md:41
+msgid ""
+"以前は待たずに通っていた `wait: true` の Manifest が、次の場合にタイムアウト"
+"またはエラーで終わるようになります。"
+msgstr "`wait: true` Manifests that used to pass without waiting now time out or fail in the following cases."
+
+#: src/upgrading/v1-to-v2.md:43
+msgid ""
+"cert-manager の `Certificate` など、`Ready` condition を出す Custom Resource "
+"が `Ready` にならない"
+msgstr "A Custom Resource that reports a `Ready` condition, such as cert-manager's `Certificate`, never becomes `Ready`"
+
+#: src/upgrading/v1-to-v2.md:44
+msgid ""
+"StorageClass の `volumeBindingMode` が `WaitForFirstConsumer` で、PVC を使う "
+"Pod が後続の Manifest にある （Pod ができるまで PVC が `Bound` にならない）"
+msgstr "The StorageClass has `volumeBindingMode: WaitForFirstConsumer` and the Pod that uses the PVC is in a later Manifest (the PVC does not become `Bound` until the Pod is created)"
+
+#: src/upgrading/v1-to-v2.md:47
+msgid "対応は次のいずれかです。"
+msgstr "To fix this, do one of the following."
+
+#: src/upgrading/v1-to-v2.md:49
+msgid "Ready にならない原因（Issuer の設定漏れなど）を直す"
+msgstr "Fix whatever keeps the resource from becoming Ready (such as a missing Issuer)"
+
+#: src/upgrading/v1-to-v2.md:50
+msgid ""
+"PVC を使う Pod を同じ Manifest に置くか、PVC を含む Manifest の `wait` を外す"
+msgstr "Put the Pod that uses the PVC in the same Manifest, or remove `wait` from the Manifest containing the PVC"
+
+#: src/upgrading/v1-to-v2.md:51
+msgid "待つ必要の無いリソースを、`wait: true` でない Manifest に分ける"
+msgstr "Move resources that do not need to be waited on into a Manifest without `wait: true`"
+
+#: src/upgrading/v1-to-v2.md:53
+msgid ""
+"条件の一覧は [`tazuna status` - Kind ごとの Ready 判定](../reference/cli/"
+"status.md#kind-ごとの-ready-判定) を参照してください。"
+msgstr "See [`tazuna status` - Ready check per Kind](../reference/cli/status.md#ready-check-per-kind) for the full list of conditions."
+
+#: src/upgrading/v1-to-v2.md:57
+msgid "[チェックリスト](#アップグレード前のチェックリスト) の対応を済ませる。"
+msgstr "Complete the items in the [checklist](#pre-upgrade-checklist)."
+
+#: src/upgrading/v1-to-v2.md:58
+msgid "tazuna を v2.0.0 に上げる。"
+msgstr "Upgrade tazuna to v2.0.0."
+
+#: src/upgrading/v1-to-v2.md:59
+msgid ""
+"`tazuna status` を実行し、`NotReady` / `Error` のリソースが無いことを確かめ"
+"る。"
+msgstr "Run `tazuna status` and make sure no resources are `NotReady` / `Error`."
+
+#: src/upgrading/v1-to-v2.md:60
+msgid "`tazuna apply` を実行する。"
+msgstr "Run `tazuna apply`."
+
+#: src/upgrading/v1-to-v2.md:61
+msgid ""
+"`tazuna.yaml` に `minimumSupportedTazunaVersion: \"2.0.0\"` を設定し、v1 のバ"
+"イナリで処理されないようにする。"
+msgstr "Set `minimumSupportedTazunaVersion: \"2.0.0\"` in `tazuna.yaml` so that v1 binaries do not process it."
+
+#: src/upgrading/v1-to-v2.md:65
+msgid "\"2.0.0\""
+msgstr "\"2.0.0\""
 
 #: src/reference/index.md:3
 msgid ""
@@ -10803,7 +10966,7 @@ msgid "sshPrivateKey"
 msgstr "sshPrivateKey"
 
 #: src/reference/genesis-secret.md:123
-#: src/reference/manifest-types/helmfile.md:304
+#: src/reference/manifest-types/helmfile.md:307
 msgid "static"
 msgstr "static"
 
@@ -11081,11 +11244,11 @@ msgstr ""
 
 #: src/reference/genesis-secret.md:217 src/reference/tfstate.md:161
 #: src/reference/manifest-types/kustomize.md:32
-#: src/reference/manifest-types/helmfile.md:281
+#: src/reference/manifest-types/helmfile.md:284
 #: src/reference/manifest-types/oras.md:148 src/reference/cli/init.md:66
 #: src/reference/cli/apply.md:69 src/reference/cli/build.md:90
 #: src/reference/cli/check.md:31 src/reference/cli/destroy.md:75
-#: src/reference/cli/plan.md:215 src/reference/cli/status.md:80
+#: src/reference/cli/plan.md:215 src/reference/cli/status.md:93
 #: src/reference/cli/state-list.md:25 src/reference/cli/state-diff.md:100
 #: src/reference/cli/state-drift.md:165
 #: src/reference/cli/secret-to-genesissecret.md:45 src/reference/cli/tags.md:35
@@ -11133,12 +11296,12 @@ msgid "kubernetes.io/tls"
 msgstr "kubernetes.io/tls"
 
 #: src/reference/genesis-secret.md:259
-#: src/reference/manifest-types/helmfile.md:306
+#: src/reference/manifest-types/helmfile.md:309
 msgid "managed-by"
 msgstr "managed-by"
 
 #: src/reference/genesis-secret.md:259 src/reference/state.md:68
-#: src/reference/manifest-types/helmfile.md:306
+#: src/reference/manifest-types/helmfile.md:309
 msgid "tazuna"
 msgstr "tazuna"
 
@@ -12775,7 +12938,7 @@ msgstr "WaitUntil"
 
 #: src/reference/test-plugin.md:55 src/reference/test-plugin.md:97
 #: src/reference/test-plugin.md:140
-#: src/reference/manifest-types/helmfile.md:291
+#: src/reference/manifest-types/helmfile.md:294
 msgid "timeoutSeconds"
 msgstr "timeoutSeconds"
 
@@ -13466,10 +13629,6 @@ msgstr ""
 "The converted State is rewritten in the current format the next time it is "
 "saved (`apply`, or `apply --sync` with changes)."
 
-#: src/reference/state.md:141
-msgid "**ダウングレードについて**"
-msgstr "**About downgrading**"
-
 #: src/reference/state.md:143
 msgid ""
 "現行形式で書き直された State は、旧バージョンの Tazuna では正しく読めません "
@@ -13859,7 +14018,7 @@ msgstr "When it is recorded:"
 
 #: src/reference/state.md:268 src/reference/state.md:306
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:256
+#: src/reference/manifest-types/helmfile.md:259
 #: src/reference/manifest-types/oras.md:61
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "操作"
@@ -14351,7 +14510,7 @@ msgstr ""
 "default `default` if absent) is used."
 
 #: src/reference/manifest-types/kustomize.md:21
-#: src/reference/manifest-types/helmfile.md:254
+#: src/reference/manifest-types/helmfile.md:257
 #: src/reference/manifest-types/oras.md:59
 #: src/reference/manifest-types/genesissecret.md:38
 #: src/reference/cli/init.md:10 src/reference/cli/apply.md:11
@@ -14366,14 +14525,14 @@ msgid "振る舞い"
 msgstr "Behavior"
 
 #: src/reference/manifest-types/kustomize.md:23
-#: src/reference/manifest-types/helmfile.md:256
+#: src/reference/manifest-types/helmfile.md:259
 #: src/reference/manifest-types/oras.md:61
 #: src/reference/manifest-types/genesissecret.md:40
 msgid "内部処理"
 msgstr "Internal processing"
 
 #: src/reference/manifest-types/kustomize.md:25
-#: src/reference/manifest-types/helmfile.md:258
+#: src/reference/manifest-types/helmfile.md:261
 #: src/reference/manifest-types/oras.md:63
 #: src/reference/manifest-types/genesissecret.md:42
 msgid "`Build`"
@@ -14388,7 +14547,7 @@ msgstr ""
 "to stdout."
 
 #: src/reference/manifest-types/kustomize.md:26
-#: src/reference/manifest-types/helmfile.md:259
+#: src/reference/manifest-types/helmfile.md:262
 #: src/reference/manifest-types/oras.md:64
 #: src/reference/manifest-types/genesissecret.md:43
 msgid "`Apply`"
@@ -14408,7 +14567,7 @@ msgstr ""
 "check))."
 
 #: src/reference/manifest-types/kustomize.md:27
-#: src/reference/manifest-types/helmfile.md:260
+#: src/reference/manifest-types/helmfile.md:263
 #: src/reference/manifest-types/oras.md:65
 #: src/reference/manifest-types/genesissecret.md:44
 msgid "`Destroy`"
@@ -15320,29 +15479,56 @@ msgid "`Established` condition が `True`"
 msgstr "`Established` condition is `True`"
 
 #: src/reference/manifest-types/helmfile.md:246 src/reference/cli/status.md:49
-msgid "その他"
-msgstr "Others"
+msgid "`PersistentVolumeClaim`"
+msgstr "`PersistentVolumeClaim`"
 
 #: src/reference/manifest-types/helmfile.md:246
 msgid ""
-"取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` / Custom "
-"Resource など）"
+"`status.phase == \"Bound\"`。`Lost` になった時点で、タイムアウトを待たずにエ"
+"ラー"
 msgstr ""
-"Treated as Ready as soon as retrievable (`ConfigMap` / `Secret` / "
-"`Service` / Custom Resource, etc.)"
+"`status.phase == \"Bound\"`. Fails immediately, without waiting for the "
+"timeout, once it becomes `Lost`"
 
-#: src/reference/manifest-types/helmfile.md:248
+#: src/reference/manifest-types/helmfile.md:247
+msgid "その他"
+msgstr "Others"
+
+#: src/reference/manifest-types/helmfile.md:247
+msgid ""
+"kstatus 互換の汎用判定（[詳細](../cli/status.md#kind-ごとの-ready-判定)）。"
+"`Reconciling` condition が `True`、`Ready` condition が `True` 以外、"
+"`status.observedGeneration` が古い間は待つ。`Stalled` condition が `True` に"
+"なった時点で、タイムアウトを待たずにエラー。これらを持たない `ConfigMap` / "
+"`Secret` / `Service` などは取得できれば即 Ready"
+msgstr ""
+"kstatus-compatible generic check ([details](../cli/status.md#ready-check-"
+"per-kind)). Waits while the `Reconciling` condition is `True`, the `Ready` "
+"condition is anything other than `True`, or `status.observedGeneration` is "
+"stale. Fails immediately, without waiting for the timeout, once the "
+"`Stalled` condition becomes `True`. Resources without these, such as "
+"`ConfigMap` / `Secret` / `Service`, are Ready as soon as they can be fetched"
+
+#: src/reference/manifest-types/helmfile.md:249
 msgid ""
 "Job は完了まで待つため、時間のかかる Job があるとその分 `Apply` も長くなりま"
 "す。 `ttlSecondsAfterFinished` によって完了後に削除され、待機中に Job が見つ"
-"からなくなった場合は、完了したものとみなします。"
+"からなくなった場合は、完了したものとみなします。 PersistentVolumeClaim は、"
+"StorageClass の `volumeBindingMode` が `WaitForFirstConsumer` だと、その PVC "
+"を使う Pod ができるまで `Bound` になりません。 PVC を使う Pod を後続の "
+"manifest に置いている場合は、PVC を含む manifest で `wait: true` にするとタイ"
+"ムアウトします。"
 msgstr ""
 "Because Jobs are waited for until completion, a long-running Job makes "
 "`Apply` take correspondingly longer. If a Job disappears while waiting "
 "because it was deleted after completion by `ttlSecondsAfterFinished`, it is "
-"treated as completed."
+"treated as completed. A PersistentVolumeClaim whose StorageClass has "
+"`volumeBindingMode: WaitForFirstConsumer` does not become `Bound` until a "
+"Pod that uses it is created. If the Pod that uses the PVC is in a later "
+"manifest, setting `wait: true` on the manifest containing the PVC causes a "
+"timeout."
 
-#: src/reference/manifest-types/helmfile.md:251
+#: src/reference/manifest-types/helmfile.md:254
 msgid ""
 "`wait` で待ちきれないリソース固有の条件（Custom Resource の status など）を表"
 "現したい場合は、 [Test plugin](../test-plugin.md) の `WaitUntil`（CEL 式）を"
@@ -15352,11 +15538,11 @@ msgstr ""
 "handle (such as a Custom Resource's status), using [Test plugin](../test-"
 "plugin.md)'s `WaitUntil` (CEL expression) is more flexible."
 
-#: src/reference/manifest-types/helmfile.md:258
+#: src/reference/manifest-types/helmfile.md:261
 msgid "helm の in-memory render の結果 YAML を返す。"
 msgstr "Returns the YAML result of helm's in-memory render."
 
-#: src/reference/manifest-types/helmfile.md:259
+#: src/reference/manifest-types/helmfile.md:262
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して順に Server-"
 "Side Apply。Job / Pod は内容に変更があるときだけ Delete → Create（[Job / Pod "
@@ -15369,7 +15555,7 @@ msgstr ""
 "Pod recreation check](../state.md#job--pod-recreation-check)). If `wait` is "
 "`true`, wait for Ready."
 
-#: src/reference/manifest-types/helmfile.md:260
+#: src/reference/manifest-types/helmfile.md:263
 msgid ""
 "render 結果を unstructured 化し、`defaultNamespace` を補完して削除対象にす"
 "る。削除の順序・待機・State の扱いは [`tazuna destroy`](../cli/destroy.md#削"
@@ -15380,7 +15566,7 @@ msgstr ""
 "handling, see [`tazuna destroy`](../cli/destroy.md#deletion-order-and-"
 "targets) (it waits until the resources are gone regardless of `wait`)."
 
-#: src/reference/manifest-types/helmfile.md:262
+#: src/reference/manifest-types/helmfile.md:265
 msgid ""
 "`Apply` / `Destroy` / `Build` のいずれも render の段階で `vars` を解決しま"
 "す。 解決に失敗した場合（環境変数未設定、1Password の Item にフィールドが無い"
@@ -15390,11 +15576,11 @@ msgstr ""
 "resolution fails (environment variable unset, field missing in the 1Password "
 "item, etc.), it fails without touching the cluster."
 
-#: src/reference/manifest-types/helmfile.md:265
+#: src/reference/manifest-types/helmfile.md:268
 msgid "discovery のキャッシュ"
 msgstr "Discovery Cache"
 
-#: src/reference/manifest-types/helmfile.md:267
+#: src/reference/manifest-types/helmfile.md:270
 msgid ""
 "render で使う `.Capabilities.KubeVersion` / `.Capabilities.APIVersions` は、"
 "cluster の discovery から取得します。 `build` だけは、discovery の結果を "
@@ -15406,7 +15592,7 @@ msgstr ""
 "discovery results under `discovery/` and `http/` in `$XDG_CACHE_HOME/tazuna` "
 "(or `~/.cache/tazuna` if unset)."
 
-#: src/reference/manifest-types/helmfile.md:270
+#: src/reference/manifest-types/helmfile.md:273
 msgid ""
 "キャッシュに有効期限はなく、実行のたびに ETag で API server に問い合わせ直し"
 "ます。 cluster 側が変わっていなければ本文を受け取らずにキャッシュを使い、CRD "
@@ -15417,7 +15603,7 @@ msgstr ""
 "receiving the body; if something has changed, such as a CRD being added, the "
 "new content is fetched."
 
-#: src/reference/manifest-types/helmfile.md:273
+#: src/reference/manifest-types/helmfile.md:276
 msgid ""
 "`plan` / `apply` / `destroy` / `state diff` はキャッシュを使わず、毎回 "
 "discovery します。 キャッシュのディレクトリに書き込める人は、キャッシュを書き"
@@ -15434,7 +15620,7 @@ msgstr ""
 "cannot be verified. If you use the output of `build` for decisions in CI, do "
 "not share the cache directory with other jobs."
 
-#: src/reference/manifest-types/helmfile.md:278
+#: src/reference/manifest-types/helmfile.md:281
 msgid ""
 "`build` に `--no-cache` を付けると、キャッシュを読み書きせずに discovery しま"
 "す。 キャッシュの置き場所を決められない場合（`HOME` が無いなど）や、キャッ"
@@ -15445,82 +15631,82 @@ msgstr ""
 "is not set) or writing the cache fails, tazuna also continues without the "
 "cache."
 
-#: src/reference/manifest-types/helmfile.md:287
+#: src/reference/manifest-types/helmfile.md:290
 msgid "./helmfile/cert-manager"
 msgstr "./helmfile/cert-manager"
 
-#: src/reference/manifest-types/helmfile.md:289
+#: src/reference/manifest-types/helmfile.md:292
 #: src/reference/manifest-types/oras.md:162
 msgid "includeCRDs"
 msgstr "includeCRDs"
 
-#: src/reference/manifest-types/helmfile.md:290
+#: src/reference/manifest-types/helmfile.md:293
 #: src/reference/manifest-types/oras.md:163
 msgid "wait"
 msgstr "wait"
 
-#: src/reference/manifest-types/helmfile.md:293
+#: src/reference/manifest-types/helmfile.md:296
 msgid "clusterIssuerEmail"
 msgstr "clusterIssuerEmail"
 
-#: src/reference/manifest-types/helmfile.md:295
+#: src/reference/manifest-types/helmfile.md:298
 msgid "CLUSTER_ISSUER_EMAIL"
 msgstr "CLUSTER_ISSUER_EMAIL"
 
-#: src/reference/manifest-types/helmfile.md:296
+#: src/reference/manifest-types/helmfile.md:299
 msgid "dnsProviderApiToken"
 msgstr "dnsProviderApiToken"
 
-#: src/reference/manifest-types/helmfile.md:297
-#: src/reference/manifest-types/helmfile.md:298
+#: src/reference/manifest-types/helmfile.md:300
+#: src/reference/manifest-types/helmfile.md:301
 msgid "op"
 msgstr "op"
 
-#: src/reference/manifest-types/helmfile.md:299
+#: src/reference/manifest-types/helmfile.md:302
 msgid "label"
 msgstr "label"
 
-#: src/reference/manifest-types/helmfile.md:300
+#: src/reference/manifest-types/helmfile.md:303
 msgid "vault"
 msgstr "vault"
 
-#: src/reference/manifest-types/helmfile.md:300
+#: src/reference/manifest-types/helmfile.md:303
 msgid "example-vault"
 msgstr "example-vault"
 
-#: src/reference/manifest-types/helmfile.md:301
+#: src/reference/manifest-types/helmfile.md:304
 msgid "item"
 msgstr "item"
 
-#: src/reference/manifest-types/helmfile.md:301
+#: src/reference/manifest-types/helmfile.md:304
 msgid "dns-provider"
 msgstr "dns-provider"
 
-#: src/reference/manifest-types/helmfile.md:302
+#: src/reference/manifest-types/helmfile.md:305
 msgid "field"
 msgstr "field"
 
-#: src/reference/manifest-types/helmfile.md:302
+#: src/reference/manifest-types/helmfile.md:305
 msgid "dns-provider-api-token"
 msgstr "dns-provider-api-token"
 
-#: src/reference/manifest-types/helmfile.md:303
+#: src/reference/manifest-types/helmfile.md:306
 msgid "extraLabels"
 msgstr "extraLabels"
 
-#: src/reference/manifest-types/helmfile.md:305
+#: src/reference/manifest-types/helmfile.md:308
 msgid "staticMap"
 msgstr "staticMap"
 
-#: src/reference/manifest-types/helmfile.md:307
+#: src/reference/manifest-types/helmfile.md:310
 msgid "tier"
 msgstr "tier"
 
-#: src/reference/manifest-types/helmfile.md:308
+#: src/reference/manifest-types/helmfile.md:311
 msgid "hostedZoneId"
 msgstr "hostedZoneId"
 
-#: src/reference/manifest-types/helmfile.md:311
+#: src/reference/manifest-types/helmfile.md:314
 msgid ""
 "dns            # spec.tfstates[].name\n"
 "            address"
@@ -15528,22 +15714,22 @@ msgstr ""
 "dns            # spec.tfstates[].name\n"
 "            address"
 
-#: src/reference/manifest-types/helmfile.md:312
+#: src/reference/manifest-types/helmfile.md:315
 msgid "output.hosted_zone_id"
 msgstr "output.hosted_zone_id"
 
-#: src/reference/manifest-types/helmfile.md:317
+#: src/reference/manifest-types/helmfile.md:320
 msgid ""
 "helmfile.vars の制約: [`tazuna.hint.yaml` スキーマ](../tazuna-hint-yaml.md)"
 msgstr ""
 "helmfile.vars constraints: [`tazuna.hint.yaml` schema](../tazuna-hint-"
 "yaml.md)"
 
-#: src/reference/manifest-types/helmfile.md:318
+#: src/reference/manifest-types/helmfile.md:321
 msgid "`from: tfstate`: [tfstate 参照](../tfstate.md)"
 msgstr "`from: tfstate`: [tfstate References](../tfstate.md)"
 
-#: src/reference/manifest-types/helmfile.md:319
+#: src/reference/manifest-types/helmfile.md:322
 msgid ""
 "用語: [helmfile](../../concepts/glossary.md#helmfile) / [Helm](../../"
 "concepts/glossary.md#helm) / [1Password](../../concepts/"
@@ -16604,14 +16790,20 @@ msgid ""
 "`--exit-code` を付けた [`plan`](./plan.md) / [`state diff`](./state-"
 "diff.md) / [`state drift`](./state-drift.md) で、差分または drift が見つかっ"
 "た。エラーではないので標準エラーには何も出ません。"
-msgstr "[`plan`](./plan.md) / [`state diff`](./state-diff.md) / [`state drift`](./state-drift.md) with `--exit-code` found differences or drift. This is not an error, so nothing is written to standard error."
+msgstr ""
+"[`plan`](./plan.md) / [`state diff`](./state-diff.md) / [`state drift`](./"
+"state-drift.md) with `--exit-code` found differences or drift. This is not "
+"an error, so nothing is written to standard error."
 
 #: src/reference/cli/index.md:87
 msgid ""
 "`1` は CI でそのまま失敗扱いにできます。 `2` を返すのは `--exit-code` を付け"
 "た `plan` / `state diff` / `state drift` だけです。 フラグを付けなければ、差"
 "分があっても `0` で終わります。"
-msgstr "CI can treat `1` as a failure as-is. Only `plan` / `state diff` / `state drift` with `--exit-code` return `2`. Without the flag, they exit with `0` even when differences exist."
+msgstr ""
+"CI can treat `1` as a failure as-is. Only `plan` / `state diff` / `state "
+"drift` with `--exit-code` return `2`. Without the flag, they exit with `0` "
+"even when differences exist."
 
 #: src/reference/cli/index.md:91
 msgid ""
@@ -17842,7 +18034,12 @@ msgid ""
 "クトを 1 つだけ標準出力に書きます。 ログは標準エラーに出るので混ざりません。"
 "差分が無いときも `No changes detected.` ではなく JSON を出します。 `--color` "
 "は無視し、色は付けません。"
-msgstr "With `--output json` (`-o json`), a single JSON object is written to standard output instead of the text above. Logs go to standard error, so they do not get mixed in. Even when there are no differences, JSON is written instead of `No changes detected.`. `--color` is ignored and no colors are added."
+msgstr ""
+"With `--output json` (`-o json`), a single JSON object is written to "
+"standard output instead of the text above. Logs go to standard error, so "
+"they do not get mixed in. Even when there are no differences, JSON is "
+"written instead of `No changes detected.`. `--color` is ignored and no "
+"colors are added."
 
 #: src/reference/cli/plan.md:87 src/reference/cli/state-diff.md:53
 #: src/reference/cli/state-drift.md:99
@@ -17945,7 +18142,9 @@ msgstr "`formatVersion`"
 #: src/reference/cli/state-drift.md:136
 msgid ""
 "JSON の形式のバージョン。フィールドの削除や意味の変更をしたときに上げます。"
-msgstr "Version of the JSON format. It is bumped when a field is removed or its meaning changes."
+msgstr ""
+"Version of the JSON format. It is bumped when a field is removed or its "
+"meaning changes."
 
 #: src/reference/cli/plan.md:121 src/reference/cli/state-diff.md:80
 msgid "`hasChanges`"
@@ -17953,7 +18152,9 @@ msgstr "`hasChanges`"
 
 #: src/reference/cli/plan.md:121
 msgid "apply で変わるリソースがあれば `true`。`--exit-code` の判定と同じです。"
-msgstr "`true` if any resource would change on apply. Same as what `--exit-code` decides on."
+msgstr ""
+"`true` if any resource would change on apply. Same as what `--exit-code` "
+"decides on."
 
 #: src/reference/cli/plan.md:122 src/reference/cli/state-diff.md:81
 #: src/reference/cli/state-drift.md:138
@@ -17964,7 +18165,9 @@ msgstr "`manifests[].name`"
 msgid ""
 "Manifest 名。差分のある Manifest だけが入ります。差分が無ければ `manifests` "
 "は空配列です。"
-msgstr "Manifest name. Only Manifests with differences are included. When there are no differences, `manifests` is an empty array."
+msgstr ""
+"Manifest name. Only Manifests with differences are included. When there are "
+"no differences, `manifests` is an empty array."
 
 #: src/reference/cli/plan.md:123
 msgid "`manifests[].changes[].action`"
@@ -17982,7 +18185,9 @@ msgstr "`manifests[].changes[].resource`"
 msgid ""
 "Build 結果の `apiVersion` / `kind` / `namespace` / `name`。cluster-scoped の"
 "リソースでは `namespace` を省きます。"
-msgstr "`apiVersion` / `kind` / `namespace` / `name` of the Build result. `namespace` is omitted for cluster-scoped resources."
+msgstr ""
+"`apiVersion` / `kind` / `namespace` / `name` of the Build result. "
+"`namespace` is omitted for cluster-scoped resources."
 
 #: src/reference/cli/plan.md:125
 msgid "`manifests[].changes[].diff`"
@@ -17992,14 +18197,20 @@ msgstr "`manifests[].changes[].diff`"
 msgid ""
 "`update` / `replace` のときの unified diff。テキスト出力と同じ内容（Secret の"
 "値は伏せたもの）で、行頭のインデントは付けません。`create` では省きます。"
-msgstr "Unified diff for `update` / `replace`. Same content as the text output (with Secret values masked), without the leading indentation. Omitted for `create`."
+msgstr ""
+"Unified diff for `update` / `replace`. Same content as the text output (with "
+"Secret values masked), without the leading indentation. Omitted for `create`."
 
 #: src/reference/cli/plan.md:129
 msgid ""
 "デフォルトでは、差分の有無で終了コードは変わりません（エラーなら `1`、それ以"
 "外は `0`）。 `--exit-code` を付けると、[`state diff`](./state-diff.md) / "
 "[`state drift`](./state-drift.md) と同じく次の終了コードで終わります。"
-msgstr "By default, the exit code does not depend on whether differences exist (`1` on error, `0` otherwise). With `--exit-code`, the command exits with the following codes, the same as [`state diff`](./state-diff.md) / [`state drift`](./state-drift.md)."
+msgstr ""
+"By default, the exit code does not depend on whether differences exist (`1` "
+"on error, `0` otherwise). With `--exit-code`, the command exits with the "
+"following codes, the same as [`state diff`](./state-diff.md) / [`state "
+"drift`](./state-drift.md)."
 
 #: src/reference/cli/plan.md:134
 msgid "apply しても何も変わらない"
@@ -18021,7 +18232,9 @@ msgstr "\"no changes\""
 msgid ""
 "'.manifests[] | .name as $m | .changes[] | \"\\($m): \\(.action) \\"
 "(.resource.kind)/\\(.resource.name)\"'"
-msgstr "'.manifests[] | .name as $m | .changes[] | \"\\($m): \\(.action) \\(.resource.kind)/\\(.resource.name)\"'"
+msgstr ""
+"'.manifests[] | .name as $m | .changes[] | \"\\($m): \\(.action) \\"
+"(.resource.kind)/\\(.resource.name)\"'"
 
 #: src/reference/cli/plan.md:148
 msgid "差分計算時に除外されるフィールド"
@@ -18184,7 +18397,9 @@ msgstr "`--exit-code`"
 msgid ""
 "差分の有無を終了コードで返します。差分なしは `0`、エラーは `1`、差分ありは "
 "`2` です（[終了コード](#終了コード)）。"
-msgstr "Report whether differences exist through the exit code: `0` for no changes, `1` for an error, and `2` for differences (see [Exit codes](#終了コード))."
+msgstr ""
+"Report whether differences exist through the exit code: `0` for no changes, "
+"`1` for an error, and `2` for differences (see [Exit codes](#終了コード))."
 
 #: src/reference/cli/plan.md:208 src/reference/cli/state-diff.md:95
 #: src/reference/cli/state-drift.md:163
@@ -18218,7 +18433,9 @@ msgstr "`auto`"
 msgid ""
 "diff の色付け。`auto`（標準出力が TTY のときだけ）/ `on` / `off`。`--output "
 "json` では無視します。"
-msgstr "Colorize the diff: `auto` (only when standard output is a TTY) / `on` / `off`. Ignored with `--output json`."
+msgstr ""
+"Colorize the diff: `auto` (only when standard output is a TTY) / `on` / "
+"`off`. Ignored with `--output json`."
 
 #: src/reference/cli/plan.md:228
 msgid "実際に反映するときは [`tazuna apply`](./apply.md)"
@@ -18228,7 +18445,7 @@ msgstr "To actually apply, see [`tazuna apply`](./apply.md)"
 msgid "State 起点の差分は [`tazuna state diff`](./state-diff.md)"
 msgstr "For State-based diffs, see [`tazuna state diff`](./state-diff.md)"
 
-#: src/reference/cli/plan.md:230 src/reference/cli/status.md:91
+#: src/reference/cli/plan.md:230 src/reference/cli/status.md:104
 msgid "手動変更の検知は [`tazuna state drift`](./state-drift.md)"
 msgstr ""
 "For detecting manual changes, see [`tazuna state drift`](./state-drift.md)"
@@ -18313,20 +18530,21 @@ msgstr "Ready check per Kind"
 
 #: src/reference/cli/status.md:32
 msgid ""
-"Ready 判定は Kind（group を含む）に応じて分岐します。**Deployment / "
-"StatefulSet / DaemonSet / Pod / Job / CustomResourceDefinition 以外の Kind "
-"は、取得できた時点で即 `Ready` 扱い** になります（ConfigMap / Secret / "
-"Service / Ingress / Custom Resource など、readiness の概念を持たないリソース"
-"を画一的に扱うため）。 別の group にある同名 Kind の Custom Resource（例: "
-"`example.com/v1` の `Deployment`）も「その他」として扱います。"
+"Ready 判定は Kind（group を含む）に応じて分岐します。Deployment / "
+"StatefulSet / DaemonSet / Pod / Job / CustomResourceDefinition / "
+"PersistentVolumeClaim は Kind ごとの条件で判定し、**それ以外の Kind（Custom "
+"Resource を含む）は [kstatus](https://github.com/kubernetes-sigs/cli-utils/"
+"tree/master/pkg/kstatus) 互換の汎用判定** をします。 別の group にある同名 "
+"Kind の Custom Resource（例: `example.com/v1` の `Deployment`）も汎用判定で扱"
+"います。"
 msgstr ""
-"The Ready check branches by Kind (including its group). **Kinds other than "
-"Deployment / StatefulSet / DaemonSet / Pod / Job / CustomResourceDefinition "
-"are treated as `Ready` as soon as they can be fetched** (so that resources "
-"with no concept of readiness, such as ConfigMap / Secret / Service / "
-"Ingress / Custom Resource, are handled uniformly). A Custom Resource with "
-"the same Kind name in another group (e.g. `Deployment` in `example.com/v1`) "
-"is also treated as \"Others\"."
+"The Ready check branches by Kind (including its group). Deployment / "
+"StatefulSet / DaemonSet / Pod / Job / CustomResourceDefinition / "
+"PersistentVolumeClaim are checked with per-Kind conditions, and **all other "
+"Kinds (including Custom Resources) use a generic check compatible with "
+"[kstatus](https://github.com/kubernetes-sigs/cli-utils/tree/master/pkg/"
+"kstatus)**. A Custom Resource with the same Kind name in another group (e.g. "
+"`Deployment` in `example.com/v1`) also uses the generic check."
 
 #: src/reference/cli/status.md:37
 msgid ""
@@ -18389,23 +18607,73 @@ msgstr ""
 "`Complete` condition is `True`. `Error` if the `Failed` condition is `True`"
 
 #: src/reference/cli/status.md:49
-msgid "取得できた時点で `Ready`"
-msgstr "`Ready` as soon as it can be fetched"
+msgid "`status.phase == \"Bound\"`。`Lost` の場合は `Error`"
+msgstr "`status.phase == \"Bound\"`. `Error` if it is `Lost`"
 
-#: src/reference/cli/status.md:51
-msgid ""
-"readiness 概念を本来持たない Service / ConfigMap 等を `NotReady` で塗りつぶし"
-"てしまわない ための設計です。Ingress / Custom Resource 等で固有の readiness "
-"を見たい場合は、 別途 [Test plugin](../test-plugin.md) の `WaitUntil` を CEL "
-"で書くのが筋となります。"
+#: src/reference/cli/status.md:50
+msgid "その他（汎用判定）"
+msgstr "Others (generic check)"
+
+#: src/reference/cli/status.md:50
+msgid "下記の汎用判定に従う"
+msgstr "Follows the generic check below"
+
+#: src/reference/cli/status.md:52
+msgid "汎用判定は、次の順に見て最初に当てはまったもので決まります。"
 msgstr ""
-"This design avoids painting Service / ConfigMap and the like - which "
-"inherently have no concept of readiness - as `NotReady`. If you want to "
-"check readiness specific to Ingress / Custom Resource and so on, the proper "
-"approach is to write a `WaitUntil` in CEL with the separate [Test plugin](../"
-"test-plugin.md)."
+"The generic check looks at the following in order, and the first one that "
+"applies decides the result."
+
+#: src/reference/cli/status.md:54
+msgid ""
+"`status.observedGeneration` があり、`metadata.generation` より小さい → "
+"`NotReady`"
+msgstr ""
+"`status.observedGeneration` exists and is less than `metadata.generation` → "
+"`NotReady`"
+
+#: src/reference/cli/status.md:55
+msgid "`Stalled` condition が `True` → `Error`"
+msgstr "`Stalled` condition is `True` → `Error`"
+
+#: src/reference/cli/status.md:56
+msgid "`Reconciling` condition が `True` → `NotReady`"
+msgstr "`Reconciling` condition is `True` → `NotReady`"
 
 #: src/reference/cli/status.md:57
+msgid ""
+"`Ready` condition がある → その `status` が `True` なら `Ready`、それ以外"
+"（`False` / `Unknown`）は `NotReady`"
+msgstr ""
+"`Ready` condition exists → `Ready` if its `status` is `True`, otherwise "
+"(`False` / `Unknown`) `NotReady`"
+
+#: src/reference/cli/status.md:58
+msgid "どれにも当てはまらない → `Ready`"
+msgstr "None of the above apply → `Ready`"
+
+#: src/reference/cli/status.md:60
+msgid ""
+"`status.observedGeneration` を持たないリソースでは 1 を判定しません。 status "
+"や上記の condition を持たない ConfigMap / Secret / Service / Ingress 等は 5 "
+"に当たるので、 readiness 概念を本来持たないリソースを `NotReady` で塗りつぶす"
+"ことはありません。 cert-manager の `Certificate` や Flux / Crossplane のリ"
+"ソースなど、`Ready` / `Reconciling` / `Stalled` の condition を出す Custom "
+"Resource は、その condition に従って判定されます。 これらの condition を出さ"
+"ない Custom Resource で固有の readiness を見たい場合は、 別途 [Test plugin]"
+"(../test-plugin.md) の `WaitUntil` を CEL で書くのが筋となります。"
+msgstr ""
+"Step 1 is skipped for resources without `status.observedGeneration`. "
+"ConfigMap / Secret / Service / Ingress and others that have no status or "
+"none of the conditions above fall under step 5, so resources with no concept "
+"of readiness are never marked `NotReady`. Custom Resources that report "
+"`Ready` / `Reconciling` / `Stalled` conditions, such as cert-manager's "
+"`Certificate` or Flux / Crossplane resources, are judged by those "
+"conditions. To check resource-specific readiness for a Custom Resource that "
+"does not report these conditions, the proper approach is to write a "
+"`WaitUntil` in CEL with the [Test plugin](../test-plugin.md)."
+
+#: src/reference/cli/status.md:70
 msgid ""
 "3 カラム（STATUS / KIND / NAMESPACE/NAME）で出します。cluster-scoped リソース"
 "は NAMESPACE/NAME 列に namespace が付かず NAME のみが出ます。"
@@ -18414,7 +18682,7 @@ msgstr ""
 "scoped resources, the NAMESPACE/NAME column has no namespace and shows only "
 "NAME."
 
-#: src/reference/cli/status.md:73
+#: src/reference/cli/status.md:86
 msgid ""
 "State がまだ作られていない（一度も apply / sync されていない）Manifest は "
 "`(no state)` と表示されます。"
@@ -18422,24 +18690,24 @@ msgstr ""
 "A Manifest whose State has not been created yet (never applied / synced) is "
 "shown as `(no state)`."
 
-#: src/reference/cli/status.md:78 src/reference/cli/state-list.md:23
+#: src/reference/cli/status.md:91 src/reference/cli/state-list.md:23
 msgid ""
 "[グローバルフラグ](./index.md#グローバルフラグ) 以外に固有フラグはありませ"
 "ん。"
 msgstr ""
 "No specific flags besides the [global flags](./index.md#グローバルフラグ)."
 
-#: src/reference/cli/status.md:90 src/reference/cli/state-list.md:34
+#: src/reference/cli/status.md:103 src/reference/cli/state-list.md:34
 #: src/reference/cli/state-drift.md:197
 msgid "宣言 vs State の差分は [`tazuna state diff`](./state-diff.md)"
 msgstr ""
 "For the declared-vs-State diff, see [`tazuna state diff`](./state-diff.md)"
 
-#: src/reference/cli/status.md:92
+#: src/reference/cli/status.md:105
 msgid "適用は [`tazuna apply`](./apply.md)"
 msgstr "To apply, see [`tazuna apply`](./apply.md)"
 
-#: src/reference/cli/status.md:93
+#: src/reference/cli/status.md:106
 msgid "用語: [State](../../concepts/glossary.md#state)"
 msgstr "Terminology: [State](../../concepts/glossary.md#state)"
 
@@ -18628,7 +18896,11 @@ msgid ""
 "`--output json`（`-o json`）を付けると、表の代わりに JSON オブジェクトを 1 つ"
 "だけ標準出力に書きます。 ログは標準エラーに出るので混ざりません。差分が無いと"
 "きも `No changes detected.` ではなく JSON を出します。"
-msgstr "With `--output json` (`-o json`), a single JSON object is written to standard output instead of the table. Logs go to standard error, so they do not get mixed in. Even when there are no differences, JSON is written instead of `No changes detected.`."
+msgstr ""
+"With `--output json` (`-o json`), a single JSON object is written to "
+"standard output instead of the table. Logs go to standard error, so they do "
+"not get mixed in. Even when there are no differences, JSON is written "
+"instead of `No changes detected.`."
 
 #: src/reference/cli/state-diff.md:57 src/reference/cli/state-diff.md:65
 #: src/reference/cli/state-drift.md:103 src/reference/cli/state-drift.md:111
@@ -18689,7 +18961,8 @@ msgstr "\"def456...\""
 
 #: src/reference/cli/state-diff.md:80
 msgid "差分があれば `true`。`--exit-code` の判定と同じです。"
-msgstr "`true` if there are differences. Same as what `--exit-code` decides on."
+msgstr ""
+"`true` if there are differences. Same as what `--exit-code` decides on."
 
 #: src/reference/cli/state-diff.md:82 src/reference/cli/state-drift.md:139
 msgid "`manifests[].entries[].status`"
@@ -18711,7 +18984,9 @@ msgstr "`manifests[].entries[].resource`"
 msgid ""
 "State key を分解したもの。core group のリソースでは `group` が空文字、"
 "cluster-scoped のリソースでは `namespace` を省きます。"
-msgstr "The State key split into its parts. `group` is an empty string for core-group resources, and `namespace` is omitted for cluster-scoped resources."
+msgstr ""
+"The State key split into its parts. `group` is an empty string for core-"
+"group resources, and `namespace` is omitted for cluster-scoped resources."
 
 #: src/reference/cli/state-diff.md:85
 msgid "`manifests[].entries[].oldHash`"
@@ -18730,7 +19005,9 @@ msgstr "`manifests[].entries[].newHash`"
 msgid ""
 "Build 結果のハッシュ。`added` / `modified` / `always-sync` のときだけ入りま"
 "す。"
-msgstr "Hash of the Build result. Present only for `added` / `modified` / `always-sync`."
+msgstr ""
+"Hash of the Build result. Present only for `added` / `modified` / `always-"
+"sync`."
 
 #: src/reference/cli/state-diff.md:94
 msgid ""
@@ -19049,7 +19326,11 @@ msgid ""
 "`--output json`（`-o json`）を付けると、表の代わりに JSON オブジェクトを 1 つ"
 "だけ標準出力に書きます。 ログは標準エラーに出るので混ざりません。drift が無い"
 "ときも `No drift detected.` ではなく JSON を出します。"
-msgstr "With `--output json` (`-o json`), a single JSON object is written to standard output instead of the table. Logs go to standard error, so they do not get mixed in. Even when there is no drift, JSON is written instead of `No drift detected.`."
+msgstr ""
+"With `--output json` (`-o json`), a single JSON object is written to "
+"standard output instead of the table. Logs go to standard error, so they do "
+"not get mixed in. Even when there is no drift, JSON is written instead of "
+"`No drift detected.`."
 
 #: src/reference/cli/state-drift.md:100
 msgid "\"hasDrift\""
@@ -19091,7 +19372,9 @@ msgstr "`true` if there is drift. Same as what `--exit-code` decides on."
 msgid ""
 "Manifest 名。drift のある Manifest だけが入ります。drift が無ければ "
 "`manifests` は空配列です。"
-msgstr "Manifest name. Only Manifests with drift are included. When there is no drift, `manifests` is an empty array."
+msgstr ""
+"Manifest name. Only Manifests with drift are included. When there is no "
+"drift, `manifests` is an empty array."
 
 #: src/reference/cli/state-drift.md:142
 msgid "`manifests[].entries[].storedHash`"
@@ -20723,6 +21006,28 @@ msgstr ""
 "The documentation site is published by a separate workflow ([`docs.yaml`]"
 "(https://github.com/pepabo/tazuna/blob/main/.github/workflows/docs.yaml)), "
 "triggered by pushes to `main`. It is independent of release cutting."
+
+#~ msgid ""
+#~ "取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` / Custom "
+#~ "Resource など）"
+#~ msgstr ""
+#~ "Treated as Ready as soon as retrievable (`ConfigMap` / `Secret` / "
+#~ "`Service` / Custom Resource, etc.)"
+
+#~ msgid "取得できた時点で `Ready`"
+#~ msgstr "`Ready` as soon as it can be fetched"
+
+#~ msgid ""
+#~ "readiness 概念を本来持たない Service / ConfigMap 等を `NotReady` で塗りつ"
+#~ "ぶしてしまわない ための設計です。Ingress / Custom Resource 等で固有の "
+#~ "readiness を見たい場合は、 別途 [Test plugin](../test-plugin.md) の "
+#~ "`WaitUntil` を CEL で書くのが筋となります。"
+#~ msgstr ""
+#~ "This design avoids painting Service / ConfigMap and the like - which "
+#~ "inherently have no concept of readiness - as `NotReady`. If you want to "
+#~ "check readiness specific to Ingress / Custom Resource and so on, the "
+#~ "proper approach is to write a `WaitUntil` in CEL with the separate [Test "
+#~ "plugin](../test-plugin.md)."
 
 #~ msgid "registry のユーザー名。"
 #~ msgstr "Registry username."

@@ -11,6 +11,7 @@ Tazuna は [Semantic Versioning](https://semver.org/lang/ja/) に従い、
 | 移行元 | 移行先 | ガイド |
 |--------|--------|--------|
 | v0.x   | v1.0.0 | [v0 から v1 へ](./v0-to-v1.md) |
+| v1.x   | v2.0.0 | [v1 から v2 へ](./v1-to-v2.md) |
 
 ## 読み方
 

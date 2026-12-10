@@ -160,6 +160,44 @@ func TestWaitForReady_FailedJobFailsFast(t *testing.T) {
 	assert.Less(t, time.Since(start), 10*time.Second)
 }
 
+// Stalled な Custom Resource も、タイムアウトを待たずにエラーにする。
+// Ready=False の Custom Resource は Ready になるまで待つ (タイムアウトの対象になる)。
+func TestWaitForReady_StalledCustomResourceFailsFast(t *testing.T) {
+	t.Parallel()
+
+	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
+	stalled := named(newObject("example.com/v1", "Widget", 0, nil, map[string]any{
+		"conditions": conditions(map[string]any{"type": "Stalled", "status": "True", "reason": "InvalidSpec"}),
+	}), "stalled")
+	pending := named(newObject("example.com/v1", "Widget", 0, nil, map[string]any{
+		"conditions": conditions(map[string]any{"type": "Ready", "status": "False"}),
+	}), "pending")
+	c := fake.NewClientBuilder().WithScheme(runtime.NewScheme()).WithObjects(stalled.DeepCopy(), pending.DeepCopy()).Build()
+
+	start := time.Now()
+	err := waitForReady(context.Background(), c, logger, []client.Object{pending, stalled}, time.Minute, 10*time.Millisecond)
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "InvalidSpec")
+	assert.Contains(t, err.Error(), "default/stalled")
+	assert.Less(t, time.Since(start), 10*time.Second)
+}
+
+// Ready=False の Custom Resource は、Ready になるまで待つ。
+func TestWaitForReady_CustomResourceNotReadyTimesOut(t *testing.T) {
+	t.Parallel()
+
+	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
+	pending := named(newObject("example.com/v1", "Widget", 0, nil, map[string]any{
+		"conditions": conditions(map[string]any{"type": "Ready", "status": "False"}),
+	}), "pending")
+	c := fake.NewClientBuilder().WithScheme(runtime.NewScheme()).WithObjects(pending.DeepCopy()).Build()
+
+	err := waitForReady(context.Background(), c, logger, []client.Object{pending}, 50*time.Millisecond, 10*time.Millisecond)
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "timeout")
+	assert.Contains(t, err.Error(), "default/pending")
+}
+
 // タイムアウトしたら、Ready にならなかったものをすべて挙げる。Ready になったものは挙げない。
 func TestWaitForReady_TimeoutListsAllRemaining(t *testing.T) {
 	t.Parallel()

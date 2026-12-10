@@ -13,13 +13,15 @@ var (
 	podGK         = schema.GroupKind{Group: "", Kind: "Pod"}
 	jobGK         = schema.GroupKind{Group: "batch", Kind: "Job"}
 	crdGK         = schema.GroupKind{Group: "apiextensions.k8s.io", Kind: "CustomResourceDefinition"}
+	pvcGK         = schema.GroupKind{Group: "", Kind: "PersistentVolumeClaim"}
 )
 
 // IsReady は unstructured 化されたオブジェクトの Ready 状態を判定する。
-// 対応 Kind: Deployment, StatefulSet, DaemonSet, Pod, Job, CustomResourceDefinition。
-// 判定は Kind 名だけでなく group も見る (他 group の同名 Kind の CR を誤判定しないため)。
-// 上記以外は常に true を返す (ConfigMap, Secret, Service 等は即 Ready 扱い)。
-// Job が Failed の場合は、待っても Ready にならないためエラーを返す。
+// 個別に判定する Kind: Deployment, StatefulSet, DaemonSet, Pod, Job, CustomResourceDefinition,
+// PersistentVolumeClaim。判定は Kind 名だけでなく group も見る (他 group の同名 Kind の CR を誤判定しないため)。
+// 上記以外 (Custom Resource を含む) は IsGenericReady で kstatus 互換の汎用判定をする。
+// status を持たない ConfigMap / Secret / Service 等は、これまでどおり即 Ready になる。
+// Failed の Job、Lost の PVC、Stalled な汎用リソースは、待っても Ready にならないためエラーを返す。
 func IsReady(obj *unstructured.Unstructured) (bool, error) {
 	if obj == nil {
 		return false, nil
@@ -37,10 +39,10 @@ func IsReady(obj *unstructured.Unstructured) (bool, error) {
 		return IsJobReady(obj)
 	case crdGK:
 		return IsCRDReady(obj)
+	case pvcGK:
+		return IsPVCReady(obj)
 	default:
-		// その他のリソースタイプは即座に ready とみなす
-		// (ConfigMap, Secret, Service など)
-		return true, nil
+		return IsGenericReady(obj)
 	}
 }
 
@@ -192,4 +194,45 @@ func IsJobReady(u *unstructured.Unstructured) (bool, error) {
 func IsCRDReady(u *unstructured.Unstructured) (bool, error) {
 	status, _, _, found := findCondition(u, "Established")
 	return found && status == "True", nil
+}
+
+// IsPVCReady は PersistentVolumeClaim が Bound かどうかを確認します。
+// Lost (Bind 先の PersistentVolume が消えた) は待っても Bound に戻らないため、エラーを返す。
+// StorageClass が WaitForFirstConsumer の場合、PVC を使う Pod ができるまで Bound にならない点に注意。
+func IsPVCReady(u *unstructured.Unstructured) (bool, error) {
+	phase, _, _ := unstructured.NestedString(u.Object, "status", "phase")
+	switch phase {
+	case "Bound":
+		return true, nil
+	case "Lost":
+		return false, errors.Errorf("persistentvolumeclaim %s/%s is lost: its bound persistent volume no longer exists", u.GetNamespace(), u.GetName())
+	default:
+		return false, nil
+	}
+}
+
+// IsGenericReady は個別の判定を持たないリソース (Custom Resource など) の Ready 状態を、
+// kstatus の汎用ルールと同じ順で判定します。
+//  1. status.observedGeneration があり、metadata.generation より古い: Ready でない
+//  2. Stalled condition が True: 待っても進まないためエラー
+//  3. Reconciling condition が True: Ready でない
+//  4. Ready condition がある: その status が True なら Ready
+//  5. どれも無い: Ready (status を持たない ConfigMap / Secret / Service など)
+//
+// observedGeneration を持たないリソースは、コントローラが観測済みかどうかを判定できないため 1 は見ない。
+func IsGenericReady(u *unstructured.Unstructured) (bool, error) {
+	if observed, found, _ := unstructured.NestedInt64(u.Object, "status", "observedGeneration"); found && observed < u.GetGeneration() {
+		return false, nil
+	}
+	if status, reason, message, found := findCondition(u, "Stalled"); found && status == "True" {
+		gvk := u.GroupVersionKind()
+		return false, errors.Errorf("%s %s/%s is stalled: reason=%s message=%s", gvk.Kind, u.GetNamespace(), u.GetName(), reason, message)
+	}
+	if status, _, _, found := findCondition(u, "Reconciling"); found && status == "True" {
+		return false, nil
+	}
+	if status, _, _, found := findCondition(u, "Ready"); found {
+		return status == "True", nil
+	}
+	return true, nil
 }
