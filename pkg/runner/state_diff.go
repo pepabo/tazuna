@@ -16,7 +16,8 @@ import (
 	"go.opentelemetry.io/otel/trace"
 )
 
-// StateDiff は各managerのRender()で生成したオブジェクトとステートを比較し、差分を出力する
+// StateDiff は各managerのRender()で生成したオブジェクトとステートを比較し、差分を出力する。
+// 出力形式は WithOutputFormat で選ぶ。json はすべての manifest を比較し終えてから書く。
 func (t *TazunaRunner) StateDiff(
 	ctx context.Context,
 	tazuna v1.Tazuna,
@@ -52,6 +53,8 @@ func (t *TazunaRunner) StateDiff(
 		return false, err
 	}
 
+	asJSON := t.outputFormat == OutputFormatJSON
+	out := stateDiffOutputJSON{FormatVersion: outputFormatVersion, Manifests: []stateDiffManifestJSON{}}
 	for i, m := range tazuna.Spec.Manifests {
 		if m.Name == "" {
 			t.logger.WarnContext(ctx, "manifest has no name, skipping state diff", slog.Int("index", i), slog.String("type", string(m.Type)))
@@ -101,6 +104,10 @@ func (t *TazunaRunner) StateDiff(
 		}
 
 		hasDiff = true
+		if asJSON {
+			out.Manifests = append(out.Manifests, newStateDiffManifestJSON(m.Name, diffEntries))
+			continue
+		}
 		if _, err := fmt.Fprintf(w, "Manifest: %s\n", m.Name); err != nil {
 			return false, errors.WithStack(err)
 		}
@@ -120,6 +127,10 @@ func (t *TazunaRunner) StateDiff(
 		}
 	}
 
+	if asJSON {
+		out.HasChanges = hasDiff
+		return hasDiff, writeJSON(w, out)
+	}
 	if !hasDiff {
 		if _, err := fmt.Fprintln(w, "No changes detected."); err != nil {
 			return false, errors.WithStack(err)

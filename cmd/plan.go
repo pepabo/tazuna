@@ -18,21 +18,30 @@ var planCmd = &cobra.Command{
 	Short: "Show what would change if apply were run",
 	Long: `Build manifests, compare them against the live cluster, and display per-field diffs.
 
-The diff is computed client-side: each manifest's Build() output is rendered, every
-object is fetched from the live cluster, and util/diff.Diff produces a unified diff
-of the desired and current states.
-
-Although the slogan is "server-side dry-run", the actual implementation runs a
-client-side comparison. This trade-off keeps the command testable against the
-controller-runtime fake client, which does not fully support server-side apply
-with dry-run.
+Each manifest's Render() output is compared with the live cluster. Existing objects
+are sent to the API server as a server-side apply dry-run (field manager "tazuna",
+the same request apply sends), and the result is diffed against the live object, so
+server-side defaults and fields owned by other managers do not show up as changes.
+Jobs and Pods are not dry-run; they are reported as "to be recreated" when apply
+would delete and recreate them.
 
 Resources that do not yet exist on the cluster are reported as "to be created".
 GenesisSecret manifests are skipped because they are always-sync by design.
 
+With --output json, the result is written to stdout as a single JSON object
+instead of the text diff.
+
+By default the exit status does not depend on whether changes were found.
+With --exit-code, the command exits with:
+  0  no changes detected
+  1  an error occurred
+  2  changes were detected
+
 Examples:
   tazuna plan -f tazuna.yaml
   tazuna plan -f tazuna.yaml --tags web,batch
+  tazuna plan -f tazuna.yaml --exit-code
+  tazuna plan -f tazuna.yaml --output json
   tazuna plan -f tazuna.yaml --log-level debug
   tazuna plan -f tazuna.yaml --color on
   tazuna plan -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
@@ -64,6 +73,14 @@ Examples:
 		if err != nil {
 			return errors.WithStack(err)
 		}
+		outputFormat, err := getOutputFormat(cmd)
+		if err != nil {
+			return err
+		}
+		exitCode, err := cmd.Flags().GetBool("exit-code")
+		if err != nil {
+			return errors.WithStack(err)
+		}
 
 		k8sClient, restConfig, target, err := cliutil.NewK8sClientAndConfig()
 		if err != nil {
@@ -89,6 +106,7 @@ Examples:
 			runner.WithEnvironment(environment),
 			runner.WithRESTConfig(restConfig),
 			runner.WithColorMode(colorMode),
+			runner.WithOutputFormat(outputFormat),
 			runner.WithTFStateResolver(tfstates),
 		)
 
@@ -103,8 +121,12 @@ Examples:
 			return err
 		}
 
-		if err := r.Plan(ctx, *tazuna, path, os.Stdout); err != nil {
+		hasChanges, err := r.Plan(ctx, *tazuna, path, os.Stdout)
+		if err != nil {
 			return errors.WithStack(err)
+		}
+		if exitCode && hasChanges {
+			return &exitCodeError{code: exitCodeChangesDetected}
 		}
 		return nil
 	},
@@ -113,6 +135,8 @@ Examples:
 func init() {
 	addTagsFlag(planCmd, "Filter manifests by tag; only matching tags are planned")
 	addORASPullFlags(planCmd)
-	planCmd.Flags().String("color", "auto", "Colorize diff output: auto|on|off (auto = on when stdout is a TTY)")
+	planCmd.Flags().String("color", "auto", "Colorize diff output: auto|on|off (auto = on when stdout is a TTY); ignored with --output json")
+	planCmd.Flags().Bool("exit-code", false, "Exit with status 2 when changes are detected (0 = no changes, 1 = error, 2 = changes)")
+	addOutputFlag(planCmd)
 	rootCmd.AddCommand(planCmd)
 }

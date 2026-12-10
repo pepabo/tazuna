@@ -103,6 +103,16 @@ State key の形式は `manifest/group/version/kind/namespace/name`（cluster-sc
 `namespace` 抜き）で固定なので、grep ベースの後段処理に十分なります。
 詳細は [State の内部構造 - State key](../reference/state.md#state-key) を参照してください。
 
+後段で機械的に処理するなら、表を grep するより `--output json` を使うほうが確実です。
+Manifest・Diff type・リソースがそれぞれフィールドに分かれて出ます
+（形式は [`tazuna state diff` の JSON 出力](../reference/cli/state-diff.md#json-出力) を参照）。
+
+```bash
+# removed のエントリだけを State key で列挙する
+tazuna state diff -f tazuna.yaml --output json \
+  | jq -r '.manifests[].entries[] | select(.status == "removed") | .key'
+```
+
 通知の最小プロトタイプ:
 
 ```bash
