@@ -115,6 +115,12 @@ func (t *TazunaRunner) DestroyResourcesOnCluster(
 	ctx = lockCtx
 
 	store := state.NewConfigMapStateStore(t.k8sClient, t.logger)
+
+	// 削除を始める前に全 manifest の削除対象を集め、削除保護の付いたリソースが 1 件でも
+	// あれば何も消さずに終える。manifest ごとに確かめると、保護に当たるまでに処理した
+	// manifest だけが消えた中途半端な状態になるため。
+	var targets []manifestDestroyTargets
+	var allObjects []client.Object
 	for _, m := range ordered {
 		// タグフィルタリングのチェック
 		if !matchesTags(m, t.tags) {
@@ -126,24 +132,50 @@ func (t *TazunaRunner) DestroyResourcesOnCluster(
 		if !ok {
 			return fmt.Errorf("unsupported type: %s", m.Type)
 		}
-		if err := t.destroyManifest(ctx, m, mgr, store); err != nil {
-			if m.Name != "" {
-				return errors.Wrapf(err, "failed to destroy manifest %q", m.Name)
-			}
-			return errors.Wrapf(err, "failed to destroy manifest %s", m.Path)
+		groups, err := t.collectDestroyTargets(ctx, m, mgr, store)
+		if err != nil {
+			return wrapDestroyManifestErr(err, m)
+		}
+		targets = append(targets, manifestDestroyTargets{manifest: m, groups: groups})
+		for _, group := range groups {
+			allObjects = append(allObjects, group...)
+		}
+	}
+
+	if err := resource.CheckDeletionProtection(ctx, t.k8sClient, allObjects); err != nil {
+		return errors.Wrap(err, "destroy aborted; no resources were deleted")
+	}
+
+	for _, target := range targets {
+		if err := t.deleteManifestTargets(ctx, target, store); err != nil {
+			return wrapDestroyManifestErr(err, target.manifest)
 		}
 	}
 
 	return nil
 }
 
-// destroyManifest は 1 manifest 分のリソースを削除し、消えきったら state を削除する。
-func (t *TazunaRunner) destroyManifest(ctx context.Context, m v1.Manifest, mgr manager.Manager, store state.StateStore) error {
+// manifestDestroyTargets は 1 manifest 分の削除対象を、削除する順のグループに分けたもの。
+type manifestDestroyTargets struct {
+	manifest v1.Manifest
+	groups   [][]client.Object
+}
+
+func wrapDestroyManifestErr(err error, m v1.Manifest) error {
+	if m.Name != "" {
+		return errors.Wrapf(err, "failed to destroy manifest %q", m.Name)
+	}
+	return errors.Wrapf(err, "failed to destroy manifest %s", m.Path)
+}
+
+// collectDestroyTargets は 1 manifest 分の削除対象 (render 結果と state にだけ残っているもの)
+// を集め、Kind ごとに削除する順のグループに分けて返す。クラスタは変更しない。
+func (t *TazunaRunner) collectDestroyTargets(ctx context.Context, m v1.Manifest, mgr manager.Manager, store state.StateStore) ([][]client.Object, error) {
 	t.logger.InfoContext(ctx, "destroy with manager", slog.String("type", string(m.Type)), slog.String("manifest", m.Path), slog.String("name", m.Name))
 
 	rendered, err := mgr.DestroyTargets(ctx, t.logger, m)
 	if err != nil {
-		return errors.WithStack(err)
+		return nil, errors.WithStack(err)
 	}
 
 	// render 結果を state key で識別する。cluster-scoped の注入 namespace もここで落ちる。
@@ -152,7 +184,7 @@ func (t *TazunaRunner) destroyManifest(ctx context.Context, m v1.Manifest, mgr m
 	for _, obj := range rendered {
 		key, err := scoper.stateKeyFor(ctx, m.Name, obj)
 		if err != nil {
-			return errors.Wrapf(err, "failed to build state key for %s", objectDisplay(obj))
+			return nil, errors.Wrapf(err, "failed to build state key for %s", objectDisplay(obj))
 		}
 		renderedKeys[key.String()] = true
 	}
@@ -163,10 +195,10 @@ func (t *TazunaRunner) destroyManifest(ctx context.Context, m v1.Manifest, mgr m
 	if m.Name != "" {
 		stateData, err := store.Get(ctx, m.Name)
 		if err != nil {
-			return errors.Wrap(err, "failed to get state")
+			return nil, errors.Wrap(err, "failed to get state")
 		}
 		if err := scoper.normalizeStoredEntries(stateData); err != nil {
-			return errors.Wrap(err, "failed to normalize state keys")
+			return nil, errors.Wrap(err, "failed to normalize state keys")
 		}
 		keys := make([]string, 0, len(stateData.Entries))
 		for key := range stateData.Entries {
@@ -186,7 +218,7 @@ func (t *TazunaRunner) destroyManifest(ctx context.Context, m v1.Manifest, mgr m
 				continue
 			}
 			if err != nil {
-				return errors.Wrapf(err, "failed to build object from state key %s", key)
+				return nil, errors.Wrapf(err, "failed to build object from state key %s", key)
 			}
 			t.logger.InfoContext(ctx, "resource is only in state; deleting it as well",
 				slog.String("manifest", m.Name),
@@ -195,7 +227,14 @@ func (t *TazunaRunner) destroyManifest(ctx context.Context, m v1.Manifest, mgr m
 		}
 	}
 
-	for _, group := range planDestroyGroups(rendered, stateOnly) {
+	return planDestroyGroups(rendered, stateOnly), nil
+}
+
+// deleteManifestTargets は collectDestroyTargets で集めた 1 manifest 分のリソースを
+// グループごとに削除して消えきるのを待ち、すべて消えたら state を削除する。
+func (t *TazunaRunner) deleteManifestTargets(ctx context.Context, target manifestDestroyTargets, store state.StateStore) error {
+	m := target.manifest
+	for _, group := range target.groups {
 		for _, obj := range group {
 			t.logger.DebugContext(ctx, "trying to delete an object", slog.String("resource", objectDisplay(obj)))
 			if err := deleteForDestroy(ctx, t.k8sClient, obj); err != nil {

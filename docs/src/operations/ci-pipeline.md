@@ -115,6 +115,9 @@ jobs:
 - ブートストラップ初期 / Manifest 数が少ない: `tazuna apply` が単純で予測しやすい。
 - Manifest 数が増えて 1 回の `apply` が重くなった: `--sync` で差分のみに絞る。
 - `removed` の自動削除が欲しい: `--sync --prune`。誤削除のリスクと相談。
+  レンダリング事故での一括削除に備えて `--max-prune` で件数を絞り、Namespace / CRD / PVC など
+  消えると困るリソースには削除保護のアノテーションを付けておく
+  （[prune の歯止め](../reference/cli/apply.md#prune-の歯止め)）。
 
 ### `--atomic` を使うか
 

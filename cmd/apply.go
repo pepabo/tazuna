@@ -26,7 +26,11 @@ diffed against the saved state, and only added/modified resources are applied.
 Resources whose hash has not changed are skipped.
 
 With --prune (requires --sync), resources that exist in the state but not in the
-current manifest output are deleted from the cluster.
+current manifest output are deleted from the cluster. --max-prune N (requires --prune)
+limits how many resources a single manifest may prune; a manifest that would prune more
+is not changed at all and apply fails. Resources whose live object carries the
+annotation tazuna.pepabo.com/prevent-deletion: "true" are never pruned; a manifest that
+would prune one is not changed at all and apply fails.
 
 With --atomic (requires --sync), state is saved only after all manifests have been
 processed successfully; if any error occurs, the previously stored state is left
@@ -47,6 +51,7 @@ Examples:
   tazuna apply -f tazuna.yaml --log-level debug
   tazuna apply -f tazuna.yaml --sync
   tazuna apply -f tazuna.yaml --sync --prune
+  tazuna apply -f tazuna.yaml --sync --prune --max-prune 5
   tazuna apply -f tazuna.yaml --sync --atomic
   tazuna apply -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
@@ -69,6 +74,11 @@ Examples:
 
 		tags := getTags(cmd)
 
+		applyOpts, err := applyOptionsFromFlags(cmd)
+		if err != nil {
+			return err
+		}
+
 		k8sClient, restConfig, target, err := cliutil.NewK8sClientAndConfig()
 		if err != nil {
 			return err
@@ -77,42 +87,6 @@ Examples:
 		orasOpts, err := buildORASPullOptions(cmd)
 		if err != nil {
 			return err
-		}
-
-		sync, err := cmd.Flags().GetBool("sync")
-		if err != nil {
-			return errors.WithStack(err)
-		}
-		prune, err := cmd.Flags().GetBool("prune")
-		if err != nil {
-			return errors.WithStack(err)
-		}
-		atomic, err := cmd.Flags().GetBool("atomic")
-		if err != nil {
-			return errors.WithStack(err)
-		}
-
-		parallelism, err := cmd.Flags().GetInt("parallelism")
-		if err != nil {
-			return errors.WithStack(err)
-		}
-		if parallelism < 1 {
-			return errors.Newf("--parallelism must be at least 1, got %d", parallelism)
-		}
-
-		// --prune / --atomic は --sync 必須。CLI 層で早期に弾く。
-		if prune && !sync {
-			return errors.New("--prune requires --sync")
-		}
-		if atomic && !sync {
-			return errors.New("--atomic requires --sync")
-		}
-
-		applyOpts := runner.ApplyOptions{
-			Sync:        sync,
-			Prune:       prune,
-			Atomic:      atomic,
-			Parallelism: parallelism,
 		}
 
 		environment := cliutil.Environment(cmd)
@@ -148,13 +122,70 @@ Examples:
 	},
 }
 
+// applyOptionsFromFlags は apply のフラグから runner.ApplyOptions を組み立てる。
+// フラグの組み合わせの誤りは、クラスタに接続する前にここで弾く。
+func applyOptionsFromFlags(cmd *cobra.Command) (runner.ApplyOptions, error) {
+	flags := cmd.Flags()
+	sync, err := flags.GetBool("sync")
+	if err != nil {
+		return runner.ApplyOptions{}, errors.WithStack(err)
+	}
+	prune, err := flags.GetBool("prune")
+	if err != nil {
+		return runner.ApplyOptions{}, errors.WithStack(err)
+	}
+	maxPrune, err := flags.GetInt("max-prune")
+	if err != nil {
+		return runner.ApplyOptions{}, errors.WithStack(err)
+	}
+	atomic, err := flags.GetBool("atomic")
+	if err != nil {
+		return runner.ApplyOptions{}, errors.WithStack(err)
+	}
+	parallelism, err := flags.GetInt("parallelism")
+	if err != nil {
+		return runner.ApplyOptions{}, errors.WithStack(err)
+	}
+
+	if parallelism < 1 {
+		return runner.ApplyOptions{}, errors.Newf("--parallelism must be at least 1, got %d", parallelism)
+	}
+	// --prune / --atomic は --sync 必須、--max-prune は --prune 必須。
+	if prune && !sync {
+		return runner.ApplyOptions{}, errors.New("--prune requires --sync")
+	}
+	if atomic && !sync {
+		return runner.ApplyOptions{}, errors.New("--atomic requires --sync")
+	}
+	if maxPrune < 0 {
+		return runner.ApplyOptions{}, errors.Newf("--max-prune must not be negative, got %d", maxPrune)
+	}
+	if flags.Changed("max-prune") && !prune {
+		return runner.ApplyOptions{}, errors.New("--max-prune requires --prune")
+	}
+
+	return runner.ApplyOptions{
+		Sync:        sync,
+		Prune:       prune,
+		MaxPrune:    maxPrune,
+		Atomic:      atomic,
+		Parallelism: parallelism,
+	}, nil
+}
+
+// addApplyFlags は apply 固有のフラグを cmd に登録する。
+func addApplyFlags(cmd *cobra.Command) {
+	cmd.Flags().Bool("sync", false, "Enable differential apply: only added/modified resources are applied based on the saved state")
+	cmd.Flags().Bool("prune", false, "Delete resources that exist in the state but not in the current manifest output (requires --sync)")
+	cmd.Flags().Int("max-prune", 0, "Maximum number of resources a single manifest may prune; a manifest exceeding it is left unchanged and apply fails (0 means unlimited, requires --prune)")
+	cmd.Flags().Bool("atomic", false, "Save state only after all manifests succeed; leaves the state untouched on error, but does not roll back applied resources (requires --sync)")
+	cmd.Flags().Int("parallelism", 10, "Maximum number of manifests applied concurrently within a dependsOn layer")
+}
+
 func init() {
 	addTagsFlag(applyCmd, "Filter manifests by tag; only matching tags are applied")
 	addORASPullFlags(applyCmd)
-	applyCmd.Flags().Bool("sync", false, "Enable differential apply: only added/modified resources are applied based on the saved state")
-	applyCmd.Flags().Bool("prune", false, "Delete resources that exist in the state but not in the current manifest output (requires --sync)")
-	applyCmd.Flags().Bool("atomic", false, "Save state only after all manifests succeed; leaves the state untouched on error, but does not roll back applied resources (requires --sync)")
-	applyCmd.Flags().Int("parallelism", 10, "Maximum number of manifests applied concurrently within a dependsOn layer")
+	addApplyFlags(applyCmd)
 	rootCmd.AddCommand(applyCmd)
 
 }
