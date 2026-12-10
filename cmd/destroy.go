@@ -25,6 +25,10 @@ Two safety guards are in place:
      Otherwise it exits with a non-zero status before touching the cluster.
   2. A confirmation prompt is shown before execution (skip with --force)
 
+Resources whose live object carries the annotation
+tazuna.pepabo.com/prevent-deletion: "true" are protected. If any target resource is
+protected, destroy fails before deleting anything.
+
 Use the --tags flag to target only manifests with the specified tags.
 
 Examples:

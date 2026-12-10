@@ -5,7 +5,7 @@ Tazuna の中心となるコマンドです。
 
 ```text
 tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
-             [--sync [--prune] [--atomic]] [--parallelism N]
+             [--sync [--prune [--max-prune N]] [--atomic]] [--parallelism N]
 ```
 
 ## 振る舞い
@@ -50,6 +50,38 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 
 `--prune` / `--atomic` を `--sync` 無しで指定するとバリデーションエラーになります。
 
+## prune の歯止め
+
+レンダリング事故（values の取り違え、kustomize の path の誤りなど）で Build 結果がごっそり減ると、
+`--sync --prune` は State にある Namespace / CRD / PVC などをまとめて削除してしまいます。
+これを止める仕組みが 2 つあります。どちらも、引っかかった Manifest は **apply も prune も
+State の保存もせず** にエラー終了します（終了コード `1`）。
+判定は Manifest ごとに、その Manifest のリソースに触れる前に行います。
+同じ層で並列に処理している他の Manifest や、前の層の Manifest の反映は戻しません。
+
+- **`--max-prune N`**: 1 つの Manifest で prune するリソースが `N` 件を超えたら止める。
+  `0`（デフォルト）は無制限。`--prune` 必須で、負数はエラーになる。
+  件数には、種類ごとクラスタから消えていて State から外すだけのもの（CRD を手で消した CR など）は含めない。
+- **削除保護アノテーション**: prune の対象のうち、**クラスタ上のオブジェクト** に
+  `tazuna.pepabo.com/prevent-deletion: "true"` が付いているものがあれば止める。
+  エラーメッセージに保護されたリソースを挙げる。
+
+  ```yaml
+  metadata:
+    annotations:
+      tazuna.pepabo.com/prevent-deletion: "true"
+  ```
+
+  - 値は `true` / `false`（`True` / `1` / `0` なども可）で解釈する。`false` 系なら保護しない。
+    それ以外の解釈できない値は、取り違えで消さないよう保護として扱う。
+  - prune の対象は Build 結果から消えているため、判定にはライブのオブジェクトを使う。
+    Manifest に書いたアノテーションは、一度 `apply` してクラスタに載ってから効く。
+  - 保護を外すには、アノテーションを `"false"` にした（または消した）Manifest を一度 `apply` するか、
+    `kubectl annotate <resource> tazuna.pepabo.com/prevent-deletion-` で外す。
+    Manifest から消したリソースは `apply` で更新できないので、後者を使う。
+  - [`tazuna destroy`](./destroy.md#削除保護) も同じアノテーションのリソースを削除しない。
+  - 通常 `apply` での Job / Pod の作り直し（Delete → Create）は対象外。
+
 ## フラグ
 
 [グローバルフラグ](./index.md#グローバルフラグ) に加えて次を受け付けます。
@@ -61,6 +93,7 @@ tazuna apply [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
 | `--offline`   | -          | bool     | `false`    | `type: oras` の Manifest で、registry へのアクセスを禁止します。キャッシュにヒットしなければエラーになります。 |
 | `--sync`      | -          | bool     | `false`    | 差分モードを有効化。state と Build 結果の差分のみを反映する。 |
 | `--prune`     | -          | bool     | `false`    | state にあって Build 結果に無いリソースを削除する。`--sync` 必須。 |
+| `--max-prune` | -          | int      | `0`        | 1 つの Manifest で prune してよいリソース数の上限。超える Manifest は何も変更せずにエラー終了する。`0` は無制限。`--prune` 必須。 |
 | `--atomic`    | -          | bool     | `false`    | 全 Manifest 成功後にまとめて state を保存する。途中エラーで state を変更しない（適用したリソースは戻さない）。`--sync` 必須。 |
 | `--parallelism` | -        | int      | `10`       | `dependsOn` の同じ層で同時に apply する Manifest 数の上限。1 以上。 |
 
@@ -80,6 +113,9 @@ tazuna apply -f tazuna.yaml --sync
 
 # 差分モード + 不要リソースの削除
 tazuna apply -f tazuna.yaml --sync --prune
+
+# 1 Manifest あたり 5 件を超える prune は止める
+tazuna apply -f tazuna.yaml --sync --prune --max-prune 5
 
 # 差分モード + atomic (途中エラーで state を更新しない)
 tazuna apply -f tazuna.yaml --sync --atomic

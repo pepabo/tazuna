@@ -31,6 +31,11 @@ import (
 // Prune が true のとき、removed (state にあるが manifest に無い) リソースを Delete
 // する。Sync が前提で、単独で指定された場合は呼び出し側でエラーにすること。
 //
+// MaxPrune は Prune のとき、1 manifest で削除してよいリソース数の上限。超える manifest は
+// 何も変更せずにエラーにする。0 は無制限。Prune なしで正の値を指定するとエラーになる。
+// また Prune では、ライブのオブジェクトに resource.PreventDeletionAnnotation が付いた
+// リソースが削除対象にあると、その manifest は何も変更せずにエラーにする。
+//
 // Atomic が true のとき、Sync 時の state 保存を全 manifest 処理完了後にまとめて行う。
 //
 // Parallelism は dependsOn の同一層内で同時に適用する manifest 数の上限。
@@ -38,6 +43,7 @@ import (
 type ApplyOptions struct {
 	Sync        bool
 	Prune       bool
+	MaxPrune    int
 	Atomic      bool
 	Parallelism int
 }

@@ -330,7 +330,7 @@ Job / Pod に付ける `tazuna.pepabo.com/applied-content-hash` アノテーシ�
 |---------------|---------------------------------------------------------|-----------------------|
 | `added`       | Build 結果に存在し、State に無い                        | 反映する              |
 | `modified`    | 両方に存在するが、ContentHash が異なる                  | 反映する              |
-| `removed`     | State に存在し、Build 結果に無い                        | デフォルトはスキップ。`--prune` のときだけ削除 |
+| `removed`     | State に存在し、Build 結果に無い                        | デフォルトはスキップ。`--prune` のときだけ削除（[`--max-prune` と削除保護](./cli/apply.md#prune-の歯止め) で止められる） |
 | `always-sync` | 差分計算をスキップし、常に同期扱いとする                 | 反映する              |
 
 `state diff` の出力は **`added` → `modified` → `removed` → `always-sync`** の順、

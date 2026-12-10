@@ -42,6 +42,7 @@ func (t *TazunaRunner) Apply(
 			attribute.String("tazuna.yaml.path", tazunaYAMLPath),
 			attribute.Bool("apply.sync", t.applyOpts.Sync),
 			attribute.Bool("apply.prune", t.applyOpts.Prune),
+			attribute.Int("apply.max_prune", t.applyOpts.MaxPrune),
 			attribute.Bool("apply.atomic", t.applyOpts.Atomic),
 			attribute.Int("apply.parallelism", t.applyOpts.parallelism()),
 			attribute.Int("manifests.count", len(tazuna.Spec.Manifests)),
@@ -58,6 +59,12 @@ func (t *TazunaRunner) Apply(
 	}
 	if t.applyOpts.Atomic && !t.applyOpts.Sync {
 		return errors.New("atomic requires sync mode")
+	}
+	if t.applyOpts.MaxPrune < 0 {
+		return errors.Newf("max prune must not be negative, got %d", t.applyOpts.MaxPrune)
+	}
+	if t.applyOpts.MaxPrune > 0 && !t.applyOpts.Prune {
+		return errors.New("max prune requires prune")
 	}
 
 	// includesフィールドがあるマニフェストを展開する
@@ -406,6 +413,16 @@ func (t *TazunaRunner) SyncManifest(
 
 	diffEntries := state.ComputeDiff(stateData, currentEntries, alwaysSyncKeys)
 
+	// prune する場合は、クラスタに触れる前に削除対象を確定し、件数の上限と削除保護を
+	// 確かめる。どちらかに引っかかったら、この manifest は apply も prune もしない。
+	var prune *prunePlan
+	if t.applyOpts.Prune {
+		prune, err = t.planPrune(ctx, m.Name, diffEntries)
+		if err != nil {
+			return err
+		}
+	}
+
 	if len(diffEntries) > 0 {
 		// 新しいステートデータを構築（既存エントリをコピー）
 		newEntries := make(map[string]state.StateEntry, len(stateData.Entries))
@@ -436,20 +453,15 @@ func (t *TazunaRunner) SyncManifest(
 				appliedKeys = append(appliedKeys, entry.Key)
 
 			case state.DiffTypeRemoved:
-				if t.applyOpts.Prune {
-					// StateKeyからunstructuredオブジェクトを構築して削除
-					obj, err := resolveObjectFromStateKey(t.restMapper(), entry.Key)
-					if errors.Is(err, errResourceTypeGone) {
+				if prune != nil {
+					if prune.typeGone[entry.Key] {
 						// CRD ごと削除された等で種類自体が無い = オブジェクトも存在しない
-						t.logger.WarnContext(ctx, "resource type no longer exists; dropping from state",
-							slog.String("manifest", m.Name),
-							slog.String("resource", resourceDisplay),
-							slog.String("error", err.Error()))
 						delete(newEntries, entry.Key)
 						continue
 					}
-					if err != nil {
-						return errors.Wrapf(err, "failed to build object from state key %s", entry.Key)
+					obj, ok := prune.objects[entry.Key]
+					if !ok {
+						return fmt.Errorf("prune target not found for key %s", entry.Key)
 					}
 					if err := resource.DeleteObject(ctx, t.k8sClient, obj); err != nil {
 						return errors.Wrapf(err, "failed to delete resource %s", resourceDisplay)
@@ -522,6 +534,57 @@ func (t *TazunaRunner) SyncManifest(
 	}
 
 	return nil
+}
+
+// prunePlan は 1 manifest 分の prune 対象。
+type prunePlan struct {
+	// objects は削除するオブジェクト (state key → オブジェクト)。
+	objects map[string]client.Object
+	// typeGone は種類ごとクラスタから消えている state key。削除せず state から落とす。
+	typeGone map[string]bool
+}
+
+// planPrune は diffEntries の removed から prune 対象を組み立て、削除の前に
+// ApplyOptions.MaxPrune の上限と削除保護 (resource.PreventDeletionAnnotation) を確かめる。
+func (t *TazunaRunner) planPrune(ctx context.Context, manifestName string, diffEntries []state.DiffEntry) (*prunePlan, error) {
+	plan := &prunePlan{
+		objects:  map[string]client.Object{},
+		typeGone: map[string]bool{},
+	}
+	var targets []client.Object
+	for _, entry := range diffEntries {
+		if entry.DiffType != state.DiffTypeRemoved {
+			continue
+		}
+		obj, err := resolveObjectFromStateKey(t.restMapper(), entry.Key)
+		if errors.Is(err, errResourceTypeGone) {
+			t.logger.WarnContext(ctx, "resource type no longer exists; dropping from state",
+				slog.String("manifest", manifestName),
+				slog.String("resource", formatDiffResourceKey(entry.Key)),
+				slog.String("error", err.Error()))
+			plan.typeGone[entry.Key] = true
+			continue
+		}
+		if err != nil {
+			return nil, errors.Wrapf(err, "failed to build object from state key %s", entry.Key)
+		}
+		plan.objects[entry.Key] = obj
+		targets = append(targets, obj)
+	}
+
+	if limit := t.applyOpts.MaxPrune; limit > 0 && len(targets) > limit {
+		names := make([]string, 0, len(targets))
+		for _, obj := range targets {
+			names = append(names, objectDisplay(obj))
+		}
+		return nil, errors.Newf("manifest %q would prune %d resources, exceeding --max-prune %d; nothing in this manifest was changed: %s",
+			manifestName, len(targets), limit, strings.Join(names, ", "))
+	}
+
+	if err := resource.CheckDeletionProtection(ctx, t.k8sClient, targets); err != nil {
+		return nil, errors.Wrapf(err, "manifest %q cannot be pruned; nothing in this manifest was changed", manifestName)
+	}
+	return plan, nil
 }
 
 // lockTargetManifestNames は state ロックの対象となる manifest 名を返す。
