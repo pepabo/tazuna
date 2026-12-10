@@ -5,7 +5,7 @@
 既存のリソースは server-side dry-run で比較します。クラスタは何も変更しません。
 
 ```text
-tazuna plan [-f tazuna.yaml] [--tags ...] [--no-cache | --offline]
+tazuna plan [-f tazuna.yaml] [--tags ...] [--no-cache | --offline] [--exit-code] [--output text|json]
 ```
 
 ## 振る舞い
@@ -76,6 +76,75 @@ Manifest: migrate
 
 差分が無い場合は `No changes detected.` の 1 行だけが出ます。
 
+### JSON 出力
+
+`--output json`（`-o json`）を付けると、上のテキストの代わりに JSON オブジェクトを 1 つだけ標準出力に書きます。
+ログは標準エラーに出るので混ざりません。差分が無いときも `No changes detected.` ではなく JSON を出します。
+`--color` は無視し、色は付けません。
+
+```json
+{
+  "formatVersion": 1,
+  "hasChanges": true,
+  "manifests": [
+    {
+      "name": "nginx",
+      "changes": [
+        {
+          "action": "create",
+          "resource": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "namespace": "default",
+            "name": "nginx-new"
+          }
+        },
+        {
+          "action": "update",
+          "resource": {
+            "apiVersion": "v1",
+            "kind": "ConfigMap",
+            "namespace": "default",
+            "name": "nginx-conf"
+          },
+          "diff": "  {\n   \"apiVersion\": \"v1\",\n ..."
+        }
+      ]
+    }
+  ]
+}
+```
+
+| フィールド | 説明 |
+|------------|------|
+| `formatVersion` | JSON の形式のバージョン。フィールドの削除や意味の変更をしたときに上げます。 |
+| `hasChanges` | apply で変わるリソースがあれば `true`。`--exit-code` の判定と同じです。 |
+| `manifests[].name` | Manifest 名。差分のある Manifest だけが入ります。差分が無ければ `manifests` は空配列です。 |
+| `manifests[].changes[].action` | `create`（テキストの `+`）/ `update`（`~`）/ `replace`（`-/+`） |
+| `manifests[].changes[].resource` | Build 結果の `apiVersion` / `kind` / `namespace` / `name`。cluster-scoped のリソースでは `namespace` を省きます。 |
+| `manifests[].changes[].diff` | `update` / `replace` のときの unified diff。テキスト出力と同じ内容（Secret の値は伏せたもの）で、行頭のインデントは付けません。`create` では省きます。 |
+
+## 終了コード
+
+デフォルトでは、差分の有無で終了コードは変わりません（エラーなら `1`、それ以外は `0`）。
+`--exit-code` を付けると、[`state diff`](./state-diff.md) / [`state drift`](./state-drift.md) と同じく次の終了コードで終わります。
+
+| 終了コード | 意味 |
+|------------|------|
+| `0` | apply しても何も変わらない |
+| `1` | エラー |
+| `2` | apply で変わるリソースがある |
+
+```bash
+rc=0
+tazuna plan -f tazuna.yaml --exit-code --output json > plan.json || rc=$?
+case "$rc" in
+  0) echo "no changes" ;;
+  2) jq -r '.manifests[] | .name as $m | .changes[] | "\($m): \(.action) \(.resource.kind)/\(.resource.name)"' plan.json ;;
+  *) exit "$rc" ;;
+esac
+```
+
 ### 差分計算時に除外されるフィールド
 
 ノイズを避けるため、live と dry-run 結果の比較前に次のフィールドは取り除かれます。
@@ -135,6 +204,9 @@ Manifest: db
 | フラグ        | エイリアス | 型       | デフォルト | 説明 |
 |---------------|------------|----------|------------|------|
 | `--tags`      | `-t`       | []string | `[]`       | 指定タグのいずれかが付いている Manifest だけを plan 対象にします（OR 評価）。 |
+| `--exit-code` | -          | bool     | `false`    | 差分の有無を終了コードで返します。差分なしは `0`、エラーは `1`、差分ありは `2` です（[終了コード](#終了コード)）。 |
+| `--output`    | `-o`       | string   | `text`     | 出力形式。`text` または `json`（[JSON 出力](#json-出力)）。 |
+| `--color`     | -          | string   | `auto`     | diff の色付け。`auto`（標準出力が TTY のときだけ）/ `on` / `off`。`--output json` では無視します。 |
 | `--no-cache`  | -          | bool     | `false`    | `type: oras` の Manifest で、キャッシュを使わずに常に registry から再取得します。 |
 | `--offline`   | -          | bool     | `false`    | `type: oras` の Manifest で、registry へのアクセスを禁止します。キャッシュにヒットしなければエラーになります。 |
 
@@ -146,6 +218,8 @@ Manifest: db
 tazuna plan
 tazuna plan -f tazuna.yaml
 tazuna plan -f tazuna.yaml --tags web,batch
+tazuna plan -f tazuna.yaml --exit-code
+tazuna plan -f tazuna.yaml --output json
 tazuna plan -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
 ```
 

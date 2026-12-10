@@ -116,7 +116,8 @@ func TestApply_SyncUsesManagerRender(t *testing.T) {
 	// plan も Render の結果 (namespace 補完済み) で既存リソースと突き合わせる
 	r3 := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 	var buf bytes.Buffer
-	require.NoError(t, r3.Plan(ctx, tazuna, filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+	_, err = r3.Plan(ctx, tazuna, filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
+	require.NoError(t, err)
 	assert.NotContains(t, buf.String(), "ConfigMap/default/render-only")
 	assert.Contains(t, buf.String(), "No changes detected.")
 }

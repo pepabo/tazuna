@@ -95,6 +95,8 @@ type TazunaRunner struct {
 	discoveryCacheRoot string
 	// colorMode は plan 出力への ANSI カラー付与モード。未設定 (空文字列) は auto 相当。
 	colorMode ColorMode
+	// outputFormat は plan / state diff / state drift の出力形式。未設定 (空文字列) は text 相当。
+	outputFormat OutputFormat
 	// tfstateResolver は spec.tfstates[] の名前付き tfstate ソースを解決する。
 	// cmd 層で tazuna.yaml 描画に使ったものを WithTFStateResolver で受け取り、
 	// include の描画 / helmfile vars / tfstate Secret provider と state のキャッシュを
@@ -371,6 +373,14 @@ func WithApplyOptions(opts ApplyOptions) RunnerOption {
 func WithColorMode(mode ColorMode) RunnerOption {
 	return func(r *TazunaRunner) {
 		r.colorMode = mode
+	}
+}
+
+// WithOutputFormat は plan / state diff / state drift の出力形式を指定します。
+// 未設定時は text です。
+func WithOutputFormat(format OutputFormat) RunnerOption {
+	return func(r *TazunaRunner) {
+		r.outputFormat = format
 	}
 }
 

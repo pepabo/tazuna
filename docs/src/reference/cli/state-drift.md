@@ -6,7 +6,7 @@ State ConfigMap に記録されたリソースと、**ライブクラスタ上�
 クラスタへの read アクセスのみを行い、何も変更しません。
 
 ```text
-tazuna state drift [-f tazuna.yaml]
+tazuna state drift [-f tazuna.yaml] [--exit-code] [--output text|json]
 ```
 
 ## 振る舞い
@@ -89,6 +89,59 @@ No drift detected.
 デフォルトでは drift の有無で終了コードは変わりません。CI で「drift あり」を
 検知したい場合は `--exit-code` を付けます。drift があれば終了コード `2` で終わります。
 
+### JSON 出力
+
+`--output json`（`-o json`）を付けると、表の代わりに JSON オブジェクトを 1 つだけ標準出力に書きます。
+ログは標準エラーに出るので混ざりません。drift が無いときも `No drift detected.` ではなく JSON を出します。
+
+```json
+{
+  "formatVersion": 1,
+  "hasDrift": true,
+  "manifests": [
+    {
+      "name": "ingress-nginx",
+      "entries": [
+        {
+          "status": "live-drifted",
+          "key": "ingress-nginx/apps/Deployment/ingress-nginx/controller",
+          "resource": {
+            "group": "apps",
+            "kind": "Deployment",
+            "namespace": "ingress-nginx",
+            "name": "controller"
+          },
+          "storedHash": "abc123...",
+          "liveHash": "def456..."
+        },
+        {
+          "status": "live-missing",
+          "key": "ingress-nginx//ConfigMap/ingress-nginx/extra",
+          "resource": {
+            "group": "",
+            "kind": "ConfigMap",
+            "namespace": "ingress-nginx",
+            "name": "extra"
+          },
+          "storedHash": "zzz999..."
+        }
+      ]
+    }
+  ]
+}
+```
+
+| フィールド | 説明 |
+|------------|------|
+| `formatVersion` | JSON の形式のバージョン。フィールドの削除や意味の変更をしたときに上げます。 |
+| `hasDrift` | drift があれば `true`。`--exit-code` の判定と同じです。 |
+| `manifests[].name` | Manifest 名。drift のある Manifest だけが入ります。drift が無ければ `manifests` は空配列です。 |
+| `manifests[].entries[].status` | `live-drifted` / `live-missing` |
+| `manifests[].entries[].key` | [State key](../state.md#state-key) |
+| `manifests[].entries[].resource` | State key を分解したもの。core group のリソースでは `group` が空文字、cluster-scoped のリソースでは `namespace` を省きます。 |
+| `manifests[].entries[].storedHash` | State に保存されていた `liveHash` |
+| `manifests[].entries[].liveHash` | ライブから計算したハッシュ。`live-missing` のときは入りません。 |
+
 ## スキップされる Manifest
 
 次の Manifest は drift 検知対象外として **スキップ** されます。
@@ -107,6 +160,7 @@ GenesisSecret の Manifest は、`apply` でも `liveHash` を記録しません
 | フラグ        | エイリアス | 型   | デフォルト | 説明 |
 |---------------|------------|------|------------|------|
 | `--exit-code` | -          | bool | `false`    | drift の有無を終了コードで返します。drift なしは `0`、エラーは `1`、drift ありは `2` です。 |
+| `--output`    | `-o`       | string | `text`   | 出力形式。`text` または `json`（[JSON 出力](#json-出力)）。 |
 
 ## 例
 
@@ -114,6 +168,7 @@ GenesisSecret の Manifest は、`apply` でも `liveHash` を記録しません
 tazuna state drift
 tazuna state drift -f tazuna.yaml
 tazuna state drift -f tazuna.yaml --exit-code
+tazuna state drift -f tazuna.yaml --output json
 tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure
 ```
 

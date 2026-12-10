@@ -39,7 +39,8 @@ type DriftEntry struct {
 	LiveHash   string    // ライブ取得時のハッシュ (Missing なら空)
 }
 
-// StateDrift は保存ステートとライブクラスタを比較し、手動変更や削除を検知して出力する
+// StateDrift は保存ステートとライブクラスタを比較し、手動変更や削除を検知して出力する。
+// 出力形式は WithOutputFormat で選ぶ。json はすべての manifest を比較し終えてから書く。
 func (t *TazunaRunner) StateDrift(
 	ctx context.Context,
 	tazuna v1.Tazuna,
@@ -65,6 +66,8 @@ func (t *TazunaRunner) StateDrift(
 
 	store := state.NewConfigMapStateStore(t.k8sClient, t.logger)
 
+	asJSON := t.outputFormat == OutputFormatJSON
+	out := stateDriftOutputJSON{FormatVersion: outputFormatVersion, Manifests: []stateDriftManifestJSON{}}
 	for i, m := range tazuna.Spec.Manifests {
 		if m.Name == "" {
 			t.logger.WarnContext(ctx, "manifest has no name, skipping state drift", slog.Int("index", i), slog.String("type", string(m.Type)))
@@ -97,6 +100,10 @@ func (t *TazunaRunner) StateDrift(
 		}
 
 		hasDrift = true
+		if asJSON {
+			out.Manifests = append(out.Manifests, newStateDriftManifestJSON(m.Name, driftEntries))
+			continue
+		}
 		if _, err := fmt.Fprintf(w, "Manifest: %s\n", m.Name); err != nil {
 			return false, errors.WithStack(err)
 		}
@@ -116,6 +123,10 @@ func (t *TazunaRunner) StateDrift(
 		}
 	}
 
+	if asJSON {
+		out.HasDrift = hasDrift
+		return hasDrift, writeJSON(w, out)
+	}
 	if !hasDrift {
 		if _, err := fmt.Fprintln(w, "No drift detected."); err != nil {
 			return false, errors.WithStack(err)
