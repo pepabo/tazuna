@@ -243,10 +243,13 @@ webhook 設定に CA を書き込む Job (`post-install,post-upgrade`) は、ど
 | `Pod`         | `status.phase == "Running"` かつ `Ready` condition が `True` |
 | `Job`         | `Complete` condition が `True`。`Failed` condition が `True` になった時点で、タイムアウトを待たずにエラー |
 | `CustomResourceDefinition` | `Established` condition が `True` |
-| その他        | 取得できれば即 Ready 扱い（`ConfigMap` / `Secret` / `Service` / Custom Resource など） |
+| `PersistentVolumeClaim` | `status.phase == "Bound"`。`Lost` になった時点で、タイムアウトを待たずにエラー |
+| その他        | kstatus 互換の汎用判定（[詳細](../cli/status.md#kind-ごとの-ready-判定)）。`Reconciling` condition が `True`、`Ready` condition が `True` 以外、`status.observedGeneration` が古い間は待つ。`Stalled` condition が `True` になった時点で、タイムアウトを待たずにエラー。これらを持たない `ConfigMap` / `Secret` / `Service` などは取得できれば即 Ready |
 
 Job は完了まで待つため、時間のかかる Job があるとその分 `Apply` も長くなります。
 `ttlSecondsAfterFinished` によって完了後に削除され、待機中に Job が見つからなくなった場合は、完了したものとみなします。
+PersistentVolumeClaim は、StorageClass の `volumeBindingMode` が `WaitForFirstConsumer` だと、その PVC を使う Pod ができるまで `Bound` になりません。
+PVC を使う Pod を後続の manifest に置いている場合は、PVC を含む manifest で `wait: true` にするとタイムアウトします。
 
 `wait` で待ちきれないリソース固有の条件（Custom Resource の status など）を表現したい場合は、
 [Test plugin](../test-plugin.md) の `WaitUntil`（CEL 式）を使うほうが柔軟です。
