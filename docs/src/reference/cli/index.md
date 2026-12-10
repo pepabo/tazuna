@@ -82,10 +82,10 @@
 |------------|------|
 | `0`        | 成功 |
 | `1`        | 失敗。標準エラーに `error: ...` 形式でエラーが出力されます。 |
-| `2`        | `--exit-code` を付けた [`state diff`](./state-diff.md) / [`state drift`](./state-drift.md) で、差分または drift が見つかった。エラーではないので標準エラーには何も出ません。 |
+| `2`        | `--exit-code` を付けた [`plan`](./plan.md) / [`state diff`](./state-diff.md) / [`state drift`](./state-drift.md) で、差分または drift が見つかった。エラーではないので標準エラーには何も出ません。 |
 
 `1` は CI でそのまま失敗扱いにできます。
-`2` を返すのは `--exit-code` を付けた `state diff` / `state drift` だけです。
+`2` を返すのは `--exit-code` を付けた `plan` / `state diff` / `state drift` だけです。
 フラグを付けなければ、差分があっても `0` で終わります。
 
 `destroy` は、環境変数 `TAZUNA_DESTROY_EXECUTABLE=true` が無いと `1` で終わります

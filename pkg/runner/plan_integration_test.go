@@ -178,8 +178,9 @@ spec:
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 
 	var buf bytes.Buffer
-	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
-		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+	_, err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
+	require.NoError(t, err)
 
 	out := buf.String()
 	assert.Equal(t, "No changes detected.\n", out)
@@ -211,8 +212,9 @@ spec:
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 
 	var buf bytes.Buffer
-	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
-		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+	_, err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
+	require.NoError(t, err)
 
 	out := buf.String()
 	assert.Contains(t, out, "~ Service/default/nginx")
@@ -254,7 +256,7 @@ data:
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 
 	var buf bytes.Buffer
-	err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+	_, err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "failed to dry-run apply ConfigMap/default/app-config")
@@ -315,8 +317,9 @@ func TestPlan_JobUnchanged(t *testing.T) {
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 
 	var buf bytes.Buffer
-	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
-		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+	_, err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
+	require.NoError(t, err)
 
 	assert.Equal(t, "No changes detected.\n", buf.String())
 	assert.Zero(t, c.dryRunApplies.Load())
@@ -335,8 +338,9 @@ func TestPlan_JobChangedIsReplaced(t *testing.T) {
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 
 	var buf bytes.Buffer
-	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
-		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+	_, err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
+	require.NoError(t, err)
 
 	out := buf.String()
 	assert.Contains(t, out, "-/+ Job/default/migrate (to be recreated)")
@@ -407,7 +411,7 @@ spec:
 	tazuna := makePlanKustomizeTazuna("kustomize")
 
 	var buf bytes.Buffer
-	err := r.Plan(context.Background(), tazuna,
+	_, err := r.Plan(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
 
@@ -457,7 +461,7 @@ data:
 	tazuna := makePlanKustomizeTazuna("kustomize")
 
 	var buf bytes.Buffer
-	err := r.Plan(context.Background(), tazuna,
+	_, err := r.Plan(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
 
@@ -504,7 +508,7 @@ data:
 	tazuna := makePlanKustomizeTazuna("kustomize")
 
 	var buf bytes.Buffer
-	err := r.Plan(context.Background(), tazuna,
+	_, err := r.Plan(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
 
@@ -556,8 +560,9 @@ data:
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 
 	var buf bytes.Buffer
-	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
-		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+	_, err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
+	require.NoError(t, err)
 
 	out := buf.String()
 	assert.Contains(t, out, "~ Secret/default/db-creds")
@@ -601,8 +606,9 @@ data:
 	r := runner.NewTazunaRunner(discardLogger(), c, nil, runner.WithManagersOverride(managers))
 
 	var buf bytes.Buffer
-	require.NoError(t, r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
-		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf))
+	_, err := r.Plan(context.Background(), makePlanKustomizeTazuna("kustomize"),
+		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
+	require.NoError(t, err)
 
 	assert.Equal(t, "No changes detected.\n", buf.String())
 }
@@ -631,7 +637,7 @@ func TestPlan_SkipGenesisSecret(t *testing.T) {
 	}
 
 	var buf bytes.Buffer
-	err := r.Plan(context.Background(), tazuna,
+	_, err := r.Plan(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
 
@@ -687,7 +693,7 @@ spec:
 	}
 
 	var buf bytes.Buffer
-	err := r.Plan(context.Background(), tazuna,
+	_, err := r.Plan(context.Background(), tazuna,
 		filepath.Join(t.TempDir(), "tazuna.yaml"), &buf)
 	require.NoError(t, err)
 

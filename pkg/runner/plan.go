@@ -47,13 +47,15 @@ const (
 type planChange struct {
 	kind        planChangeKind
 	resourceKey string // "Kind/namespace/name" 形式の表示用キー
+	resource    planResourceJSON
 	// diff は planChangeUpdate / planChangeReplace のときに live と適用後の姿を比較した
 	// unified diff 文字列。planChangeCreate のときは空。
 	diff string
 }
 
 // Plan は tazuna.yaml で宣言された manifest を Render() でレンダリングし、apply した場合に
-// ライブクラスタがどう変わるかをフィールド単位で出力する。
+// ライブクラスタがどう変わるかをフィールド単位で出力する。apply で変わるリソースが 1 つでも
+// あれば hasChanges に true を返す。
 //
 // 既存のリソースは apply と同じ Server-Side Apply を dry-run (DryRunAll) で送り、
 // 返ってきた「適用後の姿」とライブオブジェクトを util/diff.Diff で比べる。
@@ -61,12 +63,16 @@ type planChange struct {
 // dry-run には対象リソースへの patch 権限が要る。Job / Pod は apply と同じく
 // AppliedContentHashAnnotation で作り直しの要否を判定する (computePlanChangeForObject 参照)。
 // Secret の値は diff に出さない (maskSecretValuesForDiff 参照)。
+//
+// 出力形式は WithOutputFormat で選ぶ。text は manifest ごとに逐次書き出し、json は
+// すべての manifest を比較し終えてから 1 つの JSON オブジェクトを書く (途中でエラーに
+// なったときは何も書かない)。
 func (t *TazunaRunner) Plan(
 	ctx context.Context,
 	tazuna v1.Tazuna,
 	tazunaYAMLPath string,
 	w io.Writer,
-) (retErr error) {
+) (hasChanges bool, retErr error) {
 	ctx, span := otel.Tracer(runnerTracerName).Start(ctx, "tazuna.Plan",
 		trace.WithAttributes(
 			attribute.String("tazuna.yaml.path", tazunaYAMLPath),
@@ -78,7 +84,7 @@ func (t *TazunaRunner) Plan(
 	}()
 
 	if err := t.expandIncludes(ctx, &tazuna, tazunaYAMLPath); err != nil {
-		return errors.WithStack(err)
+		return false, errors.WithStack(err)
 	}
 
 	baseDir := filepath.Dir(tazunaYAMLPath)
@@ -87,10 +93,11 @@ func (t *TazunaRunner) Plan(
 
 	managers, err := t.resolvePlanManagers(tazuna)
 	if err != nil {
-		return errors.Wrap(err, "failed to setup managers")
+		return false, errors.Wrap(err, "failed to setup managers")
 	}
 
-	hasAnyChange := false
+	asJSON := t.outputFormat == OutputFormatJSON
+	out := planOutputJSON{FormatVersion: outputFormatVersion, Manifests: []planManifestJSON{}}
 	for i, m := range tazuna.Spec.Manifests {
 		if m.Name == "" {
 			t.logger.WarnContext(ctx, "manifest has no name, skipping plan", slog.Int("index", i), slog.String("type", string(m.Type)))
@@ -111,45 +118,66 @@ func (t *TazunaRunner) Plan(
 
 		mgr, ok := managers[string(m.Type)]
 		if !ok {
-			return fmt.Errorf("manager %s not found", m.Type)
+			return false, fmt.Errorf("manager %s not found", m.Type)
 		}
 
 		// 通常 apply (mgr.Apply) と同じオブジェクト群を、クラスタを変更せずに得る。
 		objects, err := mgr.Render(ctx, t.logger, m)
 		if err != nil {
-			return errors.Wrapf(err, "failed to render manifest %q", m.Name)
+			return false, errors.Wrapf(err, "failed to render manifest %q", m.Name)
 		}
 
 		changes, err := t.computePlanChanges(ctx, objects)
 		if err != nil {
-			return errors.Wrapf(err, "failed to compute plan changes for %q", m.Name)
+			return false, errors.Wrapf(err, "failed to compute plan changes for %q", m.Name)
 		}
 		if len(changes) == 0 {
 			continue
 		}
 
-		hasAnyChange = true
+		hasChanges = true
+		if asJSON {
+			out.Manifests = append(out.Manifests, newPlanManifestJSON(m.Name, changes))
+			continue
+		}
 		if err := writePlanManifestHeader(w, m.Name); err != nil {
-			return err
+			return false, err
 		}
 		colorize := shouldColorize(t.colorMode, w)
 		for _, ch := range changes {
 			if err := writePlanChange(w, ch, colorize); err != nil {
-				return err
+				return false, err
 			}
 		}
 		if _, err := fmt.Fprintln(w); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 	}
 
-	if !hasAnyChange {
+	if asJSON {
+		out.HasChanges = hasChanges
+		return hasChanges, writeJSON(w, out)
+	}
+	if !hasChanges {
 		if _, err := fmt.Fprintln(w, "No changes detected."); err != nil {
-			return errors.WithStack(err)
+			return false, errors.WithStack(err)
 		}
 	}
 
-	return nil
+	return hasChanges, nil
+}
+
+// newPlanManifestJSON は 1 manifest 分の planChange を JSON 出力用に変換する。
+func newPlanManifestJSON(name string, changes []planChange) planManifestJSON {
+	out := planManifestJSON{Name: name, Changes: make([]planChangeJSON, 0, len(changes))}
+	for _, ch := range changes {
+		out.Changes = append(out.Changes, planChangeJSON{
+			Action:   ch.kind,
+			Resource: ch.resource,
+			Diff:     ch.diff,
+		})
+	}
+	return out
 }
 
 // resolvePlanManagers は plan 用に manifest type -> Manager のマップを取得する。
@@ -220,6 +248,12 @@ func (t *TazunaRunner) computePlanChangeForObject(
 	}
 
 	resourceKey := formatPlanResourceKey(desiredUns)
+	res := planResourceJSON{
+		APIVersion: desiredUns.GetAPIVersion(),
+		Kind:       desiredUns.GetKind(),
+		Namespace:  desiredUns.GetNamespace(),
+		Name:       desiredUns.GetName(),
+	}
 
 	live := &unstructured.Unstructured{}
 	live.SetGroupVersionKind(desiredUns.GroupVersionKind())
@@ -233,6 +267,7 @@ func (t *TazunaRunner) computePlanChangeForObject(
 			return &planChange{
 				kind:        planChangeCreate,
 				resourceKey: resourceKey,
+				resource:    res,
 			}, nil
 		}
 		return nil, errors.Wrapf(err, "failed to get live resource for %s", resourceKey)
@@ -253,6 +288,7 @@ func (t *TazunaRunner) computePlanChangeForObject(
 		return &planChange{
 			kind:        planChangeReplace,
 			resourceKey: resourceKey,
+			resource:    res,
 			diff:        planDiff(live, desiredUns, true),
 		}, nil
 	}
@@ -272,6 +308,7 @@ func (t *TazunaRunner) computePlanChangeForObject(
 	return &planChange{
 		kind:        planChangeUpdate,
 		resourceKey: resourceKey,
+		resource:    res,
 		diff:        diff,
 	}, nil
 }

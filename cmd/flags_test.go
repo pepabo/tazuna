@@ -90,18 +90,23 @@ func TestSubcommandFlags(t *testing.T) {
 				{name: "tags", defaultVal: "[]"},
 				{name: "no-cache", defaultVal: "false"},
 				{name: "offline", defaultVal: "false"},
+				{name: "color", defaultVal: "auto"},
+				{name: "exit-code", defaultVal: "false"},
+				{name: "output", defaultVal: "text"},
 			},
 		},
 		{
 			cmd: stateDiffCmd,
 			flags: []flagSpec{
 				{name: "exit-code", defaultVal: "false"},
+				{name: "output", defaultVal: "text"},
 			},
 		},
 		{
 			cmd: stateDriftCmd,
 			flags: []flagSpec{
 				{name: "exit-code", defaultVal: "false"},
+				{name: "output", defaultVal: "text"},
 			},
 		},
 		{
@@ -190,5 +195,28 @@ func TestStateSubcommandsAreRegistered(t *testing.T) {
 	}
 	if len(want) != 0 {
 		t.Errorf("state subcommands missing: %v", want)
+	}
+}
+
+// TestOutputFlagShorthand は --output に -o の短縮形があり、不正な値を拒否することを縛る。
+func TestOutputFlagShorthand(t *testing.T) {
+	t.Parallel()
+	for _, c := range []*cobra.Command{planCmd, stateDiffCmd, stateDriftCmd} {
+		f := c.Flags().Lookup("output")
+		if f == nil {
+			t.Fatalf("output flag missing on %s", c.Use)
+		}
+		if f.Shorthand != "o" {
+			t.Errorf("output flag on %s: shorthand = %q, want %q", c.Use, f.Shorthand, "o")
+		}
+	}
+
+	cmd := &cobra.Command{Use: "x"}
+	addOutputFlag(cmd)
+	if err := cmd.Flags().Set("output", "yaml"); err != nil {
+		t.Fatalf("set flag: %v", err)
+	}
+	if _, err := getOutputFormat(cmd); err == nil {
+		t.Error("getOutputFormat must reject an unknown format")
 	}
 }

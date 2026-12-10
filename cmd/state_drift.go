@@ -35,10 +35,14 @@ With --exit-code, the command exits with:
   1  an error occurred
   2  drift was detected
 
+With --output json, the result is written to stdout as a single JSON object
+instead of the text table.
+
 Examples:
   tazuna state drift
   tazuna state drift -f tazuna.yaml
   tazuna state drift -f tazuna.yaml --exit-code
+  tazuna state drift -f tazuna.yaml --output json
   tazuna state drift -f tazuna.yaml --otlp-endpoint=localhost:4317 --otlp-insecure`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
@@ -56,6 +60,10 @@ Examples:
 		if err != nil {
 			return errors.WithStack(err)
 		}
+		outputFormat, err := getOutputFormat(cmd)
+		if err != nil {
+			return err
+		}
 
 		logger, err := cliutil.NewLogger(cmd)
 		if err != nil {
@@ -70,7 +78,7 @@ Examples:
 		if err != nil {
 			return err
 		}
-		r := runner.NewTazunaRunner(logger, k8sClient, nil, runner.WithEnvironment(cliutil.Environment(cmd)), runner.WithTFStateResolver(tfstates))
+		r := runner.NewTazunaRunner(logger, k8sClient, nil, runner.WithEnvironment(cliutil.Environment(cmd)), runner.WithOutputFormat(outputFormat), runner.WithTFStateResolver(tfstates))
 
 		hasDrift, err := r.StateDrift(ctx, *tazuna, path, os.Stdout)
 		if err != nil {
@@ -85,5 +93,6 @@ Examples:
 
 func init() {
 	stateDriftCmd.Flags().Bool("exit-code", false, "Exit with status 2 when drift is detected (0 = no drift, 1 = error, 2 = drift)")
+	addOutputFlag(stateDriftCmd)
 	stateCmd.AddCommand(stateDriftCmd)
 }
