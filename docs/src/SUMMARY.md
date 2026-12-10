@@ -18,6 +18,7 @@
   - [オブザーバビリティ](./operations/observability.md)
 - [アップグレードガイド](./upgrading/index.md)
   - [v0 から v1 へ](./upgrading/v0-to-v1.md)
+  - [v1 から v2 へ](./upgrading/v1-to-v2.md)
 - [リファレンス](./reference/index.md)
   - [`tazuna.yaml` スキーマ](./reference/tazuna-yaml.md)
   - [`tazuna.hint.yaml` スキーマ](./reference/tazuna-hint-yaml.md)

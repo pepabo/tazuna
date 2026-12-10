@@ -29,10 +29,10 @@ tazuna status [-f tazuna.yaml]
 
 ### Kind ごとの Ready 判定
 
-Ready 判定は Kind（group を含む）に応じて分岐します。**Deployment / StatefulSet / DaemonSet / Pod /
-Job / CustomResourceDefinition 以外の Kind は、取得できた時点で即 `Ready` 扱い** になります（ConfigMap / Secret /
-Service / Ingress / Custom Resource など、readiness の概念を持たないリソースを画一的に扱うため）。
-別の group にある同名 Kind の Custom Resource（例: `example.com/v1` の `Deployment`）も「その他」として扱います。
+Ready 判定は Kind（group を含む）に応じて分岐します。Deployment / StatefulSet / DaemonSet / Pod /
+Job / CustomResourceDefinition / PersistentVolumeClaim は Kind ごとの条件で判定し、**それ以外の Kind（Custom Resource を含む）は
+[kstatus](https://github.com/kubernetes-sigs/cli-utils/tree/master/pkg/kstatus) 互換の汎用判定** をします。
+別の group にある同名 Kind の Custom Resource（例: `example.com/v1` の `Deployment`）も汎用判定で扱います。
 
 `metadata.generation` を持つ Deployment / StatefulSet / DaemonSet は、どれも
 `status.observedGeneration >= metadata.generation`（コントローラが最新の spec を観測済み）であることが前提です。
@@ -46,10 +46,23 @@ Service / Ingress / Custom Resource など、readiness の概念を持たない�
 | `Pod`         | `status.phase == "Running"` かつ `Ready` condition が `True` |
 | `Job`         | `Complete` condition が `True`。`Failed` condition が `True` の場合は `Error` |
 | `CustomResourceDefinition` | `Established` condition が `True` |
-| その他         | 取得できた時点で `Ready` |
+| `PersistentVolumeClaim` | `status.phase == "Bound"`。`Lost` の場合は `Error` |
+| その他（汎用判定） | 下記の汎用判定に従う |
 
-readiness 概念を本来持たない Service / ConfigMap 等を `NotReady` で塗りつぶしてしまわない
-ための設計です。Ingress / Custom Resource 等で固有の readiness を見たい場合は、
+汎用判定は、次の順に見て最初に当てはまったもので決まります。
+
+1. `status.observedGeneration` があり、`metadata.generation` より小さい → `NotReady`
+2. `Stalled` condition が `True` → `Error`
+3. `Reconciling` condition が `True` → `NotReady`
+4. `Ready` condition がある → その `status` が `True` なら `Ready`、それ以外（`False` / `Unknown`）は `NotReady`
+5. どれにも当てはまらない → `Ready`
+
+`status.observedGeneration` を持たないリソースでは 1 を判定しません。
+status や上記の condition を持たない ConfigMap / Secret / Service / Ingress 等は 5 に当たるので、
+readiness 概念を本来持たないリソースを `NotReady` で塗りつぶすことはありません。
+cert-manager の `Certificate` や Flux / Crossplane のリソースなど、`Ready` / `Reconciling` / `Stalled` の
+condition を出す Custom Resource は、その condition に従って判定されます。
+これらの condition を出さない Custom Resource で固有の readiness を見たい場合は、
 別途 [Test plugin](../test-plugin.md) の `WaitUntil` を CEL で書くのが筋となります。
 
 ## 出力フォーマット

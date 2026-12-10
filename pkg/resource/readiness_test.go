@@ -428,6 +428,145 @@ func TestIsCRDReady(t *testing.T) {
 	}
 }
 
+func TestIsPVCReady(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		status  map[string]any
+		want    bool
+		wantErr string
+	}{
+		{name: "bound is ready", status: map[string]any{"phase": "Bound"}, want: true},
+		{name: "pending is not ready", status: map[string]any{"phase": "Pending"}, want: false},
+		{name: "no status is not ready", want: false},
+		{name: "lost returns error", status: map[string]any{"phase": "Lost"}, wantErr: "is lost"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := IsPVCReady(newObject("v1", "PersistentVolumeClaim", 0, nil, tt.status))
+			if tt.wantErr != "" {
+				require.Error(t, err)
+				assert.Contains(t, err.Error(), tt.wantErr)
+				assert.Contains(t, err.Error(), "default/test")
+				assert.False(t, got)
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
+func TestIsGenericReady(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name       string
+		generation int64
+		status     map[string]any
+		want       bool
+		wantErr    string
+	}{
+		{name: "no status is ready", generation: 1, want: true},
+		{name: "status without conditions is ready", status: map[string]any{"phase": "Active"}, want: true},
+		{
+			name:   "ready true is ready",
+			status: map[string]any{"conditions": conditions(map[string]any{"type": "Ready", "status": "True"})},
+			want:   true,
+		},
+		{
+			name:   "ready false is not ready",
+			status: map[string]any{"conditions": conditions(map[string]any{"type": "Ready", "status": "False"})},
+			want:   false,
+		},
+		{
+			name:   "ready unknown is not ready",
+			status: map[string]any{"conditions": conditions(map[string]any{"type": "Ready", "status": "Unknown"})},
+			want:   false,
+		},
+		{
+			name:   "unrelated conditions only is ready",
+			status: map[string]any{"conditions": conditions(map[string]any{"type": "Synced", "status": "False"})},
+			want:   true,
+		},
+		{
+			name: "reconciling true is not ready even if ready true",
+			status: map[string]any{"conditions": conditions(
+				map[string]any{"type": "Ready", "status": "True"},
+				map[string]any{"type": "Reconciling", "status": "True"},
+			)},
+			want: false,
+		},
+		{
+			name: "reconciling false falls through to ready",
+			status: map[string]any{"conditions": conditions(
+				map[string]any{"type": "Reconciling", "status": "False"},
+				map[string]any{"type": "Ready", "status": "True"},
+			)},
+			want: true,
+		},
+		{
+			name: "stalled true returns error",
+			status: map[string]any{"conditions": conditions(map[string]any{
+				"type": "Stalled", "status": "True", "reason": "InvalidSpec", "message": "spec.foo is invalid",
+			})},
+			wantErr: "InvalidSpec",
+		},
+		{
+			name:       "stale observedGeneration is not ready",
+			generation: 2,
+			status: map[string]any{
+				"observedGeneration": int64(1),
+				"conditions":         conditions(map[string]any{"type": "Ready", "status": "True"}),
+			},
+			want: false,
+		},
+		{
+			name:       "stale observedGeneration wins over stalled",
+			generation: 2,
+			status: map[string]any{
+				"observedGeneration": int64(1),
+				"conditions":         conditions(map[string]any{"type": "Stalled", "status": "True"}),
+			},
+			want: false,
+		},
+		{
+			name:       "current observedGeneration with ready true is ready",
+			generation: 2,
+			status: map[string]any{
+				"observedGeneration": int64(2),
+				"conditions":         conditions(map[string]any{"type": "Ready", "status": "True"}),
+			},
+			want: true,
+		},
+		{
+			name:       "missing observedGeneration is not checked",
+			generation: 3,
+			status:     map[string]any{"conditions": conditions(map[string]any{"type": "Ready", "status": "True"})},
+			want:       true,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got, err := IsGenericReady(newObject("example.com/v1", "Widget", tt.generation, nil, tt.status))
+			if tt.wantErr != "" {
+				require.Error(t, err)
+				assert.Contains(t, err.Error(), tt.wantErr)
+				assert.Contains(t, err.Error(), "Widget default/test")
+				assert.False(t, got)
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, tt.want, got)
+		})
+	}
+}
+
 func TestIsReady_DispatchesByGroupKind(t *testing.T) {
 	t.Parallel()
 
@@ -460,6 +599,23 @@ func TestIsReady_DispatchesByGroupKind(t *testing.T) {
 			name: "ConfigMap is ready",
 			obj:  newObject("v1", "ConfigMap", 0, nil, nil),
 			want: true,
+		},
+		{
+			name: "core PersistentVolumeClaim without status is not ready",
+			obj:  newObject("v1", "PersistentVolumeClaim", 0, nil, nil),
+			want: false,
+		},
+		{
+			name: "custom resource named PersistentVolumeClaim in another group uses generic check",
+			obj:  newObject("example.com/v1", "PersistentVolumeClaim", 0, nil, nil),
+			want: true,
+		},
+		{
+			name: "custom resource with ready false is not ready",
+			obj: newObject("cert-manager.io/v1", "Certificate", 0, nil, map[string]any{
+				"conditions": conditions(map[string]any{"type": "Ready", "status": "False"}),
+			}),
+			want: false,
 		},
 	}
 
