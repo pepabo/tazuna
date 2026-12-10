@@ -10,14 +10,12 @@ on:
       - ".tagpr"
       - "CHANGELOG.md"
       - "docs/**"
+  # Required status checks on main expect these jobs to report on every PR,
+  # so pull_request runs are not path-filtered.
   pull_request:
-    paths-ignore:
-      - "**/*.md"
-      - "LICENSE"
-      - ".gitignore"
-      - ".tagpr"
-      - "CHANGELOG.md"
-      - "docs/**"
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
